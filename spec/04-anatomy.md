@@ -137,7 +137,8 @@ Aligns with IFC geometric representation sub-contexts (target view + target scal
 - A hosted object gives back its `void`, and optionally `head` and `sill` lines. The host applies the void to its own geometry and drawings; the hosted object draws only itself. A wall is one solid; its layers are hatched where it is cut, and openings cut it square (decision 0028). `reveal` rules are reserved for a later version.
 - **Wall joins** (decision 0026, proposal 0006). The application gives the engine the walls of a storey; a path end within 1 mm of another wall's path joins it: at that wall's end, both are mitred on the half-angle line through the corner (L); away from its ends, the meeting wall stops at the other's far face (T); other overlaps let the wall placed first run through. Layers of the same material merge across joined walls in drawings.
 - Level-attached objects (stair) declare bottom/top attachment and the slab opening they cut.
-- Flip/mirror axes, insertion point, snapping points.
+- Insertion point and snapping points.
+- **Flips** (decision 0030). `flip` names a hosted object's flip axes and their values (a door's hinge side `x`: left, right; its swing side `y`: front, back). The object is drawn with each axis at its first value. For another value of `x` the engine mirrors it across the plane x = 0; for another value of `y` it evaluates the object in its host seen from the back (faces, cores, exterior side and layers swapped) and mirrors it across the host's location line. Everything it returns is mirrored: 3D, void, plan symbols. Formulas may still read `flip.<axis>` for data, but must not mirror geometry for it. The application gives the flips with the object's values.
 
 ## 4.8 Handles
 Viewport handles mapped to parameters or input points (drag width, swing arc, sill height).
