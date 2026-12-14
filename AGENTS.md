@@ -18,6 +18,9 @@ This is the **standard** repository of the OPO format (Open Parametric Object). 
 7. **No Google services, libraries or standards** in the project (maintainer policy).
 8. **Licences:** spec text CC-BY-4.0; schemas, tests and code MIT OR Apache-2.0; library objects CC0-1.0. Never copy text, tables or data from a source whose licence does not allow it; cite the source and enter values in your own structure.
 
+## Working with the maintainer
+- **Keep working; stop only when you need a decision from the maintainer.** Finish what you can, then ask in plain words with the options and a recommendation. Don't wait for approval of routine, non-normative work; normative changes still need it (hard rule 4).
+
 ## Before you open a pull request
 - `just check` passes (until the `justfile` exists: run the commands listed in `docs/workflow.md` §3 that apply).
 - The pull request links its issue, says what was checked, and lists every value entered as `to_verify`.
