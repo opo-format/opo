@@ -131,6 +131,7 @@
             "options": [
               "top",
               "core_top",
+              "centre",
               "bottom"
             ]
           },
@@ -578,7 +579,7 @@
             },
             {
               "name": "top_z",
-              "expr": "if reference = \"top\" then elevation_offset else if reference = \"core_top\" then elevation_offset + layer_start[core_index] else elevation_offset + total_thickness"
+              "expr": "if reference = \"top\" then elevation_offset else if reference = \"core_top\" then elevation_offset + layer_start[core_index] else if reference = \"centre\" then elevation_offset + total_thickness / 2 else elevation_offset + total_thickness"
             },
             {
               "name": "bottom_z",
