@@ -1,0 +1,700 @@
+{
+  "description": "Cuts between elements (proposal 0011). Elements are listed in the order the application passes them. A layer: `x`, `y` (rectangle in plan), `z` (bottom, top), `core`. `expected` is the volume of each layer after the cuts, in m\u00b3 (relative tolerance 1e-6); `wall_total` the volume of the first element's layers together. `whole` lists pairs of elements (positions) that stay whole.",
+  "tolerance_relative": 1e-06,
+  "cases": [
+    {
+      "id": "test-1-slab-through-wall",
+      "elements": [
+        {
+          "kind": "wall",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                -0.1
+              ],
+              "z": [
+                -0.26,
+                3
+              ],
+              "core": false
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.1,
+                0.1
+              ],
+              "z": [
+                -0.26,
+                3
+              ],
+              "core": true
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0.1,
+                0.12
+              ],
+              "z": [
+                -0.26,
+                3
+              ],
+              "core": false
+            }
+          ]
+        },
+        {
+          "kind": "slab",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                3
+              ],
+              "z": [
+                -0.06,
+                0
+              ],
+              "core": false
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                3
+              ],
+              "z": [
+                -0.26,
+                -0.06
+              ],
+              "core": true
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          0.24479999999999996,
+          2.608,
+          0.24479999999999996
+        ],
+        [
+          0.7008,
+          2.336
+        ]
+      ],
+      "note": "wall 3.0976, screed 0.7008, concrete 2.336"
+    },
+    {
+      "id": "test-2-slab-from-the-core-face",
+      "elements": [
+        {
+          "kind": "wall",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                -0.1
+              ],
+              "z": [
+                -0.26,
+                3
+              ],
+              "core": false
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.1,
+                0.1
+              ],
+              "z": [
+                -0.26,
+                3
+              ],
+              "core": true
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0.1,
+                0.12
+              ],
+              "z": [
+                -0.26,
+                3
+              ],
+              "core": false
+            }
+          ]
+        },
+        {
+          "kind": "slab",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.1,
+                3
+              ],
+              "z": [
+                -0.06,
+                0
+              ],
+              "core": false
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.1,
+                3
+              ],
+              "z": [
+                -0.26,
+                -0.06
+              ],
+              "core": true
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          0.2608,
+          2.608,
+          0.24479999999999996
+        ],
+        [
+          0.696,
+          2.32
+        ]
+      ]
+    },
+    {
+      "id": "test-3-column-in-wall",
+      "elements": [
+        {
+          "kind": "wall",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                -0.1
+              ],
+              "z": [
+                -0.26,
+                3
+              ],
+              "core": false
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.1,
+                0.1
+              ],
+              "z": [
+                -0.26,
+                3
+              ],
+              "core": true
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0.1,
+                0.12
+              ],
+              "z": [
+                -0.26,
+                3
+              ],
+              "core": false
+            }
+          ]
+        },
+        {
+          "kind": "column",
+          "layers": [
+            {
+              "x": [
+                1.85,
+                2.15
+              ],
+              "y": [
+                -0.15,
+                0.15
+              ],
+              "z": [
+                -0.26,
+                3
+              ],
+              "core": true
+            }
+          ]
+        }
+      ],
+      "expected": [
+        null,
+        [
+          0.2934
+        ]
+      ],
+      "wall_total": 2.89488
+    },
+    {
+      "id": "test-4-two-slabs",
+      "elements": [
+        {
+          "kind": "slab",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0,
+                3
+              ],
+              "z": [
+                -0.06,
+                0
+              ],
+              "core": false
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0,
+                3
+              ],
+              "z": [
+                -0.26,
+                -0.06
+              ],
+              "core": true
+            }
+          ]
+        },
+        {
+          "kind": "slab",
+          "layers": [
+            {
+              "x": [
+                3,
+                7
+              ],
+              "y": [
+                0,
+                3
+              ],
+              "z": [
+                -0.2,
+                0
+              ],
+              "core": true
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          0.54,
+          2.4
+        ],
+        [
+          1.98
+        ]
+      ]
+    },
+    {
+      "id": "test-4-two-slabs-swapped",
+      "elements": [
+        {
+          "kind": "slab",
+          "layers": [
+            {
+              "x": [
+                3,
+                7
+              ],
+              "y": [
+                0,
+                3
+              ],
+              "z": [
+                -0.2,
+                0
+              ],
+              "core": true
+            }
+          ]
+        },
+        {
+          "kind": "slab",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0,
+                3
+              ],
+              "z": [
+                -0.06,
+                0
+              ],
+              "core": false
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0,
+                3
+              ],
+              "z": [
+                -0.26,
+                -0.06
+              ],
+              "core": true
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          2.4
+        ],
+        [
+          0.54,
+          1.98
+        ]
+      ]
+    },
+    {
+      "id": "whole-roof-wall",
+      "elements": [
+        {
+          "kind": "roof",
+          "layers": [
+            {
+              "x": [
+                0,
+                2
+              ],
+              "y": [
+                0,
+                2
+              ],
+              "z": [
+                0,
+                1
+              ],
+              "core": true
+            }
+          ]
+        },
+        {
+          "kind": "wall",
+          "layers": [
+            {
+              "x": [
+                1,
+                3
+              ],
+              "y": [
+                0,
+                2
+              ],
+              "z": [
+                0,
+                1
+              ],
+              "core": true
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          4.0
+        ],
+        [
+          4.0
+        ]
+      ]
+    },
+    {
+      "id": "whole-stair-slab",
+      "elements": [
+        {
+          "kind": "stair",
+          "layers": [
+            {
+              "x": [
+                0,
+                2
+              ],
+              "y": [
+                0,
+                2
+              ],
+              "z": [
+                0,
+                1
+              ],
+              "core": true
+            }
+          ]
+        },
+        {
+          "kind": "slab",
+          "layers": [
+            {
+              "x": [
+                1,
+                3
+              ],
+              "y": [
+                0,
+                2
+              ],
+              "z": [
+                0,
+                1
+              ],
+              "core": true
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          4.0
+        ],
+        [
+          4.0
+        ]
+      ]
+    },
+    {
+      "id": "whole-beam-slab",
+      "elements": [
+        {
+          "kind": "beam",
+          "layers": [
+            {
+              "x": [
+                0,
+                2
+              ],
+              "y": [
+                0,
+                2
+              ],
+              "z": [
+                0,
+                1
+              ],
+              "core": true
+            }
+          ]
+        },
+        {
+          "kind": "slab",
+          "layers": [
+            {
+              "x": [
+                1,
+                3
+              ],
+              "y": [
+                0,
+                2
+              ],
+              "z": [
+                0,
+                1
+              ],
+              "core": true
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          4.0
+        ],
+        [
+          4.0
+        ]
+      ]
+    },
+    {
+      "id": "whole-curtain_wall-column",
+      "elements": [
+        {
+          "kind": "curtain_wall",
+          "layers": [
+            {
+              "x": [
+                0,
+                2
+              ],
+              "y": [
+                0,
+                2
+              ],
+              "z": [
+                0,
+                1
+              ],
+              "core": true
+            }
+          ]
+        },
+        {
+          "kind": "column",
+          "layers": [
+            {
+              "x": [
+                1,
+                3
+              ],
+              "y": [
+                0,
+                2
+              ],
+              "z": [
+                0,
+                1
+              ],
+              "core": true
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          4.0
+        ],
+        [
+          4.0
+        ]
+      ]
+    },
+    {
+      "id": "whole-pair-from-the-application",
+      "elements": [
+        {
+          "kind": "column",
+          "layers": [
+            {
+              "x": [
+                0,
+                2
+              ],
+              "y": [
+                0,
+                2
+              ],
+              "z": [
+                0,
+                1
+              ],
+              "core": true
+            }
+          ]
+        },
+        {
+          "kind": "wall",
+          "layers": [
+            {
+              "x": [
+                1,
+                3
+              ],
+              "y": [
+                0,
+                2
+              ],
+              "z": [
+                0,
+                1
+              ],
+              "core": true
+            }
+          ]
+        }
+      ],
+      "whole": [
+        [
+          0,
+          1
+        ]
+      ],
+      "expected": [
+        [
+          4.0
+        ],
+        [
+          4.0
+        ]
+      ]
+    }
+  ]
+}
