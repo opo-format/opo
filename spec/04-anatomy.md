@@ -19,6 +19,51 @@ Drawn geometry the object is built from. Examples:
 - Slab, roof: `boundary` + `holes`
 
 Each slot declares: geometry type, plane, default, validity rules (closed, non-self-intersecting, min size, fits host).
+
+**Slot types for drawn curves.** A drawn input that is a line, a loop or a path is a **curve value** (proposal 0012):
+
+| Slot type | Value | Used for |
+|---|---|---|
+| `curve` | open curve in plan, or closed if the rule says so | walk lines, paths in plan |
+| `curve3` | open curve in space (`[x, y, z]` points) | beam, member and railing paths |
+| `curve_loop` | closed curve in plan | slab `boundary` |
+| `curve_loop_list` | list of closed curves | slab `holes` |
+
+`polyline`, `polyline3`, `polygon` and `polygon_list` stay as aliases of `curve`, `curve3`, `curve_loop` and `curve_loop_list` that accept straight segments only: a value with an arc or a spline in a slot of an alias type is refused.
+
+A **curve value** is a list of segments that join end to end. It is written as one of:
+
+- a list of points, `[[0, 0], [6, 0], [6, 4]]`: straight lines between them (the shorthand every older object uses; a loop closes itself);
+- a context `{start, segments, closed}`:
+
+  ```yaml
+  boundary:
+    start: [0, 0]
+    segments:
+      - line: {to: [5, 0]}
+      - arc:  {through: [5.707107, 0.292893], to: [6, 1]}   # a rounded corner
+      - line: {to: [6, 4]}
+      - line: {to: [0, 4]}
+    closed: true
+  ```
+
+  | Segment | Fields | Meaning |
+  |---|---|---|
+  | `line` | `to` | straight line from the end of the previous segment |
+  | `arc` | `through`, `to` | the circular arc from the previous end, through the given point, to `to`; less than a full turn |
+  | `spline` | `controls`, [`weights`], [`degree`], `to` | a NURBS curve from the previous end, through the control polygon `start, controls…, to`; `degree` default 3; clamped uniform knots; `weights` has one entry per control (the two ends have weight 1), default 1 |
+
+  `closed` defaults to what the slot says (true for a loop). A closed curve whose last segment does not end at `start` is closed by a straight line;
+- a circle, `{circle: {centre: [x, y], radius: r}}`: a closed curve in plan, counter-clockwise from `[x + r, y]`.
+
+An arc is given by a third point, not by a centre and angles, so that dragging a point never leaves it undefined; it works the same in 3D. Control points rather than fit points keep a spline exact, with no interpolation method to reproduce. All lengths are metres.
+
+**Validity of curves** (checked on the true curves; an arc or spline is tested to 1e-5 m or better, and curves closer than 4e-5 m count as touching):
+- an arc's `through` point must not lie on the line between its ends; a segment has length;
+- a loop is closed, and no two of its segments touch except neighbours at their shared end (tangent touching included);
+- a hole lies inside the boundary named by the slot's `inside` rule, and it is at least 1 mm from the boundary and from every other hole.
+
+An application that refuses a value names the slot.
 Applications edit slots in their own way (in Curva: double-click → sketch mode). The format only defines the slot.
 
 **Driving vs driven:** an object may switch between parameters driving the input (rectangle mode) and the input driving read-only parameters (custom outline mode).
@@ -42,7 +87,20 @@ Applications edit slots in their own way (in Curva: double-click → sketch mode
 - FEEL functions whose names contain spaces are spelled with underscores: `index_of`, `list_contains` (FEEL: `index of`, `list contains`)
 - `round(n)` / `round(n, scale)` rounds half to even, like FEEL `decimal(n, scale)`; a value within 1e-9 of a half (after scaling) counts as a half, so `round(2.675, 2)` is 2.68 as with decimals, although the double 2.675 is slightly below it
 - conformance cases: `conformance/feel/` in this repository (created with the prototype interpreter, since retired; opo-rs is the reference implementation)
-- OPO additions: trigonometry in degrees (`sin`, `cos`, `tan`, `atan2`); unit helpers returning canonical values (`mm()`, `cm()`, `m()`, `inch()`, `ft()`, `deg()`); curve queries (`length(curve)`, `point_at(curve, t)`…)
+- OPO additions: trigonometry in degrees (`sin`, `cos`, `tan`, `atan2`); unit helpers returning canonical values (`mm()`, `cm()`, `m()`, `inch()`, `ft()`, `deg()`); curve functions (below)
+
+**Curve functions** (proposal 0012). They take a curve value (§4.3: a point list, a `{start, segments}` or a `{circle}` context) and work on the true curve:
+
+| Function | Result |
+|---|---|
+| `area(loop)` | area inside a closed curve in plan, as a positive number (`null` for a curve that is not flat in plan). Holes are subtracted by the formula that uses it |
+| `perimeter(loop)` | length of a closed curve (a curve given open is closed by a straight line to its start) |
+| `length(curve)` | length along the curve |
+| `point_at(curve, s)` | the point at length `s` from the start, as `[x, y]` or `[x, y, z]` like the curve; `s` is clamped to the ends |
+| `divide(curve, n)` | `n + 1` points at equal length along the curve (`n` a whole number ≥ 1) |
+| `count_by_spacing(curve, max)` | the smallest number of equal bays no longer than `max` |
+
+For an arc the area is that of the circular segment between chord and arc, r²(θ − sin θ)/2; the area of a spline is integrated to a relative 1e-9. A value that is not a valid curve gives `null`.
 
 Formulas only ever see canonical units (metres, degrees), so the same object gives the same result everywhere. Examples:
 ```
@@ -55,7 +113,7 @@ Names are `snake_case`. Every value in a recipe argument, derived value or check
 ## 4.5 Geometry recipe
 A chain of operations from a small, strictly specified vocabulary (a node graph stored as data):
 
-- **2D:** `line`, `arc`, `polyline`, `polygon`, `rectangle`, `circle`, `band` (region between two offsets of a path, mitred: wall layers, beams in plan), `difference`, `union`, `boundary_curves` (edges of a region), `text`; planned: fillet, offset of regions
+- **2D:** `line`, `arc`, `polyline`, `polygon`, `region`, `rectangle`, `circle`, `band` (region between two offsets of a path, mitred: wall layers, beams in plan), `difference`, `union`, `boundary_curves` (edges of a region), `text`; planned: fillet, offset of regions
 - **Curve queries:** length, point at, divide into N, perpendicular at, offset *(planned)*
 - **3D:** `extrude` (a region along its plane's normal), `sweep` (a profile drawn in its own u/v plane along a 3D path), `revolve`, `loft` (a solid through closed 3D sections), `box`, `cylinder`, `path3` (3D axis curve); `union` of solids is a collection (no CSG needed for drawing); planned: solid difference
 - **Patterning:** `for_each` (repeat a geometry expression over a list or range; each result keeps its item, so representations can use `each.material`), mirror
@@ -68,8 +126,9 @@ A chain of operations from a small, strictly specified vocabulary (a node graph 
 |---|---|---|
 | `rectangle` | `min`, `max` | 2D region, axis-aligned |
 | `polygon` | `points` | 2D region from a closed point list |
+| `region` | `curve` | 2D region from a closed curve value (§4.3), or a list of regions from a list of them; the edges stay true lines, arcs and splines |
 | `circle` | `center`, `radius`, [`segments`] | 2D region |
-| `polyline` | `points` | 2D open curve |
+| `polyline` | `points` | 2D open curve; a curve value keeps its arcs and splines as exact curves |
 | `line` | `start`, `end` | 2D curve |
 | `arc` | `center`, `radius`, `start_angle`, `end_angle`, [`segments`] | 2D curve, angles in degrees, counter-clockwise |
 | `band` | `path`, `left`, `right` | 2D region between two offsets of a path (positive = left of travel), mitred joins |
@@ -89,6 +148,10 @@ A chain of operations from a small, strictly specified vocabulary (a node graph 
 | `mirror` | `geometry`, `axis` | mirrored copy across the object's x or y axis (`"x"` or `"y"`) |
 | `for_each` | `items`, `do`, [`as`, `index`] | `do` evaluated per item (`as` default `item`, `index` from 1); each result keeps its item as `each` |
 | `instance` | `object`, [`values`, `inputs`, `representation`] | a nested object's geometry (default representation `model.medium`) |
+
+**Curve values in operations** (proposal 0012). `polyline`, `path3`, `band` and the `path` of `sweep` accept a curve value; `polygon` accepts a closed one, as `region` does. Where an operation has only a mesh form, arcs and splines are tessellated finer than any tolerance of this suite. `boundary_curves` returns the true segments of a region: the plan of a rounded rectangle is its lines and arcs, not a chain of short lines. An exact solid from `extrude` of a region with arcs keeps them (IFC: `IfcArbitraryClosedProfileDef` over an `IfcCompositeCurve`).
+
+**Frame of a sweep along a curve.** The profile's `u` (to the left of the direction of travel) and `v` axes are carried along the path by parallel transport. At the start `v` is world up (+z) projected square to the path; if the path starts vertical, `v` is +y projected square to it. `roll` is added to that. For a path in a horizontal plane `v` stays up. Where two segments of a path meet and their tangents differ, the pieces are cut by the plane that bisects the tangent directions; a joint with the same tangent (a line running into an arc) needs no cut. The volume of a swept solid is the profile's area times the length of the path through the profile's centroid.
 
 `segments` is a hint for tessellation; implementations may use more. Conformance checks volumes of curved solids with a tolerance (see `conformance/README.md`).
 

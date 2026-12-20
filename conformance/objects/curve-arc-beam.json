@@ -1,0 +1,161 @@
+{
+ "suite": "objects",
+ "spec": "0.1",
+ "object": "../fixtures/examples/curves/arc-beam",
+ "label": "Proposal 0012: a beam on a curve",
+ "cases": [
+  {
+   "id": "quarter-circle",
+   "note": "Beam of 0.2 × 0.4 m on a quarter circle of radius 4 m, centred on its path: 6.283185 m long, 0.502655 m³.",
+   "expected": {
+    "derived": {
+     "axis_length": 6.283185307179586,
+     "volume": 0.5026548245743669
+    },
+    "checks": {},
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.5026548245743669,
+       "tolerance": 1e-06
+      }
+     ],
+     "model.high": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.5026548245743669,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "arch-in-a-vertical-plane",
+   "note": "A half circle standing in the xz plane, starting vertical: the profile is carried along by parallel transport, so the volume is area × length.",
+   "inputs": {
+    "path": {
+     "start": [2, 0, 0],
+     "segments": [
+      {
+       "arc": {
+        "through": [0, 0, 2],
+        "to": [-2, 0, 0]
+       }
+      }
+     ]
+    }
+   },
+   "expected": {
+    "derived": {
+     "axis_length": 6.283185307179586,
+     "volume": 0.5026548245743669
+    },
+    "checks": {},
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.5026548245743669,
+       "tolerance": 1e-06
+      }
+     ],
+     "model.high": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.5026548245743669,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "line-then-arc",
+   "note": "A line running into an arc (the same tangent) needs no cut: length and volume add up.",
+   "inputs": {
+    "path": {
+     "start": [0, 0, 0],
+     "segments": [
+      {
+       "line": {
+        "to": [3, 0, 0]
+       }
+      },
+      {
+       "arc": {
+        "through": [4.414213562373095, 0.5857864376269049, 0],
+        "to": [5, 2, 0]
+       }
+      }
+     ]
+    }
+   },
+   "expected": {
+    "derived": {
+     "axis_length": 6.141592653589793,
+     "volume": 0.49132741228718346
+    },
+    "checks": {},
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.49132741228718346,
+       "tolerance": 1e-06
+      }
+     ],
+     "model.high": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.49132741228718346,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "old-point-list",
+   "note": "A point list is a path of lines.",
+   "inputs": {
+    "path": [
+     [0, 0, 0],
+     [5, 0, 0]
+    ]
+   },
+   "expected": {
+    "derived": {
+     "axis_length": 5.0,
+     "volume": 0.4
+    },
+    "checks": {},
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.4,
+       "tolerance": 1e-06
+      }
+     ],
+     "model.high": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.4,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

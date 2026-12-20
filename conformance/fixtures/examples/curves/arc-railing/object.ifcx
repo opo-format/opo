@@ -1,0 +1,214 @@
+{
+  "header": {
+    "id": "opo-format.org/examples/curves/arc-railing/object.ifcx",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "opo-format.org",
+    "timestamp": "2026-12-20"
+  },
+  "imports": [
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/ifc@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/prop@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@openusd.org/usd@v1.ifcx"
+    },
+    {
+      "uri": "https://opo-format.org/schema/0.1/opo@v0.1.ifcx"
+    }
+  ],
+  "schemas": {},
+  "data": [
+    {
+      "path": "6a9d2e51-4b7c-5e83-8f10-7c3a5d9b2f42",
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcRailing",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcRailing"
+        },
+        "bsi::ifc::prop::Name": "Railing on a curve (fixture)",
+        "bsi::ifc::prop::TypeName": "Railing on a curve (fixture)",
+        "opo::object": {
+          "id": "opo-format.org/examples/curves/arc-railing",
+          "name": "Railing on a curve (fixture)",
+          "version": "0.1.0",
+          "opo": "0.1",
+          "license": "CC0-1.0",
+          "author": "OPO format contributors",
+          "description": "A railing on a curve path: a top rail swept along the path, posts at equal distances along the curve (never further apart than the maximum).",
+          "tags": [
+            "proposal 0012"
+          ],
+          "references": [
+            {
+              "role": "conformance",
+              "name": "Proposal 0012: arcs and curves in drawn inputs",
+              "used": "Fixture for the curve conformance cases."
+            }
+          ]
+        },
+        "opo::parameters": [
+          {
+            "name": "max_post_spacing",
+            "type": "length",
+            "default": 1.2,
+            "label": "Largest distance between posts",
+            "group": "Posts"
+          },
+          {
+            "name": "height",
+            "type": "length",
+            "default": 1.0,
+            "label": "Height",
+            "group": "Posts"
+          }
+        ],
+        "opo::slots": [
+          {
+            "name": "path",
+            "type": "curve3",
+            "default": {
+              "start": [
+                2,
+                0,
+                0
+              ],
+              "segments": [
+                {
+                  "arc": {
+                    "through": [
+                      0,
+                      2,
+                      0
+                    ],
+                    "to": [
+                      -2,
+                      0,
+                      0
+                    ]
+                  }
+                }
+              ]
+            },
+            "rules": {
+              "open": true,
+              "min_segment_length": 0.01
+            },
+            "description": "Axis of the railing: a half circle of radius 2 m."
+          }
+        ],
+        "opo::rules": {
+          "derived": [
+            {
+              "name": "axis_length",
+              "expr": "length(path)"
+            },
+            {
+              "name": "bays",
+              "expr": "count_by_spacing(path, max_post_spacing)"
+            },
+            {
+              "name": "bay_length",
+              "expr": "axis_length / bays"
+            },
+            {
+              "name": "post_points",
+              "expr": "divide(path, bays)"
+            },
+            {
+              "name": "post_count",
+              "expr": "count(post_points)"
+            }
+          ],
+          "checks": [],
+          "rulesets": []
+        },
+        "opo::recipe": [
+          {
+            "id": "rail_profile",
+            "op": "rectangle",
+            "plane": "profile",
+            "args": {
+              "min": "[-0.025, -0.025]",
+              "max": "[0.025, 0.025]"
+            }
+          },
+          {
+            "id": "rail",
+            "op": "sweep",
+            "args": {
+              "profile": "rail_profile",
+              "path": "path"
+            }
+          },
+          {
+            "id": "posts",
+            "op": "for_each",
+            "args": {
+              "items": "post_points",
+              "as": "p",
+              "do": "cylinder([p[1], p[2], 0], [p[1], p[2], height], 0.02)"
+            }
+          },
+          {
+            "id": "rail_up",
+            "op": "move",
+            "args": {
+              "geometry": "rail",
+              "by": "[0, 0, height]"
+            }
+          }
+        ],
+        "opo::representations": [
+          {
+            "id": "model.medium",
+            "context": "model",
+            "lod": "medium",
+            "source": "authored",
+            "ifc": {
+              "context": "Body",
+              "targetView": "MODEL_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "rail_up",
+                "part": "Rail"
+              },
+              {
+                "geometry": "posts",
+                "part": "Posts"
+              }
+            ]
+          },
+          {
+            "id": "model.high",
+            "context": "model",
+            "lod": "high",
+            "source": "authored",
+            "ifc": {
+              "context": "Body",
+              "targetView": "MODEL_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "rail_up",
+                "part": "Rail"
+              },
+              {
+                "geometry": "posts",
+                "part": "Posts"
+              }
+            ]
+          }
+        ],
+        "opo::ifc": {
+          "class": "IfcRailing",
+          "predefinedType": "null"
+        }
+      }
+    }
+  ]
+}
