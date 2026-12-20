@@ -1,0 +1,832 @@
+{
+ "suite": "objects",
+ "spec": "0.1",
+ "object": "../fixtures/examples/grid/polygon-wall",
+ "label": "Curtain wall on a polygon or a leaning surface (proposal 0014)",
+ "cases": [
+  {
+   "id": "gable",
+   "note": "Proposal 0014: the gable, upright, 6 m wide, 3 m at the sides and 4.5 m in the middle; columns of 1.5 m, one bay.",
+   "expected": {
+    "steps": [
+     {
+      "expr": "for c in g.cells return c.id",
+      "expected": [
+       "c0.0",
+       "c1.0",
+       "c2.0",
+       "c3.0"
+      ]
+     },
+     {
+      "expr": "for c in g.cells return c.corners",
+      "expected": [
+       4,
+       4,
+       4,
+       4
+      ]
+     },
+     {
+      "expr": "sum(for c in g.cells return c.area)",
+      "expected": 22.5
+     },
+     {
+      "expr": "for k in 1..5 return g.lines[k].length",
+      "expected": [
+       3,
+       3.75,
+       4.5,
+       3.75,
+       3
+      ]
+     },
+     {
+      "expr": "for e in g.edges return e.length",
+      "expected": [
+       6,
+       3,
+       3.3541019662496847,
+       3.3541019662496847,
+       3
+      ]
+     },
+     {
+      "expr": "for e in g.edges return e.segments",
+      "expected": [
+       [
+        "h0.0",
+        "h0.1",
+        "h0.2",
+        "h0.3"
+       ],
+       [
+        "v4.0"
+       ],
+       [
+        "e2.0",
+        "e2.1"
+       ],
+       [
+        "e3.0",
+        "e3.1"
+       ],
+       [
+        "v0.0"
+       ]
+      ]
+     },
+     {
+      "expr": "for k in 1..4 return g.segments[count(g.segments) - 4 + k].id",
+      "expected": [
+       "e2.0",
+       "e2.1",
+       "e3.0",
+       "e3.1"
+      ]
+     },
+     {
+      "expr": "for n in g.nodes return n.id",
+      "expected": [
+       "n0.0",
+       "n1.0",
+       "n2.0",
+       "n3.0",
+       "n4.0",
+       "n2.1",
+       "nc2",
+       "ne2.1",
+       "ne3.1",
+       "nc4"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "gable-transom",
+   "note": "A transom at 3 m: the outer cells above it are triangles of 0.5625 m2 (half of 1.5 m by 0.75 m); the inner ones have four corners.",
+   "values": {
+    "level_1": 3
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "for c in g.cells return c.id",
+      "expected": [
+       "c0.0",
+       "c1.0",
+       "c2.0",
+       "c3.0",
+       "c0.1",
+       "c1.1",
+       "c2.1",
+       "c3.1"
+      ]
+     },
+     {
+      "expr": "for c in g.cells return c.corners",
+      "expected": [
+       4,
+       4,
+       4,
+       4,
+       3,
+       4,
+       4,
+       3
+      ]
+     },
+     {
+      "expr": "for c in g.cells return c.area",
+      "expected": [
+       4.5,
+       4.5,
+       4.5,
+       4.5,
+       0.5625,
+       1.6875,
+       1.6875,
+       0.5625
+      ]
+     },
+     {
+      "expr": "sum(for c in g.cells return c.area)",
+      "expected": 22.5
+     }
+    ]
+   }
+  },
+  {
+   "id": "triangle-vertex-on-a-line",
+   "note": "A grid line through a corner of the face and a cell that only touches the outline at one point: no sliver cell (c1.1 is not made).",
+   "values": {
+    "module": 1,
+    "level_1": 1
+   },
+   "inputs": {
+    "surface": {
+     "face": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       2,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       2
+      ]
+     ]
+    }
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "for c in g.cells return c.id",
+      "expected": [
+       "c0.0",
+       "c1.0",
+       "c0.1"
+      ]
+     },
+     {
+      "expr": "for c in g.cells return c.corners",
+      "expected": [
+       4,
+       3,
+       3
+      ]
+     },
+     {
+      "expr": "sum(for c in g.cells return c.area)",
+      "expected": 2
+     }
+    ]
+   }
+  },
+  {
+   "id": "gable-boundary-members",
+   "note": "A mullion that meets a sloping edge ends at the inside face of the 0.05 m boundary member: trim 0.025 / cos 26.565 degrees, cut square to the edge in the plane of the surface. At the apex the two boundary members are cut by the plane x = 3.",
+   "expected": {
+    "steps": [
+     {
+      "expr": "for s in [g.segments[index_of(for s in g.segments return s.id, \"v1.0\")[1]]] return s.trim_end",
+      "expected": [
+       0.027950849718747374
+      ]
+     },
+     {
+      "expr": "for s in [g.segments[index_of(for s in g.segments return s.id, \"v1.0\")[1]]] return s.end_cut_normal",
+      "expected": [
+       [
+        -0.4472135954999579,
+        0,
+        0.8944271909999159
+       ]
+      ]
+     },
+     {
+      "expr": "for s in [g.segments[index_of(for s in g.segments return s.id, \"v3.0\")[1]]] return s.end_cut_normal",
+      "expected": [
+       [
+        0.4472135954999579,
+        0,
+        0.8944271909999159
+       ]
+      ]
+     },
+     {
+      "expr": "for s in [g.segments[index_of(for s in g.segments return s.id, \"v2.0\")[1]]] return [s.trim_end, s.end_cut_normal]",
+      "expected": [
+       [
+        0.025,
+        [
+         0,
+         0,
+         1
+        ]
+       ]
+      ]
+     },
+     {
+      "expr": "for s in [g.segments[index_of(for s in g.segments return s.id, \"e3.0\")[1]]] return [s.trim_start, s.start_cut_normal]",
+      "expected": [
+       [
+        0,
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      ]
+     },
+     {
+      "expr": "for s in [g.segments[index_of(for s in g.segments return s.id, \"e2.1\")[1]]] return [s.trim_end, s.end_cut_normal]",
+      "expected": [
+       [
+        0,
+        [
+         -1,
+         0,
+         0
+        ]
+       ]
+      ]
+     },
+     {
+      "expr": "for s in [g.segments[index_of(for s in g.segments return s.id, \"v0.0\")[1]]] return s.start_cut_normal",
+      "expected": [
+       [
+        0,
+        0,
+        -1
+       ]
+      ]
+     },
+     {
+      "expr": "for s in [g.segments[index_of(for s in g.segments return s.id, \"v0.0\")[1]]] return [s.trim_end, s.end_cut_normal]",
+      "expected": [
+       [
+        0,
+        [
+         0.5257311121191336,
+         0,
+         0.85065080835204
+        ]
+       ]
+      ]
+     },
+     {
+      "expr": "for s in [g.segments[index_of(for s in g.segments return s.id, \"e3.1\")[1]]] return [s.trim_end, s.end_cut_normal]",
+      "expected": [
+       [
+        0,
+        [
+         -0.5257311121191336,
+         0,
+         -0.85065080835204
+        ]
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "gable-panel-insets",
+   "note": "The panel outline of a triangular cell is the cell moved inwards edge by edge: 0.03 (transom), 0.03 (mullion), 0.05 (boundary member 0.1 m wide).",
+   "values": {
+    "level_1": 3,
+    "frame_width": 0.06,
+    "edge_width": 0.1
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "for c in [g.cells[index_of(for c in g.cells return c.id, \"c0.1\")[1]]] return c.insets",
+      "expected": [
+       [
+        0.03,
+        0.03,
+        0.05
+       ]
+      ]
+     },
+     {
+      "expr": "for c in [g.cells[index_of(for c in g.cells return c.id, \"c0.1\")[1]]] return c.corners",
+      "expected": [
+       3
+      ]
+     },
+     {
+      "expr": "for c in [g.cells[index_of(for c in g.cells return c.id, \"c0.1\")[1]]] return c.segments",
+      "expected": [
+       [
+        "h1.0",
+        "v1.1",
+        "e3.1"
+       ]
+      ]
+     },
+     {
+      "expr": "for c in [g.cells[index_of(for c in g.cells return c.id, \"c0.1\")[1]]] return c.panel_outline",
+      "expected": [
+       [
+        [
+         0.17180339887498963,
+         0,
+         3.03
+        ],
+        [
+         1.47,
+         0,
+         3.03
+        ],
+        [
+         1.47,
+         0,
+         3.679098300562505
+        ]
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "roof-light-pentagon",
+   "note": "A convex face of five corners with no horizontal or vertical edge: the cell areas add up to the area of the face.",
+   "values": {
+    "module": 1.5,
+    "level_1": 2
+   },
+   "inputs": {
+    "surface": {
+     "face": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       4,
+       1,
+       0.5
+      ],
+      [
+       5,
+       3,
+       1.5
+      ],
+      [
+       2,
+       5,
+       2.5
+      ],
+      [
+       -1,
+       2,
+       1.0
+      ]
+     ]
+    }
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "sum(for c in g.cells return c.area)",
+      "expected": 19.56559480312316
+     },
+     {
+      "expr": "g.cells[1].normal",
+      "expected": [
+       0,
+       -0.4472135954999579,
+       0.8944271909999159
+      ]
+     },
+     {
+      "expr": "count(g.edges)",
+      "expected": 5
+     },
+     {
+      "expr": "for c in g.cells return c.corners",
+      "expected": [
+       4,
+       5,
+       4,
+       4,
+       3,
+       3
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "lean-10",
+   "note": "Proposal 0014: a baseline of 6 m, 3 m high measured upright, leaning 10 degrees outwards. The top edge stands out by 0.528981 m.",
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3,
+     "lean": 10
+    }
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "for k in 1..5 return g.lines[k].length",
+      "expected": [
+       3.046279835657235,
+       3.046279835657235,
+       3.046279835657235,
+       3.046279835657235,
+       3.046279835657235
+      ]
+     },
+     {
+      "expr": "sum(for c in g.cells return c.area)",
+      "expected": 18.27767901394341
+     },
+     {
+      "expr": "g.edges[3].start",
+      "expected": [
+       6,
+       -0.5289809421253949,
+       3
+      ]
+     },
+     {
+      "expr": "g.edges[3].end",
+      "expected": [
+       0,
+       -0.5289809421253949,
+       3
+      ]
+     },
+     {
+      "expr": "g.cells[1].normal",
+      "expected": [
+       0,
+       -0.984807753012208,
+       -0.17364817766693033
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "lean-10-levels",
+   "note": "Levels are vertical heights: 1.5 m and 3.0 m become 1.523140 m and 3.046280 m up the slope.",
+   "values": {
+    "level_1": 1.5,
+    "level_2": 3.0
+   },
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 4.5,
+     "lean": 10
+    }
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "for k in 6..9 return g.lines[k].at",
+      "expected": [
+       0,
+       1.5231399178286176,
+       3.046279835657235,
+       4.569419753485852
+      ]
+     },
+     {
+      "expr": "g.cells[1].height",
+      "expected": 1.5231399178286176
+     }
+    ]
+   }
+  },
+  {
+   "id": "lean-10-as-a-face",
+   "note": "The same surface given as a face of four corners: the same cells, ids and numbers.",
+   "values": {
+    "level_1": 1.5,
+    "level_2": 3.0
+   },
+   "inputs": {
+    "surface": {
+     "face": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       6,
+       0,
+       0
+      ],
+      [
+       6,
+       -0.7934714131880924,
+       4.5
+      ],
+      [
+       0,
+       -0.7934714131880924,
+       4.5
+      ]
+     ]
+    }
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "for k in 6..9 return g.lines[k].at",
+      "expected": [
+       0,
+       1.5231399178286176,
+       3.046279835657235,
+       4.569419753485852
+      ]
+     },
+     {
+      "expr": "g.cells[1].height",
+      "expected": 1.5231399178286176
+     },
+     {
+      "expr": "g.cells[1].outline",
+      "expected": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        1.5,
+        0,
+        0
+       ],
+       [
+        1.5,
+        -0.26449047106269746,
+        1.5
+       ],
+       [
+        0,
+        -0.26449047106269746,
+        1.5
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "lean-back",
+   "note": "A negative lean leans back: the top edge is 0.528981 m behind the base.",
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3,
+     "lean": -10
+    }
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "g.edges[3].start",
+      "expected": [
+       6,
+       0.5289809421253949,
+       3
+      ]
+     },
+     {
+      "expr": "g.cells[1].normal",
+      "expected": [
+       0,
+       -0.984807753012208,
+       0.17364817766693033
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "refused-not-flat",
+   "note": "A face that is not planar is refused.",
+   "inputs": {
+    "surface": {
+     "face": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       2,
+       0,
+       0
+      ],
+      [
+       2,
+       1,
+       1
+      ],
+      [
+       0,
+       2,
+       0
+      ]
+     ]
+    }
+   },
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "id": "refused-crosses-itself",
+   "note": "A face that crosses itself is refused.",
+   "inputs": {
+    "surface": {
+     "face": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       2,
+       0,
+       2
+      ],
+      [
+       2,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       2
+      ]
+     ]
+    }
+   },
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "id": "refused-not-convex",
+   "note": "Slice 1: a face that is not convex is refused.",
+   "inputs": {
+    "surface": {
+     "face": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       4,
+       0,
+       0
+      ],
+      [
+       4,
+       0,
+       4
+      ],
+      [
+       2,
+       0,
+       1
+      ],
+      [
+       0,
+       0,
+       4
+      ]
+     ]
+    }
+   },
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "id": "refused-lean-80",
+   "note": "A lean of 80 degrees or more is refused.",
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3,
+     "lean": 80
+    }
+   },
+   "expected": {
+    "error": true
+   }
+  },
+  {
+   "id": "refused-lean-polyline",
+   "note": "Slice 1: lean with a baseline of several segments is refused.",
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ],
+      [
+       6,
+       3
+      ]
+     ],
+     "base": 0,
+     "top": 3,
+     "lean": 5
+    }
+   },
+   "expected": {
+    "error": true
+   }
+  }
+ ]
+}
