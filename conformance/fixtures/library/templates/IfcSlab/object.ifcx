@@ -544,7 +544,7 @@
         "opo::slots": [
           {
             "name": "boundary",
-            "type": "polygon",
+            "type": "curve_loop",
             "plane": "xy",
             "default": [[0.0, 0.0], [6.0, 0.0], [6.0, 4.0], [0.0, 4.0]],
             "rules": {
@@ -554,7 +554,7 @@
           },
           {
             "name": "holes",
-            "type": "polygon_list",
+            "type": "curve_loop_list",
             "plane": "xy",
             "default": [],
             "rules": {
@@ -587,23 +587,19 @@
             },
             {
               "name": "gross_area",
-              "expr": "abs(sum(for i in 1..count(boundary) return boundary[i][1] * boundary[modulo(i, count(boundary)) + 1][2] - boundary[modulo(i, count(boundary)) + 1][1] * boundary[i][2])) / 2"
+              "expr": "area(boundary)"
             },
             {
               "name": "holes_area",
-              "expr": "sum(append(for h in holes return abs(sum(for i in 1..count(h) return h[i][1] * h[modulo(i, count(h)) + 1][2] - h[modulo(i, count(h)) + 1][1] * h[i][2])) / 2, 0))"
+              "expr": "sum(append(for h in holes return area(h), 0))"
             },
             {
               "name": "net_area",
               "expr": "gross_area - holes_area"
             },
             {
-              "name": "closed_boundary",
-              "expr": "append(boundary, boundary[1])"
-            },
-            {
               "name": "perimeter",
-              "expr": "sum(for i in 1..count(closed_boundary) - 1 return sqrt((closed_boundary[i + 1][1] - closed_boundary[i][1]) ** 2 + (closed_boundary[i + 1][2] - closed_boundary[i][2]) ** 2))"
+              "expr": "perimeter(boundary)"
             }
           ],
           "checks": [
@@ -620,10 +616,10 @@
               "message": "Every layer needs a thickness above zero."
             },
             {
-              "id": "boundary_points",
-              "expr": "count(boundary) >= 3",
+              "id": "boundary_area",
+              "expr": "area(boundary) > 0",
               "severity": "error",
-              "message": "The boundary needs at least three points."
+              "message": "The boundary needs an area above zero."
             }
           ],
           "rulesets": []
@@ -634,8 +630,8 @@
             "op": "difference",
             "plane": "xy",
             "args": {
-              "a": "polygon(boundary)",
-              "b": "for h in holes return polygon(h)"
+              "a": "region(boundary)",
+              "b": "region(holes)"
             }
           },
           {

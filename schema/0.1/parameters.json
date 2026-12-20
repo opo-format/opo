@@ -326,6 +326,16 @@
                     },
                     "core": {
                       "type": "boolean"
+                    },
+                    "wrap": {
+                      "enum": [
+                        "none",
+                        "openings",
+                        "ends",
+                        "both"
+                      ],
+                      "default": "none",
+                      "description": "Proposal 0010: where the layer turns round and covers the ends of the layers inside it: at the sides of openings, at free ends of the wall, at both, or not at all."
                     }
                   }
                 },

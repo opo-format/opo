@@ -1568,6 +1568,670 @@
      ]
     }
    }
+  },
+  {
+   "id": "curved-quarter-circle",
+   "note": "Proposal 0013: a quarter circle of radius 4 m, the wall centred on it, 0.3 m thick, 3 m high, three layers of 0.1 m. Faces at radii 3.85 and 4.15 m, length 6.283185 m, plan area 1.884956 m², volume 5.654867 m³. The layers run from the left of the direction of travel (the inside of a counter-clockwise arc): 0.612611, 0.628319, 0.644026 m².",
+   "values": {
+    "layers": [
+     {
+      "material": "plaster",
+      "thickness": 0.1,
+      "function": "finish"
+     },
+     {
+      "material": "concrete_block",
+      "thickness": 0.1,
+      "function": "structure",
+      "core": true
+     },
+     {
+      "material": "plaster",
+      "thickness": 0.1,
+      "function": "finish"
+     }
+    ]
+   },
+   "inputs": {
+    "path": {
+     "type": "path",
+     "segments": [
+      {
+       "arc": {
+        "start": [4, 0],
+        "end": [0, 4],
+        "center": [0, 0],
+        "ccw": true
+       }
+      }
+     ]
+    }
+   },
+   "expected": {
+    "derived": {
+     "total_thickness": 0.3,
+     "layer_start": [0.0, 0.1, 0.2],
+     "core_index": 2.0,
+     "core_start": 0.1,
+     "core_end": 0.2,
+     "left_face": 0.15,
+     "height": 3.0,
+     "bottom": 0.0,
+     "top": 3.0,
+     "path_length": 6.283185307179586
+    },
+    "checks": {
+     "has_layers": true,
+     "layer_thickness": true,
+     "height_positive": true
+    },
+    "ifc_properties": {
+     "Pset_WallCommon.LoadBearing": false,
+     "Pset_WallCommon.IsExternal": false
+    },
+    "quantities": {
+     "Qto_WallBaseQuantities.Length": 6.283185307179586,
+     "Qto_WallBaseQuantities.Width": 0.3,
+     "Qto_WallBaseQuantities.Height": 3.0
+    },
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "outline",
+       "areas": [1.8849555921538776]
+      },
+      {
+       "geometry": "layer_bands",
+       "areas": [0.6126105674500092, 0.6283185307179577, 0.6440264939859106]
+      },
+      {
+       "geometry": "layer_solids",
+       "solids": 3,
+       "volume": 5.654866776461633,
+       "tolerance": 1e-09,
+       "exact": true
+      }
+     ],
+     "model.high": [
+      {
+       "geometry": "outline",
+       "areas": [1.8849555921538776]
+      },
+      {
+       "geometry": "layer_bands",
+       "areas": [0.6126105674500092, 0.6283185307179577, 0.6440264939859106]
+      },
+      {
+       "geometry": "layer_solids",
+       "solids": 3,
+       "volume": 5.654866776461633,
+       "tolerance": 1e-09,
+       "exact": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "curved-quarter-circle-clockwise",
+   "note": "The same arc travelled clockwise: the left is the outside, so the layers come in the other order.",
+   "values": {
+    "layers": [
+     {
+      "material": "plaster",
+      "thickness": 0.1,
+      "function": "finish"
+     },
+     {
+      "material": "concrete_block",
+      "thickness": 0.1,
+      "function": "structure",
+      "core": true
+     },
+     {
+      "material": "plaster",
+      "thickness": 0.1,
+      "function": "finish"
+     }
+    ]
+   },
+   "inputs": {
+    "path": {
+     "type": "path",
+     "segments": [
+      {
+       "arc": {
+        "start": [0, 4],
+        "end": [4, 0],
+        "center": [0, 0],
+        "ccw": false
+       }
+      }
+     ]
+    }
+   },
+   "expected": {
+    "derived": {
+     "total_thickness": 0.3,
+     "layer_start": [0.0, 0.1, 0.2],
+     "core_index": 2.0,
+     "core_start": 0.1,
+     "core_end": 0.2,
+     "left_face": 0.15,
+     "height": 3.0,
+     "bottom": 0.0,
+     "top": 3.0,
+     "path_length": 6.283185307179586
+    },
+    "checks": {
+     "has_layers": true,
+     "layer_thickness": true,
+     "height_positive": true
+    },
+    "ifc_properties": {
+     "Pset_WallCommon.LoadBearing": false,
+     "Pset_WallCommon.IsExternal": false
+    },
+    "quantities": {
+     "Qto_WallBaseQuantities.Length": 6.283185307179586,
+     "Qto_WallBaseQuantities.Width": 0.3,
+     "Qto_WallBaseQuantities.Height": 3.0
+    },
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "outline",
+       "areas": [1.8849555921538776]
+      },
+      {
+       "geometry": "layer_bands",
+       "areas": [0.6440264939859106, 0.6283185307179577, 0.6126105674500092]
+      },
+      {
+       "geometry": "layer_solids",
+       "solids": 3,
+       "volume": 5.654866776461633,
+       "tolerance": 1e-09,
+       "exact": true
+      }
+     ],
+     "model.high": [
+      {
+       "geometry": "outline",
+       "areas": [1.8849555921538776]
+      },
+      {
+       "geometry": "layer_bands",
+       "areas": [0.6440264939859106, 0.6283185307179577, 0.6126105674500092]
+      },
+      {
+       "geometry": "layer_solids",
+       "solids": 3,
+       "volume": 5.654866776461633,
+       "tolerance": 1e-09,
+       "exact": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "curved-circle",
+   "note": "A closed circle of radius 4 m, 0.3 m thick: one closed wall without ends, plan area π(4.15² − 3.85²) = 7.539822 m².",
+   "values": {
+    "layers": [
+     {
+      "material": "plaster",
+      "thickness": 0.1,
+      "function": "finish"
+     },
+     {
+      "material": "concrete_block",
+      "thickness": 0.1,
+      "function": "structure",
+      "core": true
+     },
+     {
+      "material": "plaster",
+      "thickness": 0.1,
+      "function": "finish"
+     }
+    ]
+   },
+   "inputs": {
+    "path": {
+     "type": "path",
+     "closed": true,
+     "segments": [
+      {
+       "arc": {
+        "start": [4, 0],
+        "end": [4, 0],
+        "center": [0, 0],
+        "ccw": true
+       }
+      }
+     ]
+    }
+   },
+   "expected": {
+    "derived": {
+     "total_thickness": 0.3,
+     "layer_start": [0.0, 0.1, 0.2],
+     "core_index": 2.0,
+     "core_start": 0.1,
+     "core_end": 0.2,
+     "left_face": 0.15,
+     "height": 3.0,
+     "bottom": 0.0,
+     "top": 3.0,
+     "path_length": 25.132741228718345
+    },
+    "checks": {
+     "has_layers": true,
+     "layer_thickness": true,
+     "height_positive": true
+    },
+    "ifc_properties": {
+     "Pset_WallCommon.LoadBearing": false,
+     "Pset_WallCommon.IsExternal": false
+    },
+    "quantities": {
+     "Qto_WallBaseQuantities.Length": 25.132741228718345,
+     "Qto_WallBaseQuantities.Width": 0.3,
+     "Qto_WallBaseQuantities.Height": 3.0
+    },
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "outline",
+       "areas": [7.539822368615511]
+      },
+      {
+       "geometry": "layer_bands",
+       "areas": [2.4504422698000368, 2.513274122871831, 2.5761059759436424]
+      },
+      {
+       "geometry": "layer_solids",
+       "solids": 3,
+       "volume": 22.61946710584653,
+       "tolerance": 1e-09,
+       "exact": true
+      }
+     ],
+     "model.high": [
+      {
+       "geometry": "outline",
+       "areas": [7.539822368615511]
+      },
+      {
+       "geometry": "layer_bands",
+       "areas": [2.4504422698000368, 2.513274122871831, 2.5761059759436424]
+      },
+      {
+       "geometry": "layer_solids",
+       "solids": 3,
+       "volume": 22.61946710584653,
+       "tolerance": 1e-09,
+       "exact": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "curved-line-arc-line",
+   "note": "A line, a quarter circle of radius 2 m that runs smoothly out of it, and a line: the length is the sum, and there is no gap or overlap at the joints (area = thickness × length).",
+   "values": {
+    "layers": [
+     {
+      "material": "plaster",
+      "thickness": 0.1,
+      "function": "finish"
+     },
+     {
+      "material": "concrete_block",
+      "thickness": 0.1,
+      "function": "structure",
+      "core": true
+     },
+     {
+      "material": "plaster",
+      "thickness": 0.1,
+      "function": "finish"
+     }
+    ]
+   },
+   "inputs": {
+    "path": {
+     "type": "path",
+     "segments": [
+      {
+       "line": {
+        "start": [0, 0],
+        "end": [3, 0]
+       }
+      },
+      {
+       "arc": {
+        "start": [3, 0],
+        "end": [5, 2],
+        "center": [3, 2],
+        "ccw": true
+       }
+      },
+      {
+       "line": {
+        "start": [5, 2],
+        "end": [5, 5]
+       }
+      }
+     ]
+    }
+   },
+   "expected": {
+    "derived": {
+     "total_thickness": 0.3,
+     "layer_start": [0.0, 0.1, 0.2],
+     "core_index": 2.0,
+     "core_start": 0.1,
+     "core_end": 0.2,
+     "left_face": 0.15,
+     "height": 3.0,
+     "bottom": 0.0,
+     "top": 3.0,
+     "path_length": 9.141592653589793
+    },
+    "checks": {
+     "has_layers": true,
+     "layer_thickness": true,
+     "height_positive": true
+    },
+    "ifc_properties": {
+     "Pset_WallCommon.LoadBearing": false,
+     "Pset_WallCommon.IsExternal": false
+    },
+    "quantities": {
+     "Qto_WallBaseQuantities.Length": 9.141592653589793,
+     "Qto_WallBaseQuantities.Width": 0.3,
+     "Qto_WallBaseQuantities.Height": 3.0
+    },
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "outline",
+       "areas": [2.7424777960769378]
+      },
+      {
+       "geometry": "layer_bands",
+       "areas": [0.8984513020910299, 0.9141592653589792, 0.9298672286269283]
+      },
+      {
+       "geometry": "layer_solids",
+       "solids": 3,
+       "volume": 8.227433388230812,
+       "tolerance": 1e-09,
+       "exact": true
+      }
+     ],
+     "model.high": [
+      {
+       "geometry": "outline",
+       "areas": [2.7424777960769378]
+      },
+      {
+       "geometry": "layer_bands",
+       "areas": [0.8984513020910299, 0.9141592653589792, 0.9298672286269283]
+      },
+      {
+       "geometry": "layer_solids",
+       "solids": 3,
+       "volume": 8.227433388230812,
+       "tolerance": 1e-09,
+       "exact": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "curved-tight-arc",
+   "note": "A quarter circle of radius 0.1 m, 0.3 m thick: the inner face has no radius left (0.1 − 0.15 < 0), so the plan is a pie wedge with a corner at the centre of the arc. Plan area equals that of an annular sector with inner radius 0; the first layer lies at radii 0 to 0.05 m.",
+   "values": {
+    "layers": [
+     {
+      "material": "plaster",
+      "thickness": 0.1,
+      "function": "finish"
+     },
+     {
+      "material": "concrete_block",
+      "thickness": 0.1,
+      "function": "structure",
+      "core": true
+     },
+     {
+      "material": "plaster",
+      "thickness": 0.1,
+      "function": "finish"
+     }
+    ]
+   },
+   "inputs": {
+    "path": {
+     "type": "path",
+     "segments": [
+      {
+       "arc": {
+        "start": [0.1, 0],
+        "end": [0, 0.1],
+        "center": [0, 0],
+        "ccw": true
+       }
+      }
+     ]
+    }
+   },
+   "expected": {
+    "derived": {
+     "total_thickness": 0.3,
+     "layer_start": [0.0, 0.1, 0.2],
+     "core_index": 2.0,
+     "core_start": 0.1,
+     "core_end": 0.2,
+     "left_face": 0.15,
+     "height": 3.0,
+     "bottom": 0.0,
+     "top": 3.0,
+     "path_length": 0.15707963267948966
+    },
+    "checks": {
+     "has_layers": true,
+     "layer_thickness": true,
+     "height_positive": true
+    },
+    "ifc_properties": {
+     "Pset_WallCommon.LoadBearing": false,
+     "Pset_WallCommon.IsExternal": false
+    },
+    "quantities": {
+     "Qto_WallBaseQuantities.Length": 0.15707963267948966,
+     "Qto_WallBaseQuantities.Width": 0.3,
+     "Qto_WallBaseQuantities.Height": 3.0
+    },
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "outline",
+       "areas": [0.04908738521234052]
+      },
+      {
+       "geometry": "layer_bands",
+       "areas": [0.001963495408493621, 0.015707963267948963, 0.031415926535897934]
+      },
+      {
+       "geometry": "layer_solids",
+       "solids": 3,
+       "volume": 0.14726215563702155,
+       "tolerance": 1e-09,
+       "exact": true
+      }
+     ],
+     "model.high": [
+      {
+       "geometry": "outline",
+       "areas": [0.04908738521234052]
+      },
+      {
+       "geometry": "layer_bands",
+       "areas": [0.001963495408493621, 0.015707963267948963, 0.031415926535897934]
+      },
+      {
+       "geometry": "layer_solids",
+       "solids": 3,
+       "volume": 0.14726215563702155,
+       "tolerance": 1e-09,
+       "exact": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "curved-refused-corner-next-to-an-arc",
+   "note": "A line meeting an arc at an angle (a kink) is refused in the first slice: the mitre of a line and an arc comes with the joins.",
+   "values": {
+    "layers": [
+     {
+      "material": "plaster",
+      "thickness": 0.1,
+      "function": "finish"
+     },
+     {
+      "material": "concrete_block",
+      "thickness": 0.1,
+      "function": "structure",
+      "core": true
+     },
+     {
+      "material": "plaster",
+      "thickness": 0.1,
+      "function": "finish"
+     }
+    ]
+   },
+   "inputs": {
+    "path": {
+     "type": "path",
+     "segments": [
+      {
+       "line": {
+        "start": [0, 0],
+        "end": [3, 0]
+       }
+      },
+      {
+       "arc": {
+        "start": [3, 0],
+        "end": [3, 2],
+        "center": [3, 1],
+        "ccw": false
+       }
+      }
+     ]
+    }
+   },
+   "expected": {
+    "error": "corner next to an arc"
+   }
+  },
+  {
+   "id": "curved-refused-arc-ends-at-different-radii",
+   "note": "The ends of an arc must be the same distance from its centre (to 1e-6 m).",
+   "values": {
+    "layers": [
+     {
+      "material": "plaster",
+      "thickness": 0.1,
+      "function": "finish"
+     },
+     {
+      "material": "concrete_block",
+      "thickness": 0.1,
+      "function": "structure",
+      "core": true
+     },
+     {
+      "material": "plaster",
+      "thickness": 0.1,
+      "function": "finish"
+     }
+    ]
+   },
+   "inputs": {
+    "path": {
+     "type": "path",
+     "segments": [
+      {
+       "arc": {
+        "start": [4, 0],
+        "end": [0, 4.1],
+        "center": [0, 0],
+        "ccw": true
+       }
+      }
+     ]
+    }
+   },
+   "expected": {
+    "error": "slot path: segment 1: the ends of an arc must be the same distance from its centre"
+   }
+  },
+  {
+   "id": "curved-refused-gap-between-segments",
+   "note": "Each segment starts where the one before ends.",
+   "values": {
+    "layers": [
+     {
+      "material": "plaster",
+      "thickness": 0.1,
+      "function": "finish"
+     },
+     {
+      "material": "concrete_block",
+      "thickness": 0.1,
+      "function": "structure",
+      "core": true
+     },
+     {
+      "material": "plaster",
+      "thickness": 0.1,
+      "function": "finish"
+     }
+    ]
+   },
+   "inputs": {
+    "path": {
+     "type": "path",
+     "segments": [
+      {
+       "line": {
+        "start": [0, 0],
+        "end": [3, 0]
+       }
+      },
+      {
+       "line": {
+        "start": [3.5, 0],
+        "end": [6, 0]
+       }
+      }
+     ]
+    }
+   },
+   "expected": {
+    "error": "does not start where segment 1 ends"
+   }
   }
  ]
 }

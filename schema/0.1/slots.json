@@ -24,6 +24,10 @@
           "polygon",
           "polygon_list",
           "curve",
+          "curve3",
+          "path",
+          "curve_loop",
+          "curve_loop_list",
           "region",
           "surface",
           "points",
@@ -34,7 +38,7 @@
         "$ref": "https://opo-format.org/schema/0.1/common.json#/$defs/plane"
       },
       "default": {
-        "description": "Default geometry: a list of points, a surface ({baseline, base, top, lean?} or {face}), a list of overrides, or null.",
+        "description": "Default geometry: a list of points, a curve value ({start, segments, closed} or {circle}, spec §4.3), a list of curve values, a surface ({baseline, base, top, lean?} or {face}), a list of overrides, or null.",
         "type": [
           "array",
           "object",
@@ -77,6 +81,66 @@
       }
     },
     "allOf": [
+      {
+        "if": {
+          "properties": {
+            "type": {
+              "enum": [
+                "curve",
+                "curve3",
+                "curve_loop",
+                "polyline",
+                "polyline3",
+                "polygon",
+                "path"
+              ]
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "default": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "https://opo-format.org/schema/0.1/common.json#/$defs/curveValue"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "type": {
+              "enum": [
+                "curve_loop_list",
+                "polygon_list"
+              ]
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "default": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "$ref": "https://opo-format.org/schema/0.1/common.json#/$defs/curveValue"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
       {
         "if": {
           "properties": {

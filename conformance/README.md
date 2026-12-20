@@ -28,7 +28,8 @@ Each file names one fixture object (`object`, a folder relative to the file) and
 | `expected.ports` | evaluated `nominal_size`, `position`, `direction` of each active port |
 | `expected.error` | `true`: the inputs are refused and the run fails (the message is not compared) |
 | `expected.steps` | FEEL expressions over the environment and the step results (`[{expr, expected}]`), for data steps such as a grid |
-| `expected.geometry` | per representation (`model.medium`, `model.high`, and `void` for openings): for each item, the number of solids and their total volume (m³) |
+| `expected.geometry` | per representation (`model.medium`, `model.high`, and `void` for openings): for each item, the number of solids and their total volume (m³). An item may set `exact: true` to compare the volume of the exact solids, not of the mesh (proposal 0012); an item of curves may give `exact_curves: {line, arc}` (counts of lines and arcs of the exact boundary); an item of regions may give `areas`, the exact area of each region in order (proposal 0013) |
+| `expected.error` | instead of the above: the input is refused, and the message contains this text (proposals 0012 and 0013) |
 
 Tolerances:
 - derived values, checks, properties, quantities, ports: absolute 1e-9 (relative 1e-9 for values above 1);
@@ -40,6 +41,10 @@ Cases cover: the defaults, every predefined type, every option of every choice p
 ## Wall meetings — `joins/*.json`
 
 Walls given to the engine's wall join, with optional overrides (proposal 0009), and the plan areas that come back. A file has `tolerance` and `cases`. A case: `id`, `walls` (each `path`, `thickness` centred on the path, `layers` front to back as `thickness` and `function`; all walls the same height), `overrides` (each `wall` as its position in `walls`, `end` `start` or `end`, `kind` `automatic`, `none`, `mitre` or `butt`) and `expected`: `area` (plan area of each wall's shape), `shared` (`[i, j, area]`: the area shape *i* and shape *j* share), `layer_area` (plan area of each layer of each wall, in the layer order), and `meetings` (`[wall, end, other, kind]`). A case with `same_as: "no overrides"` must give exactly the result of the same walls without overrides.
+
+Layers that wrap (proposal 0010) — `joins/layer-wrap.json`: a 5 m wall with layers of 15, 200 and 15 mm and an empty 1 m opening in the middle; for each case the `wrap` value of the first and the last layer and the plan area of each layer (`expected`, 1e-9 m²) or their total (`sum`). Cases for frames, sills and heads are still to come.
+
+Cuts between elements (proposal 0011) — `joins/cuts.json`: elements made of rectangular layers between two heights, passed in the order given, optional `whole` pairs, and the volume of each layer after the cuts. Cases for sloped parts, roofs against slabs and the drawings are still to come.
 
 ## Fixtures
 

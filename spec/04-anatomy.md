@@ -19,6 +19,64 @@ Drawn geometry the object is built from. Examples:
 - Slab, roof: `boundary` + `holes`
 
 Each slot declares: geometry type, plane, default, validity rules (closed, non-self-intersecting, min size, fits host).
+
+**Slot types for drawn curves.** A drawn input that is a line, a loop or a path is a **curve value** (proposal 0012):
+
+| Slot type | Value | Used for |
+|---|---|---|
+| `curve` | open curve in plan, or closed if the rule says so | walk lines, paths in plan |
+| `curve3` | open curve in space (`[x, y, z]` points) | beam, member and railing paths |
+| `curve_loop` | closed curve in plan | slab `boundary` |
+| `curve_loop_list` | list of closed curves | slab `holes` |
+
+A wall's `path` slot has the type `path` (proposal 0013): a curve of lines and arcs in plan that accepts every curve value above, and also the explicit form
+
+```yaml
+path:
+  type: path
+  closed: false
+  segments:
+    - { line: { start: [0, 0], end: [3, 0] } }
+    - { arc:  { start: [3, 0], end: [7, 4], center: [3, 4], ccw: true } }
+```
+
+An `arc` is given by `start`, `end`, `center` and `ccw` (true: counter-clockwise). `start` and `end` must be the same distance from `center` to 1e-6 m. The arc is at most a full turn: an arc whose `start` equals its `end` is a full circle (a closed path of one arc). Each segment starts where the one before ends (to 1e-6 m), and a closed path ends where it starts. A point list stays a path of lines.
+
+`polyline`, `polyline3`, `polygon` and `polygon_list` stay as aliases of `curve`, `curve3`, `curve_loop` and `curve_loop_list` that accept straight segments only: a value with an arc or a spline in a slot of an alias type is refused.
+
+A **curve value** is a list of segments that join end to end. It is written as one of:
+
+- a list of points, `[[0, 0], [6, 0], [6, 4]]`: straight lines between them (the shorthand every older object uses; a loop closes itself);
+- a context `{start, segments, closed}`:
+
+  ```yaml
+  boundary:
+    start: [0, 0]
+    segments:
+      - line: {to: [5, 0]}
+      - arc:  {through: [5.707107, 0.292893], to: [6, 1]}   # a rounded corner
+      - line: {to: [6, 4]}
+      - line: {to: [0, 4]}
+    closed: true
+  ```
+
+  | Segment | Fields | Meaning |
+  |---|---|---|
+  | `line` | `to` | straight line from the end of the previous segment |
+  | `arc` | `through`, `to` | the circular arc from the previous end, through the given point, to `to`; less than a full turn |
+  | `spline` | `controls`, [`weights`], [`degree`], `to` | a NURBS curve from the previous end, through the control polygon `start, controls…, to`; `degree` default 3; clamped uniform knots; `weights` has one entry per control (the two ends have weight 1), default 1 |
+
+  `closed` defaults to what the slot says (true for a loop). A closed curve whose last segment does not end at `start` is closed by a straight line;
+- a circle, `{circle: {centre: [x, y], radius: r}}`: a closed curve in plan, counter-clockwise from `[x + r, y]`.
+
+An arc is given by a third point, not by a centre and angles, so that dragging a point never leaves it undefined; it works the same in 3D. Control points rather than fit points keep a spline exact, with no interpolation method to reproduce. All lengths are metres.
+
+**Validity of curves** (checked on the true curves; an arc or spline is tested to 1e-5 m or better, and curves closer than 4e-5 m count as touching):
+- an arc's `through` point must not lie on the line between its ends; a segment has length;
+- a loop is closed, and no two of its segments touch except neighbours at their shared end (tangent touching included);
+- a hole lies inside the boundary named by the slot's `inside` rule, and it is at least 1 mm from the boundary and from every other hole.
+
+An application that refuses a value names the slot.
 Applications edit slots in their own way (in Curva: double-click → sketch mode). The format only defines the slot.
 
 **Driving vs driven:** an object may switch between parameters driving the input (rectangle mode) and the input driving read-only parameters (custom outline mode).
@@ -42,7 +100,20 @@ Applications edit slots in their own way (in Curva: double-click → sketch mode
 - FEEL functions whose names contain spaces are spelled with underscores: `index_of`, `list_contains` (FEEL: `index of`, `list contains`)
 - `round(n)` / `round(n, scale)` rounds half to even, like FEEL `decimal(n, scale)`; a value within 1e-9 of a half (after scaling) counts as a half, so `round(2.675, 2)` is 2.68 as with decimals, although the double 2.675 is slightly below it
 - conformance cases: `conformance/feel/` in this repository (created with the prototype interpreter, since retired; opo-rs is the reference implementation)
-- OPO additions: trigonometry in degrees (`sin`, `cos`, `tan`, `atan2`); unit helpers returning canonical values (`mm()`, `cm()`, `m()`, `inch()`, `ft()`, `deg()`); curve queries (`length(curve)`, `point_at(curve, t)`…)
+- OPO additions: trigonometry in degrees (`sin`, `cos`, `tan`, `atan2`); unit helpers returning canonical values (`mm()`, `cm()`, `m()`, `inch()`, `ft()`, `deg()`); curve functions (below)
+
+**Curve functions** (proposal 0012). They take a curve value (§4.3: a point list, a `{start, segments}` or a `{circle}` context) and work on the true curve:
+
+| Function | Result |
+|---|---|
+| `area(loop)` | area inside a closed curve in plan, as a positive number (`null` for a curve that is not flat in plan). Holes are subtracted by the formula that uses it |
+| `perimeter(loop)` | length of a closed curve (a curve given open is closed by a straight line to its start) |
+| `length(curve)` | length along the curve |
+| `point_at(curve, s)` | the point at length `s` from the start, as `[x, y]` or `[x, y, z]` like the curve; `s` is clamped to the ends |
+| `divide(curve, n)` | `n + 1` points at equal length along the curve (`n` a whole number ≥ 1) |
+| `count_by_spacing(curve, max)` | the smallest number of equal bays no longer than `max` |
+
+For an arc the area is that of the circular segment between chord and arc, r²(θ − sin θ)/2; the area of a spline is integrated to a relative 1e-9. A value that is not a valid curve gives `null`.
 
 Formulas only ever see canonical units (metres, degrees), so the same object gives the same result everywhere. Examples:
 ```
@@ -55,7 +126,7 @@ Names are `snake_case`. Every value in a recipe argument, derived value or check
 ## 4.5 Geometry recipe
 A chain of operations from a small, strictly specified vocabulary (a node graph stored as data):
 
-- **2D:** `line`, `arc`, `polyline`, `polygon`, `rectangle`, `circle`, `band` (region between two offsets of a path, mitred: wall layers, beams in plan), `difference`, `union`, `boundary_curves` (edges of a region), `text`; planned: fillet, offset of regions
+- **2D:** `line`, `arc`, `polyline`, `polygon`, `region`, `rectangle`, `circle`, `band` (region between two offsets of a path, mitred: wall layers, beams in plan), `difference`, `union`, `boundary_curves` (edges of a region), `text`; planned: fillet, offset of regions
 - **Curve queries:** length, point at, divide into N, perpendicular at, offset *(planned)*
 - **3D:** `extrude` (a region along its plane's normal), `sweep` (a profile drawn in its own u/v plane along a 3D path), `revolve`, `loft` (a solid through closed 3D sections), `box`, `cylinder`, `path3` (3D axis curve); `union` of solids is a collection (no CSG needed for drawing); planned: solid difference
 - **Patterning:** `for_each` (repeat a geometry expression over a list or range; each result keeps its item, so representations can use `each.material`), mirror
@@ -68,8 +139,9 @@ A chain of operations from a small, strictly specified vocabulary (a node graph 
 |---|---|---|
 | `rectangle` | `min`, `max` | 2D region, axis-aligned |
 | `polygon` | `points` | 2D region from a closed point list |
+| `region` | `curve` | 2D region from a closed curve value (§4.3), or a list of regions from a list of them; the edges stay true lines, arcs and splines |
 | `circle` | `center`, `radius`, [`segments`] | 2D region |
-| `polyline` | `points` | 2D open curve |
+| `polyline` | `points` | 2D open curve; a curve value keeps its arcs and splines as exact curves |
 | `line` | `start`, `end` | 2D curve |
 | `arc` | `center`, `radius`, `start_angle`, `end_angle`, [`segments`] | 2D curve, angles in degrees, counter-clockwise |
 | `band` | `path`, `left`, `right` | 2D region between two offsets of a path (positive = left of travel), mitred joins |
@@ -89,6 +161,12 @@ A chain of operations from a small, strictly specified vocabulary (a node graph 
 | `mirror` | `geometry`, `axis` | mirrored copy across the object's x or y axis (`"x"` or `"y"`) |
 | `for_each` | `items`, `do`, [`as`, `index`] | `do` evaluated per item (`as` default `item`, `index` from 1); each result keeps its item as `each` |
 | `instance` | `object`, [`values`, `inputs`, `representation`] | a nested object's geometry (default representation `model.medium`) |
+
+**`band` along arcs** (proposal 0013, first slice). An arc offsets to an arc about the same centre: to the left of a counter-clockwise arc of radius *R* the offset *d* has radius *R* − *d* (to its right, *R* + *d*; clockwise arcs the other way round). So the faces and layer lines of a wall along arcs, and its plan, are bounded by true lines and arcs. The pieces of the path must run smoothly into each other (a line into an arc with the same tangent): a corner next to an arc is refused until the joins of curved walls are specified. A closed path of one arc is an annulus (a disc when the inner radius is not above zero). Where an offset reaches or passes the centre of an arc (*R* − *d* ≤ 0) it has no radius left: the region closes on the centre, a pie wedge, and a layer that lies wholly inside that zone has no area. Quantities of a curved wall follow the exact solid (the plan area of the band, times the height), not the path length times the thickness; `length(path)` is the length along the arcs.
+
+**Curve values in operations** (proposal 0012). `polyline`, `path3`, `band` and the `path` of `sweep` accept a curve value; `polygon` accepts a closed one, as `region` does. Where an operation has only a mesh form, arcs and splines are tessellated finer than any tolerance of this suite. `boundary_curves` returns the true segments of a region: the plan of a rounded rectangle is its lines and arcs, not a chain of short lines. An exact solid from `extrude` of a region with arcs keeps them (IFC: `IfcArbitraryClosedProfileDef` over an `IfcCompositeCurve`).
+
+**Frame of a sweep along a curve.** The profile's `u` (to the left of the direction of travel) and `v` axes are carried along the path by parallel transport. At the start `v` is world up (+z) projected square to the path; if the path starts vertical, `v` is +y projected square to it. `roll` is added to that. For a path in a horizontal plane `v` stays up. Where two segments of a path meet and their tangents differ, the pieces are cut by the plane that bisects the tangent directions; a joint with the same tangent (a line running into an arc) needs no cut. The volume of a swept solid is the profile's area times the length of the path through the profile's centroid.
 
 `segments` is a hint for tessellation; implementations may use more. Conformance checks volumes of curved solids with a tolerance (see `conformance/README.md`).
 
@@ -121,7 +199,7 @@ Aligns with IFC geometric representation sub-contexts (target view + target scal
   - optional `colour`, `background` (fill colour behind the lines), `line_weight` (otherwise from the line class).
 - `opo::materials` — material definitions: `name`, `category` (concrete, masonry, steel, timber, insulation, glass, finish, membrane, earth, other), IFC material name, render `colour`, `cut` (hatch used where the material is cut in plan and section), `surface` (optional pattern on surfaces seen in elevation or plan, e.g. tile or cladding joints) and data (density, thermal conductivity) for quantities.
 - Every layer of a layered element (walls, slabs, roofs, coverings) and every material slot points to a material. Plans and sections draw each cut layer with its material's cut hatch; layer boundaries are `cut` lines, the outer boundary a heavier `cut` line (weights from the drawing style).
-- **Joins merge by material, not by hatch:** where two walls or slabs meet, layers of the same material join without a line between them, others keep their boundary.
+- **Joins merge by material, not by hatch:** where two parts touch or overlap (walls, slabs, columns, roofs, beams…), their cut regions of the same material join without a line between them, others keep their boundary (proposal 0011).
 - **Precedence** when drawing: (1) the project's drawing style, if it overrides a material or category; (2) the hatch embedded in the object's material; (3) the application's default for the category. The project chooses per import whether to keep the object's hatches (default) or map them onto the office standard by material category. Either way the embedded definitions stay in the object, so nothing is lost when it is passed on.
 - **Shared styles:** a wall or slab type (layer build-up + materials + hatches) is a variant of the wall or slab class template. Types are shared as a `.opo` with several variants (one file per office wall library) or as a layer file, like VisualARQ style libraries or Revit types, but readable by any OPO application. A package may also hold only materials and hatches (`opo::object.kind` = `styles`) to share an office's material and hatch standard.
 - **IFC export:** materials as `IfcMaterial` with `IfcMaterialLayerSet`; cut hatches as `IfcFillAreaStyle` with `IfcFillAreaStyleHatching` per line family (or a solid `IfcColourRgb`), and render colour as `IfcSurfaceStyle`, attached through `IfcMaterialDefinitionRepresentation`. IFCX alpha only stores a material name (`bsi::ifc::material` with a code), so in IFCX the definitions live in `opo::materials` / `opo::hatches` until IFCX gains presentation styles.
@@ -135,8 +213,11 @@ Aligns with IFC geometric representation sub-contexts (target view + target scal
 - **Host agreement** (proposal 0004). A wall provides, at the insertion point: `thickness`; `face_front` and `face_back` (offsets of the finished faces from the location line, along +y and −y, both positive); `exterior` (`front`, `back` or `none`); `layers` (front to back, each with `thickness`, `material`, `function`); `core_front` and `core_back` (offsets of the structural core's faces); `base` and `height`. A hosted object reads them as `host.<name>`; an application placing it in a host that provides less leaves the rest at the object's defaults.
 - `seat` says which plane of the host the object's y = 0 lines up with: `axis` (default), `face_front`, `face_back`, `core_front`, `core_back` or `core_centre`, plus an optional `offset`.
 - A hosted object gives back its `void`, and optionally `head` and `sill` lines. The host applies the void to its own geometry and drawings; the hosted object draws only itself. A wall is one solid; its layers are hatched where it is cut, and openings cut it square (decision 0028). `reveal` rules are reserved for a later version.
+- **Walls along arcs** (proposal 0013, first slice). A wall's `path` may be lines and arcs (above). Its faces and layers follow the path at a fixed distance as true arcs (`band`), and its length, area and volume are those of the exact shape. Joins, openings and elevations of curved walls are not specified yet: an application that joins walls or places a hosted object in a wall along an arc is told it is not supported, and a wall of lines given as a curve value is joined as the polyline it is.
 - **Wall joins** (decision 0026, proposals 0006 and 0007). The application gives the engine the walls of a storey; walls join only where they share height. Each wall has three zones: front finish, core (its `structure` layers) and back finish. A path end within 1 mm of another wall's path joins it. At that wall's end (L), zone meets zone from the outside of the corner in: outer faces meet, cores meet, inner faces meet, each on the line through the crossings of its two boundaries. Away from its ends (T), the meeting wall's core runs on to the other's core and interrupts its finish; its finishes stop at the other's face. Where two paths cross, the wall placed first keeps its core whole, the other's core runs to it, and their finishes meet in each corner. Other overlaps let the wall placed first run through. A wall's shape is the union of its joined layers, extruded to make its solid. Layers of the same material merge across joined walls in drawings.
 - **Choosing how walls meet** (proposal 0009). Besides the walls, the application may give the engine a list of overrides. An override names one wall end (the wall's position in the list and `start` or `end` of its path) and a kind: `automatic` (the default, the behaviour above), `none`, `mitre` or `butt`. `none`: the walls are not joined there; each keeps the shape it would have alone, ends square on its path end, and the two may overlap; the engine still reports that they meet. `mitre`: at an L, as `automatic`; at a T or a crossing, the same as `automatic`. `butt`: at an L, the wall placed first runs through and the other stops against it, zone by zone: with the zones numbered from the outside of the corner, the through wall's zone *i* runs on to the outer face of the other wall's zone *i*, and the other wall's zone *i* starts at the face of the through wall's zone *i* nearest to it, so core meets core; a zone a wall does not have is empty, so a layer without a match ends at the first boundary it meets; at a T or a crossing, the same as `automatic`. At a T the override is given on the meeting wall's end; a crossing has no end and is always `automatic`. An override on an end that meets nothing is ignored. If both ends at one L have an override and the kinds differ, the override of the wall placed first counts. The order of the walls in the list decides which wall runs through, also where three or more walls meet (they are joined in pairs, in list order). Applications that want a mitre between walls of the same type and a butt between walls of different types resolve `automatic` themselves and pass the result.
+- **Layers that wrap** (proposal 0010). Each entry of a wall's `layers` may have `wrap`: `none` (default), `openings`, `ends` or `both`. A layer that wraps has a *return* beside each opening cut through the wall (and at each free end of the wall's path, an end that meets no other wall; a joint of any kind, also `none`, means no return): a strip as wide as the layer is thick, measured along the wall, running from the layer's own face across every layer inside it to the far face. The layers inside lose the strip and the wrapping layer gains it; the size of the opening and the length of the wall do not change, and layers outside the wrapping layer are not affected. Where the layers on both faces wrap, their returns meet at the middle of the space between them. With a hosted object that has a part of category `frame` in the opening, the return goes on to the frame and stops on the frame's face nearest to the wrapping layer; an object with no such part is treated as an empty opening. Only the plan areas of the layers change: the wall's solid, shape and elevations do not. Returns at the head and sill in sections are given in proposal 0010; an engine may implement the plan returns first.
+- **Cuts between elements** (proposal 0011). Where elements share space, one keeps it and the other loses it, layer by layer. Each element has a kind from its IFC class (`wall`, `slab`, `column`, `roof`, `beam`, `curtain_wall`, `stair`; any other class never cuts or is cut). A layer is core when it is marked `core` or has the function `structure`; an element with no such layer, and every column, beam, curtain wall and stair, is all core. Wall and slab: core against core, the wall keeps the space; the slab's core against the wall's finishes, the slab; the wall's core against the slab's finishes, the wall; finish against finish, both stay whole. Slab and slab: core before finish; the same class, the slab listed first. Column and wall: the column, against every layer. Roof and slab: finish against finish, the roof; everything else stays whole. Every other pair, also roof and wall, and stair and anything, stays whole; wall and wall follow the wall joins. Each layer loses the union of the original shapes of every layer that beats it, so the result does not depend on the order in which pairs are handled; a layer that loses all its volume stays with volume zero. "Listed first" is the order in which the application passes the elements, and it must be stable. The application may name pairs that stay whole. Overlap means shared volume; cuts act over the height the parts share.
 - Level-attached objects (stair) declare bottom/top attachment and the slab opening they cut.
 - Insertion point and snapping points.
 - **Flips** (decision 0030). `flip` names a hosted object's flip axes and their values (a door's hinge side `x`: left, right; its swing side `y`: front, back). The object is drawn with each axis at its first value. For another value of `x` the engine mirrors it across the plane x = 0; for another value of `y` it evaluates the object in its host seen from the back (faces, cores, exterior side and layers swapped) and mirrors it across the host's location line. Everything it returns is mirrored: 3D, void, plan symbols. Formulas may still read `flip.<axis>` for data, but must not mirror geometry for it. The application gives the flips with the object's values.
