@@ -1,0 +1,171 @@
+{
+ "suite": "objects",
+ "spec": "0.1",
+ "object": "../fixtures/examples/solids/sloped-slab",
+ "label": "Proposal 0017: exact solid difference, holes and level edges in a sloped slab",
+ "cases": [
+  {
+   "id": "plumb",
+   "note": "Plumb edges, no hole: 0.3 m x 24 m2 = 7.2 m3.",
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "slab",
+       "solids": 1,
+       "volume": 7.2,
+       "exact": true,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "plumb, hole",
+   "note": "A hole of 1 x 1 m in plan, well inside, takes out 1 x 0.3 / cos 30 = 0.346410 m3.",
+   "values": {
+    "hole": true
+   },
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "slab",
+       "solids": 1,
+       "volume": 6.853589838,
+       "exact": true,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "square",
+   "note": "Square edges, no hole.",
+   "values": {
+    "edge": "square"
+   },
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "slab",
+       "solids": 1,
+       "volume": 7.2,
+       "exact": true,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "square, hole far from the edges",
+   "note": "The same hole: 6.853590 m3.",
+   "values": {
+    "edge": "square",
+    "hole": true
+   },
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "slab",
+       "solids": 1,
+       "volume": 6.853589838,
+       "exact": true,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "square, hole near the low edge",
+   "note": "The hole's low side is 0.1 m from the low edge in plan; the square bottom edge lies 0.15 m in, so the first 0.05 m of the hole cuts only a wedge: 0.343523 m3 taken out.",
+   "values": {
+    "edge": "square",
+    "hole": true,
+    "hole_y": 0.1
+   },
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "slab",
+       "solids": 1,
+       "volume": 6.856477,
+       "exact": true,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "level",
+   "note": "The underside at the low edge is a horizontal face 0.6 m wide (0.3 / sin 30): 7.2 - 6 x 1/2 x 0.346410 x 0.6 = 6.576462 m3.",
+   "values": {
+    "edge": "level"
+   },
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "slab",
+       "solids": 1,
+       "volume": 6.576461709,
+       "exact": true,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "level, hole near the low edge",
+   "note": "The hole's low side is 0.1 m from the low edge: 0.274241 m3 taken out.",
+   "values": {
+    "edge": "level",
+    "hole": true,
+    "hole_y": 0.1
+   },
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "slab",
+       "solids": 1,
+       "volume": 6.302220709,
+       "exact": true,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "plumb, round hole",
+   "note": "A round hole of 1 m diameter through the slab takes out its section square to the cutter times 0.3 / cos 30 (area x thickness over the cosine, proposal 0017 section 2).",
+   "values": {
+    "hole": true,
+    "hole_round": true
+   },
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "slab",
+       "solids": 1,
+       "volume": 6.927930095,
+       "exact": true,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  }
+ ]
+}
