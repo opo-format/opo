@@ -793,7 +793,6 @@
    "note": "n must be at least 1."
   },
   {
-<<<<<<< HEAD
    "id": "curve-sub-curve-arc-length",
    "expr": "length(sub_curve({start: [3, 0], segments: [{arc: {through: [2.1213203435596424, 2.1213203435596424], to: [0, 3]}}]}, 0, 0.2945243112740431))",
    "expected": 0.2945243112740431,
@@ -858,7 +857,8 @@
    "expr": "sub_curve([[0, 0], [1, 0]], -1, 0.5)",
    "expected": null,
    "note": "from must not be negative."
-=======
+  },
+  {
    "id": "curve-bounds-circle",
    "expr": "bounds({circle: {centre: [0.5, 0.5], radius: 0.5}})",
    "expected": {
@@ -1125,7 +1125,6 @@
    "expr": "offset([[0, 0], [1, 0], [1, 2], [0, 2]], 0.1, \"bevel\")",
    "expected": null,
    "note": "join is mitre or round."
->>>>>>> origin/main
   }
  ]
 }
