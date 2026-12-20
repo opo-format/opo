@@ -26,6 +26,8 @@
           "line",
           "arc",
           "band",
+          "offset",
+          "bounds",
           "difference",
           "union",
           "boundary_curves",
@@ -267,6 +269,55 @@
                   "path",
                   "left",
                   "right"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "op": {
+              "const": "offset"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "args": {
+              "required": [
+                "shape",
+                "distance"
+              ],
+              "propertyNames": {
+                "enum": [
+                  "shape",
+                  "distance",
+                  "join"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "op": {
+              "const": "bounds"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "args": {
+              "required": [
+                "shape"
+              ],
+              "propertyNames": {
+                "enum": [
+                  "shape"
                 ]
               }
             }

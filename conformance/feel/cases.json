@@ -793,6 +793,7 @@
    "note": "n must be at least 1."
   },
   {
+<<<<<<< HEAD
    "id": "curve-sub-curve-arc-length",
    "expr": "length(sub_curve({start: [3, 0], segments: [{arc: {through: [2.1213203435596424, 2.1213203435596424], to: [0, 3]}}]}, 0, 0.2945243112740431))",
    "expected": 0.2945243112740431,
@@ -857,6 +858,274 @@
    "expr": "sub_curve([[0, 0], [1, 0]], -1, 0.5)",
    "expected": null,
    "note": "from must not be negative."
+=======
+   "id": "curve-bounds-circle",
+   "expr": "bounds({circle: {centre: [0.5, 0.5], radius: 0.5}})",
+   "expected": {
+    "centre": [
+     0.5,
+     0.5
+    ],
+    "max": [
+     1,
+     1
+    ],
+    "min": [
+     0,
+     0
+    ],
+    "size": [
+     1,
+     1
+    ]
+   },
+   "note": "Proposal 0016. A circle of diameter 1 m: the box is the circle's, from its quadrant points."
+  },
+  {
+   "id": "curve-bounds-round-arch",
+   "expr": "bounds({start: [0, 0], segments: [{line: {to: [1.2, 0]}}, {line: {to: [1.2, 1.0]}}, {arc: {through: [0.6, 1.6], to: [0, 1.0]}}], closed: true})",
+   "expected": {
+    "centre": [
+     0.6,
+     0.8
+    ],
+    "max": [
+     1.2,
+     1.6
+    ],
+    "min": [
+     0,
+     0
+    ],
+    "size": [
+     1.2,
+     1.6
+    ]
+   },
+   "note": "The highest point is on the arc, not a listed point: 1.2 × 1.6 m."
+  },
+  {
+   "id": "curve-bounds-pointed-arch",
+   "expr": "bounds({start: [0, 0], segments: [{line: {to: [1, 0]}}, {line: {to: [1, 1]}}, {arc: {through: [0.9659258262890683, 1.2588190451025207], to: [0.5, 1.8660254037844386]}}, {arc: {through: [0.03407417371093169, 1.2588190451025207], to: [0, 1]}}], closed: true})",
+   "expected": {
+    "centre": [
+     0.5,
+     0.9330127018922193
+    ],
+    "max": [
+     1,
+     1.8660254037844386
+    ],
+    "min": [
+     0,
+     0
+    ],
+    "size": [
+     1,
+     1.8660254037844386
+    ]
+   },
+   "note": "Width 1 m, sides to 1.0 m, two arcs of radius 1 m: the apex is √3/2 m above the springing."
+  },
+  {
+   "id": "curve-bounds-stadium",
+   "expr": "bounds({start: [0, 0], segments: [{line: {to: [0.4, 0]}}, {arc: {through: [0.5, 0.1], to: [0.4, 0.2]}}, {line: {to: [0, 0.2]}}, {arc: {through: [-0.1, 0.1], to: [0, 0]}}], closed: true})",
+   "expected": {
+    "centre": [
+     0.2,
+     0.1
+    ],
+    "max": [
+     0.5,
+     0.2
+    ],
+    "min": [
+     -0.1,
+     0
+    ],
+    "size": [
+     0.6,
+     0.2
+    ]
+   },
+   "note": "Straight sides 0.4 m, end caps of radius 0.1 m: 0.6 × 0.2 m."
+  },
+  {
+   "id": "curve-bounds-quarter-circle",
+   "expr": "bounds({start: [0, 1], segments: [{arc: {through: [-0.7071067811865476, 0.7071067811865476], to: [-1, 0]}}]})",
+   "expected": {
+    "centre": [
+     -0.5,
+     0.5
+    ],
+    "max": [
+     0,
+     1
+    ],
+    "min": [
+     -1,
+     0
+    ],
+    "size": [
+     1,
+     1
+    ]
+   },
+   "note": "Radius 1 m from 90° to 180°."
+  },
+  {
+   "id": "curve-bounds-list",
+   "expr": "bounds([{circle: {centre: [0.5, 0.5], radius: 0.5}}, [[3, 3], [4, 3], [4, 4]]]).max",
+   "expected": [
+    4.0,
+    4.0
+   ],
+   "note": "A list: the box of all of it."
+  },
+  {
+   "id": "curve-bounds-spline",
+   "expr": "bounds({start: [0, 0], segments: [{spline: {controls: [[1, 1], [2, 1]], degree: 3, to: [3, 0]}}]}).max",
+   "expected": [
+    3.0,
+    0.75
+   ],
+   "note": "The box of a spline is at the roots of its derivative, not at its control points (y = 1)."
+  },
+  {
+   "id": "curve-bounds-empty-is-null",
+   "expr": "bounds([])",
+   "expected": null,
+   "note": "No curve in the shape: refused."
+  },
+  {
+   "id": "curve-offset-circle-radius",
+   "expr": "offset({circle: {centre: [0.5, 0.5], radius: 0.5}}, -0.07).circle.radius",
+   "expected": 0.43,
+   "note": "Proposal 0016. A circle offsets to a circle about the same centre."
+  },
+  {
+   "id": "curve-offset-circle-area",
+   "expr": "area(offset({circle: {centre: [0.5, 0.5], radius: 0.5}}, -0.07))",
+   "expected": 0.5808804816487527,
+   "note": "π × 0.43² = 0.580880 m²."
+  },
+  {
+   "id": "curve-area-round-arch",
+   "expr": "area({start: [0, 0], segments: [{line: {to: [1.2, 0]}}, {line: {to: [1.2, 1.0]}}, {arc: {through: [0.6, 1.6], to: [0, 1.0]}}], closed: true})",
+   "expected": 1.7654866776461628,
+   "note": "1.2 × 1.0 + π × 0.6² ÷ 2 = 1.765487 m² (library#153)."
+  },
+  {
+   "id": "curve-offset-round-arch-area",
+   "expr": "area(offset({start: [0, 0], segments: [{line: {to: [1.2, 0]}}, {line: {to: [1.2, 1.0]}}, {arc: {through: [0.6, 1.6], to: [0, 1.0]}}], closed: true}, -0.07))",
+   "expected": 1.4270366881966865,
+   "note": "1.06 × 0.93 + π × 0.53² ÷ 2 = 1.427037 m²: a frame 0.07 m wide all round."
+  },
+  {
+   "id": "curve-offset-round-arch-pieces",
+   "expr": "count(offset({start: [0, 0], segments: [{line: {to: [1.2, 0]}}, {line: {to: [1.2, 1.0]}}, {arc: {through: [0.6, 1.6], to: [0, 1.0]}}], closed: true}, -0.07).segments)",
+   "expected": 4.0,
+   "note": "The sill, two sides and one arc of radius 0.53 m: the arc stays an arc."
+  },
+  {
+   "id": "curve-offset-round-arch-box",
+   "expr": "bounds(offset({start: [0, 0], segments: [{line: {to: [1.2, 0]}}, {line: {to: [1.2, 1.0]}}, {arc: {through: [0.6, 1.6], to: [0, 1.0]}}], closed: true}, -0.07)).size",
+   "expected": [
+    1.06,
+    1.46
+   ],
+   "note": "Inside the frame: 1.06 × 1.46 m."
+  },
+  {
+   "id": "curve-offset-round-arch-grown-box",
+   "expr": "bounds(offset({start: [0, 0], segments: [{line: {to: [1.2, 0]}}, {line: {to: [1.2, 1.0]}}, {arc: {through: [0.6, 1.6], to: [0, 1.0]}}], closed: true}, 0.07)).size",
+   "expected": [
+    1.34,
+    1.74
+   ],
+   "note": "Outwards by 0.07 m: the arc has radius 0.67 m."
+  },
+  {
+   "id": "curve-offset-rectangle-in",
+   "expr": "area(offset([[0, 0], [1, 0], [1, 2], [0, 2]], -0.3))",
+   "expected": 0.56,
+   "note": "1.0 × 2.0 m shrunk by 0.3 m: 0.4 × 1.4 m."
+  },
+  {
+   "id": "curve-offset-rectangle-in-box",
+   "expr": "bounds(offset([[0, 0], [1, 0], [1, 2], [0, 2]], -0.3)).size",
+   "expected": [
+    0.4,
+    1.4
+   ],
+   "note": ""
+  },
+  {
+   "id": "curve-offset-rectangle-mitre",
+   "expr": "area(offset([[0, 0], [1, 0], [1, 2], [0, 2]], 0.1))",
+   "expected": 2.64,
+   "note": "The default join is mitre: 1.2 × 2.2 m."
+  },
+  {
+   "id": "curve-offset-rectangle-mitre-named",
+   "expr": "area(offset([[0, 0], [1, 0], [1, 2], [0, 2]], 0.1, \"mitre\"))",
+   "expected": 2.64,
+   "note": ""
+  },
+  {
+   "id": "curve-offset-rectangle-round",
+   "expr": "area(offset([[0, 0], [1, 0], [1, 2], [0, 2]], 0.1, \"round\"))",
+   "expected": 2.631415926535898,
+   "note": "Round join: 2 + 6 × 0.1 + π × 0.1² m²."
+  },
+  {
+   "id": "curve-offset-rectangle-clockwise",
+   "expr": "area(offset([[0, 0], [0, 2], [1, 2], [1, 0]], -0.3))",
+   "expected": 0.56,
+   "note": "A clockwise loop grows and shrinks the same way."
+  },
+  {
+   "id": "curve-offset-rectangle-collapse-exact",
+   "expr": "offset([[0, 0], [1, 0], [1, 2], [0, 2]], -0.5)",
+   "expected": [],
+   "note": "Half the width: nothing is left, an empty result."
+  },
+  {
+   "id": "curve-offset-rectangle-collapse-past",
+   "expr": "offset([[0, 0], [1, 0], [1, 2], [0, 2]], -0.6)",
+   "expected": [],
+   "note": "Past half the width: nothing is left."
+  },
+  {
+   "id": "curve-offset-circle-collapse",
+   "expr": "offset({circle: {centre: [0, 0], radius: 0.5}}, -0.5)",
+   "expected": [],
+   "note": "The radius reaches 0."
+  },
+  {
+   "id": "curve-offset-open-arc-length",
+   "expr": "length(offset({start: [3, 0], segments: [{arc: {through: [0, 3], to: [-3, 0]}}]}, 0.5))",
+   "expected": 7.853981633974483,
+   "note": "To the left of a counter-clockwise arc of radius 3 m: radius 2.5 m, same centre and angles."
+  },
+  {
+   "id": "curve-offset-open-arc-right",
+   "expr": "length(offset({start: [3, 0], segments: [{arc: {through: [0, 3], to: [-3, 0]}}]}, -0.5))",
+   "expected": 10.995574287564276,
+   "note": "To the right: radius 3.5 m."
+  },
+  {
+   "id": "curve-offset-spline-is-null",
+   "expr": "offset({start: [0, 0], segments: [{spline: {controls: [[1, 1], [2, 1]], degree: 3, to: [3, 0]}}], closed: true}, 0.1)",
+   "expected": null,
+   "note": "Splines are refused (no exact geometry yet)."
+  },
+  {
+   "id": "curve-offset-bad-join-is-null",
+   "expr": "offset([[0, 0], [1, 0], [1, 2], [0, 2]], 0.1, \"bevel\")",
+   "expected": null,
+   "note": "join is mitre or round."
+>>>>>>> origin/main
   }
  ]
 }

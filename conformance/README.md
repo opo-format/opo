@@ -10,6 +10,7 @@ Each case: `id`, `expr`, optional `context` (names available to the expression),
 
 - Numbers compare with an absolute tolerance of 1e-9 (spec §4.4: IEEE doubles, `=` within 1e-9). Lists and contexts compare element by element.
 - Integer-valued results may be written as `7.0` or `7`; they are equal.
+- Curve helpers `bounds` and `offset` (proposal 0016): the cases `curve-bounds-*` and `curve-offset-*` use the numbers of `library#153` (round and arched openings, a frame 0.07 m wide). `offset` of a spline and `bounds` of an empty shape are `null`; a shape with nothing left is `[]`.
 
 ## Objects — `objects/*.json`
 
