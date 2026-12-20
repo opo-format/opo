@@ -16,19 +16,12 @@
      "gross_area": 24.0,
      "holes_area": 0.0,
      "net_area": 24.0,
-     "closed_boundary": [
-      [0.0, 0.0],
-      [6.0, 0.0],
-      [6.0, 4.0],
-      [0.0, 4.0],
-      [0.0, 0.0]
-     ],
      "perimeter": 20.0
     },
     "checks": {
      "has_layers": true,
      "layer_thickness": true,
-     "boundary_points": true
+     "boundary_area": true
     },
     "ifc_properties": {
      "Pset_SlabCommon.LoadBearing": true,
@@ -78,19 +71,12 @@
      "gross_area": 24.0,
      "holes_area": 0.0,
      "net_area": 24.0,
-     "closed_boundary": [
-      [0.0, 0.0],
-      [6.0, 0.0],
-      [6.0, 4.0],
-      [0.0, 4.0],
-      [0.0, 0.0]
-     ],
      "perimeter": 20.0
     },
     "checks": {
      "has_layers": true,
      "layer_thickness": true,
-     "boundary_points": true
+     "boundary_area": true
     },
     "ifc_properties": {
      "Pset_SlabCommon.LoadBearing": true,
@@ -140,19 +126,12 @@
      "gross_area": 24.0,
      "holes_area": 0.0,
      "net_area": 24.0,
-     "closed_boundary": [
-      [0.0, 0.0],
-      [6.0, 0.0],
-      [6.0, 4.0],
-      [0.0, 4.0],
-      [0.0, 0.0]
-     ],
      "perimeter": 20.0
     },
     "checks": {
      "has_layers": true,
      "layer_thickness": true,
-     "boundary_points": true
+     "boundary_area": true
     },
     "ifc_properties": {
      "Pset_SlabCommon.LoadBearing": true,
@@ -202,19 +181,12 @@
      "gross_area": 24.0,
      "holes_area": 0.0,
      "net_area": 24.0,
-     "closed_boundary": [
-      [0.0, 0.0],
-      [6.0, 0.0],
-      [6.0, 4.0],
-      [0.0, 4.0],
-      [0.0, 0.0]
-     ],
      "perimeter": 20.0
     },
     "checks": {
      "has_layers": true,
      "layer_thickness": true,
-     "boundary_points": true
+     "boundary_area": true
     },
     "ifc_properties": {
      "Pset_SlabCommon.LoadBearing": true,
@@ -264,19 +236,12 @@
      "gross_area": 24.0,
      "holes_area": 0.0,
      "net_area": 24.0,
-     "closed_boundary": [
-      [0.0, 0.0],
-      [6.0, 0.0],
-      [6.0, 4.0],
-      [0.0, 4.0],
-      [0.0, 0.0]
-     ],
      "perimeter": 20.0
     },
     "checks": {
      "has_layers": true,
      "layer_thickness": true,
-     "boundary_points": true
+     "boundary_area": true
     },
     "ifc_properties": {
      "Pset_SlabCommon.LoadBearing": true,
@@ -326,19 +291,12 @@
      "gross_area": 24.0,
      "holes_area": 0.0,
      "net_area": 24.0,
-     "closed_boundary": [
-      [0.0, 0.0],
-      [6.0, 0.0],
-      [6.0, 4.0],
-      [0.0, 4.0],
-      [0.0, 0.0]
-     ],
      "perimeter": 20.0
     },
     "checks": {
      "has_layers": true,
      "layer_thickness": true,
-     "boundary_points": true
+     "boundary_area": true
     },
     "ifc_properties": {
      "Pset_SlabCommon.LoadBearing": true,
@@ -388,19 +346,12 @@
      "gross_area": 24.0,
      "holes_area": 0.0,
      "net_area": 24.0,
-     "closed_boundary": [
-      [0.0, 0.0],
-      [6.0, 0.0],
-      [6.0, 4.0],
-      [0.0, 4.0],
-      [0.0, 0.0]
-     ],
      "perimeter": 20.0
     },
     "checks": {
      "has_layers": true,
      "layer_thickness": true,
-     "boundary_points": true
+     "boundary_area": true
     },
     "ifc_properties": {
      "Pset_SlabCommon.LoadBearing": true,
@@ -450,19 +401,12 @@
      "gross_area": 24.0,
      "holes_area": 0.0,
      "net_area": 24.0,
-     "closed_boundary": [
-      [0.0, 0.0],
-      [6.0, 0.0],
-      [6.0, 4.0],
-      [0.0, 4.0],
-      [0.0, 0.0]
-     ],
      "perimeter": 20.0
     },
     "checks": {
      "has_layers": true,
      "layer_thickness": true,
-     "boundary_points": true
+     "boundary_area": true
     },
     "ifc_properties": {
      "Pset_SlabCommon.LoadBearing": true,
@@ -512,19 +456,12 @@
      "gross_area": 24.0,
      "holes_area": 0.0,
      "net_area": 24.0,
-     "closed_boundary": [
-      [0.0, 0.0],
-      [6.0, 0.0],
-      [6.0, 4.0],
-      [0.0, 4.0],
-      [0.0, 0.0]
-     ],
      "perimeter": 20.0
     },
     "checks": {
      "has_layers": true,
      "layer_thickness": true,
-     "boundary_points": true
+     "boundary_area": true
     },
     "ifc_properties": {
      "Pset_SlabCommon.LoadBearing": true,
@@ -574,19 +511,12 @@
      "gross_area": 24.0,
      "holes_area": 0.0,
      "net_area": 24.0,
-     "closed_boundary": [
-      [0.0, 0.0],
-      [6.0, 0.0],
-      [6.0, 4.0],
-      [0.0, 4.0],
-      [0.0, 0.0]
-     ],
      "perimeter": 20.0
     },
     "checks": {
      "has_layers": true,
      "layer_thickness": true,
-     "boundary_points": true
+     "boundary_area": true
     },
     "ifc_properties": {
      "Pset_SlabCommon.LoadBearing": true,
@@ -636,19 +566,12 @@
      "gross_area": 24.0,
      "holes_area": 0.0,
      "net_area": 24.0,
-     "closed_boundary": [
-      [0.0, 0.0],
-      [6.0, 0.0],
-      [6.0, 4.0],
-      [0.0, 4.0],
-      [0.0, 0.0]
-     ],
      "perimeter": 20.0
     },
     "checks": {
      "has_layers": true,
      "layer_thickness": true,
-     "boundary_points": true
+     "boundary_area": true
     },
     "ifc_properties": {
      "Pset_SlabCommon.LoadBearing": true,
@@ -698,19 +621,12 @@
      "gross_area": 24.0,
      "holes_area": 0.0,
      "net_area": 24.0,
-     "closed_boundary": [
-      [0.0, 0.0],
-      [6.0, 0.0],
-      [6.0, 4.0],
-      [0.0, 4.0],
-      [0.0, 0.0]
-     ],
      "perimeter": 20.0
     },
     "checks": {
      "has_layers": true,
      "layer_thickness": true,
-     "boundary_points": true
+     "boundary_area": true
     },
     "ifc_properties": {
      "Pset_SlabCommon.LoadBearing": true,
@@ -760,19 +676,12 @@
      "gross_area": 24.0,
      "holes_area": 0.0,
      "net_area": 24.0,
-     "closed_boundary": [
-      [0.0, 0.0],
-      [6.0, 0.0],
-      [6.0, 4.0],
-      [0.0, 4.0],
-      [0.0, 0.0]
-     ],
      "perimeter": 20.0
     },
     "checks": {
      "has_layers": true,
      "layer_thickness": true,
-     "boundary_points": true
+     "boundary_area": true
     },
     "ifc_properties": {
      "Pset_SlabCommon.LoadBearing": true,
@@ -822,19 +731,12 @@
      "gross_area": 24.0,
      "holes_area": 0.0,
      "net_area": 24.0,
-     "closed_boundary": [
-      [0.0, 0.0],
-      [6.0, 0.0],
-      [6.0, 4.0],
-      [0.0, 4.0],
-      [0.0, 0.0]
-     ],
      "perimeter": 20.0
     },
     "checks": {
      "has_layers": true,
      "layer_thickness": true,
-     "boundary_points": true
+     "boundary_area": true
     },
     "ifc_properties": {
      "Pset_SlabCommon.LoadBearing": false,
@@ -884,19 +786,12 @@
      "gross_area": 24.0,
      "holes_area": 0.0,
      "net_area": 24.0,
-     "closed_boundary": [
-      [0.0, 0.0],
-      [6.0, 0.0],
-      [6.0, 4.0],
-      [0.0, 4.0],
-      [0.0, 0.0]
-     ],
      "perimeter": 20.0
     },
     "checks": {
      "has_layers": true,
      "layer_thickness": true,
-     "boundary_points": true
+     "boundary_area": true
     },
     "ifc_properties": {
      "Pset_SlabCommon.LoadBearing": true,
@@ -953,19 +848,12 @@
      "gross_area": 24.0,
      "holes_area": 0.0,
      "net_area": 24.0,
-     "closed_boundary": [
-      [0.0, 0.0],
-      [6.0, 0.0],
-      [6.0, 4.0],
-      [0.0, 4.0],
-      [0.0, 0.0]
-     ],
      "perimeter": 20.0
     },
     "checks": {
      "has_layers": true,
      "layer_thickness": true,
-     "boundary_points": true
+     "boundary_area": true
     },
     "ifc_properties": {
      "Pset_SlabCommon.LoadBearing": true,
@@ -1042,19 +930,12 @@
      "gross_area": 24.0,
      "holes_area": 0.0,
      "net_area": 24.0,
-     "closed_boundary": [
-      [0.0, 0.0],
-      [6.0, 0.0],
-      [6.0, 4.0],
-      [0.0, 4.0],
-      [0.0, 0.0]
-     ],
      "perimeter": 20.0
     },
     "checks": {
      "has_layers": true,
      "layer_thickness": true,
-     "boundary_points": true
+     "boundary_area": true
     },
     "ifc_properties": {
      "Pset_SlabCommon.LoadBearing": true,
@@ -1121,19 +1002,12 @@
      "gross_area": 24.0,
      "holes_area": 0.0,
      "net_area": 24.0,
-     "closed_boundary": [
-      [0.0, 0.0],
-      [6.0, 0.0],
-      [6.0, 4.0],
-      [0.0, 4.0],
-      [0.0, 0.0]
-     ],
      "perimeter": 20.0
     },
     "checks": {
      "has_layers": true,
      "layer_thickness": true,
-     "boundary_points": true
+     "boundary_area": true
     },
     "ifc_properties": {
      "Pset_SlabCommon.LoadBearing": true,
@@ -1190,19 +1064,12 @@
      "gross_area": 24.0,
      "holes_area": 1.0,
      "net_area": 23.0,
-     "closed_boundary": [
-      [0.0, 0.0],
-      [6.0, 0.0],
-      [6.0, 4.0],
-      [0.0, 4.0],
-      [0.0, 0.0]
-     ],
      "perimeter": 20.0
     },
     "checks": {
      "has_layers": true,
      "layer_thickness": true,
-     "boundary_points": true
+     "boundary_area": true
     },
     "ifc_properties": {
      "Pset_SlabCommon.LoadBearing": true,
@@ -1235,6 +1102,545 @@
       }
      ]
     }
+   }
+  },
+  {
+   "id": "curve-round-slab",
+   "note": "Proposal 0012: a round slab of radius 3 m, 28.274334 m² and 8.199557 m³. The solids are exact, not meshes.",
+   "inputs": {
+    "boundary": {
+     "circle": {
+      "centre": [0, 0],
+      "radius": 3
+     }
+    }
+   },
+   "expected": {
+    "derived": {
+     "total_thickness": 0.29,
+     "layer_start": [0.0, 0.06, 0.09],
+     "core_index": 3.0,
+     "top_z": 0.0,
+     "bottom_z": -0.29,
+     "gross_area": 28.274333882308138,
+     "holes_area": 0.0,
+     "net_area": 28.274333882308138,
+     "perimeter": 18.84955592153876
+    },
+    "checks": {
+     "has_layers": true,
+     "layer_thickness": true,
+     "boundary_area": true
+    },
+    "ifc_properties": {
+     "Pset_SlabCommon.LoadBearing": true,
+     "Pset_SlabCommon.IsExternal": false
+    },
+    "quantities": {
+     "Qto_SlabBaseQuantities.Width": 0.29,
+     "Qto_SlabBaseQuantities.Depth": 0.29,
+     "Qto_SlabBaseQuantities.Perimeter": 18.84955592153876,
+     "Qto_SlabBaseQuantities.GrossArea": 28.274333882308138,
+     "Qto_SlabBaseQuantities.NetArea": 28.274333882308138,
+     "Qto_SlabBaseQuantities.GrossVolume": 8.19955682586936,
+     "Qto_SlabBaseQuantities.NetVolume": 8.19955682586936
+    },
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "layer_solids",
+       "solids": 3,
+       "volume": 8.19955682586936,
+       "tolerance": 1e-09,
+       "exact": true
+      }
+     ],
+     "model.high": [
+      {
+       "geometry": "layer_solids",
+       "solids": 3,
+       "volume": 8.19955682586936,
+       "tolerance": 1e-09,
+       "exact": true
+      }
+     ],
+     "plan.medium": [
+      {
+       "geometry": "edges",
+       "exact_curves": {
+        "line": 0,
+        "arc": 1
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "curve-round-slab-with-round-hole",
+   "note": "The same with a round hole of radius 0.5 m: 27.488936 m² and 7.971791 m³.",
+   "inputs": {
+    "boundary": {
+     "circle": {
+      "centre": [0, 0],
+      "radius": 3
+     }
+    },
+    "holes": [
+     {
+      "circle": {
+       "centre": [1, 0],
+       "radius": 0.5
+      }
+     }
+    ]
+   },
+   "expected": {
+    "derived": {
+     "total_thickness": 0.29,
+     "layer_start": [0.0, 0.06, 0.09],
+     "core_index": 3.0,
+     "top_z": 0.0,
+     "bottom_z": -0.29,
+     "gross_area": 28.274333882308138,
+     "holes_area": 0.7853981633974483,
+     "net_area": 27.48893571891069,
+     "perimeter": 18.84955592153876
+    },
+    "checks": {
+     "has_layers": true,
+     "layer_thickness": true,
+     "boundary_area": true
+    },
+    "ifc_properties": {
+     "Pset_SlabCommon.LoadBearing": true,
+     "Pset_SlabCommon.IsExternal": false
+    },
+    "quantities": {
+     "Qto_SlabBaseQuantities.Width": 0.29,
+     "Qto_SlabBaseQuantities.Depth": 0.29,
+     "Qto_SlabBaseQuantities.Perimeter": 18.84955592153876,
+     "Qto_SlabBaseQuantities.GrossArea": 28.274333882308138,
+     "Qto_SlabBaseQuantities.NetArea": 27.48893571891069,
+     "Qto_SlabBaseQuantities.GrossVolume": 8.19955682586936,
+     "Qto_SlabBaseQuantities.NetVolume": 7.971791358484099
+    },
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "layer_solids",
+       "solids": 3,
+       "volume": 7.971791358484099,
+       "tolerance": 1e-09,
+       "exact": true
+      }
+     ],
+     "model.high": [
+      {
+       "geometry": "layer_solids",
+       "solids": 3,
+       "volume": 7.971791358484099,
+       "tolerance": 1e-09,
+       "exact": true
+      }
+     ],
+     "plan.medium": [
+      {
+       "geometry": "edges",
+       "exact_curves": {
+        "line": 0,
+        "arc": 2
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "curve-rounded-corner",
+   "note": "A rectangle of 6 × 4 m with one corner rounded at radius 1 m: 23.785398 m². The plan edges are 4 lines and 1 arc, not a chain of short lines.",
+   "inputs": {
+    "boundary": {
+     "start": [0, 0],
+     "segments": [
+      {
+       "line": {
+        "to": [5, 0]
+       }
+      },
+      {
+       "arc": {
+        "through": [5.707106781186548, 0.2928932188134524],
+        "to": [6, 1]
+       }
+      },
+      {
+       "line": {
+        "to": [6, 4]
+       }
+      },
+      {
+       "line": {
+        "to": [0, 4]
+       }
+      }
+     ],
+     "closed": true
+    }
+   },
+   "expected": {
+    "derived": {
+     "total_thickness": 0.29,
+     "layer_start": [0.0, 0.06, 0.09],
+     "core_index": 3.0,
+     "top_z": 0.0,
+     "bottom_z": -0.29,
+     "gross_area": 23.78539816339745,
+     "holes_area": 0.0,
+     "net_area": 23.78539816339745,
+     "perimeter": 19.5707963267949
+    },
+    "checks": {
+     "has_layers": true,
+     "layer_thickness": true,
+     "boundary_area": true
+    },
+    "ifc_properties": {
+     "Pset_SlabCommon.LoadBearing": true,
+     "Pset_SlabCommon.IsExternal": false
+    },
+    "quantities": {
+     "Qto_SlabBaseQuantities.Width": 0.29,
+     "Qto_SlabBaseQuantities.Depth": 0.29,
+     "Qto_SlabBaseQuantities.Perimeter": 19.5707963267949,
+     "Qto_SlabBaseQuantities.GrossArea": 23.78539816339745,
+     "Qto_SlabBaseQuantities.NetArea": 23.78539816339745,
+     "Qto_SlabBaseQuantities.GrossVolume": 6.89776546738526,
+     "Qto_SlabBaseQuantities.NetVolume": 6.89776546738526
+    },
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "layer_solids",
+       "solids": 3,
+       "volume": 6.89776546738526,
+       "tolerance": 1e-09,
+       "exact": true
+      }
+     ],
+     "model.high": [
+      {
+       "geometry": "layer_solids",
+       "solids": 3,
+       "volume": 6.89776546738526,
+       "tolerance": 1e-09,
+       "exact": true
+      }
+     ],
+     "plan.medium": [
+      {
+       "geometry": "edges",
+       "exact_curves": {
+        "line": 4,
+        "arc": 1
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "curve-spline-loop",
+   "note": "A closed loop of four rational quadratic splines (weight √2 ÷ 2) is a unit circle: area π, perimeter 2π, an independent calculation.",
+   "inputs": {
+    "boundary": {
+     "start": [1, 0],
+     "segments": [
+      {
+       "spline": {
+        "controls": [
+         [1, 1]
+        ],
+        "weights": [0.7071067811865476],
+        "degree": 2,
+        "to": [0, 1]
+       }
+      },
+      {
+       "spline": {
+        "controls": [
+         [-1, 1]
+        ],
+        "weights": [0.7071067811865476],
+        "degree": 2,
+        "to": [-1, 0]
+       }
+      },
+      {
+       "spline": {
+        "controls": [
+         [-1, -1]
+        ],
+        "weights": [0.7071067811865476],
+        "degree": 2,
+        "to": [0, -1]
+       }
+      },
+      {
+       "spline": {
+        "controls": [
+         [1, -1]
+        ],
+        "weights": [0.7071067811865476],
+        "degree": 2,
+        "to": [1, 0]
+       }
+      }
+     ],
+     "closed": true
+    }
+   },
+   "expected": {
+    "derived": {
+     "total_thickness": 0.29,
+     "layer_start": [0.0, 0.06, 0.09],
+     "core_index": 3.0,
+     "top_z": 0.0,
+     "bottom_z": -0.29,
+     "gross_area": 3.141592653589793,
+     "holes_area": 0.0,
+     "net_area": 3.141592653589793,
+     "perimeter": 6.283185307179586
+    },
+    "checks": {
+     "has_layers": true,
+     "layer_thickness": true,
+     "boundary_area": true
+    },
+    "ifc_properties": {
+     "Pset_SlabCommon.LoadBearing": true,
+     "Pset_SlabCommon.IsExternal": false
+    },
+    "quantities": {
+     "Qto_SlabBaseQuantities.Width": 0.29,
+     "Qto_SlabBaseQuantities.Depth": 0.29,
+     "Qto_SlabBaseQuantities.Perimeter": 6.283185307179586,
+     "Qto_SlabBaseQuantities.GrossArea": 3.141592653589793,
+     "Qto_SlabBaseQuantities.NetArea": 3.141592653589793,
+     "Qto_SlabBaseQuantities.GrossVolume": 0.91106186954104,
+     "Qto_SlabBaseQuantities.NetVolume": 0.91106186954104
+    },
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "layer_solids",
+       "solids": 3,
+       "volume": 0.91106186954104,
+       "tolerance": 1e-09,
+       "exact": true
+      }
+     ],
+     "model.high": [
+      {
+       "geometry": "layer_solids",
+       "solids": 3,
+       "volume": 0.91106186954104,
+       "tolerance": 1e-09,
+       "exact": true
+      }
+     ],
+     "plan.medium": [
+      {
+       "geometry": "edges",
+       "exact_curves": {
+        "line": 0,
+        "arc": 4
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "curve-old-point-lists-are-unchanged",
+   "note": "Point lists are curves of lines.",
+   "inputs": {
+    "boundary": [
+     [0, 0],
+     [6, 0],
+     [6, 4],
+     [0, 4]
+    ],
+    "holes": [
+     [
+      [1, 1],
+      [2, 1],
+      [2, 2],
+      [1, 2]
+     ]
+    ]
+   },
+   "expected": {
+    "derived": {
+     "total_thickness": 0.29,
+     "layer_start": [0.0, 0.06, 0.09],
+     "core_index": 3.0,
+     "top_z": 0.0,
+     "bottom_z": -0.29,
+     "gross_area": 24.0,
+     "holes_area": 1.0,
+     "net_area": 23.0,
+     "perimeter": 20.0
+    },
+    "checks": {
+     "has_layers": true,
+     "layer_thickness": true,
+     "boundary_area": true
+    },
+    "ifc_properties": {
+     "Pset_SlabCommon.LoadBearing": true,
+     "Pset_SlabCommon.IsExternal": false
+    },
+    "quantities": {
+     "Qto_SlabBaseQuantities.Width": 0.29,
+     "Qto_SlabBaseQuantities.Depth": 0.29,
+     "Qto_SlabBaseQuantities.Perimeter": 20.0,
+     "Qto_SlabBaseQuantities.GrossArea": 24.0,
+     "Qto_SlabBaseQuantities.NetArea": 23.0,
+     "Qto_SlabBaseQuantities.GrossVolume": 6.959999999999999,
+     "Qto_SlabBaseQuantities.NetVolume": 6.67
+    },
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "layer_solids",
+       "solids": 3,
+       "volume": 6.67,
+       "tolerance": 1e-09,
+       "exact": true
+      }
+     ],
+     "model.high": [
+      {
+       "geometry": "layer_solids",
+       "solids": 3,
+       "volume": 6.67,
+       "tolerance": 1e-09,
+       "exact": true
+      }
+     ],
+     "plan.medium": [
+      {
+       "geometry": "edges",
+       "exact_curves": {
+        "line": 8,
+        "arc": 0
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "curve-refused-boundary-crosses-itself-through-an-arc",
+   "note": "The arc runs from one side of the diagonal to the other.",
+   "inputs": {
+    "boundary": {
+     "start": [0, 0],
+     "segments": [
+      {
+       "line": {
+        "to": [4, 4]
+       }
+      },
+      {
+       "line": {
+        "to": [4, 0]
+       }
+      },
+      {
+       "arc": {
+        "through": [1, 0.5],
+        "to": [0, 4]
+       }
+      }
+     ],
+     "closed": true
+    }
+   },
+   "expected": {
+    "error": "slot boundary crosses itself"
+   }
+  },
+  {
+   "id": "curve-refused-hole-touches-the-boundary",
+   "note": "The hole is 0.5 mm from the boundary: less than 1 mm.",
+   "inputs": {
+    "boundary": [
+     [0, 0],
+     [6, 0],
+     [6, 4],
+     [0, 4]
+    ],
+    "holes": [
+     {
+      "circle": {
+       "centre": [0.5, 2],
+       "radius": 0.4995
+      }
+     }
+    ]
+   },
+   "expected": {
+    "error": "slot holes: hole 1 touches boundary"
+   }
+  },
+  {
+   "id": "curve-refused-hole-outside",
+   "inputs": {
+    "boundary": [
+     [0, 0],
+     [6, 0],
+     [6, 4],
+     [0, 4]
+    ],
+    "holes": [
+     {
+      "circle": {
+       "centre": [9, 2],
+       "radius": 0.5
+      }
+     }
+    ]
+   },
+   "expected": {
+    "error": "slot holes: hole 1 is not inside boundary"
+   }
+  },
+  {
+   "id": "curve-refused-arc-on-the-chord",
+   "note": "The middle point of the arc is on the line between its ends.",
+   "inputs": {
+    "boundary": {
+     "start": [0, 0],
+     "segments": [
+      {
+       "arc": {
+        "through": [1, 0],
+        "to": [2, 0]
+       }
+      },
+      {
+       "line": {
+        "to": [2, 2]
+       }
+      }
+     ],
+     "closed": true
+    }
+   },
+   "expected": {
+    "error": "line between its ends"
    }
   }
  ]

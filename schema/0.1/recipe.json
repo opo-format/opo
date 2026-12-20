@@ -20,6 +20,7 @@
         "enum": [
           "rectangle",
           "polygon",
+          "region",
           "circle",
           "polyline",
           "line",
@@ -89,6 +90,29 @@
                 "enum": [
                   "min",
                   "max"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "op": {
+              "const": "region"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "args": {
+              "required": [
+                "curve"
+              ],
+              "propertyNames": {
+                "enum": [
+                  "curve"
                 ]
               }
             }

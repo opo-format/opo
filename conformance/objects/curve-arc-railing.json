@@ -1,0 +1,75 @@
+{
+ "suite": "objects",
+ "spec": "0.1",
+ "object": "../fixtures/examples/curves/arc-railing",
+ "label": "Proposal 0012: a railing on a curve",
+ "cases": [
+  {
+   "id": "half-circle",
+   "note": "Railing on a half circle of radius 2 m, posts at most 1.2 m apart: 6.283185 m long, 6 bays of 1.047198 m along the curve, 7 posts at 30 degree steps.",
+   "expected": {
+    "derived": {
+     "axis_length": 6.283185307179586,
+     "bays": 6.0,
+     "bay_length": 1.0471975511965976,
+     "post_points": [
+      [2.0, 0.0, 0.0],
+      [1.7320508075688774, 0.9999999999999999, 0.0],
+      [1.0000000000000002, 1.7320508075688772, 0.0],
+      [1.2246467991473532e-16, 2.0, 0.0],
+      [-0.9999999999999996, 1.7320508075688774, 0.0],
+      [-1.7320508075688774, 0.9999999999999999, 0.0],
+      [-2.0, 2.4492935982947064e-16, 0.0]
+     ],
+     "post_count": 7.0
+    },
+    "checks": {},
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "rail_up",
+       "solids": 1,
+       "volume": 0.015707963267948967,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "posts",
+       "solids": 7,
+       "volume": 0.008796459430051421,
+       "tolerance": 0.03
+      }
+     ],
+     "model.high": [
+      {
+       "geometry": "rail_up",
+       "solids": 1,
+       "volume": 0.015707963267948967,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "posts",
+       "solids": 7,
+       "volume": 0.008796459430051421,
+       "tolerance": 0.03
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "closer-posts",
+   "note": "A smaller spacing gives more, equal bays.",
+   "values": {
+    "max_post_spacing": 0.5
+   },
+   "expected": {
+    "derived": {
+     "bays": 13.0,
+     "bay_length": 0.483321946706122,
+     "post_count": 14.0
+    },
+    "checks": {}
+   }
+  }
+ ]
+}

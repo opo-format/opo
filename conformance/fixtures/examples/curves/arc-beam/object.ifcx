@@ -1,0 +1,182 @@
+{
+  "header": {
+    "id": "opo-format.org/examples/curves/arc-beam/object.ifcx",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "opo-format.org",
+    "timestamp": "2026-12-20"
+  },
+  "imports": [
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/ifc@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/prop@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@openusd.org/usd@v1.ifcx"
+    },
+    {
+      "uri": "https://opo-format.org/schema/0.1/opo@v0.1.ifcx"
+    }
+  ],
+  "schemas": {},
+  "data": [
+    {
+      "path": "3c1b7c32-8f4e-5a0d-9c61-0d2f6b6a7e11",
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcBeam",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBeam"
+        },
+        "bsi::ifc::prop::Name": "Beam on a curve (fixture)",
+        "bsi::ifc::prop::TypeName": "Beam on a curve (fixture)",
+        "opo::object": {
+          "id": "opo-format.org/examples/curves/arc-beam",
+          "name": "Beam on a curve (fixture)",
+          "version": "0.1.0",
+          "opo": "0.1",
+          "license": "CC0-1.0",
+          "author": "OPO format contributors",
+          "description": "A rectangular beam swept along a curve path of lines and arcs, centred on its path.",
+          "tags": [
+            "proposal 0012"
+          ],
+          "references": [
+            {
+              "role": "conformance",
+              "name": "Proposal 0012: arcs and curves in drawn inputs",
+              "used": "Fixture for the curve conformance cases."
+            }
+          ]
+        },
+        "opo::parameters": [
+          {
+            "name": "width",
+            "type": "length",
+            "default": 0.2,
+            "label": "Width",
+            "group": "Profile"
+          },
+          {
+            "name": "depth",
+            "type": "length",
+            "default": 0.4,
+            "label": "Depth",
+            "group": "Profile"
+          }
+        ],
+        "opo::slots": [
+          {
+            "name": "path",
+            "type": "curve3",
+            "default": {
+              "start": [
+                4,
+                0,
+                0
+              ],
+              "segments": [
+                {
+                  "arc": {
+                    "through": [
+                      2.8284271247461903,
+                      2.8284271247461903,
+                      0
+                    ],
+                    "to": [
+                      0,
+                      4,
+                      0
+                    ]
+                  }
+                }
+              ]
+            },
+            "rules": {
+              "open": true,
+              "min_segment_length": 0.01
+            },
+            "description": "Axis of the beam: a quarter circle of radius 4 m."
+          }
+        ],
+        "opo::rules": {
+          "derived": [
+            {
+              "name": "axis_length",
+              "expr": "length(path)"
+            },
+            {
+              "name": "volume",
+              "expr": "width * depth * length(path)"
+            }
+          ],
+          "checks": [],
+          "rulesets": []
+        },
+        "opo::recipe": [
+          {
+            "id": "profile",
+            "op": "rectangle",
+            "plane": "profile",
+            "args": {
+              "min": "[-width / 2, -depth / 2]",
+              "max": "[width / 2, depth / 2]"
+            }
+          },
+          {
+            "id": "body",
+            "op": "sweep",
+            "args": {
+              "profile": "profile",
+              "path": "path"
+            }
+          },
+          {
+            "id": "axis",
+            "op": "path3",
+            "args": {
+              "points": "path"
+            }
+          }
+        ],
+        "opo::representations": [
+          {
+            "id": "model.medium",
+            "context": "model",
+            "lod": "medium",
+            "source": "authored",
+            "ifc": {
+              "context": "Body",
+              "targetView": "MODEL_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "body"
+              }
+            ]
+          },
+          {
+            "id": "model.high",
+            "context": "model",
+            "lod": "high",
+            "source": "authored",
+            "ifc": {
+              "context": "Body",
+              "targetView": "MODEL_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "body"
+              }
+            ]
+          }
+        ],
+        "opo::ifc": {
+          "class": "IfcBeam",
+          "predefinedType": "null"
+        }
+      }
+    }
+  ]
+}

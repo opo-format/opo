@@ -647,6 +647,150 @@
    "expr": "component_for(\"x\", \"main\")",
    "expected": "x",
    "note": "Proposal 0001 §2."
+  },
+  {
+   "id": "curve-area-polygon",
+   "expr": "area([[0, 0], [6, 0], [6, 4], [0, 4]])",
+   "expected": 24.0,
+   "note": "A point list is a curve of lines."
+  },
+  {
+   "id": "curve-perimeter-polygon",
+   "expr": "perimeter([[0, 0], [6, 0], [6, 4], [0, 4]])",
+   "expected": 20.0,
+   "note": "Proposal 0012 §4."
+  },
+  {
+   "id": "curve-perimeter-closing-point",
+   "expr": "perimeter([[0, 0], [6, 0], [6, 4], [0, 4], [0, 0]])",
+   "expected": 20.0,
+   "note": "A closing point equal to the first is ignored."
+  },
+  {
+   "id": "curve-length-polyline",
+   "expr": "length([[0, 0], [3, 4], [3, 10]])",
+   "expected": 11.0,
+   "note": "Proposal 0012 §4."
+  },
+  {
+   "id": "curve-area-circle",
+   "expr": "area({circle: {centre: [0, 0], radius: 3}})",
+   "expected": 28.274333882308138,
+   "note": "πr² for r = 3."
+  },
+  {
+   "id": "curve-perimeter-circle",
+   "expr": "perimeter({circle: {centre: [0, 0], radius: 3}})",
+   "expected": 18.84955592153876,
+   "note": "Proposal 0012 §4."
+  },
+  {
+   "id": "curve-area-rounded-corner",
+   "expr": "area({start: [0, 0], segments: [{line: {to: [5, 0]}}, {arc: {through: [5.707106781186548, 0.2928932188134524], to: [6, 1]}}, {line: {to: [6, 4]}}, {line: {to: [0, 4]}}], closed: true})",
+   "expected": 23.78539816339745,
+   "note": "6 × 4 m with one corner rounded at radius 1 m."
+  },
+  {
+   "id": "curve-perimeter-rounded-corner",
+   "expr": "perimeter({start: [0, 0], segments: [{line: {to: [5, 0]}}, {arc: {through: [5.707106781186548, 0.2928932188134524], to: [6, 1]}}, {line: {to: [6, 4]}}, {line: {to: [0, 4]}}], closed: true})",
+   "expected": 19.5707963267949,
+   "note": "The corner's two sides of 1 m become a quarter circle of length π/2."
+  },
+  {
+   "id": "curve-length-half-circle",
+   "expr": "length({start: [2, 0], segments: [{arc: {through: [0, 2], to: [-2, 0]}}]})",
+   "expected": 6.283185307179586,
+   "note": "Half circle of radius 2 m."
+  },
+  {
+   "id": "curve-count-by-spacing",
+   "expr": "count_by_spacing({start: [2, 0], segments: [{arc: {through: [0, 2], to: [-2, 0]}}]}, 1.2)",
+   "expected": 6.0,
+   "note": "Posts at most 1.2 m apart on the half circle: 6 bays."
+  },
+  {
+   "id": "curve-count-by-spacing-exact",
+   "expr": "count_by_spacing([[0, 0], [3, 0]], 1)",
+   "expected": 3.0,
+   "note": "A length that is an exact multiple does not need an extra bay."
+  },
+  {
+   "id": "curve-divide-count",
+   "expr": "count(divide({start: [2, 0], segments: [{arc: {through: [0, 2], to: [-2, 0]}}]}, 6))",
+   "expected": 7.0,
+   "note": "n bays have n + 1 points."
+  },
+  {
+   "id": "curve-divide-first-and-last",
+   "expr": "[divide({start: [2, 0], segments: [{arc: {through: [0, 2], to: [-2, 0]}}]}, 6)[1], divide({start: [2, 0], segments: [{arc: {through: [0, 2], to: [-2, 0]}}]}, 6)[7]]",
+   "expected": [[2.0, 0.0], [-2.0, 0.0]],
+   "note": "The ends are included."
+  },
+  {
+   "id": "curve-divide-30-degrees",
+   "expr": "divide({start: [2, 0], segments: [{arc: {through: [0, 2], to: [-2, 0]}}]}, 6)[3]",
+   "expected": [1.0000000000000002, 1.7320508075688772],
+   "note": "Posts every 30 degrees."
+  },
+  {
+   "id": "curve-point-at-middle",
+   "expr": "point_at({start: [2, 0], segments: [{arc: {through: [0, 2], to: [-2, 0]}}]}, length({start: [2, 0], segments: [{arc: {through: [0, 2], to: [-2, 0]}}]}) / 2)",
+   "expected": [0.0, 2.0],
+   "note": "The middle of the half circle."
+  },
+  {
+   "id": "curve-point-at-line",
+   "expr": "point_at([[0, 0], [3, 0], [3, 4]], 5)",
+   "expected": [3.0, 2.0],
+   "note": "Along the second line."
+  },
+  {
+   "id": "curve-point-at-3d",
+   "expr": "point_at([[0, 0, 0], [0, 0, 4]], 1)",
+   "expected": [0.0, 0.0, 1.0],
+   "note": "A 3D curve gives a 3D point."
+  },
+  {
+   "id": "curve-point-at-clamped",
+   "expr": "point_at([[0, 0], [1, 0]], 5)",
+   "expected": [1.0, 0.0],
+   "note": "Beyond the end: the end."
+  },
+  {
+   "id": "curve-area-spline-circle",
+   "expr": "area({start: [1, 0], segments: [{spline: {controls: [[1, 1]], weights: [0.7071067811865475], degree: 2, to: [0, 1]}}, {spline: {controls: [[-1, 1]], weights: [0.7071067811865475], degree: 2, to: [-1, 0]}}, {spline: {controls: [[-1, -1]], weights: [0.7071067811865475], degree: 2, to: [0, -1]}}, {spline: {controls: [[1, -1]], weights: [0.7071067811865475], degree: 2, to: [1, 0]}}], closed: true})",
+   "expected": 3.141592653589793,
+   "note": "Four rational quadratic quarter circles of radius 1 (weight √2 ÷ 2): π."
+  },
+  {
+   "id": "curve-perimeter-spline-circle",
+   "expr": "perimeter({start: [1, 0], segments: [{spline: {controls: [[1, 1]], weights: [0.7071067811865475], degree: 2, to: [0, 1]}}, {spline: {controls: [[-1, 1]], weights: [0.7071067811865475], degree: 2, to: [-1, 0]}}, {spline: {controls: [[-1, -1]], weights: [0.7071067811865475], degree: 2, to: [0, -1]}}, {spline: {controls: [[1, -1]], weights: [0.7071067811865475], degree: 2, to: [1, 0]}}], closed: true})",
+   "expected": 6.283185307179586,
+   "note": "2π."
+  },
+  {
+   "id": "curve-area-3d-is-null",
+   "expr": "area({start: [-2, 0, 0], segments: [{arc: {through: [0, 0, 2], to: [2, 0, 0]}}], closed: true})",
+   "expected": null,
+   "note": "An arch in a vertical plane has no area in plan."
+  },
+  {
+   "id": "curve-arc-on-chord-is-null",
+   "expr": "length({start: [0, 0], segments: [{arc: {through: [1, 0], to: [2, 0]}}]})",
+   "expected": null,
+   "note": "The middle point is on the line between the ends: not a curve."
+  },
+  {
+   "id": "curve-not-a-curve-is-null",
+   "expr": "length(3)",
+   "expected": null,
+   "note": "Not a curve."
+  },
+  {
+   "id": "curve-divide-zero-is-null",
+   "expr": "divide([[0, 0], [1, 0]], 0)",
+   "expected": null,
+   "note": "n must be at least 1."
   }
  ]
 }
