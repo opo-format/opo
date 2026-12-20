@@ -56,6 +56,7 @@ The fixture objects live in `fixtures/`, at the paths their ids name (`opo-forma
 | `template-*.json` | `fixtures/library/templates/<IfcClass>` | the nine class templates |
 | `grid-stick-wall.json` | `fixtures/examples/grid/stick-wall` (with `mullion` and `panel`) | proposal 0001: default, joins, module, overrides, sloped face |
 | `curve-arc-stair.json` | `fixtures/examples/curves/arc-stair` | proposal 0015: treads from `sub_curve` and `band` along an arc walkline, a waist slab by `revolve` with `rise`, a helical handrail, a spiral tread; refusals (a tread beyond the walkline, a climb that overlaps itself). `curve-arc-beam.json` also checks the exact volume of sweeps along lines and arcs (`exact: true`) |
+| `solid-difference-sloped-slab.json` | `fixtures/examples/solids/sloped-slab` | proposal 0017: a sloped slab (loft) with a hole cut straight down, plumb, square and level low edges, a round hole; exact volumes |
 | `grid-polygon-wall.json` | `fixtures/examples/grid/polygon-wall` | proposal 0014: a gable, a leaning surface, a convex face of five corners, cut ends at sloping edges, panel insets of any corner count, refused faces |
 
 When objects move to the library repository (migration phase 4), the fixtures stay here as copies under `conformance/fixtures/`.

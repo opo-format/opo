@@ -1,0 +1,312 @@
+{
+  "header": {
+    "id": "opo-format.org/examples/solids/sloped-slab/object.ifcx",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "opo-format.org",
+    "timestamp": "2026-12-20"
+  },
+  "imports": [
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/ifc@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/prop@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@openusd.org/usd@v1.ifcx"
+    },
+    {
+      "uri": "https://opo-format.org/schema/0.1/opo@v0.1.ifcx"
+    }
+  ],
+  "schemas": {},
+  "data": [
+    {
+      "path": "1ae92719-79a5-5b8b-bb09-6ff88a8890c5",
+      "children": {
+        "Model_slab_1": "b87f0261-11ce-55da-b5b3-79edc4c3707c"
+      },
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcBuildingElementProxy",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuildingElementProxy"
+        },
+        "bsi::ifc::prop::Name": "Sloped slab with holes and a level edge (fixture)",
+        "bsi::ifc::prop::TypeName": "Sloped slab with holes and a level edge (fixture)",
+        "opo::object": {
+          "id": "opo-format.org/examples/solids/sloped-slab",
+          "name": "Sloped slab with holes and a level edge (fixture)",
+          "version": "0.1.0",
+          "opo": "0.1",
+          "license": "CC0-1.0",
+          "author": "OPO format contributors",
+          "description": "A flat slab sloped about the x axis, built as a loft of two sections with a plumb or square edge, a level cut at the low edge and one hole cut straight down (proposal 0017). Numbers are geometry, not norm values.",
+          "tags": [
+            "difference",
+            "proposal 0017"
+          ],
+          "references": [
+            {
+              "role": "conformance",
+              "name": "Proposal 0017: exact solid difference",
+              "used": "Fixture for the solid difference cases (proposal 0017)."
+            }
+          ]
+        },
+        "opo::parameters": [
+          {
+            "name": "slope",
+            "type": "angle",
+            "default": 30.0,
+            "label": "Slope",
+            "group": "Size"
+          },
+          {
+            "name": "width",
+            "type": "length",
+            "default": 6.0,
+            "label": "Width",
+            "group": "Size"
+          },
+          {
+            "name": "run",
+            "type": "length",
+            "default": 4.0,
+            "label": "Length on the slope",
+            "group": "Size"
+          },
+          {
+            "name": "thickness",
+            "type": "length",
+            "default": 0.3,
+            "label": "Thickness square to the slope",
+            "group": "Size"
+          },
+          {
+            "name": "edge",
+            "type": "choice",
+            "default": "plumb",
+            "label": "Edge cut",
+            "group": "Size",
+            "options": [
+              "plumb",
+              "square",
+              "level"
+            ]
+          },
+          {
+            "name": "hole",
+            "type": "boolean",
+            "default": false,
+            "label": "Hole",
+            "group": "Size"
+          },
+          {
+            "name": "hole_x",
+            "type": "length",
+            "default": 2.5,
+            "label": "Hole, x of the low corner",
+            "group": "Size"
+          },
+          {
+            "name": "hole_y",
+            "type": "length",
+            "default": 1.0,
+            "label": "Hole, y of the low corner (plan)",
+            "group": "Size"
+          },
+          {
+            "name": "hole_size",
+            "type": "length",
+            "default": 1.0,
+            "label": "Hole, side in plan",
+            "group": "Size"
+          },
+          {
+            "name": "hole_round",
+            "type": "boolean",
+            "default": false,
+            "label": "Round hole (a circle of this diameter)",
+            "group": "Size"
+          }
+        ],
+        "opo::rules": {
+          "derived": [
+            {
+              "name": "plan_depth",
+              "expr": "run * cos(slope)"
+            },
+            {
+              "name": "top_section",
+              "expr": "for c in [[0, 0], [width, 0], [width, plan_depth], [0, plan_depth]] return [c[1], c[2], tan(slope) * c[2]]"
+            },
+            {
+              "name": "drop",
+              "expr": "thickness / cos(slope)"
+            },
+            {
+              "name": "bottom_section",
+              "expr": "for p in top_section return if edge = \"square\" then [p[1], p[2] + thickness * sin(slope), p[3] - thickness * cos(slope)] else [p[1], p[2], p[3] - drop]"
+            },
+            {
+              "name": "face_width",
+              "expr": "thickness / sin(slope)"
+            },
+            {
+              "name": "wedge_end_0",
+              "expr": "[[0, 0, 0], [0, 0, -drop], [0, face_width, 0]]"
+            },
+            {
+              "name": "wedge_end_1",
+              "expr": "[[width, 0, 0], [width, 0, -drop], [width, face_width, 0]]"
+            }
+          ],
+          "checks": [],
+          "rulesets": []
+        },
+        "opo::recipe": [
+          {
+            "id": "plain",
+            "op": "loft",
+            "args": {
+              "sections": "[top_section, bottom_section]"
+            }
+          },
+          {
+            "id": "wedge",
+            "op": "loft",
+            "when": "edge = \"level\"",
+            "args": {
+              "sections": "[wedge_end_0, wedge_end_1]"
+            }
+          },
+          {
+            "id": "level_edge",
+            "op": "difference",
+            "when": "edge = \"level\"",
+            "args": {
+              "a": "plain",
+              "b": "wedge"
+            }
+          },
+          {
+            "id": "hole_region",
+            "op": "rectangle",
+            "plane": "xy",
+            "when": "hole and not(hole_round)",
+            "args": {
+              "min": "[hole_x, hole_y]",
+              "max": "[hole_x + hole_size, hole_y + hole_size]"
+            }
+          },
+          {
+            "id": "hole_circle",
+            "op": "circle",
+            "plane": "xy",
+            "when": "hole and hole_round",
+            "args": {
+              "center": "[hole_x + hole_size / 2, hole_y + hole_size / 2]",
+              "radius": "hole_size / 2",
+              "segments": 32
+            }
+          },
+          {
+            "id": "hole_cutter",
+            "op": "extrude",
+            "plane": "xy",
+            "when": "hole",
+            "args": {
+              "profile": "if hole_round then hole_circle else hole_region",
+              "from": "-5",
+              "to": "5"
+            }
+          },
+          {
+            "id": "slab",
+            "op": "difference",
+            "args": {
+              "a": "if edge = \"level\" then level_edge else plain",
+              "b": "if hole then hole_cutter else []"
+            }
+          }
+        ],
+        "opo::representations": [
+          {
+            "id": "model.medium",
+            "context": "model",
+            "lod": "medium",
+            "scale": {
+              "min_scale": 50,
+              "max_scale": 200
+            },
+            "source": "authored",
+            "ifc": {
+              "context": "Body",
+              "targetView": "MODEL_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "slab",
+                "material": "\"reinforced_concrete\""
+              }
+            ]
+          }
+        ],
+        "opo::host": {
+          "is_host": false
+        },
+        "opo::materials": {
+          "reinforced_concrete": {
+            "label": "Reinforced concrete",
+            "category": "concrete",
+            "colour": "#a9a69c",
+            "cut": {
+              "hatch": "reinforced_concrete"
+            },
+            "density": 2500,
+            "ifc_name": "Reinforced concrete"
+          }
+        },
+        "opo::hatches": {
+          "reinforced_concrete": {
+            "label": "Reinforced concrete",
+            "kind": "lines",
+            "scale_mode": "paper",
+            "lines": [
+              {
+                "angle": 45,
+                "origin": [0.0, 0.0],
+                "offset": [0, 0.0024]
+              },
+              {
+                "angle": 0,
+                "origin": [0.0, 0.0],
+                "offset": [0.0011, 0.0019],
+                "dashes": [0, -0.0027]
+              }
+            ]
+          }
+        },
+        "opo::ifc": {
+          "class": "IfcBuildingElementProxy",
+          "predefinedType": "\"USERDEFINED\""
+        }
+      }
+    },
+    {
+      "path": "b87f0261-11ce-55da-b5b3-79edc4c3707c",
+      "attributes": {
+        "opo::representation": "model.medium",
+        "usd::usdgeom::mesh": {
+          "points": [[0.0, 3.464101615, 2.0], [6.0, 3.464101615, 2.0], [6.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 3.464101615, 1.653589838], [6.0, 3.464101615, 1.653589838], [6.0, 0.0, -0.346410162], [0.0, 0.0, -0.346410162]],
+          "faceVertexIndices": [2, 0, 3, 0, 2, 1, 6, 7, 4, 4, 5, 6, 0, 1, 5, 0, 5, 4, 1, 2, 6, 1, 6, 5, 2, 3, 7, 2, 7, 6, 3, 0, 4, 3, 4, 7]
+        },
+        "bsi::ifc::material": {
+          "code": "reinforced_concrete",
+          "uri": ""
+        }
+      }
+    }
+  ]
+}
