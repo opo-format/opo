@@ -45,7 +45,9 @@ Walls given to the engine's wall join, with optional overrides (proposal 0009), 
 
 Layers that wrap (proposal 0010) — `joins/layer-wrap.json`: a 5 m wall with layers of 15, 200 and 15 mm and an empty 1 m opening in the middle; for each case the `wrap` value of the first and the last layer and the plan area of each layer (`expected`, 1e-9 m²) or their total (`sum`). Cases for frames, sills and heads are still to come.
 
-Cuts between elements (proposal 0011) — `joins/cuts.json`: elements made of rectangular layers between two heights, passed in the order given, optional `whole` pairs, and the volume of each layer after the cuts. Cases for sloped parts, roofs against slabs and the drawings are still to come.
+Cuts between elements (proposal 0011) — `joins/cuts.json`: elements made of rectangular layers between two heights, passed in the order given, optional `whole` pairs, and the volume of each layer after the cuts. Cases for sloped parts and roofs against slabs are still to come.
+
+Drawings of cuts (proposal 0011, §4 "Joins merge by material") — `joins/cuts-drawings.json`: elements as in `cuts.json`, each layer with a `material`; after the cuts, a section (`x = c` or `y = c`) or a plan (`z = c`) cuts the layers, and regions of the same material merge. `expected.regions` gives, per material in name order, the area of each merged region, largest first; `expected.lines` the total length of cut lines drawn, each shared line once (relative 1e-6). Cases: a wall core and a slab, a beam under a slab, a column in a wall and two overlapping slabs, each with the same and with different materials. Finishes of different materials that stay whole and overlap are left out: the spec does not say how they are drawn.
 
 ## Fixtures
 

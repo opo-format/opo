@@ -1,0 +1,748 @@
+{
+  "description": "Drawings of cuts between elements (proposal 0011, spec \u00a74 'Joins merge by material'). The elements are given as in `cuts.json`, and each layer also names its `material`. The layers are cut by the table of proposal 0011, then cut by a plane: `cut.section` is a vertical plane `x = c` (drawn in y and z) or `y = c` (drawn in x and z); `cut.plan` is a horizontal plane `z = c` (drawn in x and y). The cut regions of the same material are merged. `expected.regions`: for each material, in name order, the area of each region after merging, largest first (m\u00b2). `expected.lines`: the total length of the cut lines drawn (m): the boundary of every merged region, a line shared by two regions counted once. Relative tolerance 1e-6, as for the volumes in `cuts.json`. No case has two regions of different materials that overlap (finishes that stay whole): the spec does not yet say how they are drawn.",
+  "tolerance_relative": 1e-06,
+  "cases": [
+    {
+      "id": "section-wall-and-slab-same-material",
+      "elements": [
+        {
+          "kind": "wall",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                -0.1
+              ],
+              "z": [
+                -0.2,
+                3
+              ],
+              "core": false,
+              "material": "plaster"
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.1,
+                0.1
+              ],
+              "z": [
+                -0.2,
+                3
+              ],
+              "core": true,
+              "material": "concrete"
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0.1,
+                0.12
+              ],
+              "z": [
+                -0.2,
+                3
+              ],
+              "core": false,
+              "material": "plaster"
+            }
+          ]
+        },
+        {
+          "kind": "slab",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                3
+              ],
+              "z": [
+                -0.2,
+                0
+              ],
+              "core": true,
+              "material": "concrete"
+            }
+          ]
+        }
+      ],
+      "cut": {
+        "section": {
+          "x": 2
+        }
+      },
+      "expected": {
+        "regions": [
+          {
+            "material": "concrete",
+            "areas": [
+              1.224
+            ]
+          },
+          {
+            "material": "plaster",
+            "areas": [
+              0.06,
+              0.06
+            ]
+          }
+        ],
+        "lines": 18.68
+      },
+      "note": "The wall's concrete core and the slab's concrete are one region: no line where they meet."
+    },
+    {
+      "id": "section-wall-and-slab-different-material",
+      "elements": [
+        {
+          "kind": "wall",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                -0.1
+              ],
+              "z": [
+                -0.2,
+                3
+              ],
+              "core": false,
+              "material": "plaster"
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.1,
+                0.1
+              ],
+              "z": [
+                -0.2,
+                3
+              ],
+              "core": true,
+              "material": "brick"
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0.1,
+                0.12
+              ],
+              "z": [
+                -0.2,
+                3
+              ],
+              "core": false,
+              "material": "plaster"
+            }
+          ]
+        },
+        {
+          "kind": "slab",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                3
+              ],
+              "z": [
+                -0.2,
+                0
+              ],
+              "core": true,
+              "material": "concrete"
+            }
+          ]
+        }
+      ],
+      "cut": {
+        "section": {
+          "x": 2
+        }
+      },
+      "expected": {
+        "regions": [
+          {
+            "material": "brick",
+            "areas": [
+              0.64
+            ]
+          },
+          {
+            "material": "concrete",
+            "areas": [
+              0.58,
+              0.004
+            ]
+          },
+          {
+            "material": "plaster",
+            "areas": [
+              0.06,
+              0.06
+            ]
+          }
+        ],
+        "lines": 19.08
+      },
+      "note": "Brick against concrete keeps its line: 0.4 m more line than with a concrete core (two edges of 0.2 m)."
+    },
+    {
+      "id": "section-beam-under-slab-same-material",
+      "elements": [
+        {
+          "kind": "slab",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0,
+                4
+              ],
+              "z": [
+                -0.2,
+                0
+              ],
+              "core": true,
+              "material": "concrete"
+            }
+          ]
+        },
+        {
+          "kind": "beam",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                1.85,
+                2.15
+              ],
+              "z": [
+                -0.6,
+                -0.2
+              ],
+              "core": true,
+              "material": "concrete"
+            }
+          ]
+        }
+      ],
+      "cut": {
+        "section": {
+          "x": 2
+        }
+      },
+      "expected": {
+        "regions": [
+          {
+            "material": "concrete",
+            "areas": [
+              0.92
+            ]
+          }
+        ],
+        "lines": 9.2
+      },
+      "note": "Slab and beam stay whole (they only touch); same material, one region."
+    },
+    {
+      "id": "section-beam-under-slab-different-material",
+      "elements": [
+        {
+          "kind": "slab",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0,
+                4
+              ],
+              "z": [
+                -0.2,
+                0
+              ],
+              "core": true,
+              "material": "concrete"
+            }
+          ]
+        },
+        {
+          "kind": "beam",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                1.85,
+                2.15
+              ],
+              "z": [
+                -0.6,
+                -0.2
+              ],
+              "core": true,
+              "material": "timber"
+            }
+          ]
+        }
+      ],
+      "cut": {
+        "section": {
+          "x": 2
+        }
+      },
+      "expected": {
+        "regions": [
+          {
+            "material": "concrete",
+            "areas": [
+              0.8
+            ]
+          },
+          {
+            "material": "timber",
+            "areas": [
+              0.12
+            ]
+          }
+        ],
+        "lines": 9.5
+      },
+      "note": "A timber beam under a concrete slab keeps the 0.3 m line between them."
+    },
+    {
+      "id": "plan-column-in-wall-same-material",
+      "elements": [
+        {
+          "kind": "wall",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                -0.1
+              ],
+              "z": [
+                0,
+                3
+              ],
+              "core": false,
+              "material": "plaster"
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.1,
+                0.1
+              ],
+              "z": [
+                0,
+                3
+              ],
+              "core": true,
+              "material": "concrete"
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0.1,
+                0.12
+              ],
+              "z": [
+                0,
+                3
+              ],
+              "core": false,
+              "material": "plaster"
+            }
+          ]
+        },
+        {
+          "kind": "column",
+          "layers": [
+            {
+              "x": [
+                1.85,
+                2.15
+              ],
+              "y": [
+                -0.15,
+                0.15
+              ],
+              "z": [
+                0,
+                3
+              ],
+              "core": true,
+              "material": "concrete"
+            }
+          ]
+        }
+      ],
+      "cut": {
+        "plan": {
+          "z": 1.2
+        }
+      },
+      "expected": {
+        "regions": [
+          {
+            "material": "concrete",
+            "areas": [
+              0.83
+            ]
+          },
+          {
+            "material": "plaster",
+            "areas": [
+              0.037,
+              0.037,
+              0.037,
+              0.037
+            ]
+          }
+        ],
+        "lines": 16.08
+      },
+      "note": "The column takes its space from every wall layer; its concrete joins both halves of the wall's concrete core into one region."
+    },
+    {
+      "id": "plan-column-in-wall-different-material",
+      "elements": [
+        {
+          "kind": "wall",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                -0.1
+              ],
+              "z": [
+                0,
+                3
+              ],
+              "core": false,
+              "material": "plaster"
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.1,
+                0.1
+              ],
+              "z": [
+                0,
+                3
+              ],
+              "core": true,
+              "material": "concrete"
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0.1,
+                0.12
+              ],
+              "z": [
+                0,
+                3
+              ],
+              "core": false,
+              "material": "plaster"
+            }
+          ]
+        },
+        {
+          "kind": "column",
+          "layers": [
+            {
+              "x": [
+                1.85,
+                2.15
+              ],
+              "y": [
+                -0.15,
+                0.15
+              ],
+              "z": [
+                0,
+                3
+              ],
+              "core": true,
+              "material": "steel"
+            }
+          ]
+        }
+      ],
+      "cut": {
+        "plan": {
+          "z": 1.2
+        }
+      },
+      "expected": {
+        "regions": [
+          {
+            "material": "concrete",
+            "areas": [
+              0.37,
+              0.37
+            ]
+          },
+          {
+            "material": "plaster",
+            "areas": [
+              0.037,
+              0.037,
+              0.037,
+              0.037
+            ]
+          },
+          {
+            "material": "steel",
+            "areas": [
+              0.09
+            ]
+          }
+        ],
+        "lines": 16.48
+      },
+      "note": "A steel column keeps its line against the concrete core: 0.4 m more line."
+    },
+    {
+      "id": "section-two-slabs-same-material",
+      "elements": [
+        {
+          "kind": "slab",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0,
+                3
+              ],
+              "z": [
+                -0.06,
+                0
+              ],
+              "core": false,
+              "material": "screed"
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0,
+                3
+              ],
+              "z": [
+                -0.26,
+                -0.06
+              ],
+              "core": true,
+              "material": "concrete"
+            }
+          ]
+        },
+        {
+          "kind": "slab",
+          "layers": [
+            {
+              "x": [
+                3,
+                7
+              ],
+              "y": [
+                0,
+                3
+              ],
+              "z": [
+                -0.2,
+                0
+              ],
+              "core": true,
+              "material": "concrete"
+            }
+          ]
+        }
+      ],
+      "cut": {
+        "section": {
+          "y": 1.5
+        }
+      },
+      "expected": {
+        "regions": [
+          {
+            "material": "concrete",
+            "areas": [
+              1.46
+            ]
+          },
+          {
+            "material": "screed",
+            "areas": [
+              0.18
+            ]
+          }
+        ],
+        "lines": 17.58
+      },
+      "note": "Test 4 of proposal 0011 in section: the second slab loses the overlap to the first; their concrete is one region with a step."
+    },
+    {
+      "id": "section-two-slabs-different-material",
+      "elements": [
+        {
+          "kind": "slab",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0,
+                3
+              ],
+              "z": [
+                -0.06,
+                0
+              ],
+              "core": false,
+              "material": "screed"
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0,
+                3
+              ],
+              "z": [
+                -0.26,
+                -0.06
+              ],
+              "core": true,
+              "material": "concrete"
+            }
+          ]
+        },
+        {
+          "kind": "slab",
+          "layers": [
+            {
+              "x": [
+                3,
+                7
+              ],
+              "y": [
+                0,
+                3
+              ],
+              "z": [
+                -0.2,
+                0
+              ],
+              "core": true,
+              "material": "timber"
+            }
+          ]
+        }
+      ],
+      "cut": {
+        "section": {
+          "y": 1.5
+        }
+      },
+      "expected": {
+        "regions": [
+          {
+            "material": "concrete",
+            "areas": [
+              0.8
+            ]
+          },
+          {
+            "material": "screed",
+            "areas": [
+              0.18
+            ]
+          },
+          {
+            "material": "timber",
+            "areas": [
+              0.66
+            ]
+          }
+        ],
+        "lines": 18.72
+      },
+      "note": "The same with the second slab in timber: 1.14 m more line along the step."
+    }
+  ]
+}
