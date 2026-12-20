@@ -1,0 +1,53 @@
+{
+  "description": "Layers that wrap (proposal 0010). A wall of 5 m along x with layers of 15 mm finish, 200 mm structure and 15 mm finish (front to back), no other wall, and an empty opening of 1 m width in the middle that the plan cuts through. `front` and `back` are the `wrap` values of the first and last layer. `expected` is the plan area of each layer in m\u00b2 (tolerance 1e-9); `sum` the total.",
+  "tolerance": 1e-09,
+  "cases": [
+    {
+      "id": "none",
+      "front": "none",
+      "back": "none",
+      "expected": [
+        0.06,
+        0.8,
+        0.06
+      ]
+    },
+    {
+      "id": "openings",
+      "front": "openings",
+      "back": "none",
+      "expected": [
+        0.06645,
+        0.794,
+        0.05955
+      ]
+    },
+    {
+      "id": "both",
+      "front": "both",
+      "back": "none",
+      "expected": [
+        0.0729,
+        0.788,
+        0.0591
+      ]
+    },
+    {
+      "id": "ends",
+      "front": "ends",
+      "back": "none",
+      "expected": [
+        0.06645,
+        0.794,
+        0.05955
+      ]
+    },
+    {
+      "id": "front-and-back-openings",
+      "front": "openings",
+      "back": "openings",
+      "note": "the returns meet in the middle of the core; the layers still sum to 0.92",
+      "sum": 0.92
+    }
+  ]
+}
