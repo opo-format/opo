@@ -520,7 +520,8 @@
                   "center",
                   "axis",
                   "angle",
-                  "segments"
+                  "segments",
+                  "rise"
                 ]
               }
             }

@@ -19,7 +19,8 @@
        "geometry": "body",
        "solids": 1,
        "volume": 0.5026548245743669,
-       "tolerance": 1e-06
+       "tolerance": 1e-06,
+       "exact": true
       }
      ],
      "model.high": [
@@ -27,7 +28,8 @@
        "geometry": "body",
        "solids": 1,
        "volume": 0.5026548245743669,
-       "tolerance": 1e-06
+       "tolerance": 1e-06,
+       "exact": true
       }
      ]
     }
@@ -61,7 +63,8 @@
        "geometry": "body",
        "solids": 1,
        "volume": 0.5026548245743669,
-       "tolerance": 1e-06
+       "tolerance": 1e-06,
+       "exact": true
       }
      ],
      "model.high": [
@@ -69,7 +72,8 @@
        "geometry": "body",
        "solids": 1,
        "volume": 0.5026548245743669,
-       "tolerance": 1e-06
+       "tolerance": 1e-06,
+       "exact": true
       }
      ]
     }
@@ -108,7 +112,8 @@
        "geometry": "body",
        "solids": 1,
        "volume": 0.49132741228718346,
-       "tolerance": 1e-06
+       "tolerance": 1e-06,
+       "exact": true
       }
      ],
      "model.high": [
@@ -116,7 +121,66 @@
        "geometry": "body",
        "solids": 1,
        "volume": 0.49132741228718346,
-       "tolerance": 1e-06
+       "tolerance": 1e-06,
+       "exact": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "line-arc-line",
+   "note": "Proposal 0015: a line, a tangent quarter arc of radius 2 m and a line, profile 0.1 × 0.1 m: 5.141593 m long, 0.051416 m³; three exact pieces, no cut at the tangent joints.",
+   "values": {
+    "width": 0.1,
+    "depth": 0.1
+   },
+   "inputs": {
+    "path": {
+     "start": [0, 0, 0],
+     "segments": [
+      {
+       "line": {
+        "to": [1, 0, 0]
+       }
+      },
+      {
+       "arc": {
+        "through": [2.414213562373095, 0.5857864376269049, 0],
+        "to": [3, 2, 0]
+       }
+      },
+      {
+       "line": {
+        "to": [3, 3, 0]
+       }
+      }
+     ]
+    }
+   },
+   "expected": {
+    "derived": {
+     "axis_length": 5.141592653589793,
+     "volume": 0.05141592653589793
+    },
+    "checks": {},
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.05141592653589793,
+       "tolerance": 1e-06,
+       "exact": true
+      }
+     ],
+     "model.high": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.05141592653589793,
+       "tolerance": 1e-06,
+       "exact": true
       }
      ]
     }
