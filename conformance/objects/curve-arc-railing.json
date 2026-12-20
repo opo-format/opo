@@ -30,7 +30,8 @@
        "geometry": "rail_up",
        "solids": 1,
        "volume": 0.015707963267948967,
-       "tolerance": 1e-06
+       "tolerance": 1e-06,
+       "exact": true
       },
       {
        "geometry": "posts",
@@ -44,7 +45,8 @@
        "geometry": "rail_up",
        "solids": 1,
        "volume": 0.015707963267948967,
-       "tolerance": 1e-06
+       "tolerance": 1e-06,
+       "exact": true
       },
       {
        "geometry": "posts",
