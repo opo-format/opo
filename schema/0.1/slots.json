@@ -38,7 +38,7 @@
         "$ref": "https://opo-format.org/schema/0.1/common.json#/$defs/plane"
       },
       "default": {
-        "description": "Default geometry: a list of points, a curve value ({start, segments, closed} or {circle}, spec §4.3), a list of curve values, a surface ({baseline, base, top} or {face}), a list of overrides, or null.",
+        "description": "Default geometry: a list of points, a curve value ({start, segments, closed} or {circle}, spec §4.3), a list of curve values, a surface ({baseline, base, top, lean?} or {face}), a list of overrides, or null.",
         "type": [
           "array",
           "object",
@@ -183,7 +183,13 @@
                       "minItems": 2
                     },
                     "base": {},
-                    "top": {}
+                    "top": {},
+                    "lean": {
+                      "type": "number",
+                      "exclusiveMinimum": -80,
+                      "exclusiveMaximum": 80,
+                      "description": "Degrees the surface leans about its base line: positive towards the front (the right of the baseline), negative back (proposal 0014). One straight baseline segment only."
+                    }
                   }
                 },
                 {
