@@ -17,7 +17,7 @@ Changes to the standard move through stages 0–3 (`docs/workflow.md`, decision 
 | [0015](0015-exact-curved-sweeps.md) | Exact curved sweeps: stairs, railings and beams along arcs | 1 (draft) |
 | [0014](0014-sloping-and-leaning-curtain-walls.md) | Curtain walls that lean, or have an outline that is not a rectangle | 1 (draft) |
 | [0013](0013-curved-walls.md) | Walls along arcs and free curves, with openings in them | 1 (draft) |
-| [0012](0012-arcs-and-curves-in-inputs.md) | Arcs and curves in drawn inputs | 1 (draft) |
-| [0011](0011-cuts-between-elements.md) | Cuts between elements: who keeps the space | 1 (draft) |
-| [0010](0010-layers-wrap-openings-and-ends.md) | Wall layers wrap round openings and wall ends | 1 (draft) |
-| [0009](0009-choose-how-walls-meet.md) | Choose how walls meet: not joined, mitre or butt | 1 (draft) |
+| [0012](0012-arcs-and-curves-in-inputs.md) | Arcs and curves in drawn inputs | 2 (candidate) |
+| [0011](0011-cuts-between-elements.md) | Cuts between elements: who keeps the space | 2 (candidate) |
+| [0010](0010-layers-wrap-openings-and-ends.md) | Wall layers wrap round openings and wall ends | 2 (candidate) |
+| [0009](0009-choose-how-walls-meet.md) | Choose how walls meet: not joined, mitre or butt | 2 (candidate) |
