@@ -1,0 +1,592 @@
+{
+  "description": "Wall meetings (proposal 0009). Plan areas in m\u00b2. Each wall: `path`, `thickness` (centred on the path) and `layers` front to back. Walls are listed in the order the application passes them.",
+  "tolerance": 1e-09,
+  "cases": [
+    {
+      "id": "mitre",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "thickness": 0.3,
+          "layers": [
+            {
+              "thickness": 0.3,
+              "function": "structure"
+            }
+          ]
+        },
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "thickness": 0.3,
+          "layers": [
+            {
+              "thickness": 0.3,
+              "function": "structure"
+            }
+          ]
+        }
+      ],
+      "overrides": [
+        {
+          "wall": 1,
+          "end": "start",
+          "kind": "mitre"
+        }
+      ],
+      "expected": {
+        "area": [
+          1.5,
+          1.2
+        ],
+        "shared": [
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "butt-a-first",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "thickness": 0.3,
+          "layers": [
+            {
+              "thickness": 0.3,
+              "function": "structure"
+            }
+          ]
+        },
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "thickness": 0.3,
+          "layers": [
+            {
+              "thickness": 0.3,
+              "function": "structure"
+            }
+          ]
+        }
+      ],
+      "overrides": [
+        {
+          "wall": 1,
+          "end": "start",
+          "kind": "butt"
+        }
+      ],
+      "expected": {
+        "area": [
+          1.545,
+          1.155
+        ],
+        "shared": [
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "butt-b-first",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "thickness": 0.3,
+          "layers": [
+            {
+              "thickness": 0.3,
+              "function": "structure"
+            }
+          ]
+        },
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "thickness": 0.3,
+          "layers": [
+            {
+              "thickness": 0.3,
+              "function": "structure"
+            }
+          ]
+        }
+      ],
+      "overrides": [
+        {
+          "wall": 1,
+          "end": "start",
+          "kind": "butt"
+        }
+      ],
+      "expected": {
+        "area": [
+          1.245,
+          1.455
+        ],
+        "shared": [
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "none",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "thickness": 0.3,
+          "layers": [
+            {
+              "thickness": 0.3,
+              "function": "structure"
+            }
+          ]
+        },
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "thickness": 0.3,
+          "layers": [
+            {
+              "thickness": 0.3,
+              "function": "structure"
+            }
+          ]
+        }
+      ],
+      "overrides": [
+        {
+          "wall": 1,
+          "end": "start",
+          "kind": "none"
+        }
+      ],
+      "expected": {
+        "area": [
+          1.5,
+          1.2
+        ],
+        "shared": [
+          [
+            0,
+            1,
+            0.0225
+          ]
+        ],
+        "meetings": [
+          [
+            1,
+            "start",
+            0,
+            "none"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "butt-three-layers",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "thickness": 0.3,
+          "layers": [
+            {
+              "thickness": 0.1,
+              "function": "finish"
+            },
+            {
+              "thickness": 0.1,
+              "function": "structure"
+            },
+            {
+              "thickness": 0.1,
+              "function": "finish"
+            }
+          ]
+        },
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "thickness": 0.3,
+          "layers": [
+            {
+              "thickness": 0.1,
+              "function": "finish"
+            },
+            {
+              "thickness": 0.1,
+              "function": "structure"
+            },
+            {
+              "thickness": 0.1,
+              "function": "finish"
+            }
+          ]
+        }
+      ],
+      "overrides": [
+        {
+          "wall": 1,
+          "end": "start",
+          "kind": "butt"
+        }
+      ],
+      "note": "layers listed front to back, as in the wall type; the front of A faces B",
+      "expected": {
+        "area": [
+          1.515,
+          1.185
+        ],
+        "shared": [
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "layer_area": [
+          [
+            0.495,
+            0.505,
+            0.515
+          ],
+          [
+            0.405,
+            0.395,
+            0.385
+          ]
+        ]
+      }
+    },
+    {
+      "id": "first-override-counts",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "thickness": 0.3,
+          "layers": [
+            {
+              "thickness": 0.3,
+              "function": "structure"
+            }
+          ]
+        },
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "thickness": 0.3,
+          "layers": [
+            {
+              "thickness": 0.3,
+              "function": "structure"
+            }
+          ]
+        }
+      ],
+      "overrides": [
+        {
+          "wall": 1,
+          "end": "start",
+          "kind": "none"
+        },
+        {
+          "wall": 0,
+          "end": "start",
+          "kind": "butt"
+        }
+      ],
+      "expected": {
+        "area": [
+          1.545,
+          1.155
+        ],
+        "shared": [
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "none-at-a-t",
+      "walls": [
+        {
+          "path": [
+            [
+              -2,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "thickness": 0.3,
+          "layers": [
+            {
+              "thickness": 0.3,
+              "function": "structure"
+            }
+          ]
+        },
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "thickness": 0.2,
+          "layers": [
+            {
+              "thickness": 0.3,
+              "function": "structure"
+            }
+          ]
+        }
+      ],
+      "overrides": [
+        {
+          "wall": 1,
+          "end": "start",
+          "kind": "none"
+        }
+      ],
+      "expected": {
+        "area": [
+          1.2,
+          0.6
+        ],
+        "meetings": [
+          [
+            1,
+            "start",
+            0,
+            "none"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "butt-at-a-t-is-automatic",
+      "walls": [
+        {
+          "path": [
+            [
+              -2,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "thickness": 0.3,
+          "layers": [
+            {
+              "thickness": 0.3,
+              "function": "structure"
+            }
+          ]
+        },
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "thickness": 0.2,
+          "layers": [
+            {
+              "thickness": 0.3,
+              "function": "structure"
+            }
+          ]
+        }
+      ],
+      "overrides": [
+        {
+          "wall": 1,
+          "end": "start",
+          "kind": "butt"
+        }
+      ],
+      "same_as": "no overrides"
+    },
+    {
+      "id": "override-on-a-free-end-is-ignored",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "thickness": 0.3,
+          "layers": [
+            {
+              "thickness": 0.3,
+              "function": "structure"
+            }
+          ]
+        },
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "thickness": 0.3,
+          "layers": [
+            {
+              "thickness": 0.3,
+              "function": "structure"
+            }
+          ]
+        }
+      ],
+      "overrides": [
+        {
+          "wall": 0,
+          "end": "end",
+          "kind": "none"
+        }
+      ],
+      "same_as": "no overrides"
+    }
+  ]
+}

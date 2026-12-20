@@ -36,6 +36,10 @@ Tolerances:
 
 Cases cover: the defaults, every predefined type, every option of every choice parameter, every boolean flipped, every variant in the object's layer files, every rule set (alone and with each variant), and hand-picked cases (L-shaped walls, a slab with a hole, a sloped beam with extensions, a stair under a rule set, an arched opening, a slab opening).
 
+## Wall meetings — `joins/*.json`
+
+Walls given to the engine's wall join, with optional overrides (proposal 0009), and the plan areas that come back. A file has `tolerance` and `cases`. A case: `id`, `walls` (each `path`, `thickness` centred on the path, `layers` front to back as `thickness` and `function`; all walls the same height), `overrides` (each `wall` as its position in `walls`, `end` `start` or `end`, `kind` `automatic`, `none`, `mitre` or `butt`) and `expected`: `area` (plan area of each wall's shape), `shared` (`[i, j, area]`: the area shape *i* and shape *j* share), `layer_area` (plan area of each layer of each wall, in the layer order), and `meetings` (`[wall, end, other, kind]`). A case with `same_as: "no overrides"` must give exactly the result of the same walls without overrides.
+
 ## Fixtures
 
 The fixture objects live in `fixtures/`, at the paths their ids name (`opo-format.org/<path>` resolves to `fixtures/<path>`). They are frozen copies of the prototype door and class templates; the maintained objects are in the library repository.
