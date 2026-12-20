@@ -43,6 +43,8 @@ Walls given to the engine's wall join, with optional overrides (proposal 0009), 
 
 Layers that wrap (proposal 0010) — `joins/layer-wrap.json`: a 5 m wall with layers of 15, 200 and 15 mm and an empty 1 m opening in the middle; for each case the `wrap` value of the first and the last layer and the plan area of each layer (`expected`, 1e-9 m²) or their total (`sum`). Cases for frames, sills and heads are still to come.
 
+Cuts between elements (proposal 0011) — `joins/cuts.json`: elements made of rectangular layers between two heights, passed in the order given, optional `whole` pairs, and the volume of each layer after the cuts. Cases for sloped parts, roofs against slabs and the drawings are still to come.
+
 ## Fixtures
 
 The fixture objects live in `fixtures/`, at the paths their ids name (`opo-format.org/<path>` resolves to `fixtures/<path>`). They are frozen copies of the prototype door and class templates; the maintained objects are in the library repository.
