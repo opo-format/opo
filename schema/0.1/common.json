@@ -267,6 +267,89 @@
               }
             }
           }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "segments"
+          ],
+          "additionalProperties": false,
+          "description": "A wall path (proposal 0013): lines and arcs with their centre and direction, in plan.",
+          "properties": {
+            "type": {
+              "const": "path"
+            },
+            "closed": {
+              "type": "boolean"
+            },
+            "segments": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "required": [
+                      "line"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "line": {
+                        "type": "object",
+                        "required": [
+                          "start",
+                          "end"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "start": {
+                            "$ref": "#/$defs/point2"
+                          },
+                          "end": {
+                            "$ref": "#/$defs/point2"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "arc"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "arc": {
+                        "type": "object",
+                        "required": [
+                          "start",
+                          "end",
+                          "center",
+                          "ccw"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "start": {
+                            "$ref": "#/$defs/point2"
+                          },
+                          "end": {
+                            "$ref": "#/$defs/point2"
+                          },
+                          "center": {
+                            "$ref": "#/$defs/point2"
+                          },
+                          "ccw": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
         }
       ]
     }

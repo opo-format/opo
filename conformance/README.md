@@ -27,7 +27,8 @@ Each file names one fixture object (`object`, a folder relative to the file) and
 | `expected.quantities` | IFC base quantities written from formulas (`Qto_….Name`) |
 | `expected.ports` | evaluated `nominal_size`, `position`, `direction` of each active port |
 | `expected.steps` | FEEL expressions over the environment and the step results (`[{expr, expected}]`), for data steps such as a grid |
-| `expected.geometry` | per representation (`model.medium`, `model.high`, and `void` for openings): for each item, the number of solids and their total volume (m³) |
+| `expected.geometry` | per representation (`model.medium`, `model.high`, and `void` for openings): for each item, the number of solids and their total volume (m³). An item may set `exact: true` to compare the volume of the exact solids, not of the mesh (proposal 0012); an item of curves may give `exact_curves: {line, arc}` (counts of lines and arcs of the exact boundary); an item of regions may give `areas`, the exact area of each region in order (proposal 0013) |
+| `expected.error` | instead of the above: the input is refused, and the message contains this text (proposals 0012 and 0013) |
 
 Tolerances:
 - derived values, checks, properties, quantities, ports: absolute 1e-9 (relative 1e-9 for values above 1);
