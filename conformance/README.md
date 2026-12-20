@@ -26,6 +26,7 @@ Each file names one fixture object (`object`, a folder relative to the file) and
 | `expected.ifc_properties` | IFC properties written from formulas |
 | `expected.quantities` | IFC base quantities written from formulas (`Qto_….Name`) |
 | `expected.ports` | evaluated `nominal_size`, `position`, `direction` of each active port |
+| `expected.error` | `true`: the inputs are refused and the run fails (the message is not compared) |
 | `expected.steps` | FEEL expressions over the environment and the step results (`[{expr, expected}]`), for data steps such as a grid |
 | `expected.geometry` | per representation (`model.medium`, `model.high`, and `void` for openings): for each item, the number of solids and their total volume (m³). An item may set `exact: true` to compare the volume of the exact solids, not of the mesh (proposal 0012); an item of curves may give `exact_curves: {line, arc}` (counts of lines and arcs of the exact boundary); an item of regions may give `areas`, the exact area of each region in order (proposal 0013) |
 | `expected.error` | instead of the above: the input is refused, and the message contains this text (proposals 0012 and 0013) |
@@ -43,6 +44,8 @@ Walls given to the engine's wall join, with optional overrides (proposal 0009), 
 
 Layers that wrap (proposal 0010) — `joins/layer-wrap.json`: a 5 m wall with layers of 15, 200 and 15 mm and an empty 1 m opening in the middle; for each case the `wrap` value of the first and the last layer and the plan area of each layer (`expected`, 1e-9 m²) or their total (`sum`). Cases for frames, sills and heads are still to come.
 
+Cuts between elements (proposal 0011) — `joins/cuts.json`: elements made of rectangular layers between two heights, passed in the order given, optional `whole` pairs, and the volume of each layer after the cuts. Cases for sloped parts, roofs against slabs and the drawings are still to come.
+
 ## Fixtures
 
 The fixture objects live in `fixtures/`, at the paths their ids name (`opo-format.org/<path>` resolves to `fixtures/<path>`). They are frozen copies of the prototype door and class templates; the maintained objects are in the library repository.
@@ -52,5 +55,6 @@ The fixture objects live in `fixtures/`, at the paths their ids name (`opo-forma
 | `door-single-swing.json` | `fixtures/examples/door/single-swing-door` | sizes for four markets × ISO 21542 / ADA rule sets |
 | `template-*.json` | `fixtures/library/templates/<IfcClass>` | the nine class templates |
 | `grid-stick-wall.json` | `fixtures/examples/grid/stick-wall` (with `mullion` and `panel`) | proposal 0001: default, joins, module, overrides, sloped face |
+| `grid-polygon-wall.json` | `fixtures/examples/grid/polygon-wall` | proposal 0014: a gable, a leaning surface, a convex face of five corners, cut ends at sloping edges, panel insets of any corner count, refused faces |
 
 When objects move to the library repository (migration phase 4), the fixtures stay here as copies under `conformance/fixtures/`.
