@@ -12,6 +12,7 @@ Changes to the standard move through stages 0–3 (`docs/workflow.md`, decision 
 | [0006](0006-wall-joins.md) | Wall joins | 2 (candidate) |
 | [0007](0007-layer-joins-core-to-core.md) | Layer joins: core to core | 2 (candidate) |
 | [0008](0008-linear-ends-and-bends.md) | Linear members: cut ends and mitred bends | 1 (draft) |
+| [0013](0013-curved-walls.md) | Walls along arcs and free curves, with openings in them | 1 (draft) |
 | [0012](0012-arcs-and-curves-in-inputs.md) | Arcs and curves in drawn inputs | 1 (draft) |
 | [0011](0011-cuts-between-elements.md) | Cuts between elements: who keeps the space | 1 (draft) |
 | [0010](0010-layers-wrap-openings-and-ends.md) | Wall layers wrap round openings and wall ends | 1 (draft) |
