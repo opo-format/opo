@@ -25,6 +25,7 @@
           "polygon_list",
           "curve",
           "curve3",
+          "path",
           "curve_loop",
           "curve_loop_list",
           "region",
@@ -90,7 +91,8 @@
                 "curve_loop",
                 "polyline",
                 "polyline3",
-                "polygon"
+                "polygon",
+                "path"
               ]
             }
           }
