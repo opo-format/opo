@@ -45,7 +45,7 @@ Walls given to the engine's wall join, with optional overrides (proposal 0009), 
 
 Layers that wrap (proposal 0010) — `joins/layer-wrap.json`: a 5 m wall with layers of 15, 200 and 15 mm and an empty 1 m opening in the middle; for each case the `wrap` value of the first and the last layer and the plan area of each layer (`expected`, 1e-9 m²) or their total (`sum`). Cases for frames, sills and heads are still to come.
 
-Cuts between elements (proposal 0011) — `joins/cuts.json`: elements made of rectangular layers between two heights, passed in the order given, optional `whole` pairs, and the volume of each layer after the cuts. A roof against a slab (`roof-against-slab`, in both orders): only finish against finish is cut, and the roof keeps it. Cases for sloped parts and the drawings are still to come.
+Cuts between elements (proposal 0011) — `joins/cuts.json`: elements made of rectangular layers between two heights, passed in the order given, optional `whole` pairs, and the volume of each layer after the cuts. A roof against a slab (`roof-against-slab`, in both orders): only finish against finish is cut, and the roof keeps it. Sloped parts — `joins/cuts-sloped.json`: the same form, and a layer may have `slope` `[gx, gy]` (its bottom and top are planes through the heights of `z` at the corner `x[0]`, `y[0]`; its sides are vertical): a sloped slab through a wall (both orders), a sloped roof on a flat slab, a sloped roof through a wall (both stay whole), two sloped slabs. Cases for the drawings are still to come.
 
 ## Fixtures
 
