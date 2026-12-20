@@ -28,7 +28,7 @@ Every creation tool ends the same way: the application hands the engine a path a
 | Height | height in the dialog | Height: up to a level, or unconnected | OPO parameters `top_mode`, `unconnected_height`, `base_offset`, `top_offset` |
 | Offset from the clicked points or picked line | — | Offset | application: it moves the path before handing it over |
 | Flip sides while drawing | — | Spacebar | application: it reverses the path (layers run left to right of the direction of travel) |
-| Join with other walls | automatic | Join Status: allow or disallow | engine joins by default; turning joins off per wall is a later addition |
+| Join with other walls | automatic | Join Status: allow or disallow | engine joins by default; the application may pass a join kind per wall end (`none`, `mitre`, `butt`; proposal 0009) |
 | Keep the wall linked to the picked line | no (the link is lost) | Lock | application, if it chooses to |
 
 ## After creation
