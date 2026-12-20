@@ -112,8 +112,12 @@ Applications edit slots in their own way (in Curva: double-click → sketch mode
 | `point_at(curve, s)` | the point at length `s` from the start, as `[x, y]` or `[x, y, z]` like the curve; `s` is clamped to the ends |
 | `divide(curve, n)` | `n + 1` points at equal length along the curve (`n` a whole number ≥ 1) |
 | `count_by_spacing(curve, max)` | the smallest number of equal bays no longer than `max` |
+| `bounds(shape)` | the axis-aligned box around the true curves of `shape` (proposal 0016): a context `{min, max, size, centre}` of `[x, y]` points (`[x, y, z]` for 3D curves). `shape` is a curve value or a list of them; a shape with no curve gives `null` |
+| `offset(shape, distance[, join])` | the outline moved `distance` metres square to itself (proposal 0016): a closed curve grows for a positive distance and shrinks for a negative one; an open curve moves to the left of its direction of travel for a positive one. `join` is `"mitre"` (default) or `"round"`. Gives a curve value, `[]` where nothing is left, a list for a list; `null` for a spline or a bad argument |
 
 For an arc the area is that of the circular segment between chord and arc, r²(θ − sin θ)/2; the area of a spline is integrated to a relative 1e-9. A value that is not a valid curve gives `null`.
+
+**`bounds` and `offset`** (proposal 0016). `bounds` finds the extremes on the curve itself: the end points of a line; the end points of an arc and the points at 0°, 90°, 180° and 270° that it passes through; for a spline the roots of the derivative of each coordinate, to 1e-9 m. The control polygon is not the box. For a list, the box of all of it. The box is in the coordinates of the slot or step, not turned to the outline. `offset` is exact: a line moves along its normal and stays a line; an arc moves to an arc about the same centre (radius *R* + *d* where the outline moves away from the centre, *R* − *d* towards it, as `band`), a circle likewise. Where two offset pieces meet at a corner they are cut to their intersection where they overlap (the inner side), and on the open side extended to their intersection (`"mitre"`) or joined by an arc of radius `|distance|` about the corner (`"round"`). A joint with the same tangent (a line running into an arc) stays smooth. An offset piece with no length or no radius left (an arc with *R* − *d* ≤ 0) vanishes; a shape with no area left gives an empty result (`[]`, and `area` of it is `null`), not an error. The offset of a spline is refused (`null`; in a recipe, an error naming the step): no exact geometry yet (decision 0029).
 
 Formulas only ever see canonical units (metres, degrees), so the same object gives the same result everywhere. Examples:
 ```
@@ -126,8 +130,8 @@ Names are `snake_case`. Every value in a recipe argument, derived value or check
 ## 4.5 Geometry recipe
 A chain of operations from a small, strictly specified vocabulary (a node graph stored as data):
 
-- **2D:** `line`, `arc`, `polyline`, `polygon`, `region`, `rectangle`, `circle`, `band` (region between two offsets of a path, mitred: wall layers, beams in plan), `difference`, `union`, `boundary_curves` (edges of a region), `text`; planned: fillet, offset of regions
-- **Curve queries:** length, point at, divide into N, perpendicular at, offset *(planned)*
+- **2D:** `line`, `arc`, `polyline`, `polygon`, `region`, `rectangle`, `circle`, `band` (region between two offsets of a path, mitred: wall layers, beams in plan), `difference`, `union`, `boundary_curves` (edges of a region), `text`, `offset`, `bounds` (below); planned: fillet
+- **Curve queries:** length, point at, divide into N, perpendicular at; `bounds` and `offset` (below)
 - **3D:** `extrude` (a region along its plane's normal), `sweep` (a profile drawn in its own u/v plane along a 3D path), `revolve`, `loft` (a solid through closed 3D sections), `box`, `cylinder`, `path3` (3D axis curve); `difference` of solids (exact, proposal 0017); `union` of solids is a collection (no CSG needed for drawing)
 - **Patterning:** `for_each` (repeat a geometry expression over a list or range; each result keeps its item, so representations can use `each.material`), mirror
 - **Transform:** `move`, `rotate`, `mirror`
@@ -145,6 +149,8 @@ A chain of operations from a small, strictly specified vocabulary (a node graph 
 | `line` | `start`, `end` | 2D curve |
 | `arc` | `center`, `radius`, `start_angle`, `end_angle`, [`segments`] | 2D curve, angles in degrees, counter-clockwise |
 | `band` | `path`, `left`, `right` | 2D region between two offsets of a path (positive = left of travel), mitred joins |
+| `offset` | `shape`, `distance`, [`join`] | the outline of `shape` moved square to itself (FEEL `offset`, above). A curve value gives a curve value (an empty list where nothing is left); a region made from curves gives a region, its outer boundary moving outwards and its holes so that the region grows (a hole shrinks). A spline is refused |
+| `bounds` | `shape` | `{min, max, size, centre}`, the box around the true outline of a curve value or of a region's outer boundary (FEEL `bounds`, above); an empty shape is refused |
 | `difference` | `a`, `b` | 2D region `a` minus `b` (either may be a list); for solids, `a` with `b` cut away, exact (see below) |
 | `union` | `items` | regions on one plane: exact union; anything else: a collection |
 | `boundary_curves` | `region` | the boundary curves of a region |
