@@ -1,0 +1,146 @@
+{
+ "suite": "objects",
+ "spec": "0.1",
+ "object": "../fixtures/examples/curves/arc-stair",
+ "label": "Proposal 0015: exact sweeps and revolves, sub_curve; a curved stair",
+ "cases": [
+  {
+   "id": "quarter-circle-stair",
+   "note": "The stair of library#146: walkline a quarter circle of radius 3 m, 0.5 m each side, 16 treads of 5.625\u00b0 (\u03c0/32) each 0.294524 m deep on the walkline (0.245437 m inner, 0.343612 m outer) and 0.294524 m\u00b2 in plan, 0.04 m thick; riser 3 m / 17 = 0.176471 m; waist slab 1.0 \u00d7 0.15 m, centre 3 m from the axis, revolved 90\u00b0 with a rise of 3 m: 0.706858 m\u00b3; a handrail of radius 0.02 m, 0.75 m from the axis, 336\u00b0 rising 2.8 m: 0.005527 m\u00b3; a spiral tread of 24\u00b0 between radius 0.05 and 0.8 m: 0.133518 m\u00b2.",
+   "expected": {
+    "derived": {
+     "walkline_length": 4.71238898038469,
+     "going": 0.2945243112740431,
+     "riser": 0.17647058823529413,
+     "radius": 3.0,
+     "inner_going": 0.24543692606170256,
+     "outer_going": 0.3436116964863836
+    },
+    "checks": {},
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "treads",
+       "solids": 16,
+       "volume": 0.1884955592153876,
+       "tolerance": 1e-09,
+       "exact": true
+      },
+      {
+       "geometry": "waist",
+       "solids": 1,
+       "volume": 0.7068583470577033,
+       "tolerance": 1e-09,
+       "exact": true
+      },
+      {
+       "geometry": "handrail",
+       "solids": 1,
+       "volume": 0.005526978464610041,
+       "tolerance": 1e-09,
+       "exact": true
+      },
+      {
+       "geometry": "tread_plans",
+       "areas": [
+        0.2945243112740431,
+        0.2945243112740431,
+        0.2945243112740431,
+        0.2945243112740431,
+        0.2945243112740431,
+        0.2945243112740431,
+        0.2945243112740431,
+        0.2945243112740431,
+        0.2945243112740431,
+        0.2945243112740431,
+        0.2945243112740431,
+        0.2945243112740431,
+        0.2945243112740431,
+        0.2945243112740431,
+        0.2945243112740431,
+        0.2945243112740431
+       ]
+      },
+      {
+       "geometry": "spiral_tread_plan",
+       "areas": [
+        0.13351768777756626
+       ]
+      }
+     ],
+     "model.high": [
+      {
+       "geometry": "treads",
+       "solids": 16,
+       "volume": 0.1884955592153876,
+       "tolerance": 1e-09,
+       "exact": true
+      },
+      {
+       "geometry": "waist",
+       "solids": 1,
+       "volume": 0.7068583470577033,
+       "tolerance": 1e-09,
+       "exact": true
+      },
+      {
+       "geometry": "handrail",
+       "solids": 1,
+       "volume": 0.005526978464610041,
+       "tolerance": 1e-09,
+       "exact": true
+      },
+      {
+       "geometry": "tread_plans",
+       "areas": [
+        0.2945243112740431,
+        0.2945243112740431,
+        0.2945243112740431,
+        0.2945243112740431,
+        0.2945243112740431,
+        0.2945243112740431,
+        0.2945243112740431,
+        0.2945243112740431,
+        0.2945243112740431,
+        0.2945243112740431,
+        0.2945243112740431,
+        0.2945243112740431,
+        0.2945243112740431,
+        0.2945243112740431,
+        0.2945243112740431,
+        0.2945243112740431
+       ]
+      },
+      {
+       "geometry": "spiral_tread_plan",
+       "areas": [
+        0.13351768777756626
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "treads-beyond-the-walkline",
+   "note": "The first tread starts 1 m along a walkline of 4.71 m, so the last stretch runs past its end: sub_curve gives null and the step is refused.",
+   "values": {
+    "walkline_offset": 1.0
+   },
+   "expected": {
+    "error": "treads"
+   }
+  },
+  {
+   "id": "handrail-that-overlaps-itself",
+   "note": "A full turn that rises 0.01 m, with a round profile 0.04 m tall: the profile would overlap itself.",
+   "values": {
+    "rail_turn": 360.0,
+    "rail_rise": 0.01
+   },
+   "expected": {
+    "error": "overlaps itself"
+   }
+  }
+ ]
+}

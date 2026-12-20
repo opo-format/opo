@@ -1,0 +1,354 @@
+{
+  "header": {
+    "id": "opo-format.org/examples/curves/arc-stair/object.ifcx",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "opo-format.org",
+    "timestamp": "2026-12-20"
+  },
+  "imports": [
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/ifc@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/prop@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@openusd.org/usd@v1.ifcx"
+    },
+    {
+      "uri": "https://opo-format.org/schema/0.1/opo@v0.1.ifcx"
+    }
+  ],
+  "schemas": {},
+  "data": [
+    {
+      "path": "7d4e2b9a-5c13-5f08-8a6e-3b1c9d0e4f22",
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcStair",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcStair"
+        },
+        "bsi::ifc::prop::Name": "Curved stair (fixture)",
+        "bsi::ifc::prop::TypeName": "Curved stair (fixture)",
+        "opo::object": {
+          "id": "opo-format.org/examples/curves/arc-stair",
+          "name": "Curved stair (fixture)",
+          "version": "0.1.0",
+          "opo": "0.1",
+          "license": "CC0-1.0",
+          "author": "OPO format contributors",
+          "description": "Treads along a walkline that is an arc, a waist slab and a helical handrail, built with exact sweeps and revolves.",
+          "tags": [
+            "proposal 0015"
+          ],
+          "references": [
+            {
+              "role": "conformance",
+              "name": "Proposal 0015: exact curved sweeps",
+              "used": "Fixture for the exact sweep, revolve and sub_curve conformance cases."
+            }
+          ]
+        },
+        "opo::parameters": [
+          {
+            "name": "half_width",
+            "type": "length",
+            "default": 0.5,
+            "label": "Half width",
+            "group": "Stair"
+          },
+          {
+            "name": "tread_count",
+            "type": "integer",
+            "default": 16,
+            "label": "Treads",
+            "group": "Stair"
+          },
+          {
+            "name": "rise",
+            "type": "length",
+            "default": 3.0,
+            "label": "Total rise",
+            "group": "Stair"
+          },
+          {
+            "name": "tread_thick",
+            "type": "length",
+            "default": 0.04,
+            "label": "Tread thickness",
+            "group": "Stair"
+          },
+          {
+            "name": "walkline_offset",
+            "type": "length",
+            "default": 0.0,
+            "label": "Start of the first tread along the walkline",
+            "group": "Stair"
+          },
+          {
+            "name": "slab_width",
+            "type": "length",
+            "default": 1.0,
+            "label": "Waist slab width",
+            "group": "Waist"
+          },
+          {
+            "name": "slab_thick",
+            "type": "length",
+            "default": 0.15,
+            "label": "Waist slab thickness",
+            "group": "Waist"
+          },
+          {
+            "name": "rail_radius",
+            "type": "length",
+            "default": 0.02,
+            "label": "Handrail radius",
+            "group": "Handrail"
+          },
+          {
+            "name": "rail_distance",
+            "type": "length",
+            "default": 0.75,
+            "label": "Handrail distance from the axis",
+            "group": "Handrail"
+          },
+          {
+            "name": "rail_turn",
+            "type": "angle",
+            "default": 336.0,
+            "label": "Handrail turn",
+            "group": "Handrail"
+          },
+          {
+            "name": "rail_rise",
+            "type": "length",
+            "default": 2.8,
+            "label": "Handrail rise",
+            "group": "Handrail"
+          },
+          {
+            "name": "spiral_angle",
+            "type": "angle",
+            "default": 24.0,
+            "label": "Spiral tread angle",
+            "group": "Spiral"
+          },
+          {
+            "name": "spiral_inner",
+            "type": "length",
+            "default": 0.05,
+            "label": "Spiral inner radius",
+            "group": "Spiral"
+          },
+          {
+            "name": "spiral_outer",
+            "type": "length",
+            "default": 0.8,
+            "label": "Spiral outer radius",
+            "group": "Spiral"
+          }
+        ],
+        "opo::slots": [
+          {
+            "name": "walkline",
+            "type": "curve",
+            "default": {
+              "start": [
+                3,
+                0
+              ],
+              "segments": [
+                {
+                  "arc": {
+                    "through": [
+                      2.1213203435596424,
+                      2.1213203435596424
+                    ],
+                    "to": [
+                      0,
+                      3
+                    ]
+                  }
+                }
+              ]
+            },
+            "rules": {
+              "open": true,
+              "min_segment_length": 0.01
+            },
+            "description": "Walkline of the flight: a quarter circle of radius 3 m."
+          }
+        ],
+        "opo::rules": {
+          "derived": [
+            {
+              "name": "walkline_length",
+              "expr": "length(walkline)"
+            },
+            {
+              "name": "going",
+              "expr": "walkline_length / tread_count"
+            },
+            {
+              "name": "riser",
+              "expr": "rise / (tread_count + 1)"
+            },
+            {
+              "name": "radius",
+              "expr": "walkline_length * 2 / 3.141592653589793"
+            },
+            {
+              "name": "inner_going",
+              "expr": "going * (radius - half_width) / radius"
+            },
+            {
+              "name": "outer_going",
+              "expr": "going * (radius + half_width) / radius"
+            }
+          ],
+          "checks": [],
+          "rulesets": []
+        },
+        "opo::recipe": [
+          {
+            "id": "treads",
+            "op": "for_each",
+            "args": {
+              "items": "for k in 1..tread_count return k",
+              "as": "n",
+              "do": "extrude(band(sub_curve(walkline, walkline_offset + (n - 1) * going, walkline_offset + n * going), half_width, -half_width), n * riser - tread_thick, n * riser)"
+            }
+          },
+          {
+            "id": "tread_plans",
+            "op": "for_each",
+            "args": {
+              "items": "for k in 1..tread_count return k",
+              "as": "n",
+              "do": "band(sub_curve(walkline, walkline_offset + (n - 1) * going, walkline_offset + n * going), half_width, -half_width)"
+            }
+          },
+          {
+            "id": "waist_profile",
+            "op": "rectangle",
+            "plane": "xz",
+            "args": {
+              "min": "[radius - slab_width / 2, 0]",
+              "max": "[radius + slab_width / 2, slab_thick]"
+            }
+          },
+          {
+            "id": "waist",
+            "op": "revolve",
+            "args": {
+              "profile": "waist_profile",
+              "center": "[0, 0, 0]",
+              "axis": "[0, 0, 1]",
+              "angle": 90,
+              "rise": "rise"
+            }
+          },
+          {
+            "id": "rail_profile",
+            "op": "circle",
+            "plane": "xz",
+            "args": {
+              "center": "[rail_distance, 1]",
+              "radius": "rail_radius"
+            }
+          },
+          {
+            "id": "handrail",
+            "op": "revolve",
+            "args": {
+              "profile": "rail_profile",
+              "center": "[0, 0, 0]",
+              "axis": "[0, 0, 1]",
+              "angle": "rail_turn",
+              "rise": "rail_rise"
+            }
+          },
+          {
+            "id": "spiral_tread_plan",
+            "op": "region",
+            "args": {
+              "curve": "{start: [spiral_outer, 0], segments: [{arc: {through: [spiral_outer * cos(spiral_angle / 2), spiral_outer * sin(spiral_angle / 2)], to: [spiral_outer * cos(spiral_angle), spiral_outer * sin(spiral_angle)]}}, {line: {to: [spiral_inner * cos(spiral_angle), spiral_inner * sin(spiral_angle)]}}, {arc: {through: [spiral_inner * cos(spiral_angle / 2), spiral_inner * sin(spiral_angle / 2)], to: [spiral_inner, 0]}}], closed: true}"
+            }
+          }
+        ],
+        "opo::representations": [
+          {
+            "id": "model.medium",
+            "context": "model",
+            "lod": "medium",
+            "source": "authored",
+            "ifc": {
+              "context": "Body",
+              "targetView": "MODEL_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "treads",
+                "part": "Treads"
+              },
+              {
+                "geometry": "waist",
+                "part": "Waist"
+              },
+              {
+                "geometry": "handrail",
+                "part": "Handrail"
+              },
+              {
+                "geometry": "tread_plans",
+                "part": "Tread plans"
+              },
+              {
+                "geometry": "spiral_tread_plan",
+                "part": "Spiral tread plan"
+              }
+            ]
+          },
+          {
+            "id": "model.high",
+            "context": "model",
+            "lod": "high",
+            "source": "authored",
+            "ifc": {
+              "context": "Body",
+              "targetView": "MODEL_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "treads",
+                "part": "Treads"
+              },
+              {
+                "geometry": "waist",
+                "part": "Waist"
+              },
+              {
+                "geometry": "handrail",
+                "part": "Handrail"
+              },
+              {
+                "geometry": "tread_plans",
+                "part": "Tread plans"
+              },
+              {
+                "geometry": "spiral_tread_plan",
+                "part": "Spiral tread plan"
+              }
+            ]
+          }
+        ],
+        "opo::ifc": {
+          "class": "IfcStair",
+          "predefinedType": "null"
+        }
+      }
+    }
+  ]
+}
