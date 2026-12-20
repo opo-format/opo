@@ -1,0 +1,156 @@
+{
+  "header": {
+    "id": "opo-format.org/examples/grid/polygon-wall/object.ifcx",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "opo-format.org",
+    "timestamp": "2026-11-25"
+  },
+  "imports": [
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/ifc@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/prop@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@openusd.org/usd@v1.ifcx"
+    },
+    {
+      "uri": "https://opo-format.org/schema/0.1/opo@v0.1.ifcx"
+    }
+  ],
+  "schemas": {},
+  "data": [
+    {
+      "path": "123607db-ba51-526c-8302-4f17aae56e17",
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcCurtainWall",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcCurtainWall"
+        },
+        "bsi::ifc::prop::Name": "Curtain wall on a polygon (fixture)",
+        "bsi::ifc::prop::TypeName": "Curtain wall on a polygon (fixture)",
+        "opo::object": {
+          "id": "opo-format.org/examples/grid/polygon-wall",
+          "name": "Curtain wall on a polygon (fixture)",
+          "version": "0.1.0",
+          "opo": "0.1",
+          "license": "CC0-1.0",
+          "author": "OPO format contributors",
+          "description": "A grid on a flat polygon (a gable) or on a leaning baseline, with no members: the grid result is read by the conformance cases.",
+          "tags": [
+            "grid",
+            "proposal 0014"
+          ],
+          "references": [
+            {
+              "role": "conformance",
+              "name": "Proposal 0014: sloping and leaning curtain walls",
+              "used": "Fixture for the polygon and lean cases of the grid."
+            }
+          ]
+        },
+        "opo::parameters": [
+          {
+            "name": "module",
+            "type": "length",
+            "default": 1.5,
+            "label": "Module",
+            "group": "Grid"
+          },
+          {
+            "name": "level_1",
+            "type": "length",
+            "default": 0,
+            "label": "First level (0 = none)",
+            "group": "Grid"
+          },
+          {
+            "name": "level_2",
+            "type": "length",
+            "default": 0,
+            "label": "Second level (0 = none)",
+            "group": "Grid"
+          },
+          {
+            "name": "frame_width",
+            "type": "length",
+            "default": 0.05,
+            "label": "Frame width",
+            "group": "Grid"
+          },
+          {
+            "name": "edge_width",
+            "type": "length",
+            "default": 0.05,
+            "label": "Boundary width",
+            "group": "Grid"
+          }
+        ],
+        "opo::slots": [
+          {
+            "name": "surface",
+            "type": "surface",
+            "default": {
+              "face": [
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  6,
+                  0,
+                  0
+                ],
+                [
+                  6,
+                  0,
+                  3
+                ],
+                [
+                  3,
+                  0,
+                  4.5
+                ],
+                [
+                  0,
+                  0,
+                  3
+                ]
+              ]
+            }
+          }
+        ],
+        "opo::rules": {
+          "derived": [
+            {
+              "name": "levels",
+              "expr": "flatten(for l in [level_1, level_2] return if l > 0 then [l] else [])"
+            }
+          ],
+          "checks": []
+        },
+        "opo::recipe": [
+          {
+            "id": "g",
+            "op": "grid",
+            "args": {
+              "surface": "surface",
+              "u": "{pattern: [{size: module}], distribution: \"fixed\"}",
+              "v": "{pattern: [{size: 1}], distribution: \"count\", within: levels}",
+              "widths": "{boundary: edge_width, mullion: frame_width, transom: frame_width, corner: frame_width}"
+            }
+          }
+        ],
+        "opo::representations": [],
+        "opo::ifc": {
+          "class": "IfcCurtainWall",
+          "predefinedType": "null",
+          "decomposition": "IfcCurtainWall aggregating its members (IfcMember) and panels (IfcPlate)."
+        }
+      }
+    }
+  ]
+}

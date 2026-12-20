@@ -85,6 +85,7 @@
        "component": null,
        "direction": "u",
        "end": [1.5, 0.0, 0.0],
+       "end_cut_normal": [1.0, 0.0, 0.0],
        "id": "h0.0",
        "length": 1.5,
        "line_cls": "border",
@@ -94,6 +95,7 @@
         [1.5, 0.0, 0.0]
        ],
        "start": [0.0, 0.0, 0.0],
+       "start_cut_normal": [-1.0, 0.0, 0.0],
        "trim_end": 0.025,
        "trim_start": 0.025,
        "values": null

@@ -1995,6 +1995,115 @@
    }
   },
   {
+   "id": "curved-kink-line-arc",
+   "note": "A line to (4, 0) and a quarter circle of radius 4 m about the origin that leaves it at a right angle (a kink): the faces are cut where they cross, a mitre as for a polyline (proposal 0013). Areas follow the mitred bands; no gap or overlap.",
+   "values": {
+    "layers": [
+     {
+      "material": "plaster",
+      "thickness": 0.1,
+      "function": "finish"
+     },
+     {
+      "material": "concrete_block",
+      "thickness": 0.1,
+      "function": "structure",
+      "core": true
+     },
+     {
+      "material": "plaster",
+      "thickness": 0.1,
+      "function": "finish"
+     }
+    ]
+   },
+   "inputs": {
+    "path": {
+     "type": "path",
+     "segments": [
+      {
+       "line": {
+        "start": [0, 0],
+        "end": [4, 0]
+       }
+      },
+      {
+       "arc": {
+        "start": [4, 0],
+        "end": [0, 4],
+        "center": [0, 0],
+        "ccw": true
+       }
+      }
+     ]
+    }
+   },
+   "expected": {
+    "derived": {
+     "total_thickness": 0.3,
+     "layer_start": [0.0, 0.1, 0.2],
+     "core_index": 2.0,
+     "core_start": 0.1,
+     "core_end": 0.2,
+     "left_face": 0.15,
+     "height": 3.0,
+     "bottom": 0.0,
+     "top": 3.0,
+     "path_length": 10.283185307179586
+    },
+    "checks": {
+     "has_layers": true,
+     "layer_thickness": true,
+     "height_positive": true
+    },
+    "ifc_properties": {
+     "Pset_WallCommon.LoadBearing": false,
+     "Pset_WallCommon.IsExternal": false
+    },
+    "quantities": {
+     "Qto_WallBaseQuantities.Length": 10.283185307179586,
+     "Qto_WallBaseQuantities.Width": 0.3,
+     "Qto_WallBaseQuantities.Height": 3.0
+    },
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "outline",
+       "areas": [3.08467388623015]
+      },
+      {
+       "geometry": "layer_bands",
+       "areas": [0.9924697046571973, 1.0283081121790447, 1.0638960693939077]
+      },
+      {
+       "geometry": "layer_solids",
+       "solids": 3,
+       "volume": 9.254021658690451,
+       "tolerance": 1e-09,
+       "exact": true
+      }
+     ],
+     "model.high": [
+      {
+       "geometry": "outline",
+       "areas": [3.08467388623015]
+      },
+      {
+       "geometry": "layer_bands",
+       "areas": [0.9924697046571973, 1.0283081121790447, 1.0638960693939077]
+      },
+      {
+       "geometry": "layer_solids",
+       "solids": 3,
+       "volume": 9.254021658690451,
+       "tolerance": 1e-09,
+       "exact": true
+      }
+     ]
+    }
+   }
+  },
+  {
    "id": "curved-tight-arc",
    "note": "A quarter circle of radius 0.1 m, 0.3 m thick: the inner face has no radius left (0.1 − 0.15 < 0), so the plan is a pie wedge with a corner at the centre of the arc. Plan area equals that of an annular sector with inner radius 0; the first layer lies at radii 0 to 0.05 m.",
    "values": {
@@ -2099,7 +2208,7 @@
   },
   {
    "id": "curved-refused-corner-next-to-an-arc",
-   "note": "A line meeting an arc at an angle (a kink) is refused in the first slice: the mitre of a line and an arc comes with the joins.",
+   "note": "A line followed by an arc that turns back on it (a semicircle that leaves the line's end the way it came): the faces do not meet at the corner, so it is refused. A kink at an angle is a mitre (curved-kink-line-arc).",
    "values": {
     "layers": [
      {
