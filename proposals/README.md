@@ -11,7 +11,7 @@ Changes to the standard move through stages 0–3 (`docs/workflow.md`, decision 
 | [0005](0005-lod-part-categories.md) | Levels of detail follow part categories | 2 (candidate) |
 | [0006](0006-wall-joins.md) | Wall joins | 2 (candidate) |
 | [0007](0007-layer-joins-core-to-core.md) | Layer joins: core to core | 2 (candidate) |
-| [0008](0008-linear-ends-and-bends.md) | Linear members: cut ends and mitred bends | 1 (draft) |
+| [0008](0008-linear-ends-and-bends.md) | Linear members: cut ends and mitred bends | 2 (candidate) |
 | [0019](0019-the-engine-reads-the-wall-top-line.md) | The engine reads the wall top line | 2 (candidate) |
 | [0017](0017-exact-solid-difference.md) | Exact solid difference: holes and level edges in sloped slabs | 1 (draft) |
 | [0016](0016-curve-helpers-bounds-and-offset.md) | Curve helpers: bounds and offset | 1 (draft) |

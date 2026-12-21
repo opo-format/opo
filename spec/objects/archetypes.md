@@ -48,7 +48,7 @@ The archetype of each class is set in the library's per-class table (`templates/
 
 **Inputs** `path` (line, polyline, arc or curve; columns and piles default to a vertical line between two levels).
 
-**Geometry parameters** `profile` (from the shared profile library or drawn: I, U, L, T, rectangle, circle, hollow sections, ducts rectangular/round/oval, pipe by nominal size) · `justification` (9-point) · `rotation` about the path · `start_extension`, `end_extension` · `end_cut` square | mitre | angle. Distribution segments add `nominal_size`, `insulation_thickness`, `lining_thickness`.
+**Geometry parameters** `profile` (from the shared profile library or drawn: I, U, L, T, rectangle, circle, hollow sections, ducts rectangular/round/oval, pipe by nominal size) · `justification` (9-point) · `rotation` about the path · `start_extension`, `end_extension` · `start_cut`, `end_cut` square | vertical | horizontal | plane, with `start_cut_normal`, `end_cut_normal` for `plane` (proposal 0008; two members meet in a mitre when an application gives each the plane that bisects their directions). A path with bends is mitred at each bend. Distribution segments add `nominal_size`, `insulation_thickness`, `lining_thickness`.
 
 **LOD** low: centre line (single line for pipes and ducts ≤ the scale threshold, as drawing conventions require) · medium: profile outline, double line · high: insulation, flanges/joints at set spacing.
 
