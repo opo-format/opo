@@ -1,0 +1,437 @@
+{
+  "suite": "joins",
+  "spec": "0.2",
+  "description": "The wall top line (proposal 0019): the volume of each wall's solid (m3, exact) and the notes the engine gives. Walls are the fixture `wall`; `values` set its parameters, `path` and `top_line` its slots. `openings` are the fixture `opening` placed in a wall: `at` the distance of its centre along the path, `width`, `height`, `sill` (m).",
+  "tolerance": 1e-09,
+  "wall": "../fixtures/examples/walls/top-line-wall",
+  "opening": "../fixtures/library/templates/IfcOpeningElement",
+  "cases": [
+    {
+      "id": "flat-row",
+      "note": "Row 1 of the table: flat at 3 m, 18 m2 x 0.23 m.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "top_line": []
+        }
+      ],
+      "expected": {
+        "volume": [
+          4.14
+        ],
+        "notes": [
+          []
+        ]
+      }
+    },
+    {
+      "id": "gable",
+      "note": "3 m at both ends, 4.5 m in the middle: 22.5 m2.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "top_line": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              4.5
+            ],
+            [
+              6,
+              3
+            ]
+          ]
+        }
+      ],
+      "expected": {
+        "volume": [
+          5.175
+        ],
+        "notes": [
+          []
+        ]
+      }
+    },
+    {
+      "id": "stepped",
+      "note": "Steps of 2 m at 3, 3.5 and 4 m: 21 m2.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "top_line": [
+            [
+              0,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              3.5
+            ],
+            [
+              4,
+              3.5
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              6,
+              4
+            ]
+          ]
+        }
+      ],
+      "expected": {
+        "volume": [
+          4.83
+        ],
+        "notes": [
+          []
+        ]
+      }
+    },
+    {
+      "id": "sloped",
+      "note": "3.2 to 3.8 m over the first 3 m, then 2.7 m: 18.6 m2.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "top_line": [
+            [
+              0,
+              3.2
+            ],
+            [
+              3,
+              3.8
+            ],
+            [
+              3,
+              2.7
+            ],
+            [
+              6,
+              2.7
+            ]
+          ]
+        }
+      ],
+      "expected": {
+        "volume": [
+          4.278
+        ],
+        "notes": [
+          []
+        ]
+      }
+    },
+    {
+      "id": "gable-opening",
+      "note": "The gable with an opening of 1 m x 2.1 m, its head under the line everywhere: 20.4 m2.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "top_line": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              4.5
+            ],
+            [
+              6,
+              3
+            ]
+          ]
+        }
+      ],
+      "openings": [
+        {
+          "wall": 0,
+          "at": 3.0,
+          "width": 1.0,
+          "height": 2.1,
+          "sill": 0.0
+        }
+      ],
+      "expected": {
+        "volume": [
+          4.692
+        ],
+        "notes": [
+          []
+        ]
+      }
+    },
+    {
+      "id": "opening-cut-off",
+      "note": "An opening 2 m wide and 3.2 m high from 0 to 2 m along the gable, where the line rises from 3 m at the start and passes 3.2 m at 0.4 m: its head is above the line over the first 0.4 m, so there the opening is cut off at the line, and a note says so. Area taken from the wall: 3 x 0.4 + 0.5 x 0.5 x 0.4 x 0.4 under the line over the first 0.4 m (1.24 m2), and 1.6 m x 3.2 m = 5.12 m2 for the rest: 6.36 m2, so 22.5 - 6.36 = 16.14 m2, 3.7122 m3.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "top_line": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              4.5
+            ],
+            [
+              6,
+              3
+            ]
+          ]
+        }
+      ],
+      "openings": [
+        {
+          "wall": 0,
+          "at": 1.0,
+          "width": 2.0,
+          "height": 3.2,
+          "sill": 0.0
+        }
+      ],
+      "expected": {
+        "volume": [
+          3.7122
+        ],
+        "notes": [
+          [
+            "top line"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "corner-with-a-sloped-wall",
+      "note": "Two walls 4 m long and 0.2 m thick, one layer, meeting at an L (mitre). The first has a flat top at 3 m, the second a top line from 3 m at the corner to 4 m at the far end. The corner end is level at 3 m, and the mitre takes and gives the same: 0.2 x (3 + 4) / 2 x 4 = 2.8 m3 for the second; 0.2 x 4 x 3 = 2.4 m3 for the first.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "top_line": [],
+          "values": {
+            "layers": [
+              {
+                "material": "concrete_block",
+                "thickness": 0.2,
+                "function": "structure",
+                "core": true
+              }
+            ]
+          }
+        },
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "top_line": [
+            [
+              0,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "values": {
+            "layers": [
+              {
+                "material": "concrete_block",
+                "thickness": 0.2,
+                "function": "structure",
+                "core": true
+              }
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "volume": [
+          2.4,
+          2.8
+        ],
+        "notes": [
+          [],
+          []
+        ]
+      }
+    },
+    {
+      "id": "bent-path",
+      "note": "A top line on a bent path: the wall keeps its flat top (3 m) and a note says so. Two legs of 3 m, 0.2 m thick, mitred at the bend: 1.2 m2 x 3 m = 3.6 m3, as `bent-path-flat`.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "top_line": [
+            [
+              0,
+              3
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "values": {
+            "layers": [
+              {
+                "material": "concrete_block",
+                "thickness": 0.2,
+                "function": "structure",
+                "core": true
+              }
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "volume": [
+          3.6
+        ],
+        "notes": [
+          [
+            "straight path"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bent-path-flat",
+      "note": "The same bent wall without a top line.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "top_line": [],
+          "values": {
+            "layers": [
+              {
+                "material": "concrete_block",
+                "thickness": 0.2,
+                "function": "structure",
+                "core": true
+              }
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "volume": [
+          3.6
+        ],
+        "notes": [
+          []
+        ]
+      }
+    }
+  ]
+}
