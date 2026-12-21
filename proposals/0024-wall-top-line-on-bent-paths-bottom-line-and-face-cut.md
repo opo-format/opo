@@ -102,7 +102,7 @@ Choices made in the slice:
 - The face is read from the wall's derived value `top_face`, a context `{height, slope_along, slope_across}` or null; the class template gets the parameters `top_face_on`, `top_face_height`, `top_face_slope_along` and `top_face_slope_across`.
 - A wall with a face and no top of its own has its flat `top` above the face, as in cases 7 and 9 (an unconnected height above the face).
 - Where the bottom line only touches the top at a point or along a stretch the lines do not cross and no check fires; only a bottom line above the top is a check.
-- A section across a wall under a face is drawn up to the face on the path; the sloping top across the wall is not drawn in sections yet.
+- A section across a wall under a face is cut by the face where it is cut, sloped across the wall (second slice; the first slice drew it up to the face on the path).
 
 Second slice, the top line on a bent path (cases 1 and 2, `conformance/joins/top-line.json` cases `bent-level`, `bent-climbs`, `bent-three-legs` and `bent-path`, and `conformance/objects/wall-top-line.json`):
 
