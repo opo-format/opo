@@ -71,7 +71,7 @@ Fixture family `wall-top-line`, each value to 1e-9:
 3. An opening of 2 m wide and 3.2 m high at the start of the gable, where the line rises from 3 m and passes 3.2 m at 0.4 m along: its head is above the line over the first 0.4 m, so the opening is cut off at the line there and a note says so. (The gable's line never falls under 2 m, so the first wording could not happen; changed with the maintainer's approval, 2026-12-21.)
 4. Each sloping edge of the gable is 3.354102 m long (the top face's length is 3.354102 × 0.23 in area).
 5. An L: a wall 4 m long with a flat top at 3 m meets, with a mitre at its end, a wall 4 m long, 0.2 m thick, with one layer, whose top line runs from 3 m at the corner to 4 m at the far end. Volume of the second wall: 0.2 × (3 + 4) / 2 × 4 = 2.8 m³ (the corner end is level at 3 m, and the mitre takes and gives the same).
-6. Two walls of different top lines in a T: the meeting wall is not cut above the other's top.
+6. Two walls of different top lines in a T: the meeting wall is not cut above the other's top. A wall 6 m long and 0.2 m thick, one layer, with a line that steps from 2 m to 4 m at 3 m along, and a meeting wall 0.2 m thick, flat at 4 m, from (1.5, 3) to the axis of the first at (1.5, 0): the first stays whole (3.6 m³); the meeting wall is cut at the face (y = 0.1) up to 2 m and runs on to the axis above it: 0.2 × (2.9 × 2 + 3 × 2) = 2.36 m³.
 7. A bent path with a top line: warning, flat top.
 
 ## Open questions

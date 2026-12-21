@@ -432,6 +432,87 @@
           []
         ]
       }
+    },
+    {
+      "id": "tee-under-a-lower-top",
+      "note": "A T. The through wall is 6 m long, 0.2 m thick, one layer, with a top line that steps from 2 m to 4 m at 3 m along. The meeting wall is 0.2 m thick, one layer, flat at 4 m, and runs from (1.5, 3) to the axis of the through wall at (1.5, 0), where the through wall is 2 m high. They join only up to 2 m, so the meeting wall is cut at the face of the through wall (y = 0.1) up to 2 m and is not cut above it, where it runs to the axis: 0.2 x (2.9 x 2 + 3 x 2) = 2.36 m3. The through wall is not cut: 0.2 x (3 x 2 + 3 x 4) = 3.6 m3.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "top_line": [
+            [
+              0,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "values": {
+            "layers": [
+              {
+                "material": "concrete_block",
+                "thickness": 0.2,
+                "function": "structure",
+                "core": true
+              }
+            ]
+          }
+        },
+        {
+          "path": [
+            [
+              1.5,
+              3
+            ],
+            [
+              1.5,
+              0
+            ]
+          ],
+          "top_line": [],
+          "values": {
+            "layers": [
+              {
+                "material": "concrete_block",
+                "thickness": 0.2,
+                "function": "structure",
+                "core": true
+              }
+            ],
+            "top_mode": "unconnected",
+            "unconnected_height": 4
+          }
+        }
+      ],
+      "expected": {
+        "volume": [
+          3.6,
+          2.36
+        ],
+        "notes": [
+          [],
+          []
+        ]
+      }
     }
   ]
 }
