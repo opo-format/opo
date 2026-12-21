@@ -504,7 +504,7 @@
     },
     {
       "id": "bent-three-legs",
-      "note": "A U: path (0,0)-(4,0)-(4,3)-(0,3), bends at 4 m and 7 m along, 0.2 m thick, one layer, mitres at both bends. Top line [[0,2],[3.5,3],[7.5,3],[11,4]], level over both bends: 8.75 + 12 + 8.75 = 29.5 m2 on the path, volume 0.2 x 29.5 = 5.9 m3.",
+      "note": "A U: path (0,0)-(4,0)-(4,3)-(0,3), bends at 4 m and 7 m along, 0.2 m thick, one layer, mitres at both bends. Top line [[0,2],[3.5,3],[7.5,3],[11,4]], level over both bends: 8.75 + 12 + 12.25 = 33 m2 on the path (the last slope is 3.5 m long and rises from 3 m to 4 m), volume 0.2 x 33 = 6.6 m3.",
       "walls": [
         {
           "path": [
@@ -557,7 +557,7 @@
       ],
       "expected": {
         "volume": [
-          5.9
+          6.6
         ],
         "notes": [
           []
