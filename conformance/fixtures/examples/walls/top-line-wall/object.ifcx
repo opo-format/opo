@@ -586,7 +586,7 @@
             "plane": "xz",
             "optional": true,
             "default": [],
-            "description": "Optional top of the wall as points (s, h): s is the distance along the wall path from its start (through the corners of a bent path), h the height above the wall base. Straight lines join the points; two points at the same s make a step. The first point is at s = 0 and the last at the end of the path. Empty: flat top at the wall height."
+            "description": "Optional top of the wall as points (s, h): s is the distance along the wall path from its start, through its bends, h the height above the wall base. Straight lines join the points; two points at the same s make a step. The first point is at s = 0 and the last at the end of the path. Over each bend the line must be level. Empty: flat top at the wall height."
           },
           {
             "name": "bottom_line",
@@ -641,6 +641,21 @@
             {
               "name": "path_length",
               "expr": "length(path)"
+            },
+            {
+              "name": "path_seg",
+              "expr": "for k in 1..count(path) - 1 return sqrt((path[k + 1][1] - path[k][1]) ** 2 + (path[k + 1][2] - path[k][2]) ** 2)",
+              "note": "Length of each straight segment of the path."
+            },
+            {
+              "name": "path_s",
+              "expr": "for k in 1..count(path) return if k = 1 then 0 else sum(sublist(path_seg, 1, k - 1))",
+              "note": "Distance along the path of each of its points."
+            },
+            {
+              "name": "bend_zones",
+              "expr": "if count(path) < 3 then [] else for k in 2..count(path) - 1 return {a: path_s[k] - (if path_seg[k - 1] * path_seg[k] + (path[k][1] - path[k - 1][1]) * (path[k + 1][1] - path[k][1]) + (path[k][2] - path[k - 1][2]) * (path[k + 1][2] - path[k][2]) < 0.000000001 then 1000000 else max(left_face, total_thickness - left_face) * abs((path[k][1] - path[k - 1][1]) * (path[k + 1][2] - path[k][2]) - (path[k][2] - path[k - 1][2]) * (path[k + 1][1] - path[k][1])) / (path_seg[k - 1] * path_seg[k] + (path[k][1] - path[k - 1][1]) * (path[k + 1][1] - path[k][1]) + (path[k][2] - path[k - 1][2]) * (path[k + 1][2] - path[k][2]))), b: path_s[k] + (if path_seg[k - 1] * path_seg[k] + (path[k][1] - path[k - 1][1]) * (path[k + 1][1] - path[k][1]) + (path[k][2] - path[k - 1][2]) * (path[k + 1][2] - path[k][2]) < 0.000000001 then 1000000 else max(left_face, total_thickness - left_face) * abs((path[k][1] - path[k - 1][1]) * (path[k + 1][2] - path[k][2]) - (path[k][2] - path[k - 1][2]) * (path[k + 1][1] - path[k][1])) / (path_seg[k - 1] * path_seg[k] + (path[k][1] - path[k - 1][1]) * (path[k + 1][1] - path[k][1]) + (path[k][2] - path[k - 1][2]) * (path[k + 1][2] - path[k][2])))}",
+              "note": "For each bend of the path (proposal 0024): the distances from d - e to d + e, e = f * tan(turn / 2), f the distance from the path to the farthest face. The top line must be level over them."
             },
             {
               "name": "has_top_line",
@@ -763,10 +778,10 @@
               "message": "The wall top is below its base."
             },
             {
-              "id": "top_line_straight",
-              "expr": "not(has_top_line) or count(path) = 2",
+              "id": "top_line_level_at_bends",
+              "expr": "not(has_top_line) or count(path) = 2 or sum(for z in bend_zones return sum(for q in top_segments return if abs(q.b[2] - q.a[2]) > 0.000000001 and q.a[1] < z.b - 0.000000001 and q.b[1] > z.a + 0.000000001 then 1 else 0)) = 0",
               "severity": "warning",
-              "message": "A top line is drawn for a straight wall path (two points); a bent path is drawn with a flat top."
+              "message": "Over each bend of a bent path the top line must be level, from the bend's distance less to plus the half-width of its mitre; otherwise the wall keeps its flat top."
             },
             {
               "id": "top_line_ends",

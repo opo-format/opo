@@ -46,7 +46,7 @@
           "has_layers": true,
           "layer_thickness": true,
           "height_positive": true,
-          "top_line_straight": true,
+          "top_line_level_at_bends": true,
           "top_line_ends": true,
           "top_line_order": true,
           "bottom_line_straight": true,
@@ -143,7 +143,7 @@
           "has_layers": true,
           "layer_thickness": true,
           "height_positive": true,
-          "top_line_straight": true,
+          "top_line_level_at_bends": true,
           "top_line_ends": true,
           "top_line_order": true,
           "bottom_line_straight": true,
@@ -282,7 +282,7 @@
           "has_layers": true,
           "layer_thickness": true,
           "height_positive": true,
-          "top_line_straight": true,
+          "top_line_level_at_bends": true,
           "top_line_ends": true,
           "top_line_order": true,
           "bottom_line_straight": true,
@@ -393,7 +393,7 @@
           "has_layers": true,
           "layer_thickness": true,
           "height_positive": true,
-          "top_line_straight": true,
+          "top_line_level_at_bends": true,
           "top_line_ends": true,
           "top_line_order": true,
           "bottom_line_straight": true,
@@ -415,8 +415,123 @@
       }
     },
     {
+      "id": "bent-path-level",
+      "note": "Proposal 0024 case 1. Path (0,0)-(4,0)-(4,3), top line [[0,2],[3.5,3],[4.5,3],[7,4]], level over the bend: 20.5 m2 on the path (8.75 + 3 + 8.75), 4.715 m3 at 0.23 m; the check passes.",
+      "inputs": {
+        "path": [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            3
+          ]
+        ],
+        "top_line": [
+          [
+            0,
+            2
+          ],
+          [
+            3.5,
+            3
+          ],
+          [
+            4.5,
+            3
+          ],
+          [
+            7,
+            4
+          ]
+        ]
+      },
+      "expected": {
+        "derived": {
+          "total_thickness": 0.23,
+          "layer_start": [
+            0.0,
+            0.015,
+            0.215
+          ],
+          "core_index": 2.0,
+          "core_start": 0.015,
+          "core_end": 0.215,
+          "left_face": 0.115,
+          "height": 3.0,
+          "bottom": 0.0,
+          "top": 3.0,
+          "path_length": 7.0,
+          "has_top_line": true,
+          "top_segments": [
+            {
+              "a": [
+                0,
+                2
+              ],
+              "b": [
+                3.5,
+                3
+              ]
+            },
+            {
+              "a": [
+                3.5,
+                3
+              ],
+              "b": [
+                4.5,
+                3
+              ]
+            },
+            {
+              "a": [
+                4.5,
+                3
+              ],
+              "b": [
+                7,
+                4
+              ]
+            }
+          ],
+          "side_area": 20.5,
+          "wall_volume": 4.715,
+          "max_height": 4
+        },
+        "checks": {
+          "has_layers": true,
+          "layer_thickness": true,
+          "height_positive": true,
+          "top_line_level_at_bends": true,
+          "top_line_ends": true,
+          "top_line_order": true,
+          "bottom_line_straight": true,
+          "bottom_line_ends": true,
+          "bottom_line_order": true,
+          "bottom_below_top": true,
+          "top_face_slopes": true,
+          "top_face_straight": true
+        },
+        "ifc_properties": {
+          "Pset_WallCommon.LoadBearing": false,
+          "Pset_WallCommon.IsExternal": false
+        },
+        "quantities": {
+          "Qto_WallBaseQuantities.Length": 7.0,
+          "Qto_WallBaseQuantities.Width": 0.23,
+          "Qto_WallBaseQuantities.Height": 4
+        }
+      }
+    },
+    {
       "id": "bent-path",
-      "note": "A top line on a bent path: the check warns (the wall keeps its flat top).",
+      "note": "A top line on a bent path that climbs through the bend (proposal 0024 case 2): the check warns and the wall keeps its flat top.",
       "inputs": {
         "path": [
           [
@@ -480,7 +595,7 @@
           "has_layers": true,
           "layer_thickness": true,
           "height_positive": true,
-          "top_line_straight": false,
+          "top_line_level_at_bends": false,
           "top_line_ends": true,
           "top_line_order": true,
           "bottom_line_straight": true,
@@ -496,6 +611,93 @@
         },
         "quantities": {
           "Qto_WallBaseQuantities.Length": 6.0,
+          "Qto_WallBaseQuantities.Width": 0.23,
+          "Qto_WallBaseQuantities.Height": 4
+        }
+      }
+    },
+    {
+      "id": "bent-path-climbs",
+      "note": "Proposal 0024 case 2. The same path with top line [[0,2],[7,4]], which climbs through the bend: the check warns and the top is the flat top.",
+      "inputs": {
+        "path": [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            3
+          ]
+        ],
+        "top_line": [
+          [
+            0,
+            2
+          ],
+          [
+            7,
+            4
+          ]
+        ]
+      },
+      "expected": {
+        "derived": {
+          "total_thickness": 0.23,
+          "layer_start": [
+            0.0,
+            0.015,
+            0.215
+          ],
+          "core_index": 2.0,
+          "core_start": 0.015,
+          "core_end": 0.215,
+          "left_face": 0.115,
+          "height": 3.0,
+          "bottom": 0.0,
+          "top": 3.0,
+          "path_length": 7.0,
+          "has_top_line": true,
+          "top_segments": [
+            {
+              "a": [
+                0,
+                2
+              ],
+              "b": [
+                7,
+                4
+              ]
+            }
+          ],
+          "side_area": 21.0,
+          "wall_volume": 4.83,
+          "max_height": 4
+        },
+        "checks": {
+          "has_layers": true,
+          "layer_thickness": true,
+          "height_positive": true,
+          "top_line_level_at_bends": false,
+          "top_line_ends": true,
+          "top_line_order": true,
+          "bottom_line_straight": true,
+          "bottom_line_ends": true,
+          "bottom_line_order": true,
+          "bottom_below_top": true,
+          "top_face_slopes": true,
+          "top_face_straight": true
+        },
+        "ifc_properties": {
+          "Pset_WallCommon.LoadBearing": false,
+          "Pset_WallCommon.IsExternal": false
+        },
+        "quantities": {
+          "Qto_WallBaseQuantities.Length": 7.0,
           "Qto_WallBaseQuantities.Width": 0.23,
           "Qto_WallBaseQuantities.Height": 4
         }
@@ -563,7 +765,7 @@
           "has_layers": true,
           "layer_thickness": true,
           "height_positive": true,
-          "top_line_straight": true,
+          "top_line_level_at_bends": true,
           "top_line_ends": false,
           "top_line_order": true,
           "bottom_line_straight": true,
@@ -674,7 +876,7 @@
           "has_layers": true,
           "layer_thickness": true,
           "height_positive": true,
-          "top_line_straight": true,
+          "top_line_level_at_bends": true,
           "top_line_ends": true,
           "top_line_order": false,
           "bottom_line_straight": true,
@@ -745,7 +947,7 @@
           "has_layers": true,
           "layer_thickness": true,
           "height_positive": true,
-          "top_line_straight": true,
+          "top_line_level_at_bends": true,
           "top_line_ends": true,
           "top_line_order": true,
           "bottom_line_straight": true,
@@ -824,7 +1026,7 @@
           "has_layers": true,
           "layer_thickness": true,
           "height_positive": true,
-          "top_line_straight": true,
+          "top_line_level_at_bends": true,
           "top_line_ends": true,
           "top_line_order": true,
           "bottom_line_straight": true,
@@ -910,7 +1112,7 @@
           "has_layers": true,
           "layer_thickness": true,
           "height_positive": true,
-          "top_line_straight": true,
+          "top_line_level_at_bends": true,
           "top_line_ends": true,
           "top_line_order": true,
           "bottom_line_straight": true,
@@ -981,7 +1183,7 @@
           "has_layers": true,
           "layer_thickness": true,
           "height_positive": true,
-          "top_line_straight": true,
+          "top_line_level_at_bends": true,
           "top_line_ends": true,
           "top_line_order": true,
           "bottom_line_straight": true,
@@ -1049,7 +1251,7 @@
           "has_layers": true,
           "layer_thickness": true,
           "height_positive": true,
-          "top_line_straight": true,
+          "top_line_level_at_bends": true,
           "top_line_ends": true,
           "top_line_order": true,
           "bottom_line_straight": true,
@@ -1125,7 +1327,7 @@
           "has_layers": true,
           "layer_thickness": true,
           "height_positive": true,
-          "top_line_straight": true,
+          "top_line_level_at_bends": true,
           "top_line_ends": true,
           "top_line_order": true,
           "bottom_line_straight": true,
@@ -1207,7 +1409,7 @@
           "has_layers": true,
           "layer_thickness": true,
           "height_positive": true,
-          "top_line_straight": true,
+          "top_line_level_at_bends": true,
           "top_line_ends": true,
           "top_line_order": true,
           "bottom_line_straight": true,
@@ -1284,7 +1486,7 @@
           "has_layers": true,
           "layer_thickness": true,
           "height_positive": true,
-          "top_line_straight": true,
+          "top_line_level_at_bends": true,
           "top_line_ends": true,
           "top_line_order": true,
           "bottom_line_straight": true,
@@ -1362,7 +1564,7 @@
           "has_layers": true,
           "layer_thickness": true,
           "height_positive": true,
-          "top_line_straight": true,
+          "top_line_level_at_bends": true,
           "top_line_ends": true,
           "top_line_order": true,
           "bottom_line_straight": true,
@@ -1431,7 +1633,7 @@
           "has_layers": true,
           "layer_thickness": true,
           "height_positive": true,
-          "top_line_straight": true,
+          "top_line_level_at_bends": true,
           "top_line_ends": true,
           "top_line_order": true,
           "bottom_line_straight": true,

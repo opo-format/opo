@@ -342,7 +342,7 @@
     },
     {
       "id": "bent-path",
-      "note": "A top line on a bent path: the wall keeps its flat top (3 m) and a note says so. Two legs of 3 m, 0.2 m thick, mitred at the bend: 1.2 m2 x 3 m = 3.6 m3, as `bent-path-flat`.",
+      "note": "A top line on a bent path that climbs through the bend (proposal 0024 case 2 on shorter legs): it is not level over the bend, so the wall keeps its flat top (3 m) and a note says so. Two legs of 3 m, 0.2 m thick, mitred at the bend: 1.2 m2 x 3 m = 3.6 m3, as `bent-path-flat`.",
       "walls": [
         {
           "path": [
@@ -387,8 +387,180 @@
         ],
         "notes": [
           [
-            "straight path"
+            "level"
           ]
+        ]
+      }
+    },
+    {
+      "id": "bent-level",
+      "note": "Proposal 0024 case 1. Path (0,0)-(4,0)-(4,3), 0.2 m thick, one layer, mitre at the bend; top line [[0,2],[3.5,3],[4.5,3],[7,4]], level over the bend (e = 0.1 x tan 45 = 0.1). Side area of the path 20.5 m2 (8.75 + 3 + 8.75): volume 0.2 x 20.5 = 4.1 m3. The outer face is 21.1 m2 and the inner 19.9 m2.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "top_line": [
+            [
+              0,
+              2
+            ],
+            [
+              3.5,
+              3
+            ],
+            [
+              4.5,
+              3
+            ],
+            [
+              7,
+              4
+            ]
+          ],
+          "values": {
+            "layers": [
+              {
+                "material": "concrete_block",
+                "thickness": 0.2,
+                "function": "structure",
+                "core": true
+              }
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "volume": [
+          4.1
+        ],
+        "notes": [
+          []
+        ]
+      }
+    },
+    {
+      "id": "bent-climbs",
+      "note": "Proposal 0024 case 2. The same path with top line [[0,2],[7,4]], which climbs through the bend: a note says so and the top is the flat top (3 m): 0.2 x 7 x 3 = 4.2 m3.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "top_line": [
+            [
+              0,
+              2
+            ],
+            [
+              7,
+              4
+            ]
+          ],
+          "values": {
+            "layers": [
+              {
+                "material": "concrete_block",
+                "thickness": 0.2,
+                "function": "structure",
+                "core": true
+              }
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "volume": [
+          4.2
+        ],
+        "notes": [
+          [
+            "level"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bent-three-legs",
+      "note": "A U: path (0,0)-(4,0)-(4,3)-(0,3), bends at 4 m and 7 m along, 0.2 m thick, one layer, mitres at both bends. Top line [[0,2],[3.5,3],[7.5,3],[11,4]], level over both bends: 8.75 + 12 + 8.75 = 29.5 m2 on the path, volume 0.2 x 29.5 = 5.9 m3.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "top_line": [
+            [
+              0,
+              2
+            ],
+            [
+              3.5,
+              3
+            ],
+            [
+              7.5,
+              3
+            ],
+            [
+              11,
+              4
+            ]
+          ],
+          "values": {
+            "layers": [
+              {
+                "material": "concrete_block",
+                "thickness": 0.2,
+                "function": "structure",
+                "core": true
+              }
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "volume": [
+          5.9
+        ],
+        "notes": [
+          []
         ]
       }
     },
