@@ -189,7 +189,7 @@
             "default": false,
             "label": "Top cut by a face",
             "group": "Height",
-            "description": "Proposal 0024: the top of a straight wall is cut by a plane (the face)."
+            "description": "Proposal 0024: the top of a wall is cut by a plane (the face)."
           },
           {
             "name": "top_face_height",
@@ -655,7 +655,7 @@
             {
               "name": "bend_zones",
               "expr": "if count(path) < 3 then [] else for k in 2..count(path) - 1 return {a: path_s[k] - (if path_seg[k - 1] * path_seg[k] + (path[k][1] - path[k - 1][1]) * (path[k + 1][1] - path[k][1]) + (path[k][2] - path[k - 1][2]) * (path[k + 1][2] - path[k][2]) < 0.000000001 then 1000000 else max(left_face, total_thickness - left_face) * abs((path[k][1] - path[k - 1][1]) * (path[k + 1][2] - path[k][2]) - (path[k][2] - path[k - 1][2]) * (path[k + 1][1] - path[k][1])) / (path_seg[k - 1] * path_seg[k] + (path[k][1] - path[k - 1][1]) * (path[k + 1][1] - path[k][1]) + (path[k][2] - path[k - 1][2]) * (path[k + 1][2] - path[k][2]))), b: path_s[k] + (if path_seg[k - 1] * path_seg[k] + (path[k][1] - path[k - 1][1]) * (path[k + 1][1] - path[k][1]) + (path[k][2] - path[k - 1][2]) * (path[k + 1][2] - path[k][2]) < 0.000000001 then 1000000 else max(left_face, total_thickness - left_face) * abs((path[k][1] - path[k - 1][1]) * (path[k + 1][2] - path[k][2]) - (path[k][2] - path[k - 1][2]) * (path[k + 1][1] - path[k][1])) / (path_seg[k - 1] * path_seg[k] + (path[k][1] - path[k - 1][1]) * (path[k + 1][1] - path[k][1]) + (path[k][2] - path[k - 1][2]) * (path[k + 1][2] - path[k][2])))}",
-              "note": "For each bend of the path (proposal 0024): the distances from d - e to d + e, e = f * tan(turn / 2), f the distance from the path to the farthest face. The top line must be level over them."
+              "note": "For each bend of the path (proposal 0024): the distances from d - e to d + e, e = f * tan(turn / 2), f the distance from the path to the farthest face. The top line and the bottom line must be level over them."
             },
             {
               "name": "has_top_line",
@@ -729,17 +729,17 @@
             },
             {
               "name": "face_left_area",
-              "expr": "if has_top_face and not(has_top_line) then if face_left_0 <= height and face_left_1 <= height then (face_left_0 + face_left_1) / 2 * path_length else if face_left_0 >= height and face_left_1 >= height then height * path_length else if face_left_0 < height then (face_left_0 + height) / 2 * ((height - face_left_0) / (face_left_1 - face_left_0) * path_length) + height * (path_length - ((height - face_left_0) / (face_left_1 - face_left_0) * path_length)) else height * ((height - face_left_0) / (face_left_1 - face_left_0) * path_length) + (height + face_left_1) / 2 * (path_length - ((height - face_left_0) / (face_left_1 - face_left_0) * path_length)) - bottom_area else null",
-              "note": "Side area of the left face under a face (proposal 0024); not given with a top line."
+              "expr": "if has_top_face and not(has_top_line) and count(path) = 2 then if face_left_0 <= height and face_left_1 <= height then (face_left_0 + face_left_1) / 2 * path_length else if face_left_0 >= height and face_left_1 >= height then height * path_length else if face_left_0 < height then (face_left_0 + height) / 2 * ((height - face_left_0) / (face_left_1 - face_left_0) * path_length) + height * (path_length - ((height - face_left_0) / (face_left_1 - face_left_0) * path_length)) else height * ((height - face_left_0) / (face_left_1 - face_left_0) * path_length) + (height + face_left_1) / 2 * (path_length - ((height - face_left_0) / (face_left_1 - face_left_0) * path_length)) - bottom_area else null",
+              "note": "Side area of the left face under a face (proposal 0024); not given with a top line or on a bent path."
             },
             {
               "name": "face_right_area",
-              "expr": "if has_top_face and not(has_top_line) then if face_right_0 <= height and face_right_1 <= height then (face_right_0 + face_right_1) / 2 * path_length else if face_right_0 >= height and face_right_1 >= height then height * path_length else if face_right_0 < height then (face_right_0 + height) / 2 * ((height - face_right_0) / (face_right_1 - face_right_0) * path_length) + height * (path_length - ((height - face_right_0) / (face_right_1 - face_right_0) * path_length)) else height * ((height - face_right_0) / (face_right_1 - face_right_0) * path_length) + (height + face_right_1) / 2 * (path_length - ((height - face_right_0) / (face_right_1 - face_right_0) * path_length)) - bottom_area else null",
+              "expr": "if has_top_face and not(has_top_line) and count(path) = 2 then if face_right_0 <= height and face_right_1 <= height then (face_right_0 + face_right_1) / 2 * path_length else if face_right_0 >= height and face_right_1 >= height then height * path_length else if face_right_0 < height then (face_right_0 + height) / 2 * ((height - face_right_0) / (face_right_1 - face_right_0) * path_length) + height * (path_length - ((height - face_right_0) / (face_right_1 - face_right_0) * path_length)) else height * ((height - face_right_0) / (face_right_1 - face_right_0) * path_length) + (height + face_right_1) / 2 * (path_length - ((height - face_right_0) / (face_right_1 - face_right_0) * path_length)) - bottom_area else null",
               "note": "Side area of the right face under a face."
             },
             {
               "name": "face_centre_area",
-              "expr": "if has_top_face and not(has_top_line) then if face_centre_0 <= height and face_centre_1 <= height then (face_centre_0 + face_centre_1) / 2 * path_length else if face_centre_0 >= height and face_centre_1 >= height then height * path_length else if face_centre_0 < height then (face_centre_0 + height) / 2 * ((height - face_centre_0) / (face_centre_1 - face_centre_0) * path_length) + height * (path_length - ((height - face_centre_0) / (face_centre_1 - face_centre_0) * path_length)) else height * ((height - face_centre_0) / (face_centre_1 - face_centre_0) * path_length) + (height + face_centre_1) / 2 * (path_length - ((height - face_centre_0) / (face_centre_1 - face_centre_0) * path_length)) - bottom_area else null",
+              "expr": "if has_top_face and not(has_top_line) and count(path) = 2 then if face_centre_0 <= height and face_centre_1 <= height then (face_centre_0 + face_centre_1) / 2 * path_length else if face_centre_0 >= height and face_centre_1 >= height then height * path_length else if face_centre_0 < height then (face_centre_0 + height) / 2 * ((height - face_centre_0) / (face_centre_1 - face_centre_0) * path_length) + height * (path_length - ((height - face_centre_0) / (face_centre_1 - face_centre_0) * path_length)) else height * ((height - face_centre_0) / (face_centre_1 - face_centre_0) * path_length) + (height + face_centre_1) / 2 * (path_length - ((height - face_centre_0) / (face_centre_1 - face_centre_0) * path_length)) - bottom_area else null",
               "note": "Area on the path under a face; the volume is this times the thickness."
             },
             {
@@ -749,12 +749,12 @@
             },
             {
               "name": "wall_volume",
-              "expr": "if has_top_face then (if has_top_line or max(face_left_0, face_left_1, face_right_0, face_right_1) > height + 0.000000001 then null else side_area * total_thickness) else side_area * total_thickness",
+              "expr": "if has_top_face then (if has_top_line or count(path) > 2 or max(face_left_0, face_left_1, face_right_0, face_right_1) > height + 0.000000001 then null else side_area * total_thickness) else side_area * total_thickness",
               "note": "Volume of the true shape. Under a face it is given where the flat top does not cut the face and there is no top line."
             },
             {
               "name": "max_height",
-              "expr": "if has_top_face then (if has_top_line or has_bottom_line then null else min(max(face_left_0, face_left_1, face_right_0, face_right_1), height)) else max(max(for p in top_eff return max(for q in top_eff_segments return if q.a[1] <= p[1] + 0.000000001 and p[1] <= q.b[1] + 0.000000001 then if q.b[1] - q.a[1] < 0.000000001 then max(q.a[2], q.b[2]) else q.a[2] + (q.b[2] - q.a[2]) * (p[1] - q.a[1]) / (q.b[1] - q.a[1]) else -1000000) - min(for q in bottom_eff_segments return if q.a[1] <= p[1] + 0.000000001 and p[1] <= q.b[1] + 0.000000001 then if q.b[1] - q.a[1] < 0.000000001 then min(q.a[2], q.b[2]) else q.a[2] + (q.b[2] - q.a[2]) * (p[1] - q.a[1]) / (q.b[1] - q.a[1]) else 1000000)), max(for p in bottom_eff return max(for q in top_eff_segments return if q.a[1] <= p[1] + 0.000000001 and p[1] <= q.b[1] + 0.000000001 then if q.b[1] - q.a[1] < 0.000000001 then max(q.a[2], q.b[2]) else q.a[2] + (q.b[2] - q.a[2]) * (p[1] - q.a[1]) / (q.b[1] - q.a[1]) else -1000000) - min(for q in bottom_eff_segments return if q.a[1] <= p[1] + 0.000000001 and p[1] <= q.b[1] + 0.000000001 then if q.b[1] - q.a[1] < 0.000000001 then min(q.a[2], q.b[2]) else q.a[2] + (q.b[2] - q.a[2]) * (p[1] - q.a[1]) / (q.b[1] - q.a[1]) else 1000000)))",
+              "expr": "if has_top_face then (if has_top_line or has_bottom_line or count(path) > 2 then null else min(max(face_left_0, face_left_1, face_right_0, face_right_1), height)) else max(max(for p in top_eff return max(for q in top_eff_segments return if q.a[1] <= p[1] + 0.000000001 and p[1] <= q.b[1] + 0.000000001 then if q.b[1] - q.a[1] < 0.000000001 then max(q.a[2], q.b[2]) else q.a[2] + (q.b[2] - q.a[2]) * (p[1] - q.a[1]) / (q.b[1] - q.a[1]) else -1000000) - min(for q in bottom_eff_segments return if q.a[1] <= p[1] + 0.000000001 and p[1] <= q.b[1] + 0.000000001 then if q.b[1] - q.a[1] < 0.000000001 then min(q.a[2], q.b[2]) else q.a[2] + (q.b[2] - q.a[2]) * (p[1] - q.a[1]) / (q.b[1] - q.a[1]) else 1000000)), max(for p in bottom_eff return max(for q in top_eff_segments return if q.a[1] <= p[1] + 0.000000001 and p[1] <= q.b[1] + 0.000000001 then if q.b[1] - q.a[1] < 0.000000001 then max(q.a[2], q.b[2]) else q.a[2] + (q.b[2] - q.a[2]) * (p[1] - q.a[1]) / (q.b[1] - q.a[1]) else -1000000) - min(for q in bottom_eff_segments return if q.a[1] <= p[1] + 0.000000001 and p[1] <= q.b[1] + 0.000000001 then if q.b[1] - q.a[1] < 0.000000001 then min(q.a[2], q.b[2]) else q.a[2] + (q.b[2] - q.a[2]) * (p[1] - q.a[1]) / (q.b[1] - q.a[1]) else 1000000)))",
               "note": "Height quantity: the largest vertical distance between the top and the bottom; under a face, the highest point."
             }
           ],
@@ -796,10 +796,10 @@
               "message": "The points of the top line must follow along the wall."
             },
             {
-              "id": "bottom_line_straight",
-              "expr": "not(has_bottom_line) or count(path) = 2",
+              "id": "bottom_line_level_at_bends",
+              "expr": "not(has_bottom_line) or count(path) = 2 or sum(for z in bend_zones return sum(for q in bottom_eff_segments return if abs(q.b[2] - q.a[2]) > 0.000000001 and q.a[1] < z.b - 0.000000001 and q.b[1] > z.a + 0.000000001 then 1 else 0)) = 0",
               "severity": "warning",
-              "message": "A bottom line is drawn for a straight wall path (two points); a bent path is drawn with a flat bottom."
+              "message": "Over each bend of a bent path the bottom line must be level, from the bend's distance less to plus the half-width of its mitre; otherwise the wall keeps its flat bottom."
             },
             {
               "id": "bottom_line_ends",
@@ -824,12 +824,6 @@
               "expr": "not(has_top_face) or (abs(top_face_slope_along) < 80 and abs(top_face_slope_across) < 80)",
               "severity": "error",
               "message": "The slopes of the top face must be less than 80 degrees."
-            },
-            {
-              "id": "top_face_straight",
-              "expr": "not(has_top_face) or count(path) = 2",
-              "severity": "warning",
-              "message": "A top face is for a wall with a straight path (two points); a bent path is drawn with a flat top."
             }
           ],
           "rulesets": []
