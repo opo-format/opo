@@ -68,7 +68,7 @@ Fixture family `wall-top-line`, each value to 1e-9:
 
 1. The five rows of the table above, for a wall alone: side area and volume.
 2. The gable with an opening of 1 × 2.1 m whose head lies under the line everywhere: 20.4 m² and 4.692 m³.
-3. An opening of 2 × 2 m near the end of the gable where the line is under 2 m at one edge of the opening: the opening is cut off at the line and a check says so.
+3. An opening of 2 m wide and 3.2 m high at the start of the gable, where the line rises from 3 m and passes 3.2 m at 0.4 m along: its head is above the line over the first 0.4 m, so the opening is cut off at the line there and a note says so. (The gable's line never falls under 2 m, so the first wording could not happen; changed with the maintainer's approval, 2026-12-21.)
 4. Each sloping edge of the gable is 3.354102 m long (the top face's length is 3.354102 × 0.23 in area).
 5. An L: a wall 4 m long with a flat top at 3 m meets, with a mitre at its end, a wall 4 m long, 0.2 m thick, with one layer, whose top line runs from 3 m at the corner to 4 m at the far end. Volume of the second wall: 0.2 × (3 + 4) / 2 × 4 = 2.8 m³ (the corner end is level at 3 m, and the mitre takes and gives the same).
 6. Two walls of different top lines in a T: the meeting wall is not cut above the other's top.
