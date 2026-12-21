@@ -95,14 +95,21 @@ Values are geometry, no norm values. Each to 1e-6 unless said.
 
 ## Implementation (stage 2)
 
-First slice, in spec 0.2 and opo-rs: the **bottom line** and the **top face** on straight paths, with their conformance cases (`conformance/joins/top-line.json`, `conformance/objects/wall-top-line.json`; proposal cases 3 to 10 except the bent-path top line). The **top line on a bent path** (part 1 above, cases 1 and 2) is not implemented yet: a top line on a bent path still leaves the wall with its flat top and a note, as in 0019.
+First slice, in spec 0.2 and opo-rs: the **bottom line** and the **top face** on straight paths, with their conformance cases (`conformance/joins/top-line.json`, `conformance/objects/wall-top-line.json`; proposal cases 3 to 10 except the bent-path top line). The **top line on a bent path** (part 1 above, cases 1 and 2) is the second slice: see below.
 
 Choices made in the slice:
 
 - The face is read from the wall's derived value `top_face`, a context `{height, slope_along, slope_across}` or null; the class template gets the parameters `top_face_on`, `top_face_height`, `top_face_slope_along` and `top_face_slope_across`.
 - A wall with a face and no top of its own has its flat `top` above the face, as in cases 7 and 9 (an unconnected height above the face).
 - Where the bottom line only touches the top at a point or along a stretch the lines do not cross and no check fires; only a bottom line above the top is a check.
-- A section across a wall under a face is drawn up to the face on the path; the sloping top across the wall is not drawn in sections yet.
+- A section across a wall under a face is cut by the face where it is cut, sloped across the wall (second slice; the first slice drew it up to the face on the path).
+
+Second slice, the top line on a bent path (cases 1 and 2, `conformance/joins/top-line.json` cases `bent-level`, `bent-climbs`, `bent-three-legs` and `bent-path`, and `conformance/objects/wall-top-line.json`):
+
+- The check `top_line_straight` is replaced by `top_line_level_at_bends`, a warning, with the derived values `path_seg`, `path_s` and `bend_zones` (the zone of each bend as distances `a` and `b`).
+- A step or a slope inside a zone fails the check; a step exactly at the edge of a zone does not.
+- The engine builds a bent wall as one solid: the joined plan shape is cut along the bisector of each bend, and each part is drawn under the line measured from the start of its leg. As the line is level over every zone, the parts meet exactly.
+- Bottom lines and top faces keep to straight paths.
 
 ## Open questions
 
