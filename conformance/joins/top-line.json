@@ -948,8 +948,8 @@
       }
     },
     {
-      "id": "bottom-line-bent-path",
-      "note": "A bottom line on a bent path: first slice, the wall keeps its flat bottom (3.6 m3) and a note says so.",
+      "id": "bottom-bent-level",
+      "note": "Proposal 0024, part 2 on a bent path. Path (0,0)-(4,0)-(4,3), 0.2 m thick, one layer, mitre at the bend; flat top at 3 m; bottom line [[0,0],[3.5,0.5],[4.5,0.5],[7,1.5]], level over the bend (e = 0.1). Area under the bottom line 0.875 + 0.5 + 2.5 = 3.875 m2, so 21 - 3.875 = 17.125 m2 on the path: volume 0.2 x 17.125 = 3.425 m3.",
       "walls": [
         {
           "path": [
@@ -958,11 +958,11 @@
               0
             ],
             [
-              3,
+              4,
               0
             ],
             [
-              3,
+              4,
               3
             ]
           ],
@@ -973,7 +973,66 @@
               0
             ],
             [
-              6,
+              3.5,
+              0.5
+            ],
+            [
+              4.5,
+              0.5
+            ],
+            [
+              7,
+              1.5
+            ]
+          ],
+          "values": {
+            "layers": [
+              {
+                "material": "concrete_block",
+                "thickness": 0.2,
+                "function": "structure",
+                "core": true
+              }
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "volume": [
+          3.425
+        ],
+        "notes": [
+          []
+        ]
+      }
+    },
+    {
+      "id": "bottom-bent-climbs",
+      "note": "The same path with bottom line [[0,0],[7,1]], which climbs through the bend: a note says so and the bottom is flat: 0.2 x 7 x 3 = 4.2 m3.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "top_line": [],
+          "bottom_line": [
+            [
+              0,
+              0
+            ],
+            [
+              7,
               1
             ]
           ],
@@ -991,12 +1050,92 @@
       ],
       "expected": {
         "volume": [
-          3.6
+          4.2
         ],
         "notes": [
           [
-            "straight path"
+            "level"
           ]
+        ]
+      }
+    },
+    {
+      "id": "bottom-bent-both-lines",
+      "note": "A U: path (0,0)-(4,0)-(4,3)-(0,3), bends at 4 m and 7 m along, 0.2 m thick, one layer, mitres at both bends. Top line [[0,2],[3.5,3],[7.5,3],[11,4]] (area 33 m2, as in `bent-three-legs`) and bottom line [[0,0],[3.5,0.5],[7.5,0.5],[11,1]], level over both bends: area under the bottom line 0.875 + 2 + 2.625 = 5.5 m2, so 33 - 5.5 = 27.5 m2 and 0.2 x 27.5 = 5.5 m3.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "top_line": [
+            [
+              0,
+              2
+            ],
+            [
+              3.5,
+              3
+            ],
+            [
+              7.5,
+              3
+            ],
+            [
+              11,
+              4
+            ]
+          ],
+          "bottom_line": [
+            [
+              0,
+              0
+            ],
+            [
+              3.5,
+              0.5
+            ],
+            [
+              7.5,
+              0.5
+            ],
+            [
+              11,
+              1
+            ]
+          ],
+          "values": {
+            "layers": [
+              {
+                "material": "concrete_block",
+                "thickness": 0.2,
+                "function": "structure",
+                "core": true
+              }
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "volume": [
+          5.5
+        ],
+        "notes": [
+          []
         ]
       }
     },

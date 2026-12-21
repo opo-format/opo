@@ -111,6 +111,11 @@ Second slice, the top line on a bent path (cases 1 and 2, `conformance/joins/top
 - The engine builds a bent wall as one solid: the joined plan shape is cut along the bisector of each bend, and each part is drawn under the line measured from the start of its leg. As the line is level over every zone, the parts meet exactly.
 - Bottom lines and top faces keep to straight paths.
 
+Third slice, the bottom line on a bent path (part 2 says "the same rules for distances, steps, bends and corner zones" as the top line, so it needs no new decision; cases `bottom-bent-level`, `bottom-bent-climbs` and `bottom-bent-both-lines` in `conformance/joins/top-line.json`, `bottom-bent-level` and `bottom-bent-climbs` in `conformance/objects/wall-top-line.json`):
+
+- The check `bottom_line_straight` is replaced by `bottom_line_level_at_bends`, a warning, with the same zones (`bend_zones`) as the top line. A bottom line that is not level over a bend zone leaves the wall with its flat bottom and a note.
+- The top face keeps to straight paths: a face on a bent path stays refused (open question 2, case 10; recommendation: later).
+
 ## Open questions
 
 1. **Sloped mitre.** Should a line that changes through a corner be allowed? *Recommendation:* no; keep the level-corner rule for now.
