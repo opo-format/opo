@@ -70,7 +70,7 @@ The archetype of each class is set in the library's per-class table (`templates/
 
 **Used by** walls (all predefined types), curtain walls (with grid and panels, see O-16), chimneys (closed path).
 
-**Inputs** `path` (line, polyline, arc or curve) · base and top constraint (levels + offsets, or an unconnected height, or attached to a roof/slab underside) · optional `profile` in elevation (non-rectangular wall shapes, as windows do with their outline). Optional `top_line` (points `[distance along the path, height]` for a straight wall whose top slopes or steps; proposal 0019).
+**Inputs** `path` (line, polyline, arc or curve) · base and top constraint (levels + offsets, or an unconnected height, or attached to a roof/slab underside) · optional `profile` in elevation (non-rectangular wall shapes, as windows do with their outline). Optional `top_line` (points `[distance along the path, height]` for a straight wall whose top slopes or steps; proposal 0019), `bottom_line` (the same for the underside) and a `top_face` plane (proposal 0024).
 
 **Geometry parameters** `layers` (as area) with `location_line` (core centre, finish face exterior/interior…) · `join` automatic | butt | mitre at ends and corners · curtain wall: grid, panels, joints (see O-16 shared rules).
 
