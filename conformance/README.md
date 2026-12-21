@@ -45,6 +45,8 @@ Walls given to the engine's wall join, with optional overrides (proposal 0009), 
 
 Layers that wrap (proposal 0010) — `joins/layer-wrap.json`: a 5 m wall with layers of 15, 200 and 15 mm and an empty 1 m opening in the middle; for each case the `wrap` value of the first and the last layer and the plan area of each layer (`expected`, 1e-9 m²) or their total (`sum`). Cases for frames, sills and heads are still to come.
 
+The wall top line (proposal 0019) — `joins/top-line.json`: walls of the fixture `examples/walls/top-line-wall` (each with `values`, `path` and `top_line`) and openings of the `IfcOpeningElement` template placed in them (`wall`, `at` the distance of the centre along the path, `width`, `height`, `sill`). Expected: `volume` of each wall's exact solid (1e-9 m³) and `notes`, for each wall the pieces of text its notes must contain (an empty list: no notes). Cases: the rows of the proposal's table, the gable with an opening under the line, an opening cut off by the line, an L with a sloped wall, a bent path (flat top and a note). The quantities and checks of the fixture are in `objects/wall-top-line.json`. Cases for T joins between walls of different lines are still to come.
+
 Cuts between elements (proposal 0011) — `joins/cuts.json`: elements made of rectangular layers between two heights, passed in the order given, optional `whole` pairs, and the volume of each layer after the cuts. Cases for sloped parts, roofs against slabs and the drawings are still to come.
 
 ## Fixtures
@@ -57,7 +59,11 @@ The fixture objects live in `fixtures/`, at the paths their ids name (`opo-forma
 | `template-*.json` | `fixtures/library/templates/<IfcClass>` | the nine class templates |
 | `grid-stick-wall.json` | `fixtures/examples/grid/stick-wall` (with `mullion` and `panel`) | proposal 0001: default, joins, module, overrides, sloped face |
 | `curve-arc-stair.json` | `fixtures/examples/curves/arc-stair` | proposal 0015: treads from `sub_curve` and `band` along an arc walkline, a waist slab by `revolve` with `rise`, a helical handrail, a spiral tread; refusals (a tread beyond the walkline, a climb that overlaps itself). `curve-arc-beam.json` also checks the exact volume of sweeps along lines and arcs (`exact: true`) |
+<<<<<<< HEAD
 | `linear-cuts.json` | `fixtures/examples/linear/cut-beam` | proposal 0008: a beam with square, sheared (plane, vertical, horizontal) ends and a mitred bend; refusals (a cut normal 85 degrees from the path, a bend sharper than 150 degrees) |
+=======
+| `wall-top-line.json` | `fixtures/examples/walls/top-line-wall` | proposal 0019: side area, volume and highest point for a flat, gabled, stepped and sloped top; checks for a bent path, a line that stops short, points that run backwards |
+>>>>>>> origin/main
 | `solid-difference-sloped-slab.json` | `fixtures/examples/solids/sloped-slab` | proposal 0017: a sloped slab (loft) with a hole cut straight down, plumb, square and level low edges, a round hole; exact volumes |
 | `grid-polygon-wall.json` | `fixtures/examples/grid/polygon-wall` | proposal 0014: a gable, a leaning surface, a convex face of five corners, cut ends at sloping edges, panel insets of any corner count, refused faces |
 
