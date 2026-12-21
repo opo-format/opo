@@ -1,5 +1,5 @@
 ---
-stage: 1          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
+stage: 2          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
 issue: "opo-format/library#152"
 spec_version: "0.2"
 ---
@@ -92,6 +92,17 @@ Values are geometry, no norm values. Each to 1e-6 unless said.
 8. **Face and line together.** The same wall with a flat `top` at 3 m: the left side is cut at 3 m, so the cross-section loses a triangle of 0.5 × 0.1 × 0.057735 m² and the volume is 3 − 5 × 0.0028868 = **2.985566 m³**; the right side is at 2.942265 m.
 9. **Face along the wall.** Wall 4 m long, 0.2 m thick, `top_face` `{height: 3, slope_along: 45}`: height 3 m at the start and 7 m at the end; volume 0.2 × 4 × 5 = 4 m³; top face length 4 × √2 = 5.656854 m.
 10. **Refused.** `slope_across` 80° or more; a face on a bent path; `bottom_line` with a decreasing distance.
+
+## Implementation (stage 2)
+
+First slice, in spec 0.2 and opo-rs: the **bottom line** and the **top face** on straight paths, with their conformance cases (`conformance/joins/top-line.json`, `conformance/objects/wall-top-line.json`; proposal cases 3 to 10 except the bent-path top line). The **top line on a bent path** (part 1 above, cases 1 and 2) is not implemented yet: a top line on a bent path still leaves the wall with its flat top and a note, as in 0019.
+
+Choices made in the slice:
+
+- The face is read from the wall's derived value `top_face`, a context `{height, slope_along, slope_across}` or null; the class template gets the parameters `top_face_on`, `top_face_height`, `top_face_slope_along` and `top_face_slope_across`.
+- A wall with a face and no top of its own has its flat `top` above the face, as in cases 7 and 9 (an unconnected height above the face).
+- Where the bottom line only touches the top at a point or along a stretch the lines do not cross and no check fires; only a bottom line above the top is a check.
+- A section across a wall under a face is drawn up to the face on the path; the sloping top across the wall is not drawn in sections yet.
 
 ## Open questions
 
