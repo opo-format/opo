@@ -1,0 +1,266 @@
+{
+ "suite": "objects",
+ "spec": "0.2",
+ "object": "../fixtures/examples/transforms/rotate-axis",
+ "label": "Proposal 0020: rotate about any axis",
+ "cases": [
+  {
+   "id": "default unchanged",
+   "note": "Test 1: the box x 0-1, y 0-0.1, z 0-2 turned 90 degrees about [0, 0, 0] without axis, minus the same with axis [0, 0, 1]: nothing is left.",
+   "values": {
+    "a_mode": "plain",
+    "b_mode": "axis",
+    "b_ax": 0.0,
+    "b_ay": 0.0,
+    "b_az": 1.0,
+    "a_cz": 0.0,
+    "b_cz": 0.0
+   },
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "result",
+       "solids": 0,
+       "volume": 0.0,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "length of the axis does not count",
+   "note": "Test 2: axis [0, 0, 5] against none: nothing is left.",
+   "values": {
+    "a_mode": "axis",
+    "a_ax": 0.0,
+    "a_ay": 0.0,
+    "a_az": 5.0,
+    "b_mode": "plain",
+    "a_cz": 0.0,
+    "b_cz": 0.0
+   },
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "result",
+       "solids": 0,
+       "volume": 0.0,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "top-hung sash opened",
+   "note": "Test 3: the box turned +90 degrees about [0, 0, 2] along x lies at x 0-1, y 0-2, z 2-2.1: one exact solid, 0.2 m3.",
+   "values": {
+    "a_mode": "axis"
+   },
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "result",
+       "solids": 1,
+       "volume": 0.2,
+       "exact": true,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "top-hung sash, the part in front of y = 1",
+   "note": "Test 3: cut away everything with y below 1: 0.1 m3 are left (x 0-1, y 1-2, z 2-2.1).",
+   "values": {
+    "a_mode": "axis",
+    "b_mode": "cutter"
+   },
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "result",
+       "solids": 1,
+       "volume": 0.1,
+       "exact": true,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "opened the other way",
+   "note": "Test 4: -90 degrees puts the sash at y -2 to 0 (still 0.2 m3, z 1.9-2) ...",
+   "values": {
+    "a_mode": "axis",
+    "a_angle": -90.0
+   },
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "result",
+       "solids": 1,
+       "volume": 0.2,
+       "exact": true,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "opened the other way, cut",
+   "note": "Test 4: ... so the same cut leaves nothing.",
+   "values": {
+    "a_mode": "axis",
+    "a_angle": -90.0,
+    "b_mode": "cutter"
+   },
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "result",
+       "solids": 0,
+       "volume": 0.0,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "opposite axis",
+   "note": "Test 5: axis [-1, 0, 0] with +90 degrees gives the shape of -90 degrees about [1, 0, 0]: nothing is left of the difference.",
+   "values": {
+    "a_mode": "axis",
+    "a_ax": -1.0,
+    "b_mode": "axis",
+    "b_angle": -90.0
+   },
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "result",
+       "solids": 0,
+       "volume": 0.0,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "an angle that is not a right angle",
+   "note": "Test 6: a box x 0-1, y 0-0.1, z 0-1 (0.1 m3) turned -45 degrees about [0, 0, 0] along x keeps 0.1 m3.",
+   "values": {
+    "height": 1.0,
+    "a_mode": "axis",
+    "a_angle": -45.0,
+    "a_cz": 0.0
+   },
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "result",
+       "solids": 1,
+       "volume": 0.1,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "not a right angle, against the unrotated box",
+   "note": "Test 6: its difference with the unrotated box is 0.095 m3: they share a right-angled triangle of 0.005 m2 in the yz plane (in the sash's own coordinates s across 0-0.1 and t along 0-1, the shared part is t >= s and s + t <= 0.1 x sqrt 2), times 1 m.",
+   "values": {
+    "height": 1.0,
+    "a_mode": "axis",
+    "a_angle": -45.0,
+    "a_cz": 0.0,
+    "b_mode": "unrotated"
+   },
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "result",
+       "solids": 1,
+       "volume": 0.095,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "two turns add up",
+   "note": "Test 7: the box of test 6 turned -45 degrees twice, minus the box turned -90 degrees once: nothing is left.",
+   "values": {
+    "height": 1.0,
+    "a_mode": "twice",
+    "a_angle": -45.0,
+    "a_cz": 0.0,
+    "b_mode": "axis",
+    "b_angle": -90.0,
+    "b_cz": 0.0
+   },
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "result",
+       "solids": 0,
+       "volume": 0.0,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "refused: an axis with no direction",
+   "note": "Test 8: axis [0, 0, 0].",
+   "values": {
+    "a_mode": "axis",
+    "a_ax": 0.0,
+    "a_ay": 0.0,
+    "a_az": 0.0
+   },
+   "expected": {
+    "error": "no direction"
+   }
+  },
+  {
+   "id": "refused: an axis with a 2D centre",
+   "note": "Test 8: axis with the centre [0, 0].",
+   "values": {
+    "a_mode": "centre_2d"
+   },
+   "expected": {
+    "error": "3D"
+   }
+  },
+  {
+   "id": "refused: an axis on a 2D rectangle",
+   "note": "Test 8: axis on a region.",
+   "values": {
+    "a_mode": "region"
+   },
+   "expected": {
+    "error": "3D geometry"
+   }
+  }
+ ]
+}
