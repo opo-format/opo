@@ -25,7 +25,6 @@
     {
       "path": "580d2470-6d02-5a76-8ec4-4cb379a42606",
       "children": {
-        "Model_body_1": "8fd17246-5bca-542e-9f4c-651a464921fd",
         "Model_lofted_1": "f7462a66-870f-5836-8d32-b5c58eedd12b"
       },
       "attributes": {
@@ -163,6 +162,26 @@
         ],
         "opo::representations": [
           {
+            "id": "model.low",
+            "context": "model",
+            "lod": "low",
+            "source": "authored",
+            "ifc": {
+              "context": "Body",
+              "targetView": "MODEL_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "lofted",
+                "material": "\"reinforced_concrete\""
+              },
+              {
+                "geometry": "cut_body",
+                "material": "\"reinforced_concrete\""
+              }
+            ]
+          },
+          {
             "id": "model.medium",
             "context": "model",
             "lod": "medium",
@@ -174,6 +193,30 @@
             "items": [
               {
                 "geometry": "lofted",
+                "material": "\"reinforced_concrete\""
+              },
+              {
+                "geometry": "cut_body",
+                "material": "\"reinforced_concrete\""
+              }
+            ]
+          },
+          {
+            "id": "model.high",
+            "context": "model",
+            "lod": "high",
+            "source": "authored",
+            "ifc": {
+              "context": "Body",
+              "targetView": "MODEL_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "lofted",
+                "material": "\"reinforced_concrete\""
+              },
+              {
+                "geometry": "cut_body",
                 "material": "\"reinforced_concrete\""
               }
             ]
@@ -217,16 +260,6 @@
         "opo::ifc": {
           "class": "IfcBuildingElementProxy",
           "predefinedType": "\"USERDEFINED\""
-        }
-      }
-    },
-    {
-      "path": "8fd17246-5bca-542e-9f4c-651a464921fd",
-      "attributes": {
-        "opo::representation": "model.medium",
-        "bsi::ifc::material": {
-          "code": "reinforced_concrete",
-          "uri": ""
         }
       }
     },
