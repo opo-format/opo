@@ -32,6 +32,7 @@
           "surface",
           "points",
           "overrides",
+          "holes",
           "supports"
         ]
       },
@@ -39,7 +40,7 @@
         "$ref": "https://opo-format.org/schema/0.1/common.json#/$defs/plane"
       },
       "default": {
-        "description": "Default geometry: a list of points, a curve value ({start, segments, closed} or {circle}, spec §4.3), a list of curve values, a surface ({baseline, base, top, lean?} or {face}), a list of overrides, a list of support rules, or null.",
+        "description": "Default geometry: a list of points, a curve value ({start, segments, closed} or {circle}, spec §4.3), a list of curve values, a surface ({baseline, base, top, lean?} or {face}), a list of overrides, a list of holes, a list of support rules, or null.",
         "type": [
           "array",
           "object",
@@ -242,6 +243,28 @@
         "if": {
           "properties": {
             "type": {
+              "const": "holes"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "default": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "$ref": "#/$defs/hole"
+              }
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "type": {
               "const": "supports"
             }
           }
@@ -263,6 +286,31 @@
     ]
   },
   "$defs": {
+    "hole": {
+      "type": "object",
+      "description": "One opening of a grid (proposal 0029 §1): a closed shape in the plane of the surface, in metres. u is the distance along the developed baseline from its start, v the height above base. It belongs to the placed instance, never to a variant or type.",
+      "required": [
+        "outline"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "outline": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
     "support_rule": {
       "type": "object",
       "description": "One rule for supports behind the panels of a grid (proposal 0030 §1). A rule with a direction that is not upright or level, an invalid layout or a turn that is not a number is not an error of the file: the grid returns it in unused_supports.",
