@@ -1,0 +1,555 @@
+{
+  "suite": "joins",
+  "spec": "0.2",
+  "description": "Rounded corners on paths (proposal 0026): walls of the class template `IfcWall` along a `path` of lines with a `corner_radius`. `values` are 3 layers of 0.1 m and an unconnected height of 3.0 m. A case gives the wall's `path`; `openings` are the fixture `opening` placed in it: `from` (`start`, `end` or `vertex` with the vertex number, the start of the path being vertex 0), `at` the distance of its centre from there (m), `width`, `height`, `sill`. Expected: `length` of the path as rounded, `volume` of the wall's exact solid (1e-6 m3, openings cut), `notes` (pieces of text the notes must contain), `layer_area` (plan area of each layer, front to back), and for each opening its `distance` along the rounded path and `point` in plan. `same_as_polyline`: the result is that of the wall with that point list as its path.",
+  "tolerance": 1e-06,
+  "wall": "../fixtures/library/templates/IfcWall",
+  "opening": "../fixtures/library/templates/IfcOpeningElement",
+  "values": {
+    "layers": [
+      {
+        "material": "plaster",
+        "thickness": 0.1,
+        "function": "finish"
+      },
+      {
+        "material": "concrete_block",
+        "thickness": 0.1,
+        "function": "structure",
+        "core": true
+      },
+      {
+        "material": "plaster",
+        "thickness": 0.1,
+        "function": "finish"
+      }
+    ],
+    "top_mode": "unconnected",
+    "unconnected_height": 3.0
+  },
+  "cases": [
+    {
+      "id": "issue-case",
+      "note": "Two walls 5 m long at 90 degrees with a corner of radius 1 m: 4 + pi/2 + 4 m of path, 0.3 x 3 x 9.570796 = 8.614 m3. One solid, no line across the wall where the arc begins.",
+      "walls": [
+        {
+          "path": {
+            "type": "path",
+            "segments": [
+              {
+                "line": {
+                  "start": [
+                    0,
+                    0
+                  ],
+                  "end": [
+                    5,
+                    0
+                  ]
+                }
+              },
+              {
+                "line": {
+                  "start": [
+                    5,
+                    0
+                  ],
+                  "end": [
+                    5,
+                    5
+                  ]
+                }
+              }
+            ],
+            "corner_radius": 1.0
+          }
+        }
+      ],
+      "expected": {
+        "length": 9.570796326794897,
+        "volume": 8.613716694,
+        "notes": [],
+        "layer_area": [
+          0.941371669,
+          0.957079633,
+          0.972787596
+        ]
+      }
+    },
+    {
+      "id": "radius-zero",
+      "note": "A radius of 0 is the mitred corner of today: the same result as the polyline [[0,0],[5,0],[5,5]]. Plan area 0.3 x 10 m.",
+      "walls": [
+        {
+          "path": {
+            "type": "path",
+            "segments": [
+              {
+                "line": {
+                  "start": [
+                    0,
+                    0
+                  ],
+                  "end": [
+                    5,
+                    0
+                  ]
+                }
+              },
+              {
+                "line": {
+                  "start": [
+                    5,
+                    0
+                  ],
+                  "end": [
+                    5,
+                    5
+                  ]
+                }
+              }
+            ],
+            "corner_radius": 0
+          }
+        }
+      ],
+      "expected": {
+        "length": 10.0,
+        "volume": 9.0,
+        "notes": []
+      },
+      "same_as_polyline": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "radius-too-large",
+      "note": "A radius of 10 m on the same L does not fit: the tangent length may not be more than half of a line, 2.5 m, so the radius used is 2.5 m. The notes name the vertex.",
+      "walls": [
+        {
+          "path": {
+            "type": "path",
+            "segments": [
+              {
+                "line": {
+                  "start": [
+                    0,
+                    0
+                  ],
+                  "end": [
+                    5,
+                    0
+                  ]
+                }
+              },
+              {
+                "line": {
+                  "start": [
+                    5,
+                    0
+                  ],
+                  "end": [
+                    5,
+                    5
+                  ]
+                }
+              }
+            ],
+            "corner_radius": 10.0
+          }
+        }
+      ],
+      "expected": {
+        "length": 8.926990816987242,
+        "volume": 8.034291735,
+        "notes": [
+          "vertex 1"
+        ]
+      }
+    },
+    {
+      "id": "two-corners-on-a-short-line",
+      "note": "Two radii that together need more than the 1 m line between them: each is reduced to 0.5 m, so the arcs meet and do not overlap. Two notes, vertices 1 and 2.",
+      "walls": [
+        {
+          "path": {
+            "type": "path",
+            "corner_radius": [
+              3.0,
+              3.0
+            ],
+            "segments": [
+              {
+                "line": {
+                  "start": [
+                    0,
+                    0
+                  ],
+                  "end": [
+                    4,
+                    0
+                  ]
+                }
+              },
+              {
+                "line": {
+                  "start": [
+                    4,
+                    0
+                  ],
+                  "end": [
+                    4,
+                    1
+                  ]
+                }
+              },
+              {
+                "line": {
+                  "start": [
+                    4,
+                    1
+                  ],
+                  "end": [
+                    8,
+                    1
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "length": 8.570796326794897,
+        "volume": 7.713716694,
+        "notes": [
+          "vertex 1",
+          "vertex 2"
+        ]
+      }
+    },
+    {
+      "id": "door-from-start-r0",
+      "note": "A door 1.0 m wide, 2.1 m high, 2.0 m from the start of the first line, radius 0: the centre is 2.0 m from the start, at [2, 0].",
+      "walls": [
+        {
+          "path": {
+            "type": "path",
+            "segments": [
+              {
+                "line": {
+                  "start": [
+                    0,
+                    0
+                  ],
+                  "end": [
+                    5,
+                    0
+                  ]
+                }
+              },
+              {
+                "line": {
+                  "start": [
+                    5,
+                    0
+                  ],
+                  "end": [
+                    5,
+                    5
+                  ]
+                }
+              }
+            ],
+            "corner_radius": 0
+          }
+        }
+      ],
+      "openings": [
+        {
+          "wall": 0,
+          "from": "start",
+          "at": 2.0,
+          "width": 1.0,
+          "height": 2.1,
+          "sill": 0.0
+        }
+      ],
+      "expected": {
+        "length": 10.0,
+        "volume": 8.37,
+        "notes": [],
+        "openings": [
+          {
+            "distance": 2.0,
+            "point": [
+              2.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "door-from-start-r1",
+      "note": "The same door with radius 1 m: still 2.0 m from the start, at [2, 0].",
+      "walls": [
+        {
+          "path": {
+            "type": "path",
+            "segments": [
+              {
+                "line": {
+                  "start": [
+                    0,
+                    0
+                  ],
+                  "end": [
+                    5,
+                    0
+                  ]
+                }
+              },
+              {
+                "line": {
+                  "start": [
+                    5,
+                    0
+                  ],
+                  "end": [
+                    5,
+                    5
+                  ]
+                }
+              }
+            ],
+            "corner_radius": 1.0
+          }
+        }
+      ],
+      "openings": [
+        {
+          "wall": 0,
+          "from": "start",
+          "at": 2.0,
+          "width": 1.0,
+          "height": 2.1,
+          "sill": 0.0
+        }
+      ],
+      "expected": {
+        "length": 9.570796326794897,
+        "volume": 7.983716694,
+        "notes": [],
+        "openings": [
+          {
+            "distance": 2.0,
+            "point": [
+              2.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "window-from-vertex-r0",
+      "note": "A window 1.0 m wide, 1.2 m high, sill 0.9 m, its centre 1.7 m from the vertex at [5, 0] on the second line, radius 0: at [5, 1.7], 6.7 m along the path.",
+      "walls": [
+        {
+          "path": {
+            "type": "path",
+            "segments": [
+              {
+                "line": {
+                  "start": [
+                    0,
+                    0
+                  ],
+                  "end": [
+                    5,
+                    0
+                  ]
+                }
+              },
+              {
+                "line": {
+                  "start": [
+                    5,
+                    0
+                  ],
+                  "end": [
+                    5,
+                    5
+                  ]
+                }
+              }
+            ],
+            "corner_radius": 0
+          }
+        }
+      ],
+      "openings": [
+        {
+          "wall": 0,
+          "from": "vertex",
+          "vertex": 1,
+          "at": 1.7,
+          "width": 1.0,
+          "height": 1.2,
+          "sill": 0.9
+        }
+      ],
+      "expected": {
+        "length": 10.0,
+        "volume": 8.64,
+        "notes": [],
+        "openings": [
+          {
+            "distance": 6.7,
+            "point": [
+              5.0,
+              1.7
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "window-from-vertex-r1",
+      "note": "The same window with radius 1 m: still 1.7 m from the vertex, at [5, 1.7]; along the shorter path that is 6.7 - (2 - pi/2) m.",
+      "walls": [
+        {
+          "path": {
+            "type": "path",
+            "segments": [
+              {
+                "line": {
+                  "start": [
+                    0,
+                    0
+                  ],
+                  "end": [
+                    5,
+                    0
+                  ]
+                }
+              },
+              {
+                "line": {
+                  "start": [
+                    5,
+                    0
+                  ],
+                  "end": [
+                    5,
+                    5
+                  ]
+                }
+              }
+            ],
+            "corner_radius": 1.0
+          }
+        }
+      ],
+      "openings": [
+        {
+          "wall": 0,
+          "from": "vertex",
+          "vertex": 1,
+          "at": 1.7,
+          "width": 1.0,
+          "height": 1.2,
+          "sill": 0.9
+        }
+      ],
+      "expected": {
+        "length": 9.570796326794897,
+        "volume": 8.253716694,
+        "notes": [],
+        "openings": [
+          {
+            "distance": 6.270796327,
+            "point": [
+              5.0,
+              1.7
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "door-from-end-r1",
+      "note": "A door 1.5 m from the end of the path, radius 1 m: at [5, 3.5], 1.5 m before the end.",
+      "walls": [
+        {
+          "path": {
+            "type": "path",
+            "segments": [
+              {
+                "line": {
+                  "start": [
+                    0,
+                    0
+                  ],
+                  "end": [
+                    5,
+                    0
+                  ]
+                }
+              },
+              {
+                "line": {
+                  "start": [
+                    5,
+                    0
+                  ],
+                  "end": [
+                    5,
+                    5
+                  ]
+                }
+              }
+            ],
+            "corner_radius": 1.0
+          }
+        }
+      ],
+      "openings": [
+        {
+          "wall": 0,
+          "from": "end",
+          "at": 1.5,
+          "width": 1.0,
+          "height": 2.1,
+          "sill": 0.0
+        }
+      ],
+      "expected": {
+        "length": 9.570796326794897,
+        "volume": 7.983716694,
+        "notes": [],
+        "openings": [
+          {
+            "distance": 8.070796327,
+            "point": [
+              5.0,
+              3.5
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
