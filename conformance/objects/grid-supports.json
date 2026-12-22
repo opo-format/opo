@@ -181,6 +181,172 @@
    }
   },
   {
+   "id": "with-only-the-end",
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3.3
+    },
+    "supports": [
+     {
+      "direction": "upright",
+      "layout": {
+       "pattern": [
+        {
+         "size": 1.2
+        }
+       ],
+       "distribution": "max_spacing"
+      },
+      "ends": "end"
+     }
+    ]
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "count(g.supports)",
+      "expected": 5.0
+     },
+     {
+      "expr": "for s in g.supports return s.at",
+      "expected": [
+       1.2,
+       2.4,
+       3.6,
+       4.8,
+       6.0
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "level-with-inset",
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3.3
+    },
+    "supports": [
+     {
+      "direction": "level",
+      "layout": {
+       "pattern": [
+        {
+         "size": 3
+        }
+       ],
+       "distribution": "count"
+      },
+      "inset": 0.4
+     }
+    ]
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "count(g.supports)",
+      "expected": 2.0
+     },
+     {
+      "expr": "g.supports[0].path",
+      "expected": [
+       [
+        0.4,
+        0.0,
+        1.1
+       ],
+       [
+        5.6,
+        0.0,
+        1.1
+       ]
+      ]
+     },
+     {
+      "expr": "g.supports[0].length",
+      "expected": 5.2
+     },
+     {
+      "expr": "count(g.unused_supports)",
+      "expected": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "with-only-the-start",
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3.3
+    },
+    "supports": [
+     {
+      "direction": "upright",
+      "layout": {
+       "pattern": [
+        {
+         "size": 1.2
+        }
+       ],
+       "distribution": "max_spacing"
+      },
+      "ends": "start"
+     }
+    ]
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "count(g.supports)",
+      "expected": 5.0
+     },
+     {
+      "expr": "for s in g.supports return s.at",
+      "expected": [
+       0.0,
+       1.2,
+       2.4,
+       3.6,
+       4.8
+      ]
+     }
+    ]
+   }
+  },
+  {
    "id": "behind-the-surface",
    "inputs": {
     "surface": {
