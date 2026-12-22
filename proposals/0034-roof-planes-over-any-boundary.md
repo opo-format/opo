@@ -1,5 +1,5 @@
 ---
-stage: 1          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
+stage: 2          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
 issue: "opo-format/library#136"
 spec_version: "0.2"
 ---
@@ -65,3 +65,14 @@ The function returns `null` (and a recipe that uses it fails with a check) when 
 1. Is the unweighted case (one angle) enough for a first stage, with per-edge angles in a second?
 2. For a flat top, is the layer thickness measured square to the slope (so thicker vertically) or kept vertical?
 3. Curved edges (arcs): a later proposal, as the skeleton of arcs is not made of straight lines.
+
+## Decisions at stage 2
+
+1. **Per-edge angles are in the first stage**: as the design and the tests above already have them.
+2. **The flat top**: the function gives the top and its height only; how a layer on it is measured is the object's business (a flat top has no slope, so "square to the slope" and "vertical" are the same there).
+3. **Curved edges**: a later proposal, as recommended.
+
+Two points the build showed:
+
+- The sentence "the roof is the lower envelope of these planes over the polygon" holds for a convex polygon only. With an inward corner the slopes meet in a valley, where the higher plane counts; the roof is the weighted straight skeleton, as the title and summary say, and the spec text says it so. The tests of this proposal are the same.
+- A gable edge that ends at a corner turning inwards is refused: its wall would have to grow along its own line into the roof. Two edges in line with different angles are refused too (they would leave a step). The result also has `gables` (the points where the roof meets each gable wall), `tops` and `top`, and edges are counted from 1, as FEEL lists are.
