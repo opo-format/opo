@@ -1,6 +1,8 @@
-# Upgrading the engine: from the first pins to opo-rs 0.3
+# Upgrading the engine: from the first pins to opo-rs 0.4
 
-Non-normative guidance for applications that use `opo-engine` (Curva, a Rhino plug-in). It says what stops compiling, what quietly behaves differently, and what has become possible since an application pinned an early `opo-rs` commit. It was written from Curva's pin of 21 December 2026 (a commit after 0.1.0, before 0.2.0), checked against `opo-rs` 0.3.0.
+Non-normative guidance for applications that use `opo-engine` (Curva, a Rhino plug-in). It says what stops compiling, what quietly behaves differently, and what has become possible since an application pinned an early `opo-rs` commit. It was written from Curva's pin of 21 December 2026 (a commit after 0.1.0, before 0.2.0), checked against `opo-rs` 0.3.0 and the next version, 0.4.0 (not yet published when this was written; see the changelog in `opo-rs`).
+
+**Upgrade once, to 0.4.0, and skip 0.3.0.** 0.4.0 is the version that makes the types applications read `#[non_exhaustive]`, so that adding a field or a variant later no longer breaks an application's build. Moving to 0.3.0 first means two breaking upgrades instead of one.
 
 Nothing here changes the standard. The behaviour is defined by the spec and the conformance suite; the engine's API is not part of the standard and can change between 0.x versions.
 
@@ -12,14 +14,18 @@ Nothing here changes the standard. The behaviour is defined by the spec and the 
 
 ## What stops compiling
 
-These are the only breaking changes between 0.1.0 and 0.3.0 in the parts Curva uses. Everything else in `opo-engine`'s public API was added, not changed.
+These are the only breaking changes between 0.1.0 and 0.4.0 in the parts Curva uses. Everything else in `opo-engine`'s public API was added, not changed.
+
+From 0.4.0 these types are `#[non_exhaustive]`: `Placement`, `Scene`, `SceneWall`, `WallSection`, `SceneObject`, `SceneElement`, `CutPart`, `DrawingItem`, `Parameter`, `SlotInfo`, `Frame`, `Anchor` and `Body`. You cannot write one of them out in full or match it without `..`, and a `match` on `Body` or `Anchor` needs a catch-all arm. Adding a field or a variant is then no longer a breaking change.
+
+**The catch-all arm must report, not skip.** If your `match` on `Body` meets a variant it does not know, tell the user which part could not be built (an error or a message), the way the IFC writer in `opo-rs` does. A silent `_ => {}` makes the part vanish from the model without a word.
 
 | Change | What breaks | What to do |
 |---|---|---|
-| `Placement` has new fields: `from` (where `at` is measured from: the start, the end or a drawn vertex, proposal 0026) and `width` (the chord of an opening in a wall along an arc, proposal 0013) | A `Placement { … }` written out in full no longer compiles | Build it with `Placement::new(object, wall, at)` and set the fields you use (`height`, `offset`, and now `from`, `width`) |
-| `Scene` has a new field `elements` (slabs, columns and the like, cut against the walls, proposal 0011) | A `Scene { … }` written out in full, or matched without `..` | Match with `..`; do not build a `Scene` yourself |
+| `Placement` has new fields: `from` (where `at` is measured from: the start, the end or a drawn vertex, proposal 0026) and `width` (the chord of an opening in a wall along an arc, proposal 0013) | A `Placement { … }` written out in full no longer compiles | Build it with `Placement::new(object, wall, at)` and chain `.with_height()`, `.with_offset()`, `.with_from()` and `.with_width()` for what you use. A placement you already hold can still have its fields set |
+| `Scene` has a new field `elements` (slabs, columns and the like, cut against the walls, proposal 0011) | A `Scene { … }` written out in full, or matched without `..` | Match with `..`; do not build a `Scene` yourself (from 0.4.0 you cannot) |
 | `SceneWall` has new fields `cut`, `section` and `notes` | The same, for `SceneWall { … }` | Match with `..` |
-| `Body` has three new variants: `Revolution`, `Loft` and `Face` | A `match` on `Body` that lists only `Extrusion`, `Union` and `Difference` no longer compiles | Add an arm for each (see the next section) |
+| `Body` has three new variants: `Revolution`, `Loft` and `Face` | A `match` on `Body` that lists only `Extrusion`, `Union` and `Difference` no longer compiles | Add an arm for each (see the next section), and a catch-all that reports |
 
 Decision 0029 still holds: the engine hands over exact geometry only. What changed is that more of it now has an exact form.
 
