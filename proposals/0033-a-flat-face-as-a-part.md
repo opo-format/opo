@@ -1,5 +1,5 @@
 ---
-stage: 1          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
+stage: 2          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
 issue: "opo-format/library#210"
 spec_version: "0.2"
 ---
@@ -60,3 +60,11 @@ The baked item has `kind: "face"` and a mesh of one or two triangles per ear-cli
 1. Single-sided or two-sided faces? Recommended here: single-sided with a normal, drawn on both sides.
 2. IFC: `IfcShellBasedSurfaceModel` or `IfcFaceBasedSurfaceModel`?
 3. Should a face be allowed as the cutter of `difference` for cutting a hole (a zero-thickness cut)? Recommended no.
+
+## Decisions at stage 2
+
+1. **Single-sided**, with a normal, drawn on both sides: as recommended.
+2. **IFC:** `IfcShellBasedSurfaceModel` of one `IfcOpenShell`. Each face is an `IfcAdvancedFace` on an `IfcPlane`, so arcs stay arcs (an `IfcFaceBasedSurfaceModel` of polygon loops would turn them into chords). The shape representation has the type `SurfaceModel`.
+3. **A face is not the cutter of a `difference`**: no, as recommended; a zero-thickness cut is refused, naming the step.
+
+`face` also takes `holes` (a list of regions taken away first), and a baked face carries the attribute `opo::kind` = `"face"` (§5.1 of the spec): a baked mesh has no other way to say it is not a solid.
