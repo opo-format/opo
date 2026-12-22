@@ -762,7 +762,8 @@
                   "join",
                   "classes",
                   "overrides",
-                  "widths"
+                  "widths",
+                  "supports"
                 ]
               },
               "properties": {

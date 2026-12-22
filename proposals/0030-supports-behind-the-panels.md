@@ -1,5 +1,5 @@
 ---
-stage: 1          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
+stage: 2          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
 issue: "opo-format/library#249"
 spec_version: "0.2"
 ---
@@ -83,6 +83,15 @@ All values come from the geometry of the example above. No norm value is used. P
 8. **Two runs.** A baseline (0, 0) → (6, 0) → (6, 3), height 3.3, and case 1's rule. Run 1 (6 m) gives 4 members. Run 2 (3 m): the fewest equal bays ≤ 1.2 are 3 bays of 1.0: lines at 1 and 2: 2 members, from (6, 1, 0) to (6, 1, 3.3) and from (6, 2, 0) to (6, 2, 3.3). Numbers run on: `s0.4` and `s0.5`; `run` is 0 for the first four and 1 for the other two. Total 6 members; `at` of the last is 2.0 (from the start of run 2).
 9. **Invalid rules.** `{direction: "diagonal", …}` and a rule whose `layout` has `distribution: "best_division"` with no flexible entry are in `unused_supports`, and place nothing.
 10. **Edits.** Case 1 with `overrides: [{support: "s0.1", component: null}, {support: "s0.9", component: null}]`: `s0.1` is removed (3 members placed), and the edit for `s0.9` is in `unused_overrides`.
+
+## Implementation notes (stage 2)
+
+- Open question 2 is **not decided**: in this build supports run to the ends of their run and are not cut or dropped at an opening. It is open for the maintainer.
+- `{support: id, component: null}` removes the member from `g.supports`; the ids of the others do not change (unlike an empty cell, which stays in `cells`).
+- The new slot type `supports` (a list of rules) lets an object take its rules as an input; the grid argument `supports` is any expression that gives the list.
+- `level` members are numbered run by run (all heights of run 0, then run 1).
+- A `turn`, `offset_along` or `offset_across` that is not a number, or `ends` that is not true or false, or `cls` that is not text, makes the rule invalid.
+- Surfaces given as a `face` use the bounding rectangle of the face for the extent of the supports.
 
 ## Open questions
 
