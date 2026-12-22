@@ -1093,8 +1093,8 @@
                 "Height": "height"
               },
               "from_geometry": [
-                "GrossFootPrintArea",
-                "NetFootPrintArea",
+                "GrossFootprintArea",
+                "NetFootprintArea",
                 "GrossSideArea",
                 "NetSideArea",
                 "GrossVolume",
