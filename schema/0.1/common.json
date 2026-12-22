@@ -283,6 +283,22 @@
             "closed": {
               "type": "boolean"
             },
+            "corner_radius": {
+              "description": "Rounded corners (proposal 0026): the radius in metres of the arc that cuts each corner of a path of lines; a number for every vertex, or a list with one number for each inner vertex (each vertex of a closed path). 0 keeps the corner.",
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                }
+              ]
+            },
             "segments": {
               "type": "array",
               "minItems": 1,

@@ -1,5 +1,5 @@
 ---
-stage: 1          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
+stage: 2          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
 issue: "opo-format/opo#112"
 spec_version: "0.2"
 ---
@@ -85,6 +85,16 @@ New fixtures under `conformance/`, tolerance 1e-6:
 - **Two corners on a short line:** two radii that together need more than the line: each reduced, no overlap.
 - **Openings:** a door at 2.0 m from the start; change *r* from 0 to 1 m: the door's middle stays at 2.0 m from the start. A window 1.5 m from the vertex stays 1.5 m from the vertex.
 - **Layers:** three layers of 0.1 m: layer areas follow the exact arcs (as in 0013).
+
+## Implementation notes (stage 2)
+
+First slice, built in `opo-rs` with `conformance/joins/rounded-corners.json`:
+
+- `corner_radius` (a number or a list) on a `type: path` of lines, with the fillet, the reduced radius and the tangent length of §1 and §2. A reduced radius is reported as a note on the wall naming the vertex (the engine says so, as for the top line); a check in a class template may read the same fact later.
+- Hosted objects get `from: start | end | vertex` with a vertex number (§4). `start` is the distance along the rounded path, as before. `t` is not part of this slice.
+- A wall along a chain of lines and arcs takes openings by the chord rule of 0013 §4, where it is not joined to other walls: the layers are the exact layers less a strip for each opening.
+- Closed paths: the rule is written and the fillet is built, but a closed path of walls other than a circle waits for 0013 (the band of a closed path). No conformance case yet.
+- Layers wrap and joins with other walls on a path with arcs stay as in 0013.
 
 ## Open questions
 
