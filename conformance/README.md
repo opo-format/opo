@@ -25,6 +25,8 @@ Each file names one fixture object (`object`, a folder relative to the file) and
 | `expected.derived` | every derived value, in order |
 | `expected.checks` | every check: `true`, `false` or `null` |
 | `expected.ifc_properties` | IFC properties written from formulas |
+| `expected.ifc_property_sets` | property sets written from `opo::ifc.property_sets` (proposal 0022): set → property name → value, each taken from `bsi::ifc::prop::<name>` of `opo::ifc.properties` first, else from the parameter of that name; `null` means the name is not written |
+| `expected.unsourced_properties` | the listed names that have neither source (`opo check` warns about each); `expected.shadowed_properties` lists the names that have both and differ |
 | `expected.quantities` | IFC base quantities written from formulas (`Qto_….Name`) |
 | `expected.ports` | evaluated `nominal_size`, `position`, `direction` of each active port |
 | `expected.error` | `true`: the inputs are refused and the run fails (the message is not compared) |
@@ -56,6 +58,8 @@ A flat face as a part (proposal 0033) — `objects/face-flat.json` (fixture `exa
 Supports behind the panels (proposal 0030) — `objects/grid-supports.json` (fixture `examples/grid/stick-wall` with the slot `supports`, on a straight wall of 6 m, 3.3 m high, and a wall of two runs, 6 m and 3 m): uprights every 1.2 m or less, with the ends, behind and in front of the surface, shifted along (inside, past the end and below 0), the turn of the profile (90°, −90°, 360°), level members and their turn, two rules, two runs, invalid rules (`unused_supports`) and edits by id. Steps read `g.supports`, `g.unused_supports` and `g.unused_overrides`.
 
 Supports cut at openings (proposals 0030 and 0029) — `objects/grid-supports-holes.json` (same fixture and wall; the fixture's own geometry is unchanged): a wall without holes (one run each), uprights under a door, cut through (no runs), split by a window, on the edge of a hole, level members across a door, behind the surface, a hole below `base`, a hole at the wall's start with `ends`, a second run of the baseline (upright and level), and an edit that removes a cut support. Steps read `runs` of each support and `support_runs(g)`.
+
+Property set values (proposal 0022) — `expected.ifc_property_sets` of the cases `default`, `frame-type-block` and `threshold-true` in `objects/door-single-swing.json` (the door's two property sets, with `ThresholdDepth` and, for a block frame, the casing, not written), and `objects/property-sources.json` (fixture `examples/properties/property-sources`): a key wins over a parameter of the same name (`depth`: key `depth * 2` = 0.2 against parameter 0.1), a key alone (`Width`), a parameter alone (`fill_ratio`), a key that gives `null` (`EdgeOffset` with no edge: not written, not a warning) and a name with no source (`Missing`: warning).
 
 Cases cover: the defaults, every predefined type, every option of every choice parameter, every boolean flipped, every variant in the object's layer files, every rule set (alone and with each variant), and hand-picked cases (L-shaped walls, a slab with a hole, a sloped beam with extensions, a stair under a rule set, an arched opening, a slab opening).
 
