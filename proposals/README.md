@@ -18,6 +18,7 @@ Changes to the standard move through stages 0–3 (`docs/workflow.md`, decision 
 | [0025](0025-end-cuts-on-arcs-for-linear-members.md) | End cuts on arcs for linear members | 2 (candidate) |
 | [0024](0024-wall-top-line-on-bent-paths-bottom-line-and-face-cut.md) | Walls: top line on bent paths, a bottom line, and a top cut by a face | 2 (candidate) |
 | [0027](0027-exact-loft.md) | Exact loft: winders and other twisted solids | 2 (candidate) |
+| [0030](0030-supports-behind-the-panels.md) | Supports behind the panels | 1 (draft) |
 | [0017](0017-exact-solid-difference.md) | Exact solid difference: holes and level edges in sloped slabs | 1 (draft) |
 | [0016](0016-curve-helpers-bounds-and-offset.md) | Curve helpers: bounds and offset | 1 (draft) |
 | [0015](0015-exact-curved-sweeps.md) | Exact curved sweeps: stairs, railings and beams along arcs | 1 (draft) |
