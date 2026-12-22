@@ -1,0 +1,335 @@
+{
+ "suite": "objects",
+ "spec": "0.2",
+ "object": "../fixtures/examples/faces/flat-face",
+ "label": "Proposal 0033: a flat face as a part",
+ "cases": [
+  {
+   "id": "a rectangle in xz",
+   "note": "Test 1: 1.5 x 2.4 m in xz is one face of area 3.6 m2, normal +y, no volume.",
+   "values": {
+    "mode": "rect"
+   },
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "f_rect",
+       "kind": "face",
+       "faces": 1,
+       "area": 3.6,
+       "tolerance": 1e-09,
+       "normal": [
+        0,
+        1,
+        0
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "a circular hole",
+   "note": "Test 2: a hole of radius 0.2 m: 3.6 - pi x 0.04 = 3.47433629386 m2 (the true circle, not a polygon).",
+   "values": {
+    "mode": "hole"
+   },
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "f_hole",
+       "kind": "face",
+       "faces": 1,
+       "area": 3.474336293856408,
+       "tolerance": 1e-09,
+       "normal": [
+        0,
+        1,
+        0
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "an arch outline",
+   "note": "Test 3: 1 m wide, 1.5 m high with a half circle of radius 0.5 m on top: 1.5 + pi x 0.25 / 2 = 1.89269908170 m2 from the true arc.",
+   "values": {
+    "mode": "arch"
+   },
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "f_arch",
+       "kind": "face",
+       "faces": 1,
+       "area": 1.8926990816987241,
+       "tolerance": 1e-09,
+       "normal": [
+        0,
+        1,
+        0
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "an arch with a round hole",
+   "note": "The arch less a hole of radius 0.25 m: 1.89269908170 - pi x 0.0625 = 1.69634954085 m2.",
+   "values": {
+    "mode": "arch_hole"
+   },
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "f_arch_hole",
+       "kind": "face",
+       "faces": 1,
+       "area": 1.696349540849362,
+       "tolerance": 1e-09,
+       "normal": [
+        0,
+        1,
+        0
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "a rectangle in xy",
+   "note": "2 x 3 m in xy: area 6 m2, normal +z.",
+   "values": {
+    "mode": "xy"
+   },
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "f_xy",
+       "kind": "face",
+       "faces": 1,
+       "area": 6.0,
+       "tolerance": 1e-09,
+       "normal": [
+        0,
+        0,
+        1
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "a rectangle in yz",
+   "note": "2 x 3 m in yz: area 6 m2, normal +x.",
+   "values": {
+    "mode": "yz"
+   },
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "f_yz",
+       "kind": "face",
+       "faces": 1,
+       "area": 6.0,
+       "tolerance": 1e-09,
+       "normal": [
+        1,
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "two regions are two faces",
+   "note": "A region of two parts (3.6 and 1 m2) gives two faces.",
+   "values": {
+    "mode": "two"
+   },
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "f_two",
+       "kind": "face",
+       "faces": 2,
+       "area": 4.6,
+       "tolerance": 1e-09
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "moved",
+   "note": "The face moved by [1, 2, 3] keeps its area and its normal.",
+   "values": {
+    "mode": "moved"
+   },
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "f_moved",
+       "kind": "face",
+       "faces": 1,
+       "area": 3.6,
+       "tolerance": 1e-09,
+       "normal": [
+        0,
+        1,
+        0
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "turned",
+   "note": "Turned 90 degrees about the vertical: the normal +y becomes -x.",
+   "values": {
+    "mode": "turned"
+   },
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "f_turned",
+       "kind": "face",
+       "faces": 1,
+       "area": 3.6,
+       "tolerance": 1e-09,
+       "normal": [
+        -1,
+        0,
+        0
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "mirrored",
+   "note": "Mirrored across y = 0: the normal is the mirrored normal, -y.",
+   "values": {
+    "mode": "mirrored"
+   },
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "f_mirrored",
+       "kind": "face",
+       "faces": 1,
+       "area": 3.6,
+       "tolerance": 1e-09,
+       "normal": [
+        0,
+        -1,
+        0
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "a solid and a face",
+   "note": "Test 5: a solid of 1 x 0.5 x 2 m beside a face: the solid is one item with its volume of 1 m3, the face is one item with an area and no volume.",
+   "values": {
+    "mode": "rect",
+    "with_solid": true
+   },
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "solid",
+       "solids": 1,
+       "volume": 1.0,
+       "tolerance": 1e-09
+      },
+      {
+       "geometry": "f_rect",
+       "kind": "face",
+       "faces": 1,
+       "area": 3.6,
+       "tolerance": 1e-09,
+       "normal": [
+        0,
+        1,
+        0
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "extrude of a face is refused",
+   "note": "Test 4: extrude takes a region, not a face; the refusal names the step.",
+   "values": {
+    "mode": "extrude_face"
+   },
+   "expected": {
+    "error": "bad_extrude"
+   }
+  },
+  {
+   "id": "difference with a face as body is refused",
+   "note": "A face is not the body of a difference of regions; the refusal names the step.",
+   "values": {
+    "mode": "difference_face"
+   },
+   "expected": {
+    "error": "bad_difference"
+   }
+  },
+  {
+   "id": "a face as cutter is refused",
+   "note": "Proposal 0033, question 3: a face is not a cutter; the refusal names the step.",
+   "values": {
+    "mode": "cut_solid_by_face"
+   },
+   "expected": {
+    "error": "bad_cut"
+   }
+  },
+  {
+   "id": "a region with no area is refused",
+   "note": "The refusal names the step.",
+   "values": {
+    "mode": "no_area"
+   },
+   "expected": {
+    "error": "bad_area"
+   }
+  },
+  {
+   "id": "a region in the profile plane is refused",
+   "note": "The profile plane has no place in 3D; the refusal names the step.",
+   "values": {
+    "mode": "profile_plane"
+   },
+   "expected": {
+    "error": "bad_plane"
+   }
+  }
+ ]
+}

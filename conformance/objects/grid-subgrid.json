@@ -1,0 +1,852 @@
+{
+ "suite": "objects",
+ "spec": "0.2",
+ "object": "../fixtures/examples/grid/stick-wall",
+ "label": "A grid inside one cell (proposal 0031): a straight wall of 6 m, 4 columns and 2 rows",
+ "cases": [
+  {
+   "id": "two-by-two-in-one-cell",
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3.3
+    },
+    "overrides": [
+     {
+      "cell": "c1.1",
+      "grid": {
+       "u": {
+        "pattern": [
+         {
+          "size": 2
+         }
+        ],
+        "distribution": "count"
+       },
+       "v": {
+        "pattern": [
+         1.5
+        ],
+        "distribution": "positions"
+       }
+      }
+     }
+    ]
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "count(g.cells)",
+      "expected": 12.0
+     },
+     {
+      "expr": "count(g.segments)",
+      "expected": 26.0
+     },
+     {
+      "expr": "g.cells[6].id",
+      "expected": "c1.1"
+     },
+     {
+      "expr": "g.cells[6].subdivided",
+      "expected": true
+     },
+     {
+      "expr": "g.cells[6].parts",
+      "expected": [
+       "c1.1/c0.0",
+       "c1.1/c1.0",
+       "c1.1/c0.1",
+       "c1.1/c1.1"
+      ]
+     },
+     {
+      "expr": "for c in g.cells return c.subdivided",
+      "expected": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       true,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "expr": "for c in g.cells return c.id",
+      "expected": [
+       "c0.0",
+       "c1.0",
+       "c2.0",
+       "c3.0",
+       "c0.1",
+       "c1.1",
+       "c2.1",
+       "c3.1",
+       "c1.1/c0.0",
+       "c1.1/c1.0",
+       "c1.1/c0.1",
+       "c1.1/c1.1"
+      ]
+     },
+     {
+      "expr": "g.cells[9].parent",
+      "expected": "c1.1"
+     },
+     {
+      "expr": "g.cells[9].width",
+      "expected": 0.75
+     },
+     {
+      "expr": "g.cells[9].height",
+      "expected": 1.5
+     },
+     {
+      "expr": "g.cells[9].area",
+      "expected": 1.125
+     },
+     {
+      "expr": "g.cells[10].parent",
+      "expected": "c1.1"
+     },
+     {
+      "expr": "g.cells[10].width",
+      "expected": 0.75
+     },
+     {
+      "expr": "g.cells[10].height",
+      "expected": 1.5
+     },
+     {
+      "expr": "g.cells[10].area",
+      "expected": 1.125
+     },
+     {
+      "expr": "g.cells[11].parent",
+      "expected": "c1.1"
+     },
+     {
+      "expr": "g.cells[11].width",
+      "expected": 0.75
+     },
+     {
+      "expr": "g.cells[11].height",
+      "expected": 0.9
+     },
+     {
+      "expr": "g.cells[11].area",
+      "expected": 0.675
+     },
+     {
+      "expr": "g.cells[12].parent",
+      "expected": "c1.1"
+     },
+     {
+      "expr": "g.cells[12].width",
+      "expected": 0.75
+     },
+     {
+      "expr": "g.cells[12].height",
+      "expected": 0.9
+     },
+     {
+      "expr": "g.cells[12].area",
+      "expected": 0.675
+     },
+     {
+      "expr": "g.cells[9].area + g.cells[10].area + g.cells[11].area + g.cells[12].area",
+      "expected": 3.6
+     },
+     {
+      "expr": "g.segments[23].id",
+      "expected": "c1.1/h1.0"
+     },
+     {
+      "expr": "g.segments[23].cls",
+      "expected": "bar"
+     },
+     {
+      "expr": "g.segments[23].line_cls",
+      "expected": "division"
+     },
+     {
+      "expr": "g.segments[23].parent",
+      "expected": "c1.1"
+     },
+     {
+      "expr": "g.segments[23].length",
+      "expected": 0.75
+     },
+     {
+      "expr": "g.segments[24].id",
+      "expected": "c1.1/h1.1"
+     },
+     {
+      "expr": "g.segments[24].cls",
+      "expected": "bar"
+     },
+     {
+      "expr": "g.segments[24].line_cls",
+      "expected": "division"
+     },
+     {
+      "expr": "g.segments[24].parent",
+      "expected": "c1.1"
+     },
+     {
+      "expr": "g.segments[24].length",
+      "expected": 0.75
+     },
+     {
+      "expr": "g.segments[25].id",
+      "expected": "c1.1/v1.0"
+     },
+     {
+      "expr": "g.segments[25].cls",
+      "expected": "bar"
+     },
+     {
+      "expr": "g.segments[25].line_cls",
+      "expected": "division"
+     },
+     {
+      "expr": "g.segments[25].parent",
+      "expected": "c1.1"
+     },
+     {
+      "expr": "g.segments[25].length",
+      "expected": 1.5
+     },
+     {
+      "expr": "g.segments[26].id",
+      "expected": "c1.1/v1.1"
+     },
+     {
+      "expr": "g.segments[26].cls",
+      "expected": "bar"
+     },
+     {
+      "expr": "g.segments[26].line_cls",
+      "expected": "division"
+     },
+     {
+      "expr": "g.segments[26].parent",
+      "expected": "c1.1"
+     },
+     {
+      "expr": "g.segments[26].length",
+      "expected": 0.9
+     },
+     {
+      "expr": "g.segments[26].start",
+      "expected": [
+       2.25,
+       0.0,
+       2.4
+      ]
+     },
+     {
+      "expr": "g.segments[26].end",
+      "expected": [
+       2.25,
+       0.0,
+       3.3
+      ]
+     },
+     {
+      "expr": "g.segments[25].start",
+      "expected": [
+       2.25,
+       0.0,
+       0.9
+      ]
+     },
+     {
+      "expr": "g.segments[23].start",
+      "expected": [
+       1.5,
+       0.0,
+       2.4
+      ]
+     },
+     {
+      "expr": "g.segments[24].end",
+      "expected": [
+       3.0,
+       0.0,
+       2.4
+      ]
+     },
+     {
+      "expr": "count(cells_with_component(g))",
+      "expected": 11.0
+     },
+     {
+      "expr": "g.unused_overrides",
+      "expected": []
+     },
+     {
+      "expr": "g.segments[25].end",
+      "expected": [
+       2.25,
+       0.0,
+       2.4
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "one-sub-cell-empty",
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3.3
+    },
+    "overrides": [
+     {
+      "cell": "c1.1",
+      "grid": {
+       "u": {
+        "pattern": [
+         {
+          "size": 2
+         }
+        ],
+        "distribution": "count"
+       },
+       "v": {
+        "pattern": [
+         1.5
+        ],
+        "distribution": "positions"
+       }
+      }
+     },
+     {
+      "cell": "c1.1/c0.1",
+      "component": null
+     }
+    ]
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "count(g.cells)",
+      "expected": 12.0
+     },
+     {
+      "expr": "count(g.segments)",
+      "expected": 26.0
+     },
+     {
+      "expr": "g.cells[11].id",
+      "expected": "c1.1/c0.1"
+     },
+     {
+      "expr": "g.cells[11].empty",
+      "expected": true
+     },
+     {
+      "expr": "count(cells_with_component(g))",
+      "expected": 10.0
+     },
+     {
+      "expr": "g.unused_overrides",
+      "expected": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "sub-grid-over-a-merged-cell",
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3.3
+    },
+    "overrides": [
+     {
+      "remove": "h1.1"
+     },
+     {
+      "cell": "c1.0",
+      "grid": {
+       "u": {
+        "pattern": [
+         {
+          "size": 3
+         }
+        ],
+        "distribution": "count"
+       },
+       "v": {
+        "pattern": [
+         {
+          "size": 1
+         }
+        ],
+        "distribution": "count"
+       }
+      }
+     }
+    ]
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "count(g.cells)",
+      "expected": 10.0
+     },
+     {
+      "expr": "count(g.segments)",
+      "expected": 23.0
+     },
+     {
+      "expr": "g.cells[2].id",
+      "expected": "c1.0"
+     },
+     {
+      "expr": "g.cells[2].parts",
+      "expected": [
+       "c1.0/c0.0",
+       "c1.0/c1.0",
+       "c1.0/c2.0"
+      ]
+     },
+     {
+      "expr": "g.cells[8].width",
+      "expected": 0.5
+     },
+     {
+      "expr": "g.cells[8].height",
+      "expected": 3.3
+     },
+     {
+      "expr": "g.cells[8].area",
+      "expected": 1.65
+     },
+     {
+      "expr": "g.segments[22].id",
+      "expected": "c1.0/v1.0"
+     },
+     {
+      "expr": "g.segments[22].length",
+      "expected": 3.3
+     },
+     {
+      "expr": "g.segments[23].id",
+      "expected": "c1.0/v2.0"
+     },
+     {
+      "expr": "g.segments[23].length",
+      "expected": 3.3
+     },
+     {
+      "expr": "count(cells_with_component(g))",
+      "expected": 9.0
+     },
+     {
+      "expr": "g.unused_overrides",
+      "expected": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "invalid-sub-grids",
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3.3
+    },
+    "overrides": [
+     {
+      "cell": "c1.1",
+      "grid": {
+       "u": {
+        "pattern": [
+         {
+          "size": 2
+         }
+        ],
+        "distribution": "count"
+       },
+       "v": {
+        "pattern": [
+         1.5
+        ],
+        "distribution": "positions"
+       }
+      },
+      "component": "opo-format.org/examples/grid/panel"
+     },
+     {
+      "cell": "c9.9",
+      "grid": {
+       "u": {
+        "pattern": [
+         {
+          "size": 2
+         }
+        ],
+        "distribution": "count"
+       },
+       "v": {
+        "pattern": [
+         1.5
+        ],
+        "distribution": "positions"
+       }
+      }
+     }
+    ]
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "count(g.cells)",
+      "expected": 8.0
+     },
+     {
+      "expr": "count(g.segments)",
+      "expected": 22.0
+     },
+     {
+      "expr": "for c in g.cells return c.subdivided",
+      "expected": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "expr": "g.unused_overrides",
+      "expected": [
+       {
+        "cell": "c1.1",
+        "grid": {
+         "u": {
+          "pattern": [
+           {
+            "size": 2
+           }
+          ],
+          "distribution": "count"
+         },
+         "v": {
+          "pattern": [
+           1.5
+          ],
+          "distribution": "positions"
+         }
+        },
+        "component": "opo-format.org/examples/grid/panel"
+       },
+       {
+        "cell": "c9.9",
+        "grid": {
+         "u": {
+          "pattern": [
+           {
+            "size": 2
+           }
+          ],
+          "distribution": "count"
+         },
+         "v": {
+          "pattern": [
+           1.5
+          ],
+          "distribution": "positions"
+         }
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "grid-on-a-sub-cell-is-invalid",
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3.3
+    },
+    "overrides": [
+     {
+      "cell": "c1.1",
+      "grid": {
+       "u": {
+        "pattern": [
+         {
+          "size": 2
+         }
+        ],
+        "distribution": "count"
+       },
+       "v": {
+        "pattern": [
+         1.5
+        ],
+        "distribution": "positions"
+       }
+      }
+     },
+     {
+      "cell": "c1.1/c0.0",
+      "grid": {
+       "u": {
+        "pattern": [
+         {
+          "size": 2
+         }
+        ],
+        "distribution": "count"
+       },
+       "v": {
+        "pattern": [
+         1.5
+        ],
+        "distribution": "positions"
+       }
+      }
+     }
+    ]
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "count(g.cells)",
+      "expected": 12.0
+     },
+     {
+      "expr": "count(g.segments)",
+      "expected": 26.0
+     },
+     {
+      "expr": "g.unused_overrides",
+      "expected": [
+       {
+        "cell": "c1.1/c0.0",
+        "grid": {
+         "u": {
+          "pattern": [
+           {
+            "size": 2
+           }
+          ],
+          "distribution": "count"
+         },
+         "v": {
+          "pattern": [
+           1.5
+          ],
+          "distribution": "positions"
+         }
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "component-after-grid-wins",
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3.3
+    },
+    "overrides": [
+     {
+      "cell": "c1.1",
+      "grid": {
+       "u": {
+        "pattern": [
+         {
+          "size": 2
+         }
+        ],
+        "distribution": "count"
+       },
+       "v": {
+        "pattern": [
+         1.5
+        ],
+        "distribution": "positions"
+       }
+      }
+     },
+     {
+      "cell": "c1.1",
+      "component": "opo-format.org/examples/grid/panel"
+     }
+    ]
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "count(g.cells)",
+      "expected": 8.0
+     },
+     {
+      "expr": "count(g.segments)",
+      "expected": 22.0
+     },
+     {
+      "expr": "g.cells[6].subdivided",
+      "expected": false
+     },
+     {
+      "expr": "g.cells[6].parts",
+      "expected": []
+     },
+     {
+      "expr": "g.cells[6].component",
+      "expected": "opo-format.org/examples/grid/panel"
+     },
+     {
+      "expr": "count(cells_with_component(g))",
+      "expected": 8.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "grid-after-component-wins",
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3.3
+    },
+    "overrides": [
+     {
+      "cell": "c1.1",
+      "component": "opo-format.org/examples/grid/panel"
+     },
+     {
+      "cell": "c1.1",
+      "grid": {
+       "u": {
+        "pattern": [
+         {
+          "size": 2
+         }
+        ],
+        "distribution": "count"
+       },
+       "v": {
+        "pattern": [
+         1.5
+        ],
+        "distribution": "positions"
+       }
+      }
+     }
+    ]
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "count(g.cells)",
+      "expected": 12.0
+     },
+     {
+      "expr": "g.cells[6].subdivided",
+      "expected": true
+     },
+     {
+      "expr": "count(cells_with_component(g))",
+      "expected": 11.0
+     },
+     {
+      "expr": "g.unused_overrides",
+      "expected": []
+     }
+    ]
+   }
+  }
+ ]
+}

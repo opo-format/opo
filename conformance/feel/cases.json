@@ -631,6 +631,58 @@
    "note": "Proposal 0001 §1."
   },
   {
+   "id": "layout-sections-lines",
+   "expr": "for l in (layout(5.7, {sections: [{length: 3.3, pattern: [{size: 0.9, cls: \"spandrel\"}, {size: 2.4, cls: \"vision\"}], distribution: \"fixed\"}, {length: 2.4, pattern: [{size: 0.9, cls: \"spandrel\"}, {size: 1.5, cls: \"vision\"}], distribution: \"fixed\"}]})).lines return l.at",
+   "expected": [0.0, 0.9, 3.3, 4.2, 5.7],
+   "note": "proposal 0031: rows of different heights"
+  },
+  {
+   "id": "layout-sections-line-classes",
+   "expr": "for l in (layout(5.7, {sections: [{length: 3.3, pattern: [{size: 0.9, cls: \"spandrel\"}, {size: 2.4, cls: \"vision\"}], distribution: \"fixed\"}, {length: 2.4, pattern: [{size: 0.9, cls: \"spandrel\"}, {size: 1.5, cls: \"vision\"}], distribution: \"fixed\"}]})).lines return l.cls",
+   "expected": ["border", "division", "break", "division", "border"]
+  },
+  {
+   "id": "layout-sections-bays",
+   "expr": "for b in (layout(5.7, {sections: [{length: 3.3, pattern: [{size: 0.9, cls: \"spandrel\"}, {size: 2.4, cls: \"vision\"}], distribution: \"fixed\"}, {length: 2.4, pattern: [{size: 0.9, cls: \"spandrel\"}, {size: 1.5, cls: \"vision\"}], distribution: \"fixed\"}]})).bays return b.cls",
+   "expected": ["spandrel", "vision", "spandrel", "vision"]
+  },
+  {
+   "id": "layout-sections-index",
+   "expr": "for b in (layout(5.7, {sections: [{length: 3.3, pattern: [{size: 0.9, cls: \"spandrel\"}, {size: 2.4, cls: \"vision\"}], distribution: \"fixed\"}, {length: 2.4, pattern: [{size: 0.9, cls: \"spandrel\"}, {size: 1.5, cls: \"vision\"}], distribution: \"fixed\"}]})).bays return b.index",
+   "expected": [0.0, 1.0, 2.0, 3.0]
+  },
+  {
+   "id": "layout-sections-size",
+   "expr": "for b in (layout(5.7, {sections: [{length: 3.3, pattern: [{size: 0.9, cls: \"spandrel\"}, {size: 2.4, cls: \"vision\"}], distribution: \"fixed\"}, {length: 2.4, pattern: [{size: 0.9, cls: \"spandrel\"}, {size: 1.5, cls: \"vision\"}], distribution: \"fixed\"}]})).bays return b.size",
+   "expected": [0.9, 2.4, 0.9, 1.5]
+  },
+  {
+   "id": "layout-sections-do-not-add-up",
+   "expr": "layout(5.7, {sections: [{length: 3.3, pattern: [{size: 0.9, cls: \"spandrel\"}, {size: 2.4, cls: \"vision\"}], distribution: \"fixed\"}, {length: 2.0, pattern: [{size: 0.9, cls: \"spandrel\"}, {size: 1.5, cls: \"vision\"}], distribution: \"fixed\"}]})",
+   "expected": null,
+   "note": "3.3 + 2.0 is not 5.7: the layout is invalid"
+  },
+  {
+   "id": "layout-sections-zero-length",
+   "expr": "layout(3.3, {sections: [{length: 3.3, pattern: [{size: 1}]}, {length: 0, pattern: [{size: 1}]}]})",
+   "expected": null
+  },
+  {
+   "id": "layout-sections-with-pattern",
+   "expr": "layout(3.3, {sections: [{length: 3.3, pattern: [{size: 1}]}], pattern: [{size: 1}]})",
+   "expected": null
+  },
+  {
+   "id": "layout-sections-with-within",
+   "expr": "layout(3.3, {sections: [{length: 3.3, pattern: [{size: 1}]}], within: [1]})",
+   "expected": null
+  },
+  {
+   "id": "layout-one-section-is-no-sections",
+   "expr": "for l in (layout(3.3, {sections: [{length: 3.3, pattern: [{size: 0.9, cls: \"spandrel\"}, {size: 2.4, cls: \"vision\"}], distribution: \"fixed\"}]})).lines return l.at",
+   "expected": [0.0, 0.9, 3.3]
+  },
+  {
    "id": "component-for-class",
    "expr": "component_for({main: \"a\", default: \"d\"}, \"main\")",
    "expected": "a",

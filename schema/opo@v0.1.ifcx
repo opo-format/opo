@@ -134,6 +134,12 @@
         "dataType": "String"
       }
     },
+    "opo::kind": {
+      "uri": "https://opo-format.org/schema/0.1/kind.json",
+      "value": {
+        "dataType": "String"
+      }
+    },
     "opo::note": {
       "uri": "https://opo-format.org/schema/0.1/note.json",
       "value": {
