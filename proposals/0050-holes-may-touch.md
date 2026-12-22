@@ -35,7 +35,7 @@ The shape of the solid: where the holes share an edge they form one opening, and
 
 ## Drawbacks
 
-- A corner touch leaves one edge shared by four faces. A program that insists on a manifold solid may refuse the solid, or repair it; checked with IfcOpenShell (express rules, shape and volume), which builds it.
+- A corner touch leaves one edge shared by four faces: a zero-width edge that strict geometry kernels may flag. A program that insists on a manifold solid may refuse the solid, or repair it; checked with IfcOpenShell (express rules, shape and volume), which builds it. Applications are told so in `docs/applications/slabs-and-holes.md`, and Curva Lite is asked to confirm that Rhino accepts the result (library#302).
 - A hole that overlaps another stays refused; applications that want overlapping openings must unite them first.
 
 ## Alternatives considered
