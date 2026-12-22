@@ -1596,6 +1596,190 @@
    }
   },
   {
+   "id": "curve-holes-touch-in-a-corner",
+   "note": "Proposal 0050: two holes of 1 x 1 m that meet in one point, (2, 2). 22 m² of slab remain: 22 x 0.29 = 6.38 m³.",
+   "inputs": {
+    "holes": [
+     [
+      [1, 1],
+      [2, 1],
+      [2, 2],
+      [1, 2]
+     ],
+     [
+      [2, 2],
+      [3, 2],
+      [3, 3],
+      [2, 3]
+     ]
+    ]
+   },
+   "expected": {
+    "derived": {
+     "total_thickness": 0.29,
+     "layer_start": [0.0, 0.06, 0.09],
+     "core_index": 3.0,
+     "top_z": 0.0,
+     "bottom_z": -0.29,
+     "gross_area": 24.0,
+     "holes_area": 2.0,
+     "net_area": 22.0,
+     "perimeter": 20.0
+    },
+    "checks": {
+     "has_layers": true,
+     "layer_thickness": true,
+     "boundary_area": true
+    },
+    "ifc_properties": {
+     "Pset_SlabCommon.LoadBearing": true,
+     "Pset_SlabCommon.IsExternal": false
+    },
+    "quantities": {
+     "Qto_SlabBaseQuantities.Width": 0.29,
+     "Qto_SlabBaseQuantities.Depth": 0.29,
+     "Qto_SlabBaseQuantities.Perimeter": 20.0,
+     "Qto_SlabBaseQuantities.GrossArea": 24.0,
+     "Qto_SlabBaseQuantities.NetArea": 22.0,
+     "Qto_SlabBaseQuantities.GrossVolume": 6.96,
+     "Qto_SlabBaseQuantities.NetVolume": 6.38
+    },
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "layer_solids",
+       "solids": 3,
+       "volume": 6.38,
+       "tolerance": 1e-06
+      }
+     ],
+     "model.high": [
+      {
+       "geometry": "layer_solids",
+       "solids": 3,
+       "volume": 6.38,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "curve-holes-touch-along-an-edge",
+   "note": "Proposal 0050: two holes of 1 x 1 m that share the edge x = 2. 22 m² remain.",
+   "inputs": {
+    "holes": [
+     [
+      [1, 1],
+      [2, 1],
+      [2, 2],
+      [1, 2]
+     ],
+     [
+      [2, 1],
+      [3, 1],
+      [3, 2],
+      [2, 2]
+     ]
+    ]
+   },
+   "expected": {
+    "derived": {
+     "total_thickness": 0.29,
+     "layer_start": [0.0, 0.06, 0.09],
+     "core_index": 3.0,
+     "top_z": 0.0,
+     "bottom_z": -0.29,
+     "gross_area": 24.0,
+     "holes_area": 2.0,
+     "net_area": 22.0,
+     "perimeter": 20.0
+    },
+    "checks": {
+     "has_layers": true,
+     "layer_thickness": true,
+     "boundary_area": true
+    },
+    "ifc_properties": {
+     "Pset_SlabCommon.LoadBearing": true,
+     "Pset_SlabCommon.IsExternal": false
+    },
+    "quantities": {
+     "Qto_SlabBaseQuantities.Width": 0.29,
+     "Qto_SlabBaseQuantities.Depth": 0.29,
+     "Qto_SlabBaseQuantities.Perimeter": 20.0,
+     "Qto_SlabBaseQuantities.GrossArea": 24.0,
+     "Qto_SlabBaseQuantities.NetArea": 22.0,
+     "Qto_SlabBaseQuantities.GrossVolume": 6.96,
+     "Qto_SlabBaseQuantities.NetVolume": 6.38
+    },
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "layer_solids",
+       "solids": 3,
+       "volume": 6.38,
+       "tolerance": 1e-06
+      }
+     ],
+     "model.high": [
+      {
+       "geometry": "layer_solids",
+       "solids": 3,
+       "volume": 6.38,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "curve-refused-holes-overlap",
+   "note": "Proposal 0050: the second hole covers 0.01 m×1 m of the first. Holes may touch, not overlap.",
+   "inputs": {
+    "holes": [
+     [
+      [1, 1],
+      [2, 1],
+      [2, 2],
+      [1, 2]
+     ],
+     [
+      [1.99, 1],
+      [2.99, 1],
+      [2.99, 2],
+      [1.99, 2]
+     ]
+    ]
+   },
+   "expected": {
+    "error": "slot holes: holes 1 and 2 overlap"
+   }
+  },
+  {
+   "id": "curve-refused-holes-nearly-touch",
+   "note": "Proposal 0050: a gap of 0.5 mm between the holes is neither touching nor 1 mm clear.",
+   "inputs": {
+    "holes": [
+     [
+      [1, 1],
+      [2, 1],
+      [2, 2],
+      [1, 2]
+     ],
+     [
+      [2.0005, 1],
+      [3.0005, 1],
+      [3.0005, 2],
+      [2.0005, 2]
+     ]
+    ]
+   },
+   "expected": {
+    "error": "slot holes: holes 1 and 2 are within 1 mm of each other"
+   }
+  },
+  {
    "id": "curve-refused-hole-outside",
    "inputs": {
     "boundary": [

@@ -89,7 +89,7 @@ An arc is given by a third point, not by a centre and angles, so that dragging a
 **Validity of curves** (checked on the true curves; an arc or spline is tested to 1e-5 m or better, and curves closer than 4e-5 m count as touching):
 - an arc's `through` point must not lie on the line between its ends; a segment has length;
 - a loop is closed, and no two of its segments touch except neighbours at their shared end (tangent touching included);
-- a hole lies inside the boundary named by the slot's `inside` rule, and it is at least 1 mm from the boundary and from every other hole.
+- a hole lies inside the boundary named by the slot's `inside` rule and is at least 1 mm from it; two holes may touch (in a point or along an edge; proposal 0050), but must not overlap, and must not lie within 1 mm of each other without touching.
 
 An application that refuses a value names the slot.
 Applications edit slots in their own way (in Curva: double-click → sketch mode). The format only defines the slot.
@@ -331,6 +331,8 @@ OPO objects are not invented from scratch. Every object in an OPO library states
 Values that are typical practice rather than taken from a norm (e.g. hinge positions) are marked as such in a `note`.
 
 **Provenance.** A node may carry `opo::provenance`: a map from the path of one of its values (`parameters.handle_height.default`, `values.nominal_width`, `ruleset.values.min_clear_width`) to `{source, status, note}`. `status` is `norm`, `maker`, `typical`, `illustrative` or `to_verify`; `norm` and `maker` need a `source`, the others a `note`. Applications may show the status next to a value; library objects marked stable have no `to_verify` value (decision 0017, proposal 0002).
+
+A path may also name **one option of a choice parameter** (`parameters.plate_preset.options.eu_86`: the string must be one of the parameter's `options`) and may end in a **selector** that names a numeric literal inside a formula: `rules.derived.tube_count.expr@0.046` is every literal of value 0.046 in that formula, `recipe.plates_body.args.do@0.055#2` only the second one, counted left to right (proposal 0042). The part before `@` must name a text value; a number is a literal when it stands alone as a token (not inside a string, not part of a name); literals compare as numbers (`0.50` is `0.5`). A path that names no value, a selector with no matching literal, or an option that does not exist is an error. In YAML sources these entries are written in a top-level `provenance:` map of `object.yaml`, which is copied into `opo::provenance` of the type node; the same path given inline and in the map is refused.
 
 **Size catalogues.** Standard sizes ship as layer files, one per norm or market. Each catalogue has one *system* node (inheriting the type) carrying that market's construction values (frame type, lining, gaps, leaf thickness, handle height…), and one variant node per standard size inheriting the system node. All markets use the same object; only the values differ. `opo::values` merges key by key along `inherits`: a variant's own values win over its system node's, a `null` value removes an inherited one, and of several inherited nodes the later one in `inherits` wins (decision 0020).
 

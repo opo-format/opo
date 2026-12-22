@@ -14,6 +14,7 @@ Changes to the standard move through stages 0–3 (`docs/workflow.md`, decision 
 | [0008](0008-linear-ends-and-bends.md) | Linear members: cut ends and mitred bends | 2 (candidate) |
 | [0020](0020-rotate-about-any-axis.md) | Rotate about any axis: windows that open on a level hinge | 2 (candidate) |
 | [0019](0019-the-engine-reads-the-wall-top-line.md) | The engine reads the wall top line | 2 (candidate) |
+| [0018](0018-layers-ending-above-or-below-the-wall.md) | Wall layers that end lower or higher than the wall | rejected |
 | [0028](0028-empty-cell-in-a-grid.md) | An empty cell in a grid | 1 (draft) |
 | [0029](0029-openings-of-any-size-in-a-grid.md) | Openings of any size and place in a grid | 2 (candidate) |
 | [0028](0028-empty-cell-in-a-grid.md) | An empty cell in a grid | 2 (candidate) |
@@ -23,6 +24,10 @@ Changes to the standard move through stages 0–3 (`docs/workflow.md`, decision 
 | [0027](0027-exact-loft.md) | Exact loft: winders and other twisted solids | 2 (candidate) |
 | [0041](0041-roofs-over-curved-edges.md) | Roofs over curved edges: true cones | 1 (draft) |
 | [0040](0040-overlap-area-of-two-polygons.md) | The area two polygons have in common | 2 (candidate) |
+| [0050](0050-holes-may-touch.md) | Holes in a drawn area may touch each other | 2 (candidate) |
+| [0047](0047-added-and-subtracted-solids-on-walls-slabs-and-roofs.md) | Added and subtracted solids on walls, slabs and roofs | 1 (draft) |
+| [0046](0046-wall-join-per-end-saved-on-the-wall.md) | How a wall meets another is saved on the wall, per end | 1 (draft) |
+| [0042](0042-provenance-for-constants-and-options.md) | Provenance for constants in formulas and for options of a choice | 2 (candidate) |
 | [0034](0034-roof-planes-over-any-boundary.md) | Roof planes over any boundary: the weighted straight skeleton | 2 (candidate) |
 | [0033](0033-a-flat-face-as-a-part.md) | A flat face as a part: a surface with no volume | 2 (candidate) |
 | [0030](0030-supports-behind-the-panels.md) | Supports behind the panels | 2 (candidate) |

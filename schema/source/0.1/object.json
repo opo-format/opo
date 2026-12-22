@@ -78,6 +78,10 @@
     "host": true,
     "handles": true,
     "ports": true,
+    "provenance": {
+      "description": "Provenance of values that cannot carry it inline: constants in formulas (path@number) and options of a choice (proposal 0042). Copied into opo::provenance of the type node.",
+      "$ref": "https://opo-format.org/schema/0.1/provenance.json"
+    },
     "materials": true,
     "ifc": {
       "type": "object",
