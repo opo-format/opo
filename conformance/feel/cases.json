@@ -1225,6 +1225,12 @@
    "expr": "overlap_area([[0, 0], [1, 1]], [[0, 0], [1, 0], [1, 1]])",
    "expected": null,
    "note": "Fewer than three points."
+  },
+  {
+   "id": "overlap-area-three",
+   "expr": "overlap_area([[0, 0], [4, 0], [4, 4], [0, 4]], [[1, 1], [5, 1], [5, 5], [1, 5]], [[2, 0], [6, 0], [6, 3], [2, 3]])",
+   "expected": 4.0,
+   "note": "Three polygons: the part common to all, [2, 4] x [1, 3]."
   }
  ]
 }
