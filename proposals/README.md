@@ -27,6 +27,7 @@ Changes to the standard move through stages 0–3 (`docs/workflow.md`, decision 
 | [0050](0050-holes-may-touch.md) | Holes in a drawn area may touch each other | 2 (candidate) |
 | [0047](0047-added-and-subtracted-solids-on-walls-slabs-and-roofs.md) | Added and subtracted solids on walls, slabs and roofs | 1 (draft) |
 | [0046](0046-wall-join-per-end-saved-on-the-wall.md) | How a wall meets another is saved on the wall, per end | 1 (draft) |
+| [0038](0038-free-curve-outlines.md) | Free-curve outlines: offset within a stated tolerance | 1 (draft) |
 | [0042](0042-provenance-for-constants-and-options.md) | Provenance for constants in formulas and for options of a choice | 2 (candidate) |
 | [0034](0034-roof-planes-over-any-boundary.md) | Roof planes over any boundary: the weighted straight skeleton | 2 (candidate) |
 | [0033](0033-a-flat-face-as-a-part.md) | A flat face as a part: a surface with no volume | 2 (candidate) |
