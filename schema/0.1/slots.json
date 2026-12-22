@@ -296,8 +296,63 @@
             },
             "values": {
               "type": "object"
+            },
+            "grid": {
+              "type": "object",
+              "description": "A grid of its own inside the cell (proposal 0031): u and v are the arguments of a layout, in metres from the lower left corner of the cell. Not together with component or values.",
+              "required": [
+                "u",
+                "v"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "u": {
+                  "type": "object"
+                },
+                "v": {
+                  "type": "object"
+                },
+                "classes": {
+                  "type": "object",
+                  "description": "Optional classes: segment is the class of the inner segments (default bar), cell the class of the sub-cells.",
+                  "additionalProperties": false,
+                  "properties": {
+                    "segment": {
+                      "type": "string"
+                    },
+                    "cell": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
             }
           },
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "grid"
+                ]
+              },
+              "then": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "component"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "values"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ],
           "if": {
             "required": [
               "component"

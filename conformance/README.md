@@ -41,6 +41,8 @@ Exact loft (proposal 0027) — `objects/loft-exact-twisted.json` (fixture `examp
 
 Empty cell in a grid (proposal 0028) — `objects/grid-empty-cell.json` (fixture `examples/grid/stick-wall` on a straight wall of 6 m, `module` 1.5 m, 3.3 m high: 4 columns, 2 rows, 22 segments): an empty cell, one on the border, a later edit on the same cell, a merged cell, an id that does not exist, an id gone after a merge, invalid edits, and the order of the list of cells. Steps read the cells and `unused_overrides`; `geometry` counts the frame members and panels placed over `cells_with_component(g)`.
 
+A grid inside one cell (proposal 0031) — `objects/grid-subgrid.json` (same fixture and wall as the empty cell): a 2 x 2 grid in one cell, an empty sub-cell, a sub-grid over a merged cell, invalid edits, and the later edit on a cell winning in either order. Steps read the cells, the inner segments (after the 22 of the main grid) and `unused_overrides`. `layout` with `sections` — `feel/cases.json`, `layout-sections-*`: rows of different heights, the `break` line, index numbering, sections that do not add up, a length of 0, and `sections` with `pattern` or `within`.
+
 Cases cover: the defaults, every predefined type, every option of every choice parameter, every boolean flipped, every variant in the object's layer files, every rule set (alone and with each variant), and hand-picked cases (L-shaped walls, a slab with a hole, a sloped beam with extensions, a stair under a rule set, an arched opening, a slab opening).
 
 ## Wall meetings — `joins/*.json`
