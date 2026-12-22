@@ -31,14 +31,16 @@
           "region",
           "surface",
           "points",
-          "overrides"
+          "overrides",
+          "holes",
+          "supports"
         ]
       },
       "plane": {
         "$ref": "https://opo-format.org/schema/0.1/common.json#/$defs/plane"
       },
       "default": {
-        "description": "Default geometry: a list of points, a curve value ({start, segments, closed} or {circle}, spec §4.3), a list of curve values, a surface ({baseline, base, top, lean?} or {face}), a list of overrides, or null.",
+        "description": "Default geometry: a list of points, a curve value ({start, segments, closed} or {circle}, spec §4.3), a list of curve values, a surface ({baseline, base, top, lean?} or {face}), a list of overrides, a list of holes, a list of support rules, or null.",
         "type": [
           "array",
           "object",
@@ -103,6 +105,11 @@
               "oneOf": [
                 {
                   "type": "null"
+                },
+                {
+                  "type": "array",
+                  "maxItems": 0,
+                  "description": "No geometry: an empty list, for an optional slot (proposal 0019: a wall without a top line)."
                 },
                 {
                   "$ref": "https://opo-format.org/schema/0.1/common.json#/$defs/curveValue"
@@ -231,10 +238,111 @@
             }
           }
         }
+      },
+      {
+        "if": {
+          "properties": {
+            "type": {
+              "const": "holes"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "default": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "$ref": "#/$defs/hole"
+              }
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "type": {
+              "const": "supports"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "default": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "$ref": "#/$defs/support_rule"
+              }
+            }
+          }
+        }
       }
     ]
   },
   "$defs": {
+    "hole": {
+      "type": "object",
+      "description": "One opening of a grid (proposal 0029 §1): a closed shape in the plane of the surface, in metres. u is the distance along the developed baseline from its start, v the height above base. It belongs to the placed instance, never to a variant or type.",
+      "required": [
+        "outline"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "outline": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
+    "support_rule": {
+      "type": "object",
+      "description": "One rule for supports behind the panels of a grid (proposal 0030 §1). A rule with a direction that is not upright or level, an invalid layout or a turn that is not a number is not an error of the file: the grid returns it in unused_supports.",
+      "required": [
+        "direction",
+        "layout"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "direction": {
+          "type": "string"
+        },
+        "layout": {
+          "type": "object"
+        },
+        "ends": {
+          "type": "boolean"
+        },
+        "offset_along": {
+          "type": "number"
+        },
+        "offset_across": {
+          "type": "number"
+        },
+        "turn": {
+          "type": "number"
+        },
+        "cls": {
+          "type": "string"
+        }
+      }
+    },
     "override": {
       "type": "object",
       "description": "One instance edit of a grid (proposal 0001 §5).",
@@ -272,6 +380,44 @@
         },
         {
           "required": [
+            "support"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "support": {
+              "type": "string"
+            },
+            "component": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "An object id, or null to remove the support (proposal 0030 §4)."
+            },
+            "values": {
+              "type": "object"
+            }
+          },
+          "if": {
+            "required": [
+              "component"
+            ],
+            "properties": {
+              "component": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "values"
+              ]
+            }
+          }
+        },
+        {
+          "required": [
             "cell"
           ],
           "additionalProperties": false,
@@ -283,10 +429,86 @@
               "type": "string"
             },
             "component": {
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "An object id, or null for an empty cell (proposal 0028): the cell stays in the grid and no component is placed in it."
             },
             "values": {
               "type": "object"
+            },
+            "grid": {
+              "type": "object",
+              "description": "A grid of its own inside the cell (proposal 0031): u and v are the arguments of a layout, in metres from the lower left corner of the cell. Not together with component or values.",
+              "required": [
+                "u",
+                "v"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "u": {
+                  "type": "object"
+                },
+                "v": {
+                  "type": "object"
+                },
+                "classes": {
+                  "type": "object",
+                  "description": "Optional classes: segment is the class of the inner segments (default bar), cell the class of the sub-cells.",
+                  "additionalProperties": false,
+                  "properties": {
+                    "segment": {
+                      "type": "string"
+                    },
+                    "cell": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "required": [
+                  "grid"
+                ]
+              },
+              "then": {
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "component"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "values"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "if": {
+            "required": [
+              "component"
+            ],
+            "properties": {
+              "component": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "values"
+              ]
             }
           }
         }
