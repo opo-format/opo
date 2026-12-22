@@ -1,0 +1,707 @@
+{
+  "description": "Drawings of parts that overlap and stay whole (proposal 0023, spec section 4). The elements, the cuts, the plane and the expected values are as in `cuts-drawings.json`. Where layers of different materials overlap after the cuts, the overlap is drawn as part of one layer only: a core layer before a finish layer, then the layer of the element listed first; the other layer is drawn without it. Then regions of the same material merge. `whole` lists pairs of elements (positions in `elements`) that the application marks as staying whole. Relative tolerance 1e-6.",
+  "tolerance_relative": 1e-06,
+  "cases": [
+    {
+      "id": "section-finishes-overlap-wall-first",
+      "elements": [
+        {
+          "kind": "wall",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                -0.1
+              ],
+              "z": [
+                -0.26,
+                3
+              ],
+              "core": false,
+              "material": "plaster"
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.1,
+                0.1
+              ],
+              "z": [
+                -0.26,
+                3
+              ],
+              "core": true,
+              "material": "brick"
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0.1,
+                0.12
+              ],
+              "z": [
+                -0.26,
+                3
+              ],
+              "core": false,
+              "material": "plaster"
+            }
+          ]
+        },
+        {
+          "kind": "slab",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                3
+              ],
+              "z": [
+                -0.06,
+                0
+              ],
+              "core": false,
+              "material": "screed"
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                3
+              ],
+              "z": [
+                -0.26,
+                -0.06
+              ],
+              "core": true,
+              "material": "concrete"
+            }
+          ]
+        }
+      ],
+      "cut": {
+        "section": {
+          "x": 2
+        }
+      },
+      "expected": {
+        "regions": [
+          {
+            "material": "brick",
+            "areas": [
+              0.652
+            ]
+          },
+          {
+            "material": "concrete",
+            "areas": [
+              0.58,
+              0.004
+            ]
+          },
+          {
+            "material": "plaster",
+            "areas": [
+              0.0612,
+              0.0612
+            ]
+          },
+          {
+            "material": "screed",
+            "areas": [
+              0.1728
+            ]
+          }
+        ],
+        "lines": 22.26
+      },
+      "note": "Test 1 of proposal 0011. After the cuts, each plaster layer and the screed still share 0.02 x 0.06 m. Both are finishes, so the wall, listed first, keeps the overlap: the plaster runs down to the slab's concrete and the screed stops at the plaster."
+    },
+    {
+      "id": "section-finishes-overlap-slab-first",
+      "elements": [
+        {
+          "kind": "slab",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                3
+              ],
+              "z": [
+                -0.06,
+                0
+              ],
+              "core": false,
+              "material": "screed"
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                3
+              ],
+              "z": [
+                -0.26,
+                -0.06
+              ],
+              "core": true,
+              "material": "concrete"
+            }
+          ]
+        },
+        {
+          "kind": "wall",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                -0.1
+              ],
+              "z": [
+                -0.26,
+                3
+              ],
+              "core": false,
+              "material": "plaster"
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.1,
+                0.1
+              ],
+              "z": [
+                -0.26,
+                3
+              ],
+              "core": true,
+              "material": "brick"
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0.1,
+                0.12
+              ],
+              "z": [
+                -0.26,
+                3
+              ],
+              "core": false,
+              "material": "plaster"
+            }
+          ]
+        }
+      ],
+      "cut": {
+        "section": {
+          "x": 2
+        }
+      },
+      "expected": {
+        "regions": [
+          {
+            "material": "brick",
+            "areas": [
+              0.652
+            ]
+          },
+          {
+            "material": "concrete",
+            "areas": [
+              0.58,
+              0.004
+            ]
+          },
+          {
+            "material": "plaster",
+            "areas": [
+              0.06,
+              0.06
+            ]
+          },
+          {
+            "material": "screed",
+            "areas": [
+              0.174,
+              0.0012
+            ]
+          }
+        ],
+        "lines": 22.24
+      },
+      "note": "The same scene with the slab listed first: the screed keeps the overlap and the plaster stops at the top of the slab. The drawn areas add up to 1.5312 m2 in both orders, the area of the union of the two sections."
+    },
+    {
+      "id": "section-whole-pair-wall-first",
+      "elements": [
+        {
+          "kind": "wall",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                -0.1
+              ],
+              "z": [
+                -0.26,
+                3
+              ],
+              "core": false,
+              "material": "plaster"
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.1,
+                0.1
+              ],
+              "z": [
+                -0.26,
+                3
+              ],
+              "core": true,
+              "material": "brick"
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0.1,
+                0.12
+              ],
+              "z": [
+                -0.26,
+                3
+              ],
+              "core": false,
+              "material": "plaster"
+            }
+          ]
+        },
+        {
+          "kind": "slab",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                3
+              ],
+              "z": [
+                -0.06,
+                0
+              ],
+              "core": false,
+              "material": "screed"
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                3
+              ],
+              "z": [
+                -0.26,
+                -0.06
+              ],
+              "core": true,
+              "material": "concrete"
+            }
+          ]
+        }
+      ],
+      "whole": [
+        [
+          0,
+          1
+        ]
+      ],
+      "cut": {
+        "section": {
+          "x": 2
+        }
+      },
+      "expected": {
+        "regions": [
+          {
+            "material": "brick",
+            "areas": [
+              0.652
+            ]
+          },
+          {
+            "material": "concrete",
+            "areas": [
+              0.58,
+              0.004
+            ]
+          },
+          {
+            "material": "plaster",
+            "areas": [
+              0.0612,
+              0.0612
+            ]
+          },
+          {
+            "material": "screed",
+            "areas": [
+              0.1728
+            ]
+          }
+        ],
+        "lines": 22.26
+      },
+      "note": "Wall and slab marked as a pair that stays whole: no layer is cut, and the drawing order alone gives the same drawing as the cut scene with the wall first (core before finish, then the wall)."
+    },
+    {
+      "id": "section-wall-into-roof-wall-first",
+      "elements": [
+        {
+          "kind": "wall",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.1,
+                0.1
+              ],
+              "z": [
+                0,
+                3.2
+              ],
+              "core": true,
+              "material": "brick"
+            }
+          ]
+        },
+        {
+          "kind": "roof",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -2,
+                2
+              ],
+              "z": [
+                3.0,
+                3.2
+              ],
+              "core": true,
+              "material": "concrete"
+            }
+          ]
+        }
+      ],
+      "cut": {
+        "section": {
+          "x": 2
+        }
+      },
+      "expected": {
+        "regions": [
+          {
+            "material": "brick",
+            "areas": [
+              0.64
+            ]
+          },
+          {
+            "material": "concrete",
+            "areas": [
+              0.38,
+              0.38
+            ]
+          }
+        ],
+        "lines": 14.8
+      },
+      "note": "A roof and a wall stay whole (proposal 0011), here core against core. The wall, listed first, keeps the 0.2 x 0.2 m overlap; the roof is drawn in two pieces."
+    },
+    {
+      "id": "section-wall-into-roof-roof-first",
+      "elements": [
+        {
+          "kind": "roof",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -2,
+                2
+              ],
+              "z": [
+                3.0,
+                3.2
+              ],
+              "core": true,
+              "material": "concrete"
+            }
+          ]
+        },
+        {
+          "kind": "wall",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.1,
+                0.1
+              ],
+              "z": [
+                0,
+                3.2
+              ],
+              "core": true,
+              "material": "brick"
+            }
+          ]
+        }
+      ],
+      "cut": {
+        "section": {
+          "x": 2
+        }
+      },
+      "expected": {
+        "regions": [
+          {
+            "material": "brick",
+            "areas": [
+              0.6
+            ]
+          },
+          {
+            "material": "concrete",
+            "areas": [
+              0.8
+            ]
+          }
+        ],
+        "lines": 14.6
+      },
+      "note": "The same with the roof listed first: the roof is drawn whole and the wall stops under it."
+    },
+    {
+      "id": "section-wall-into-roof-same-material",
+      "elements": [
+        {
+          "kind": "wall",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.1,
+                0.1
+              ],
+              "z": [
+                0,
+                3.2
+              ],
+              "core": true,
+              "material": "concrete"
+            }
+          ]
+        },
+        {
+          "kind": "roof",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -2,
+                2
+              ],
+              "z": [
+                3.0,
+                3.2
+              ],
+              "core": true,
+              "material": "concrete"
+            }
+          ]
+        }
+      ],
+      "cut": {
+        "section": {
+          "x": 2
+        }
+      },
+      "expected": {
+        "regions": [
+          {
+            "material": "concrete",
+            "areas": [
+              1.4
+            ]
+          }
+        ],
+        "lines": 14.4
+      },
+      "note": "The same with a concrete wall: one region of one material, whatever the order (spec section 4, 'Joins merge by material')."
+    },
+    {
+      "id": "section-column-through-slab",
+      "elements": [
+        {
+          "kind": "slab",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0,
+                3
+              ],
+              "z": [
+                -0.06,
+                0
+              ],
+              "core": false,
+              "material": "screed"
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0,
+                3
+              ],
+              "z": [
+                -0.26,
+                -0.06
+              ],
+              "core": true,
+              "material": "concrete"
+            }
+          ]
+        },
+        {
+          "kind": "column",
+          "layers": [
+            {
+              "x": [
+                1.85,
+                2.15
+              ],
+              "y": [
+                1.35,
+                1.65
+              ],
+              "z": [
+                -0.26,
+                3
+              ],
+              "core": true,
+              "material": "steel"
+            }
+          ]
+        }
+      ],
+      "cut": {
+        "section": {
+          "x": 2
+        }
+      },
+      "expected": {
+        "regions": [
+          {
+            "material": "concrete",
+            "areas": [
+              0.6
+            ]
+          },
+          {
+            "material": "screed",
+            "areas": [
+              0.081,
+              0.081
+            ]
+          },
+          {
+            "material": "steel",
+            "areas": [
+              0.918
+            ]
+          }
+        ],
+        "lines": 15.64
+      },
+      "note": "A column and a slab stay whole (proposal 0011). The slab is listed first, so its concrete (core against core) keeps the overlap and the column stops on it; the column is core and the screed a finish, so the column keeps the overlap with the screed in any order."
+    }
+  ]
+}
