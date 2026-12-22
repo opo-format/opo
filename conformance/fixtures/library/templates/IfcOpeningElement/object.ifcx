@@ -4,7 +4,7 @@
     "ifcxVersion": "ifcx_alpha",
     "dataVersion": "0.1.0",
     "author": "opo-format.org",
-    "timestamp": "2026-11-24"
+    "timestamp": "2026-12-22"
   },
   "imports": [
     {
@@ -24,6 +24,9 @@
   "data": [
     {
       "path": "f99d0360-3e60-5f6d-8608-6b815d355269",
+      "children": {
+        "Model_void_1": "c70b07ef-ac08-542e-8122-e02cce80f469"
+      },
       "attributes": {
         "bsi::ifc::class": {
           "code": "IfcOpeningElement",
@@ -50,13 +53,13 @@
             {
               "role": "IFC parameters",
               "name": "IFC 4.3 ADD2 IfcOpeningElement, IfcOpeningElementTypeEnum and its property and quantity set templates",
+              "used": "Class, predefined types, property and quantity set names, property names, value types and enumerations (names only).",
               "license": "buildingSMART",
-              "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcOpeningElement",
-              "used": "Class, predefined types, property and quantity set names, property names, value types and enumerations (names only)."
+              "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcOpeningElement"
             },
             {
               "role": "generator",
-              "name": "tools/gen_templates.py",
+              "name": "opo generate (opo-rs)",
               "used": "Generated from the `hosted` archetype (spec/objects/archetypes.md)."
             }
           ]
@@ -217,7 +220,7 @@
         "opo::slots": [
           {
             "name": "outline",
-            "type": "polygon",
+            "type": "curve_loop",
             "plane": "xz",
             "default": null,
             "optional": true,
@@ -225,11 +228,16 @@
               "closed": true,
               "fits_host": true
             },
-            "description": "Custom outline in the host plane (custom outline mode)."
+            "description": "Custom outline in the host plane (custom outline mode): a closed curve of lines and arcs, or a circle (proposal 0012)."
           }
         ],
         "opo::rules": {
           "derived": [
+            {
+              "name": "outline_curve",
+              "expr": "if outline_mode = \"custom\" and outline != null then outline else [[-width / 2, sill_height], [width / 2, sill_height], [width / 2, sill_height + height], [-width / 2, sill_height + height]]",
+              "note": "The outline of the opening as a curve value: the drawn outline, or the rectangle."
+            },
             {
               "name": "profile_points",
               "expr": "if outline_mode = \"custom\" and outline != null then outline else [[-width / 2, sill_height], [width / 2, sill_height], [width / 2, sill_height + height], [-width / 2, sill_height + height]]"
@@ -255,12 +263,17 @@
               "expr": "if is_recess and recess_side = \"back\" then host.bottom + recess_depth else host.top + 0.01"
             },
             {
+              "name": "opening_box",
+              "expr": "bounds(outline_curve)",
+              "note": "The box around the true outline (proposal 0016)."
+            },
+            {
               "name": "open_width",
-              "expr": "max(for p in profile_points return p[1]) - min(for p in profile_points return p[1])"
+              "expr": "opening_box.size[1]"
             },
             {
               "name": "open_height",
-              "expr": "max(for p in profile_points return p[2]) - min(for p in profile_points return p[2])"
+              "expr": "opening_box.size[2]"
             },
             {
               "name": "depth",
@@ -268,11 +281,11 @@
             },
             {
               "name": "area",
-              "expr": "abs(sum(for i in 1..count(profile_points) return profile_points[i][1] * profile_points[modulo(i, count(profile_points)) + 1][2] - profile_points[modulo(i, count(profile_points)) + 1][1] * profile_points[i][2])) / 2"
+              "expr": "area(outline_curve)"
             },
             {
               "name": "above_cut",
-              "expr": "min(for p in profile_points return p[2]) > view.cut_height",
+              "expr": "opening_box.min[2] > view.cut_height",
               "note": "Opening starts above the plan cut: drawn dashed."
             }
           ],
@@ -295,10 +308,10 @@
         "opo::recipe": [
           {
             "id": "profile",
-            "op": "polygon",
+            "op": "region",
             "plane": "xz",
             "args": {
-              "points": "profile_points"
+              "curve": "outline_curve"
             }
           },
           {
@@ -314,10 +327,10 @@
           },
           {
             "id": "profile_plan",
-            "op": "polygon",
+            "op": "region",
             "plane": "xy",
             "args": {
-              "points": "profile_points"
+              "curve": "outline_curve"
             }
           },
           {
@@ -344,8 +357,8 @@
             "plane": "xy",
             "when": "host_kind = \"wall\" and above_cut",
             "args": {
-              "min": "[min(for p in profile_points return p[1]), host.y_min]",
-              "max": "[max(for p in profile_points return p[1]), host.y_max]"
+              "min": "[opening_box.min[1], host.y_min]",
+              "max": "[opening_box.max[1], host.y_max]"
             }
           },
           {
@@ -354,7 +367,7 @@
             "plane": "xy",
             "when": "host_kind = \"wall\" and above_cut",
             "args": {
-              "items": "[line([min(for p in profile_points return p[1]), host.y_min], [max(for p in profile_points return p[1]), host.y_max]), line([min(for p in profile_points return p[1]), host.y_max], [max(for p in profile_points return p[1]), host.y_min])]"
+              "items": "[line([opening_box.min[1], host.y_min], [opening_box.max[1], host.y_max]), line([opening_box.min[1], host.y_max], [opening_box.max[1], host.y_min])]"
             }
           },
           {
@@ -638,9 +651,6 @@
           },
           "parameter_pset": "OPO_Parameters"
         }
-      },
-      "children": {
-        "Model_void_1": "c70b07ef-ac08-542e-8122-e02cce80f469"
       }
     },
     {
@@ -649,7 +659,7 @@
         "opo::representation": "model.medium",
         "usd::usdgeom::mesh": {
           "points": [[-0.5, -0.11, 0.9], [0.5, -0.11, 0.9], [0.5, -0.11, 1.9], [-0.5, -0.11, 1.9], [-0.5, 0.11, 0.9], [0.5, 0.11, 0.9], [0.5, 0.11, 1.9], [-0.5, 0.11, 1.9]],
-          "faceVertexIndices": [2, 3, 0, 2, 0, 1, 6, 4, 7, 6, 5, 4, 0, 5, 1, 0, 4, 5, 1, 6, 2, 1, 5, 6, 2, 7, 3, 2, 6, 7, 3, 4, 0, 3, 7, 4]
+          "faceVertexIndices": [2, 3, 0, 0, 1, 2, 6, 4, 7, 4, 6, 5, 0, 5, 1, 0, 4, 5, 1, 6, 2, 1, 5, 6, 2, 7, 3, 2, 6, 7, 3, 4, 0, 3, 7, 4]
         }
       }
     }

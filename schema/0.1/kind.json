@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://opo-format.org/schema/0.1/kind.json",
+  "title": "opo::kind",
+  "description": "Kind of a baked 3D item that is not a solid (proposal 0033). A baked mesh without this attribute is a solid.",
+  "enum": [
+    "face"
+  ]
+}
