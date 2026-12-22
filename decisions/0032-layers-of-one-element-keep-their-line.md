@@ -22,5 +22,5 @@ In plans and sections, cut regions join by material across elements (proposal 00
 ## Consequences
 
 - `spec/04-anatomy.md` (the line on joins) says it.
-- The engine gives each layer solid its layer (`CutPart::layer`) and `merge_by_layer`; `merge_by_material` stays for applications that do not need it.
+- The engine gives each layer solid its layer (`CutPart::layer`) and `merge_by_layer`, which joins pieces of the same material where they share an edge, never two layers of one element (so a finish that runs round a crossing's inside corner is one area whatever its layer number); `merge_by_material` stays for applications that do not need it.
 - Quantities, solids and cuts do not change; only the lines drawn between layers of one material.
