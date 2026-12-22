@@ -39,6 +39,8 @@ Tolerances:
 
 Exact loft (proposal 0027) — `objects/loft-exact-twisted.json` (fixture `examples/loft/exact-twisted`: sections that share a vertical edge and fan out, one turn and one rise each; volume of each wedge is its plan triangle times the depth, whatever the rise, to 1e-9) and the case `exact` of `objects/loft-twisted-block.json`. Cases: one, two and three wedges; the rise does not change the volume; equal flat sections (two give an extrusion, three a loft body); and three refusals, each naming the step: a section that is not flat, sections with different numbers of points, and a `difference` with a loft body.
 
+Empty cell in a grid (proposal 0028) — `objects/grid-empty-cell.json` (fixture `examples/grid/stick-wall` on a straight wall of 6 m, `module` 1.5 m, 3.3 m high: 4 columns, 2 rows, 22 segments): an empty cell, one on the border, a later edit on the same cell, a merged cell, an id that does not exist, an id gone after a merge, invalid edits, and the order of the list of cells. Steps read the cells and `unused_overrides`; `geometry` counts the frame members and panels placed over `cells_with_component(g)`.
+
 Cases cover: the defaults, every predefined type, every option of every choice parameter, every boolean flipped, every variant in the object's layer files, every rule set (alone and with each variant), and hand-picked cases (L-shaped walls, a slab with a hole, a sloped beam with extensions, a stair under a rule set, an arched opening, a slab opening).
 
 ## Wall meetings — `joins/*.json`

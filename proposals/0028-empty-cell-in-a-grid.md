@@ -1,5 +1,5 @@
 ---
-stage: 1          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
+stage: 2          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
 issue: "opo-format/library#249"
 spec_version: "0.2"
 ---
@@ -68,6 +68,13 @@ All values come from the grid geometry of the example above. No norm value is us
 6. **A stale id after a merge.** `[{remove: "h1.1"}, {cell: "c1.1", component: null}]`: `c1.1` no longer exists after the merge. Expected: `c1.0` is not empty, and the edit is in `unused_overrides`.
 7. **Invalid edits.** `{cell: "c1.1", component: null, values: {…}}` and `{segment: "v1.0", component: null}` are in `unused_overrides` and change nothing.
 8. **Order independence of the list of cells.** The list `cells` is the same, in the same order, with and without an empty cell.
+
+## Implementation notes (stage 2)
+
+- The helper `cells_with_component(g)` is built in (open question 3): the FEEL subset has no list filter, so `not(c.empty)` alone cannot be used in `items`. The fixture `examples/grid/stick-wall` now places its panels over `cells_with_component(g)`.
+- `instance` with a null component places nothing.
+- Open questions 1 and 2 stay open; a segment cannot be empty and there is no edit by place.
+- In the conformance cases the "door" of case 3 is the fixture's panel object (`opo-format.org/examples/grid/panel`): any object id works, the case counts components.
 
 ## Open questions
 
