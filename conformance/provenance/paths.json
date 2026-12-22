@@ -1,7 +1,7 @@
 {
  "suite": "provenance-paths",
  "spec": "0.2",
- "label": "Proposal 0042: provenance for constants in formulas and for options of a choice",
+ "label": "Proposal 0042: provenance for named constants in values and for options of a choice",
  "node": {
   "attributes": {
    "opo::parameters": [
@@ -26,15 +26,11 @@
     "derived": [
      {
       "name": "tube_count",
-      "expr": "max(2, floor(length / 0.046))"
+      "expr": "max(2, floor(length / tube_pitch))"
      },
      {
       "name": "plate_w",
-      "expr": "if plate_preset = \"eu_86\" then 0.086 else (if plate_preset = \"us_single_gang\" then 0.0699 else width)"
-     },
-     {
-      "name": "depth",
-      "expr": "0.5 * k + 0.50 + 0.5 + wall2 + 2"
+      "expr": "if plate_preset = \"eu_86\" then eu_plate_w else (if plate_preset = \"us_single_gang\" then us_plate_w else width)"
      },
      {
       "name": "flag",
@@ -44,7 +40,7 @@
     "checks": [
      {
       "id": "recess_ok",
-      "expr": "width < 0.92",
+      "expr": "width < recess_max",
       "severity": "warning",
       "message": "Too wide."
      }
@@ -57,10 +53,17 @@
      "args": {
       "items": "ks",
       "as": "k",
-      "do": "box([0, k * 0.055, 0], [1, k * 0.055 + 0.015, 2])"
+      "do": "box([0, k * plate_pitch, 0], [1, k * plate_pitch + 0.015, 2])"
      }
     }
-   ]
+   ],
+   "opo::values": {
+    "tube_pitch": 0.046,
+    "eu_plate_w": 0.086,
+    "us_plate_w": 0.0699,
+    "recess_max": 0.92,
+    "plate_pitch": 0.055
+   }
   }
  },
  "cases": [
@@ -71,117 +74,47 @@
    "note": "The existing form: a parameter default."
   },
   {
-   "id": "rules.derived.tube_count.expr@0.046",
-   "path": "rules.derived.tube_count.expr@0.046",
+   "id": "values.tube_pitch",
+   "path": "values.tube_pitch",
    "expected": "ok",
-   "note": "A literal that occurs once."
+   "note": "A named constant: a number used in a formula by its name."
   },
   {
-   "id": "rules.derived.tube_count.expr@2",
-   "path": "rules.derived.tube_count.expr@2",
-   "expected": "ok",
-   "note": "The 2 in max(2, …) is a literal."
+   "id": "values.recess_max",
+   "path": "values.recess_max",
+   "expected": "ok"
+  },
+  {
+   "id": "values.nothing",
+   "path": "values.nothing",
+   "expected": {
+    "error": "names no value"
+   },
+   "note": "No such constant."
   },
   {
    "id": "rules.derived.tube_count.expr",
    "path": "rules.derived.tube_count.expr",
    "expected": "ok",
-   "note": "The whole formula, without a selector."
+   "note": "A whole formula."
   },
   {
-   "id": "rules.checks.recess_ok.expr@0.92",
-   "path": "rules.checks.recess_ok.expr@0.92",
-   "expected": "ok",
-   "note": "A threshold in a check."
-  },
-  {
-   "id": "recipe.plates_body.args.do@0.055",
-   "path": "recipe.plates_body.args.do@0.055",
-   "expected": "ok",
-   "note": "Both occurrences."
-  },
-  {
-   "id": "recipe.plates_body.args.do@0.055#2",
-   "path": "recipe.plates_body.args.do@0.055#2",
-   "expected": "ok",
-   "note": "The second occurrence."
-  },
-  {
-   "id": "recipe.plates_body.args.do@0.055#3",
-   "path": "recipe.plates_body.args.do@0.055#3",
+   "id": "rules.derived.nothing.expr",
+   "path": "rules.derived.nothing.expr",
    "expected": {
     "error": "names no value"
-   },
-   "note": "Only two occurrences."
+   }
   },
   {
-   "id": "rules.derived.depth.expr@0.5",
-   "path": "rules.derived.depth.expr@0.5",
-   "expected": "ok",
-   "note": "0.5 and 0.50 and 0.5 are three occurrences of the same number."
-  },
-  {
-   "id": "rules.derived.depth.expr@0.50#3",
-   "path": "rules.derived.depth.expr@0.50#3",
-   "expected": "ok",
-   "note": "Compared as numbers."
-  },
-  {
-   "id": "rules.derived.depth.expr@0.5#4",
-   "path": "rules.derived.depth.expr@0.5#4",
-   "expected": {
-    "error": "names no value"
-   },
-   "note": "There are only three."
-  },
-  {
-   "id": "rules.derived.depth.expr@2#1",
-   "path": "rules.derived.depth.expr@2#1",
-   "expected": "ok",
-   "note": "Exactly one literal 2: the 2 of wall2 is part of a name."
-  },
-  {
-   "id": "rules.derived.depth.expr@2#2",
-   "path": "rules.derived.depth.expr@2#2",
-   "expected": {
-    "error": "names no value"
-   },
-   "note": "The 2 of wall2 is not a literal."
-  },
-  {
-   "id": "rules.derived.plate_w.expr@22",
-   "path": "rules.derived.plate_w.expr@22",
-   "expected": {
-    "error": "names no value"
-   },
-   "note": "Text inside a string literal is not a literal."
-  },
-  {
-   "id": "rules.derived.plate_w.expr@0.0699",
-   "path": "rules.derived.plate_w.expr@0.0699",
+   "id": "rules.checks.recess_ok.expr",
+   "path": "rules.checks.recess_ok.expr",
    "expected": "ok"
   },
   {
-   "id": "rules.derived.plate_w.expr@0.07",
-   "path": "rules.derived.plate_w.expr@0.07",
-   "expected": {
-    "error": "names no value"
-   },
-   "note": "No such number."
-  },
-  {
-   "id": "rules.derived.flag.expr@0",
-   "path": "rules.derived.flag.expr@0",
+   "id": "recipe.plates_body.args.do",
+   "path": "recipe.plates_body.args.do",
    "expected": "ok",
-   "note": "0 in width > 0."
-  },
-  {
-   "id": "parameters.width.default@0.086",
-   "path": "parameters.width.default@0.086",
-   "expected": {
-    "error": "names no value"
-   },
-   "note": "A selector needs a formula, a default of 0.086 is a number."
+   "note": "A recipe argument."
   },
   {
    "id": "parameters.plate_preset.options.eu_86",
@@ -212,10 +145,25 @@
    "note": "Not a choice."
   },
   {
-   "id": "rules.derived.nothing.expr@1",
-   "path": "rules.derived.nothing.expr@1",
+   "id": "rules.derived.tube_count.expr@0.046",
+   "path": "rules.derived.tube_count.expr@0.046",
    "expected": {
-    "error": "names no value"
+    "error": "is not attribute.key"
+   },
+   "note": "The @<number> selector of the first draft of 0042 was withdrawn: a number in a formula gets a name in values."
+  },
+  {
+   "id": "rules.derived.tube_count.expr@0.046#2",
+   "path": "rules.derived.tube_count.expr@0.046#2",
+   "expected": {
+    "error": "is not attribute.key"
+   }
+  },
+  {
+   "id": "values.tube_pitch@0.046",
+   "path": "values.tube_pitch@0.046",
+   "expected": {
+    "error": "is not attribute.key"
    }
   },
   {
@@ -223,32 +171,7 @@
    "path": "rules.derived.tube_count.expr@",
    "expected": {
     "error": "is not attribute.key"
-   },
-   "note": "A selector needs a number."
-  },
-  {
-   "id": "rules.derived.tube_count.expr@0.046#0",
-   "path": "rules.derived.tube_count.expr@0.046#0",
-   "expected": {
-    "error": "is not attribute.key"
-   },
-   "note": "#n counts from 1."
-  },
-  {
-   "id": "rules.derived.tube_count.expr@-2",
-   "path": "rules.derived.tube_count.expr@-2",
-   "expected": {
-    "error": "is not attribute.key"
-   },
-   "note": "The minus sign is not part of a selector."
-  },
-  {
-   "id": "rules.derived.tube_count.expr@0.046@2",
-   "path": "rules.derived.tube_count.expr@0.046@2",
-   "expected": {
-    "error": "is not attribute.key"
-   },
-   "note": "One selector."
+   }
   },
   {
    "id": "@0.046",
@@ -256,6 +179,29 @@
    "expected": {
     "error": "is not attribute.key"
    }
+  },
+  {
+   "id": "values",
+   "path": "values",
+   "expected": {
+    "error": "is not attribute.key"
+   },
+   "note": "A path needs a key."
+  },
+  {
+   "id": "values..tube_pitch",
+   "path": "values..tube_pitch",
+   "expected": {
+    "error": "is not attribute.key"
+   }
+  },
+  {
+   "id": "Values.tube_pitch",
+   "path": "Values.tube_pitch",
+   "expected": {
+    "error": "is not attribute.key"
+   },
+   "note": "The attribute is lower case."
   }
  ]
 }
