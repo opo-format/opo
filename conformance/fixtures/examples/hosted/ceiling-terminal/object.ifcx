@@ -1,0 +1,238 @@
+{
+  "header": {
+    "id": "opo-format.org/examples/hosted/ceiling-terminal/object.ifcx",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "opo-format.org",
+    "timestamp": "2026-12-22"
+  },
+  "imports": [
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/ifc@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/prop@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@openusd.org/usd@v1.ifcx"
+    },
+    {
+      "uri": "https://opo-format.org/schema/0.1/opo@v0.1.ifcx"
+    }
+  ],
+  "schemas": {},
+  "data": [
+    {
+      "path": "706c39c1-8990-59ca-89a0-44e27144b6fc",
+      "children": {
+        "Model_plate_1": "c4137e59-e384-5581-81e2-2673c9a76c21",
+        "Model_void_1": "e3067889-c28e-5dea-a391-5feb88259667"
+      },
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcBuildingElementProxy",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuildingElementProxy"
+        },
+        "bsi::ifc::prop::Name": "Ceiling-hosted terminal (fixture)",
+        "bsi::ifc::prop::TypeName": "Ceiling-hosted terminal (fixture)",
+        "opo::object": {
+          "id": "opo-format.org/examples/hosted/ceiling-terminal",
+          "name": "Ceiling-hosted terminal (fixture)",
+          "version": "0.1.0",
+          "opo": "0.1",
+          "license": "CC0-1.0",
+          "author": "OPO format contributors",
+          "description": "A fixture for proposal 0048: a plate on the underside of a ceiling with a housing or a neck above it, and the void it cuts in the ceiling. `shape` picks a square or a round outline of `size`; `recess` is how far the void goes up from the underside; with `through` it passes through the whole host. The underside is read from the host's `bottom`; with no host it is the storey height. Numbers are geometry, not norm values.",
+          "tags": [
+            "proposal 0048"
+          ],
+          "references": []
+        },
+        "opo::parameters": [
+          {
+            "name": "shape",
+            "type": "choice",
+            "default": "square",
+            "label": "Outline",
+            "group": "Size",
+            "options": [
+              "square",
+              "round"
+            ]
+          },
+          {
+            "name": "size",
+            "type": "length",
+            "default": 0.4,
+            "label": "Side or diameter",
+            "group": "Size",
+            "limits": {
+              "min": 0.05,
+              "max": 2
+            }
+          },
+          {
+            "name": "recess",
+            "type": "length",
+            "default": 0.1,
+            "label": "Depth of the recess above the underside",
+            "group": "Size",
+            "limits": {
+              "min": 0.01,
+              "max": 1
+            }
+          },
+          {
+            "name": "through",
+            "type": "boolean",
+            "default": false,
+            "label": "Neck passes through the host",
+            "group": "Size"
+          }
+        ],
+        "opo::rules": {
+          "derived": [
+            {
+              "name": "underside",
+              "expr": "if host.underside = null then level.height else host.underside",
+              "note": "The host's lower face; with no host, the storey height (the object as before proposal 0048)."
+            },
+            {
+              "name": "margin",
+              "expr": "0.01",
+              "note": "The void starts this far below the underside and, through the host, ends this far above its top, so it never leaves a skin or shares a face with the host."
+            },
+            {
+              "name": "cut_top",
+              "expr": "if through then underside + host.host_thickness + margin else underside + recess",
+              "note": "How high the void goes: through the host, or only as far as the recess."
+            }
+          ]
+        },
+        "opo::recipe": [
+          {
+            "id": "plate",
+            "op": "box",
+            "when": "shape = \"square\"",
+            "args": {
+              "min": "[-size / 2, -size / 2, underside - 0.01]",
+              "max": "[size / 2, size / 2, underside]"
+            }
+          },
+          {
+            "id": "plate_round",
+            "op": "cylinder",
+            "when": "shape = \"round\"",
+            "args": {
+              "start": "[0, 0, underside - 0.01]",
+              "end": "[0, 0, underside]",
+              "radius": "size / 2"
+            }
+          },
+          {
+            "id": "void_square",
+            "op": "box",
+            "when": "shape = \"square\"",
+            "args": {
+              "min": "[-size / 2, -size / 2, underside - margin]",
+              "max": "[size / 2, size / 2, cut_top]"
+            }
+          },
+          {
+            "id": "void_round",
+            "op": "cylinder",
+            "when": "shape = \"round\"",
+            "args": {
+              "start": "[0, 0, underside - margin]",
+              "end": "[0, 0, cut_top]",
+              "radius": "size / 2"
+            }
+          },
+          {
+            "id": "void",
+            "op": "union",
+            "args": {
+              "items": "[void_square, void_round]"
+            }
+          }
+        ],
+        "opo::representations": [
+          {
+            "id": "model.medium",
+            "context": "model",
+            "lod": "medium",
+            "scale": {
+              "min_scale": 50,
+              "max_scale": 200
+            },
+            "source": "authored",
+            "ifc": {
+              "context": "Body",
+              "targetView": "MODEL_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "plate"
+              },
+              {
+                "geometry": "plate_round"
+              },
+              {
+                "geometry": "void",
+                "role": "void"
+              }
+            ]
+          }
+        ],
+        "opo::host": {
+          "is_host": false,
+          "hosts": [
+            "IfcSlab",
+            "IfcCovering"
+          ],
+          "inputs": {
+            "underside": {
+              "type": "length",
+              "from": "bottom",
+              "default": null
+            },
+            "host_thickness": {
+              "type": "length",
+              "from": "thickness",
+              "default": 0.0
+            }
+          },
+          "void": {
+            "geometry": "void",
+            "ifc": "this element (IfcRelVoidsElement to the host)"
+          }
+        },
+        "opo::ifc": {
+          "class": "IfcBuildingElementProxy",
+          "predefinedType": "\"NOTDEFINED\"",
+          "parameter_pset": "OPO_Parameters"
+        }
+      }
+    },
+    {
+      "path": "c4137e59-e384-5581-81e2-2673c9a76c21",
+      "attributes": {
+        "opo::representation": "model.medium",
+        "usd::usdgeom::mesh": {
+          "points": [[-0.2, -0.2, 2.99], [0.2, -0.2, 2.99], [0.2, 0.2, 2.99], [-0.2, 0.2, 2.99], [-0.2, -0.2, 3.0], [0.2, -0.2, 3.0], [0.2, 0.2, 3.0], [-0.2, 0.2, 3.0]],
+          "faceVertexIndices": [2, 0, 3, 0, 2, 1, 6, 7, 4, 4, 5, 6, 0, 1, 5, 0, 5, 4, 1, 2, 6, 1, 6, 5, 2, 3, 7, 2, 7, 6, 3, 0, 4, 3, 4, 7]
+        }
+      }
+    },
+    {
+      "path": "e3067889-c28e-5dea-a391-5feb88259667",
+      "attributes": {
+        "opo::representation": "model.medium",
+        "usd::usdgeom::mesh": {
+          "points": [[-0.2, -0.2, 2.99], [0.2, -0.2, 2.99], [0.2, 0.2, 2.99], [-0.2, 0.2, 2.99], [-0.2, -0.2, 3.1], [0.2, -0.2, 3.1], [0.2, 0.2, 3.1], [-0.2, 0.2, 3.1]],
+          "faceVertexIndices": [2, 0, 3, 0, 2, 1, 6, 7, 4, 4, 5, 6, 0, 1, 5, 0, 5, 4, 1, 2, 6, 1, 6, 5, 2, 3, 7, 2, 7, 6, 3, 0, 4, 3, 4, 7]
+        }
+      }
+    }
+  ]
+}
