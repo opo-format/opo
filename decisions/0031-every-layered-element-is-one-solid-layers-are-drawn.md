@@ -18,13 +18,13 @@ Decision 0028 made a wall one closed solid, with its layers shown as hatching wh
 ## Decision
 
 - Any element with layers (wall, slab, roof, covering and every other object built from a layered template) is **one closed solid in 3D** at every level of detail and in IFC.
-- Its layers are hatches where it is cut, and layer solids for the engine's cuts and quantities. A layer solid is a representation item with `role: layer`. It is left out of the 3D view, the elevation view and the IFC body; plan and section cuts are made from the layer items alone when there are any.
+- Its layers are hatches where it is cut, and layer solids for the engine's cuts and quantities. A layer solid is a representation item with `role: layer_solid`. It is left out of the 3D view, the elevation view and the IFC body; plan and section cuts are made from the layer items alone when there are any.
 - The material layer set stays in IFC (`IfcMaterialLayerSetUsage`); quantities per layer stay.
 - Plans, sections and quantities do not change.
 
 ## Consequences
 
-- Library objects change: the 3D body becomes one solid, the layer solids get `role: layer` (pull requests in `library`).
-- The engine (opo-rs) skips `role: layer` items in the model and reads them for the layers of an element and for cuts.
-- Objects without any `role: layer` item keep working as before: their model solids are their layers.
+- Library objects change: the 3D body becomes one solid, the layer solids get `role: layer_solid` (pull requests in `library`).
+- The engine (opo-rs) skips `role: layer_solid` items in the model and reads them for the layers of an element and for cuts.
+- Objects without any `role: layer_solid` item keep working as before: their model solids are their layers.
 - The guide for applications says it (`docs/applications/creating-walls.md`).

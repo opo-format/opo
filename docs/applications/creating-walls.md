@@ -8,7 +8,7 @@ An OPO wall, and every other layered element (slab, roof, covering; decision 003
 
 - Draw, select, move and export the wall (or slab, or roof) as one solid. Never build a solid, mesh or object for each layer, and never show layer faces in 3D or elevation.
 - Write the element to IFC as one element with one body (an `IfcWall`, `IfcSlab`, `IfcRoof`…). The layers go in its `IfcMaterialLayerSetUsage` and its plan outlines, not in extra parts.
-- Layer solids come from items with `role: layer`; the engine skips them in 3D. The engine also gives each layer's volume and plan footprint (proposals 0010, 0011, 0021). They are for quantities and for the hatch. They are not extra 3D objects.
+- Layer solids come from items with `role: layer_solid`; the engine skips them in 3D. The engine also gives each layer's volume and plan footprint (proposals 0010, 0011, 0021). They are for quantities and for the hatch. They are not extra 3D objects.
 - A layer is as high and as long as the wall. A layer that ends higher or lower than the wall was proposed (0018) and rejected: do not offer it.
 
 ## Who does what
