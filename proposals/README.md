@@ -24,6 +24,7 @@ Changes to the standard move through stages 0–3 (`docs/workflow.md`, decision 
 | [0027](0027-exact-loft.md) | Exact loft: winders and other twisted solids | 2 (candidate) |
 | [0040](0040-overlap-area-of-two-polygons.md) | The area two polygons have in common | 2 (candidate) |
 | [0050](0050-holes-may-touch.md) | Holes in a drawn area may touch each other | 2 (candidate) |
+| [0047](0047-added-and-subtracted-solids-on-walls-slabs-and-roofs.md) | Added and subtracted solids on walls, slabs and roofs | 1 (draft) |
 | [0046](0046-wall-join-per-end-saved-on-the-wall.md) | How a wall meets another is saved on the wall, per end | 1 (draft) |
 | [0042](0042-provenance-for-constants-and-options.md) | Provenance for constants in formulas and for options of a choice | 2 (candidate) |
 | [0034](0034-roof-planes-over-any-boundary.md) | Roof planes over any boundary: the weighted straight skeleton | 2 (candidate) |
