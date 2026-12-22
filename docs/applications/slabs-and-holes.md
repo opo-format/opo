@@ -9,4 +9,4 @@ How an application draws and reads the holes of a slab (or any area with `holes`
 
 ## A corner that two holes share
 
-Where two holes meet in a single point, the material on either side meets only along a vertical line of no width. The solid is valid and has the right volume, but that one edge is shared by four faces. A strict geometry kernel (a program that insists on solids with two faces to every edge) may flag it, or repair it. If your user hits this, offer to move one hole by 1 mm or to join the two holes into one outline.
+Where two holes meet in a single point, the material on either side meets only along a vertical line of no width. The solid is valid and has the right volume, but that one edge is shared by four faces. A strict geometry kernel (a program that insists on solids with two faces to every edge) may flag it, or repair it. If your user hits this, offer to move one hole away by at least 1 mm, or to join the two holes into one outline.
