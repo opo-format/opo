@@ -48,7 +48,7 @@
           }
         }
       ],
-      "description": "Either a note, or property set name → property names written from parameters of the same name."
+      "description": "Either a note, or property set name → property names. Each value is the expression at `bsi::ifc::prop::<name>` in `properties`, else the parameter of the same name (proposal 0022)."
     },
     "parameter_pset": {
       "type": "string"

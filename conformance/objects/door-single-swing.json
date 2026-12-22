@@ -57,6 +57,23 @@
      "bsi::ifc::prop::PanelOperation": "SWINGING",
      "bsi::ifc::prop::PanelPosition": "MIDDLE"
     },
+    "ifc_property_sets": {
+     "Pset_DoorLiningProperties": {
+      "LiningDepth": 0.115,
+      "LiningThickness": 0.017,
+      "CasingThickness": 0.06,
+      "CasingDepth": 0.01,
+      "ThresholdThickness": 0.0,
+      "ThresholdDepth": null
+     },
+     "Pset_DoorPanelProperties": {
+      "PanelDepth": 0.04,
+      "PanelWidth": 1.0,
+      "PanelOperation": "SWINGING",
+      "PanelPosition": "MIDDLE"
+     }
+    },
+    "unsourced_properties": [],
     "geometry": {
      "model.medium": [
       {
@@ -673,6 +690,23 @@
      "bsi::ifc::prop::PanelOperation": "SWINGING",
      "bsi::ifc::prop::PanelPosition": "MIDDLE"
     },
+    "ifc_property_sets": {
+     "Pset_DoorLiningProperties": {
+      "LiningDepth": 0.1,
+      "LiningThickness": 0.017,
+      "CasingThickness": null,
+      "CasingDepth": null,
+      "ThresholdThickness": 0.0,
+      "ThresholdDepth": null
+     },
+     "Pset_DoorPanelProperties": {
+      "PanelDepth": 0.04,
+      "PanelWidth": 1.0,
+      "PanelOperation": "SWINGING",
+      "PanelPosition": "MIDDLE"
+     }
+    },
+    "unsourced_properties": [],
     "geometry": {
      "model.medium": [
       {
@@ -1289,6 +1323,23 @@
      "bsi::ifc::prop::PanelOperation": "SWINGING",
      "bsi::ifc::prop::PanelPosition": "MIDDLE"
     },
+    "ifc_property_sets": {
+     "Pset_DoorLiningProperties": {
+      "LiningDepth": 0.115,
+      "LiningThickness": 0.017,
+      "CasingThickness": 0.06,
+      "CasingDepth": 0.01,
+      "ThresholdThickness": 0.015,
+      "ThresholdDepth": 0.115
+     },
+     "Pset_DoorPanelProperties": {
+      "PanelDepth": 0.04,
+      "PanelWidth": 1.0,
+      "PanelOperation": "SWINGING",
+      "PanelPosition": "MIDDLE"
+     }
+    },
+    "unsourced_properties": [],
     "geometry": {
      "model.medium": [
       {
