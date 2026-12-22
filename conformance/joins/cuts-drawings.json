@@ -1,5 +1,5 @@
 {
-  "description": "Drawings of cuts between elements (proposal 0011, spec \u00a74 'Joins merge by material'). The elements are given as in `cuts.json`, and each layer also names its `material`. The layers are cut by the table of proposal 0011, then cut by a plane: `cut.section` is a vertical plane `x = c` (drawn in y and z) or `y = c` (drawn in x and z); `cut.plan` is a horizontal plane `z = c` (drawn in x and y). The cut regions of the same material are merged. `expected.regions`: for each material, in name order, the area of each region after merging, largest first (m\u00b2). `expected.lines`: the total length of the cut lines drawn (m): the boundary of every merged region, a line shared by two regions counted once. Relative tolerance 1e-6, as for the volumes in `cuts.json`. No case has two regions of different materials that overlap (finishes that stay whole): the spec does not yet say how they are drawn.",
+  "description": "Drawings of cuts between elements (proposal 0011, spec \u00a74 'Joins merge by material'). The elements are given as in `cuts.json`, and each layer also names its `material`. The layers are cut by the table of proposal 0011, then cut by a plane: `cut.section` is a vertical plane `x = c` (drawn in y and z) or `y = c` (drawn in x and z); `cut.plan` is a horizontal plane `z = c` (drawn in x and y). The cut regions of the same material are merged. `expected.regions`: for each material, in name order, the area of each region after merging, largest first (m\u00b2). `expected.lines`: the total length of the cut lines drawn (m): the boundary of every merged region, a line shared by two regions counted once. Relative tolerance 1e-6, as for the volumes in `cuts.json`. Where layers of different materials overlap and both stay whole, the overlap is drawn as part of one layer only: a core layer before a finish layer, then the element listed first (proposal 0023); the cases `overlap-*`, `wall-and-roof-*` and `core-before-finish-*`. The elements are listed in the order of `elements`, each element's layers together.",
   "tolerance_relative": 1e-06,
   "cases": [
     {
@@ -743,6 +743,724 @@
         "lines": 18.72
       },
       "note": "The same with the second slab in timber: 1.14 m more line along the step."
+    },
+    {
+      "id": "overlap-wall-first",
+      "elements": [
+        {
+          "kind": "wall",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                -0.1
+              ],
+              "z": [
+                -0.26,
+                3
+              ],
+              "core": false,
+              "material": "plaster"
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.1,
+                0.1
+              ],
+              "z": [
+                -0.26,
+                3
+              ],
+              "core": true,
+              "material": "brick"
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0.1,
+                0.12
+              ],
+              "z": [
+                -0.26,
+                3
+              ],
+              "core": false,
+              "material": "plaster"
+            }
+          ]
+        },
+        {
+          "kind": "slab",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                3
+              ],
+              "z": [
+                -0.06,
+                0
+              ],
+              "core": false,
+              "material": "screed"
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                3
+              ],
+              "z": [
+                -0.26,
+                -0.06
+              ],
+              "core": true,
+              "material": "concrete"
+            }
+          ]
+        }
+      ],
+      "cut": {
+        "section": {
+          "x": 2
+        }
+      },
+      "expected": {
+        "regions": [
+          {
+            "material": "brick",
+            "areas": [
+              0.652
+            ]
+          },
+          {
+            "material": "concrete",
+            "areas": [
+              0.58,
+              0.004
+            ]
+          },
+          {
+            "material": "plaster",
+            "areas": [
+              0.0612,
+              0.0612
+            ]
+          },
+          {
+            "material": "screed",
+            "areas": [
+              0.1728
+            ]
+          }
+        ],
+        "lines": 22.26
+      },
+      "note": "Proposal 0023, test 1. Wall listed first: the plaster strips (finish, y -0.12 to -0.10 and 0.10 to 0.12) keep the overlap with the screed, from z = -0.06 to 3 (0.02 \u00d7 3.06 = 0.0612 each); the screed is drawn without them (2.88 \u00d7 0.06 = 0.1728). The areas add up to 1.5312, the union of the two sections."
+    },
+    {
+      "id": "overlap-slab-first",
+      "elements": [
+        {
+          "kind": "slab",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                3
+              ],
+              "z": [
+                -0.06,
+                0
+              ],
+              "core": false,
+              "material": "screed"
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                3
+              ],
+              "z": [
+                -0.26,
+                -0.06
+              ],
+              "core": true,
+              "material": "concrete"
+            }
+          ]
+        },
+        {
+          "kind": "wall",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                -0.1
+              ],
+              "z": [
+                -0.26,
+                3
+              ],
+              "core": false,
+              "material": "plaster"
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.1,
+                0.1
+              ],
+              "z": [
+                -0.26,
+                3
+              ],
+              "core": true,
+              "material": "brick"
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0.1,
+                0.12
+              ],
+              "z": [
+                -0.26,
+                3
+              ],
+              "core": false,
+              "material": "plaster"
+            }
+          ]
+        }
+      ],
+      "cut": {
+        "section": {
+          "x": 2
+        }
+      },
+      "expected": {
+        "regions": [
+          {
+            "material": "brick",
+            "areas": [
+              0.652
+            ]
+          },
+          {
+            "material": "concrete",
+            "areas": [
+              0.58,
+              0.004
+            ]
+          },
+          {
+            "material": "plaster",
+            "areas": [
+              0.06,
+              0.06
+            ]
+          },
+          {
+            "material": "screed",
+            "areas": [
+              0.174,
+              0.0012
+            ]
+          }
+        ],
+        "lines": 22.24
+      },
+      "note": "Proposal 0023, test 1 with the slab listed first: the screed keeps the overlap, so the plaster is drawn from z = 0 to 3 (0.02 \u00d7 3 = 0.06 each) and the screed is 2.9 \u00d7 0.06 = 0.174 and 0.02 \u00d7 0.06 = 0.0012. Same total, 1.5312."
+    },
+    {
+      "id": "wall-and-roof-wall-first",
+      "elements": [
+        {
+          "kind": "wall",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.1,
+                0.1
+              ],
+              "z": [
+                0,
+                3.2
+              ],
+              "core": true,
+              "material": "brick"
+            }
+          ]
+        },
+        {
+          "kind": "roof",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -2,
+                2
+              ],
+              "z": [
+                3.0,
+                3.2
+              ],
+              "core": true,
+              "material": "concrete"
+            }
+          ]
+        }
+      ],
+      "cut": {
+        "section": {
+          "x": 2
+        }
+      },
+      "expected": {
+        "regions": [
+          {
+            "material": "brick",
+            "areas": [
+              0.64
+            ]
+          },
+          {
+            "material": "concrete",
+            "areas": [
+              0.38,
+              0.38
+            ]
+          }
+        ],
+        "lines": 14.8
+      },
+      "note": "Proposal 0023: a brick wall (core only) 0.2 \u00d7 3.2 and a flat concrete roof 4 \u00d7 0.2 over its top 0.2. Wall listed first: brick 0.64; the roof loses the 0.2 \u00d7 0.2 overlap and is two regions of (4 - 0.2) / 2 \u00d7 0.2 = 0.38."
+    },
+    {
+      "id": "wall-and-roof-roof-first",
+      "elements": [
+        {
+          "kind": "roof",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -2,
+                2
+              ],
+              "z": [
+                3.0,
+                3.2
+              ],
+              "core": true,
+              "material": "concrete"
+            }
+          ]
+        },
+        {
+          "kind": "wall",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.1,
+                0.1
+              ],
+              "z": [
+                0,
+                3.2
+              ],
+              "core": true,
+              "material": "brick"
+            }
+          ]
+        }
+      ],
+      "cut": {
+        "section": {
+          "x": 2
+        }
+      },
+      "expected": {
+        "regions": [
+          {
+            "material": "brick",
+            "areas": [
+              0.6
+            ]
+          },
+          {
+            "material": "concrete",
+            "areas": [
+              0.8
+            ]
+          }
+        ],
+        "lines": 14.6
+      },
+      "note": "Proposal 0023: the roof listed first keeps the overlap: concrete 0.8, brick 0.64 - 0.04 = 0.6."
+    },
+    {
+      "id": "wall-and-roof-same-material-wall-first",
+      "elements": [
+        {
+          "kind": "wall",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.1,
+                0.1
+              ],
+              "z": [
+                0,
+                3.2
+              ],
+              "core": true,
+              "material": "concrete"
+            }
+          ]
+        },
+        {
+          "kind": "roof",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -2,
+                2
+              ],
+              "z": [
+                3.0,
+                3.2
+              ],
+              "core": true,
+              "material": "concrete"
+            }
+          ]
+        }
+      ],
+      "cut": {
+        "section": {
+          "x": 2
+        }
+      },
+      "expected": {
+        "regions": [
+          {
+            "material": "concrete",
+            "areas": [
+              1.4
+            ]
+          }
+        ],
+        "lines": 14.4
+      },
+      "note": "Proposal 0023: a concrete wall under the concrete roof: the existing rule merges them, one region of 0.64 + 0.8 - 0.04 = 1.40 m\u00b2."
+    },
+    {
+      "id": "wall-and-roof-same-material-roof-first",
+      "elements": [
+        {
+          "kind": "roof",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -2,
+                2
+              ],
+              "z": [
+                3.0,
+                3.2
+              ],
+              "core": true,
+              "material": "concrete"
+            }
+          ]
+        },
+        {
+          "kind": "wall",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.1,
+                0.1
+              ],
+              "z": [
+                0,
+                3.2
+              ],
+              "core": true,
+              "material": "concrete"
+            }
+          ]
+        }
+      ],
+      "cut": {
+        "section": {
+          "x": 2
+        }
+      },
+      "expected": {
+        "regions": [
+          {
+            "material": "concrete",
+            "areas": [
+              1.4
+            ]
+          }
+        ],
+        "lines": 14.4
+      },
+      "note": "Proposal 0023: the same with the roof listed first; the order does not change a merge of one material."
+    },
+    {
+      "id": "core-before-finish-slab-first",
+      "elements": [
+        {
+          "kind": "slab",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                3
+              ],
+              "z": [
+                -0.06,
+                0
+              ],
+              "core": false,
+              "material": "screed"
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                3
+              ],
+              "z": [
+                -0.26,
+                -0.06
+              ],
+              "core": true,
+              "material": "concrete"
+            }
+          ]
+        },
+        {
+          "kind": "column",
+          "layers": [
+            {
+              "x": [
+                1.8,
+                2.2
+              ],
+              "y": [
+                1,
+                1.4
+              ],
+              "z": [
+                -0.03,
+                3
+              ],
+              "core": true,
+              "material": "steel"
+            }
+          ]
+        }
+      ],
+      "cut": {
+        "section": {
+          "x": 2
+        }
+      },
+      "expected": {
+        "regions": [
+          {
+            "material": "concrete",
+            "areas": [
+              0.624
+            ]
+          },
+          {
+            "material": "screed",
+            "areas": [
+              0.1752
+            ]
+          },
+          {
+            "material": "steel",
+            "areas": [
+              1.212
+            ]
+          }
+        ],
+        "lines": 16.34
+      },
+      "note": "Proposal 0023: a column (all core) 0.4 wide from z = -0.03 to 3 stands in the slab's screed (0.06 thick) and overlaps it by 0.4 \u00d7 0.03 = 0.012. The column takes the overlap (core before finish) whichever is listed first: steel 0.4 \u00d7 3.03 = 1.212, screed 3.12 \u00d7 0.06 - 0.012 = 0.1752 (one region, it runs under the column), concrete 3.12 \u00d7 0.2 = 0.624. Lines: boundaries 6.86 + 6.42 + 6.64 = 19.92, less 0.46 (column/screed) and 3.12 (screed/concrete) shared = 16.34."
+    },
+    {
+      "id": "core-before-finish-column-first",
+      "elements": [
+        {
+          "kind": "column",
+          "layers": [
+            {
+              "x": [
+                1.8,
+                2.2
+              ],
+              "y": [
+                1,
+                1.4
+              ],
+              "z": [
+                -0.03,
+                3
+              ],
+              "core": true,
+              "material": "steel"
+            }
+          ]
+        },
+        {
+          "kind": "slab",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                3
+              ],
+              "z": [
+                -0.06,
+                0
+              ],
+              "core": false,
+              "material": "screed"
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                3
+              ],
+              "z": [
+                -0.26,
+                -0.06
+              ],
+              "core": true,
+              "material": "concrete"
+            }
+          ]
+        }
+      ],
+      "cut": {
+        "section": {
+          "x": 2
+        }
+      },
+      "expected": {
+        "regions": [
+          {
+            "material": "concrete",
+            "areas": [
+              0.624
+            ]
+          },
+          {
+            "material": "screed",
+            "areas": [
+              0.1752
+            ]
+          },
+          {
+            "material": "steel",
+            "areas": [
+              1.212
+            ]
+          }
+        ],
+        "lines": 16.34
+      },
+      "note": "Proposal 0023: a column (all core) 0.4 wide from z = -0.03 to 3 stands in the slab's screed (0.06 thick) and overlaps it by 0.4 \u00d7 0.03 = 0.012. The column takes the overlap (core before finish) whichever is listed first: steel 0.4 \u00d7 3.03 = 1.212, screed 3.12 \u00d7 0.06 - 0.012 = 0.1752 (one region, it runs under the column), concrete 3.12 \u00d7 0.2 = 0.624. Lines: boundaries 6.86 + 6.42 + 6.64 = 19.92, less 0.46 (column/screed) and 3.12 (screed/concrete) shared = 16.34."
     }
   ]
 }
