@@ -188,7 +188,7 @@
             "id": "panels",
             "op": "for_each",
             "args": {
-              "items": "g.cells",
+              "items": "cells_with_component(g)",
               "as": "c",
               "do": "instance(if c.component != null then c.component else component_for(panel_classes, c.cls), if c.values != null then c.values else {}, {outline: c.panel_outline, normal: c.normal, insets: c.insets})"
             }
