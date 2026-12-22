@@ -2,6 +2,15 @@
 
 Non-normative guidance for applications (Curva, a Rhino plug-in) on how users create OPO walls. It follows how VisualARQ and Revit do it, so users find familiar tools.
 
+## Layers are hatched, never modelled
+
+An OPO wall is **one closed solid** in 3D, at every level of detail (decision 0028). Its layers are not geometry. The application shows them only as a hatch, where the wall is cut in plans and sections, and takes the bands from the engine (`layers` of the scene wall). Rules for applications:
+
+- Draw, select, move and export the wall as one solid. Never build a solid, mesh or object for each layer, and never show layer faces in 3D or elevation.
+- Write the wall to IFC as one `IfcWall` with one body. The layers go in its `IfcMaterialLayerSetUsage` and its plan outlines, not in extra parts.
+- The engine also gives each layer's volume and plan footprint (proposals 0010, 0011, 0021). They are for quantities and for the hatch. They are not extra 3D objects.
+- A layer is as high and as long as the wall. A layer that ends higher or lower than the wall was proposed (0018) and rejected: do not offer it.
+
 ## Who does what
 
 - **The OPO wall** says what it needs: a `path` slot (an open polyline in plan) and its parameters (layers, location line, base and top constraints, offsets). From these the OPO engine builds the wall, its drawings and its joins (decision 0026, proposal 0006).
