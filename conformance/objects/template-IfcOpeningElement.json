@@ -536,6 +536,35 @@
    }
   },
   {
+   "id": "custom-outline-round",
+   "note": "A round opening of diameter 1 m (a circle in the xz plane, centre 1.5 m up): width, height and area come from the true curve, not from points. Area pi/4 = 0.785398 m²; times the wall thickness 0.2 m = 0.157080 m³.",
+   "values": {
+    "outline_mode": "custom"
+   },
+   "inputs": {
+    "outline": {"circle": {"centre": [0.0, 1.5], "radius": 0.5}}
+   },
+   "expected": {
+    "derived": {
+     "open_width": 1.0,
+     "open_height": 1.0,
+     "depth": 0.2,
+     "area": 0.785398163,
+     "above_cut": false
+    },
+    "checks": {
+     "outline_given": true,
+     "recess_fits": true
+    },
+    "quantities": {
+     "Qto_OpeningElementBaseQuantities.Width": 1.0,
+     "Qto_OpeningElementBaseQuantities.Height": 1.0,
+     "Qto_OpeningElementBaseQuantities.Area": 0.785398163,
+     "Qto_OpeningElementBaseQuantities.Volume": 0.157079633
+    }
+   }
+  },
+  {
    "id": "slab-host",
    "values": {
     "host_kind": "slab"
