@@ -1,0 +1,1858 @@
+{
+ "suite": "objects",
+ "spec": "0.2",
+ "object": "../fixtures/examples/grid/stick-wall",
+ "label": "Openings of any size and place in a grid (proposal 0029): a straight wall of 6 m, 4 columns and 2 rows",
+ "cases": [
+  {
+   "id": "no-holes",
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3.3
+    },
+    "holes": []
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "count(g.cells)",
+      "expected": 8.0
+     },
+     {
+      "expr": "for c in g.cells return c.open_area",
+      "expected": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "expr": "for c in g.cells return count(c.pieces)",
+      "expected": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "expr": "for c in g.cells return c.empty",
+      "expected": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "expr": "count(g.segments)",
+      "expected": 22.0
+     },
+     {
+      "expr": "for s in g.segments return count(s.runs)",
+      "expected": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "expr": "sum(for r in runs(g) return r.length)",
+      "expected": 34.5
+     },
+     {
+      "expr": "count(runs(g))",
+      "expected": 22.0
+     },
+     {
+      "expr": "count(pieces(g))",
+      "expected": 8.0
+     },
+     {
+      "expr": "g.holes",
+      "expected": []
+     },
+     {
+      "expr": "g.unused_holes",
+      "expected": []
+     }
+    ],
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "frames",
+       "solids": 22,
+       "volume": 0.256125,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "door-off-the-grid",
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3.3
+    },
+    "holes": [
+     {
+      "outline": [
+       [
+        1.37,
+        0
+       ],
+       [
+        2.27,
+        0
+       ],
+       [
+        2.27,
+        2.1
+       ],
+       [
+        1.37,
+        2.1
+       ]
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "count(g.cells)",
+      "expected": 8.0
+     },
+     {
+      "expr": "for c in g.cells return c.open_area",
+      "expected": [
+       0.117,
+       0.693,
+       0.0,
+       0.0,
+       0.156,
+       0.924,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "expr": "for c in g.cells return count(c.pieces)",
+      "expected": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "expr": "for c in g.cells return c.empty",
+      "expected": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "expr": "count(g.segments)",
+      "expected": 22.0
+     },
+     {
+      "expr": "for s in g.segments return count(s.runs)",
+      "expected": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "expr": "sum(for r in runs(g) return r.length)",
+      "expected": 31.5
+     },
+     {
+      "expr": "count(runs(g))",
+      "expected": 21.0
+     },
+     {
+      "expr": "count(pieces(g))",
+      "expected": 8.0
+     },
+     {
+      "expr": "g.cells[1].pieces[1].area",
+      "expected": 1.233
+     },
+     {
+      "expr": "g.cells[2].pieces[1].area",
+      "expected": 0.657
+     },
+     {
+      "expr": "g.cells[5].pieces[1].area",
+      "expected": 3.444
+     },
+     {
+      "expr": "g.cells[6].pieces[1].area",
+      "expected": 2.676
+     },
+     {
+      "expr": "count(g.cells[5].pieces[1].outline)",
+      "expected": 6.0
+     },
+     {
+      "expr": "count(g.cells[6].pieces[1].outline)",
+      "expected": 6.0
+     },
+     {
+      "expr": "g.cells[5].pieces[1].voids",
+      "expected": []
+     },
+     {
+      "expr": "g.cells[1].pieces[1].outline",
+      "expected": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        1.37,
+        0,
+        0
+       ],
+       [
+        1.37,
+        0,
+        0.9
+       ],
+       [
+        0,
+        0,
+        0.9
+       ]
+      ]
+     },
+     {
+      "expr": "g.cells[1].pieces[1].insets",
+      "expected": [
+       0.025,
+       0.0,
+       0.025,
+       0.025
+      ]
+     },
+     {
+      "expr": "g.cells[1].pieces[1].panel_outline",
+      "expected": [
+       [
+        0.025,
+        0,
+        0.025
+       ],
+       [
+        1.37,
+        0,
+        0.025
+       ],
+       [
+        1.37,
+        0,
+        0.875
+       ],
+       [
+        0.025,
+        0,
+        0.875
+       ]
+      ]
+     },
+     {
+      "expr": "g.segments[5].runs[1].from",
+      "expected": 0.0
+     },
+     {
+      "expr": "g.segments[5].runs[1].to",
+      "expected": 1.37
+     },
+     {
+      "expr": "g.segments[5].runs[1].length",
+      "expected": 1.37
+     },
+     {
+      "expr": "g.segments[5].length",
+      "expected": 1.5
+     },
+     {
+      "expr": "g.segments[6].runs[1].from",
+      "expected": 2.27
+     },
+     {
+      "expr": "g.segments[16].runs[1].from",
+      "expected": 2.1
+     },
+     {
+      "expr": "g.segments[16].runs[1].to",
+      "expected": 3.3
+     },
+     {
+      "expr": "g.holes",
+      "expected": [
+       {
+        "id": null,
+        "area": 1.89,
+        "cells": [
+         "c0.0",
+         "c1.0",
+         "c0.1",
+         "c1.1"
+        ]
+       }
+      ]
+     },
+     {
+      "expr": "g.unused_holes",
+      "expected": []
+     }
+    ],
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "frames",
+       "solids": 21,
+       "volume": 0.2338125,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "door-below-the-floor-line",
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3.3
+    },
+    "holes": [
+     {
+      "outline": [
+       [
+        1.37,
+        -0.1
+       ],
+       [
+        2.27,
+        -0.1
+       ],
+       [
+        2.27,
+        2.1
+       ],
+       [
+        1.37,
+        2.1
+       ]
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "count(g.cells)",
+      "expected": 8.0
+     },
+     {
+      "expr": "for c in g.cells return c.open_area",
+      "expected": [
+       0.117,
+       0.693,
+       0.0,
+       0.0,
+       0.156,
+       0.924,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "expr": "for c in g.cells return count(c.pieces)",
+      "expected": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "expr": "for c in g.cells return c.empty",
+      "expected": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "expr": "count(g.segments)",
+      "expected": 22.0
+     },
+     {
+      "expr": "for s in g.segments return count(s.runs)",
+      "expected": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "expr": "sum(for r in runs(g) return r.length)",
+      "expected": 30.6
+     },
+     {
+      "expr": "count(runs(g))",
+      "expected": 21.0
+     },
+     {
+      "expr": "count(pieces(g))",
+      "expected": 8.0
+     },
+     {
+      "expr": "g.holes[1].area",
+      "expected": 1.89
+     },
+     {
+      "expr": "g.segments[1].runs[1].to",
+      "expected": 1.37
+     },
+     {
+      "expr": "g.segments[2].runs[1].from",
+      "expected": 2.27
+     }
+    ],
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "frames",
+       "solids": 21,
+       "volume": 0.2274375,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "hole-is-a-cell",
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3.3
+    },
+    "holes": [
+     {
+      "outline": [
+       [
+        1.5,
+        0.9
+       ],
+       [
+        3,
+        0.9
+       ],
+       [
+        3,
+        3.3
+       ],
+       [
+        1.5,
+        3.3
+       ]
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "count(g.cells)",
+      "expected": 8.0
+     },
+     {
+      "expr": "for c in g.cells return c.open_area",
+      "expected": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       3.6,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "expr": "for c in g.cells return count(c.pieces)",
+      "expected": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "expr": "for c in g.cells return c.empty",
+      "expected": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       true,
+       false,
+       false
+      ]
+     },
+     {
+      "expr": "count(g.segments)",
+      "expected": 22.0
+     },
+     {
+      "expr": "for s in g.segments return count(s.runs)",
+      "expected": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "expr": "sum(for r in runs(g) return r.length)",
+      "expected": 34.5
+     },
+     {
+      "expr": "count(runs(g))",
+      "expected": 22.0
+     },
+     {
+      "expr": "count(pieces(g))",
+      "expected": 7.0
+     },
+     {
+      "expr": "g.holes[1].cells",
+      "expected": [
+       "c1.1"
+      ]
+     },
+     {
+      "expr": "count(cells_with_component(g))",
+      "expected": 7.0
+     }
+    ],
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "frames",
+       "solids": 22,
+       "volume": 0.256125,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "hole-splits-a-cell",
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3.3
+    },
+    "holes": [
+     {
+      "outline": [
+       [
+        0.5,
+        0.9
+       ],
+       [
+        1.0,
+        0.9
+       ],
+       [
+        1.0,
+        3.3
+       ],
+       [
+        0.5,
+        3.3
+       ]
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "count(g.cells)",
+      "expected": 8.0
+     },
+     {
+      "expr": "for c in g.cells return c.open_area",
+      "expected": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.2,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "expr": "for c in g.cells return count(c.pieces)",
+      "expected": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       2.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "expr": "for c in g.cells return c.empty",
+      "expected": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "expr": "count(g.segments)",
+      "expected": 22.0
+     },
+     {
+      "expr": "for s in g.segments return count(s.runs)",
+      "expected": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "expr": "sum(for r in runs(g) return r.length)",
+      "expected": 34.5
+     },
+     {
+      "expr": "count(runs(g))",
+      "expected": 22.0
+     },
+     {
+      "expr": "count(pieces(g))",
+      "expected": 9.0
+     },
+     {
+      "expr": "g.cells[5].pieces[1].area",
+      "expected": 1.2
+     },
+     {
+      "expr": "g.cells[5].pieces[2].area",
+      "expected": 1.2
+     },
+     {
+      "expr": "g.cells[5].pieces[1].outline",
+      "expected": [
+       [
+        0,
+        0,
+        0.9
+       ],
+       [
+        0.5,
+        0,
+        0.9
+       ],
+       [
+        0.5,
+        0,
+        3.3
+       ],
+       [
+        0,
+        0,
+        3.3
+       ]
+      ]
+     },
+     {
+      "expr": "g.cells[5].pieces[2].outline",
+      "expected": [
+       [
+        1.0,
+        0,
+        0.9
+       ],
+       [
+        1.5,
+        0,
+        0.9
+       ],
+       [
+        1.5,
+        0,
+        3.3
+       ],
+       [
+        1.0,
+        0,
+        3.3
+       ]
+      ]
+     }
+    ],
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "frames",
+       "solids": 22,
+       "volume": 0.256125,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "hole-inside-a-cell",
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3.3
+    },
+    "holes": [
+     {
+      "outline": [
+       [
+        0.3,
+        1.2
+       ],
+       [
+        1.2,
+        1.2
+       ],
+       [
+        0.3,
+        3.0
+       ]
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "count(g.cells)",
+      "expected": 8.0
+     },
+     {
+      "expr": "for c in g.cells return c.open_area",
+      "expected": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.81,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "expr": "for c in g.cells return count(c.pieces)",
+      "expected": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "expr": "for c in g.cells return c.empty",
+      "expected": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "expr": "count(g.segments)",
+      "expected": 22.0
+     },
+     {
+      "expr": "for s in g.segments return count(s.runs)",
+      "expected": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "expr": "sum(for r in runs(g) return r.length)",
+      "expected": 34.5
+     },
+     {
+      "expr": "count(runs(g))",
+      "expected": 22.0
+     },
+     {
+      "expr": "count(pieces(g))",
+      "expected": 8.0
+     },
+     {
+      "expr": "count(g.cells[5].pieces[1].outline)",
+      "expected": 4.0
+     },
+     {
+      "expr": "count(g.cells[5].pieces[1].voids)",
+      "expected": 1.0
+     },
+     {
+      "expr": "count(g.cells[5].pieces[1].voids[1])",
+      "expected": 3.0
+     },
+     {
+      "expr": "g.cells[5].pieces[1].area",
+      "expected": 2.79
+     },
+     {
+      "expr": "g.holes[1].area",
+      "expected": 0.81
+     }
+    ],
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "frames",
+       "solids": 22,
+       "volume": 0.256125,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "two-holes-overlap",
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3.3
+    },
+    "holes": [
+     {
+      "id": "a",
+      "outline": [
+       [
+        1.5,
+        0.9
+       ],
+       [
+        3,
+        0.9
+       ],
+       [
+        3,
+        3.3
+       ],
+       [
+        1.5,
+        3.3
+       ]
+      ]
+     },
+     {
+      "id": "b",
+      "outline": [
+       [
+        2.0,
+        1.0
+       ],
+       [
+        3.5,
+        1.0
+       ],
+       [
+        3.5,
+        2.0
+       ],
+       [
+        2.0,
+        2.0
+       ]
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "count(g.cells)",
+      "expected": 8.0
+     },
+     {
+      "expr": "for c in g.cells return c.open_area",
+      "expected": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       3.6,
+       0.5,
+       0.0
+      ]
+     },
+     {
+      "expr": "for c in g.cells return count(c.pieces)",
+      "expected": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "expr": "for c in g.cells return c.empty",
+      "expected": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       true,
+       false,
+       false
+      ]
+     },
+     {
+      "expr": "count(g.segments)",
+      "expected": 22.0
+     },
+     {
+      "expr": "for s in g.segments return count(s.runs)",
+      "expected": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       2.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "expr": "sum(for r in runs(g) return r.length)",
+      "expected": 33.5
+     },
+     {
+      "expr": "count(runs(g))",
+      "expected": 23.0
+     },
+     {
+      "expr": "count(pieces(g))",
+      "expected": 7.0
+     },
+     {
+      "expr": "count(g.cells[7].pieces[1].outline)",
+      "expected": 8.0
+     },
+     {
+      "expr": "g.cells[7].pieces[1].area",
+      "expected": 3.1
+     },
+     {
+      "expr": "g.holes[2].area",
+      "expected": 1.5
+     },
+     {
+      "expr": "g.holes[2].cells",
+      "expected": [
+       "c1.1",
+       "c2.1"
+      ]
+     },
+     {
+      "expr": "g.holes[2].id",
+      "expected": "b"
+     },
+     {
+      "expr": "g.holes[1].cells",
+      "expected": [
+       "c1.1"
+      ]
+     },
+     {
+      "expr": "g.segments[18].runs[1].length",
+      "expected": 0.1
+     },
+     {
+      "expr": "g.segments[18].runs[2].length",
+      "expected": 1.3
+     }
+    ],
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "frames",
+       "solids": 23,
+       "volume": 0.248625,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "cut-off-and-invalid",
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3.3
+    },
+    "holes": [
+     {
+      "outline": [
+       [
+        5,
+        2
+       ],
+       [
+        7,
+        2
+       ],
+       [
+        7,
+        3
+       ],
+       [
+        5,
+        3
+       ]
+      ]
+     },
+     {
+      "outline": [
+       [
+        7,
+        0
+       ],
+       [
+        8,
+        0
+       ],
+       [
+        8,
+        1
+       ]
+      ]
+     },
+     {
+      "outline": [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "count(g.holes)",
+      "expected": 1.0
+     },
+     {
+      "expr": "g.holes[1].area",
+      "expected": 1.0
+     },
+     {
+      "expr": "g.holes[1].cells",
+      "expected": [
+       "c3.1"
+      ]
+     },
+     {
+      "expr": "for c in g.cells return c.open_area",
+      "expected": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     },
+     {
+      "expr": "g.cells[8].pieces[1].area",
+      "expected": 2.6
+     },
+     {
+      "expr": "g.unused_holes",
+      "expected": [
+       {
+        "outline": [
+         [
+          7,
+          0
+         ],
+         [
+          8,
+          0
+         ],
+         [
+          8,
+          1
+         ]
+        ]
+       },
+       {
+        "outline": [
+         [
+          1,
+          1
+         ],
+         [
+          2,
+          2
+         ],
+         [
+          2,
+          1
+         ],
+         [
+          1,
+          2
+         ]
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "module-changes",
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3.3
+    },
+    "holes": [
+     {
+      "outline": [
+       [
+        1.37,
+        0
+       ],
+       [
+        2.27,
+        0
+       ],
+       [
+        2.27,
+        2.1
+       ],
+       [
+        1.37,
+        2.1
+       ]
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "count(g.cells)",
+      "expected": 10.0
+     },
+     {
+      "expr": "for c in g.cells return c.open_area",
+      "expected": [
+       0.0,
+       0.81,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.08,
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "expr": "for c in g.cells return count(c.pieces)",
+      "expected": [
+       1.0,
+       2.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "expr": "for c in g.cells return c.empty",
+      "expected": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "expr": "count(g.segments)",
+      "expected": 27.0
+     },
+     {
+      "expr": "for s in g.segments return count(s.runs)",
+      "expected": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       2.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "expr": "sum(for r in runs(g) return r.length)",
+      "expected": 36.9
+     },
+     {
+      "expr": "count(runs(g))",
+      "expected": 28.0
+     },
+     {
+      "expr": "count(pieces(g))",
+      "expected": 11.0
+     },
+     {
+      "expr": "g.holes[1].cells",
+      "expected": [
+       "c1.0",
+       "c1.1"
+      ]
+     },
+     {
+      "expr": "g.segments[7].id",
+      "expected": "h1.1"
+     },
+     {
+      "expr": "g.segments[7].runs[1].length",
+      "expected": 0.17
+     },
+     {
+      "expr": "g.segments[7].runs[2].length",
+      "expected": 0.13
+     },
+     {
+      "expr": "count(g.cells[7].pieces[1].outline)",
+      "expected": 8.0
+     }
+    ],
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "frames",
+       "solids": 28,
+       "volume": 0.273375,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   },
+   "values": {
+    "module": 1.2
+   }
+  },
+  {
+   "id": "edit-on-an-open-cell",
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3.3
+    },
+    "holes": [
+     {
+      "outline": [
+       [
+        1.5,
+        0.9
+       ],
+       [
+        3,
+        0.9
+       ],
+       [
+        3,
+        3.3
+       ],
+       [
+        1.5,
+        3.3
+       ]
+      ]
+     }
+    ],
+    "overrides": [
+     {
+      "cell": "c1.1",
+      "component": "opo-format.org/examples/grid/panel"
+     }
+    ]
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "count(g.cells)",
+      "expected": 8.0
+     },
+     {
+      "expr": "for c in g.cells return c.open_area",
+      "expected": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       3.6,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "expr": "for c in g.cells return count(c.pieces)",
+      "expected": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       0.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "expr": "for c in g.cells return c.empty",
+      "expected": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       true,
+       false,
+       false
+      ]
+     },
+     {
+      "expr": "count(g.segments)",
+      "expected": 22.0
+     },
+     {
+      "expr": "for s in g.segments return count(s.runs)",
+      "expected": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "expr": "sum(for r in runs(g) return r.length)",
+      "expected": 34.5
+     },
+     {
+      "expr": "count(runs(g))",
+      "expected": 22.0
+     },
+     {
+      "expr": "count(pieces(g))",
+      "expected": 7.0
+     },
+     {
+      "expr": "g.unused_overrides",
+      "expected": [
+       {
+        "cell": "c1.1",
+        "component": "opo-format.org/examples/grid/panel"
+       }
+      ]
+     }
+    ],
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "frames",
+       "solids": 22,
+       "volume": 0.256125,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "merged-cell",
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3.3
+    },
+    "holes": [
+     {
+      "outline": [
+       [
+        1.37,
+        0
+       ],
+       [
+        2.27,
+        0
+       ],
+       [
+        2.27,
+        2.1
+       ],
+       [
+        1.37,
+        2.1
+       ]
+      ]
+     }
+    ],
+    "overrides": [
+     {
+      "remove": "h1.1"
+     }
+    ]
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "count(g.cells)",
+      "expected": 7.0
+     },
+     {
+      "expr": "for c in g.cells return c.open_area",
+      "expected": [
+       0.117,
+       1.617,
+       0.0,
+       0.0,
+       0.156,
+       0.0,
+       0.0
+      ]
+     },
+     {
+      "expr": "count(g.cells[2].pieces[1].outline)",
+      "expected": 6.0
+     },
+     {
+      "expr": "g.cells[2].pieces[1].area",
+      "expected": 3.333
+     },
+     {
+      "expr": "count(g.segments)",
+      "expected": 21.0
+     },
+     {
+      "expr": "sum(for r in runs(g) return r.length)",
+      "expected": 30.77
+     },
+     {
+      "expr": "g.holes[1].cells",
+      "expected": [
+       "c0.0",
+       "c1.0",
+       "c0.1"
+      ]
+     }
+    ],
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "frames",
+       "solids": 20,
+       "volume": 0.228525,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

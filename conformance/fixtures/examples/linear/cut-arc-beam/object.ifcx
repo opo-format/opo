@@ -1,0 +1,254 @@
+{
+ "header": {
+  "id": "opo-format.org/examples/linear/cut-beam/object.ifcx",
+  "ifcxVersion": "ifcx_alpha",
+  "dataVersion": "0.1.0",
+  "author": "opo-format.org",
+  "timestamp": "2026-12-20"
+ },
+ "imports": [
+  {
+   "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/ifc@v5a.ifcx"
+  },
+  {
+   "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/prop@v5a.ifcx"
+  },
+  {
+   "uri": "https://ifcx.dev/@openusd.org/usd@v1.ifcx"
+  },
+  {
+   "uri": "https://opo-format.org/schema/0.1/opo@v0.1.ifcx"
+  }
+ ],
+ "schemas": {},
+ "data": [
+  {
+   "path": "7a3c5e12-9d4b-5f28-b1a6-3e8d0c4f6a91",
+   "attributes": {
+    "bsi::ifc::class": {
+     "code": "IfcBeam",
+     "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBeam"
+    },
+    "bsi::ifc::prop::Name": "Beam on an arc with cut ends (fixture)",
+    "bsi::ifc::prop::TypeName": "Beam on an arc with cut ends (fixture)",
+    "opo::object": {
+     "id": "opo-format.org/examples/linear/cut-arc-beam",
+     "name": "Beam on an arc with cut ends (fixture)",
+     "version": "0.1.0",
+     "opo": "0.1",
+     "license": "CC0-1.0",
+     "author": "OPO format contributors",
+     "description": "A 0.2 m by 0.4 m beam swept along a curve path of lines and arcs (a quarter circle of radius 4 m by default), centred on it, with a cut at each end (proposal 0025).",
+     "tags": [
+      "proposal 0025"
+     ],
+     "references": [
+      {
+       "role": "conformance",
+       "name": "Proposal 0025: end cuts on arcs for linear members",
+       "used": "Fixture for the arc end cut conformance cases."
+      }
+     ]
+    },
+    "opo::parameters": [
+     {
+      "name": "width",
+      "type": "length",
+      "default": 0.2,
+      "label": "Width",
+      "group": "Profile"
+     },
+     {
+      "name": "depth",
+      "type": "length",
+      "default": 0.4,
+      "label": "Depth",
+      "group": "Profile"
+     },
+     {
+      "name": "start_cut",
+      "type": "choice",
+      "default": "square",
+      "label": "Start cut",
+      "group": "Ends",
+      "options": [
+       "square",
+       "vertical",
+       "horizontal",
+       "plane"
+      ]
+     },
+     {
+      "name": "start_nx",
+      "type": "number",
+      "default": 1.0,
+      "label": "Start cut normal x",
+      "group": "Ends"
+     },
+     {
+      "name": "start_ny",
+      "type": "number",
+      "default": 0.0,
+      "label": "Start cut normal y",
+      "group": "Ends"
+     },
+     {
+      "name": "start_nz",
+      "type": "number",
+      "default": 0.0,
+      "label": "Start cut normal z",
+      "group": "Ends"
+     },
+     {
+      "name": "end_cut",
+      "type": "choice",
+      "default": "square",
+      "label": "End cut",
+      "group": "Ends",
+      "options": [
+       "square",
+       "vertical",
+       "horizontal",
+       "plane"
+      ]
+     },
+     {
+      "name": "end_nx",
+      "type": "number",
+      "default": 1.0,
+      "label": "End cut normal x",
+      "group": "Ends"
+     },
+     {
+      "name": "end_ny",
+      "type": "number",
+      "default": 0.0,
+      "label": "End cut normal y",
+      "group": "Ends"
+     },
+     {
+      "name": "end_nz",
+      "type": "number",
+      "default": 0.0,
+      "label": "End cut normal z",
+      "group": "Ends"
+     }
+    ],
+    "opo::slots": [
+     {
+      "name": "path",
+      "type": "curve3",
+      "default": {
+       "start": [
+        4,
+        0,
+        0
+       ],
+       "segments": [
+        {
+         "arc": {
+          "through": [
+           2.8284271247461903,
+           2.8284271247461903,
+           0
+          ],
+          "to": [
+           0,
+           4,
+           0
+          ]
+         }
+        }
+       ]
+      },
+      "rules": {
+       "open": true,
+       "min_segment_length": 0.01
+      },
+      "description": "Axis of the beam: a quarter circle of radius 4 m."
+     }
+    ],
+    "opo::rules": {
+     "derived": [
+      {
+       "name": "axis_length",
+       "expr": "length(path)"
+      },
+      {
+       "name": "volume",
+       "expr": "width * depth * length(path)"
+      }
+     ],
+     "checks": [],
+     "rulesets": []
+    },
+    "opo::recipe": [
+     {
+      "id": "profile",
+      "op": "rectangle",
+      "plane": "profile",
+      "args": {
+       "min": "[-width / 2, -depth / 2]",
+       "max": "[width / 2, depth / 2]"
+      }
+     },
+     {
+      "id": "body",
+      "op": "sweep",
+      "args": {
+       "profile": "profile",
+       "path": "path",
+       "start_cut": "start_cut",
+       "end_cut": "end_cut",
+       "start_cut_normal": "[start_nx, start_ny, start_nz]",
+       "end_cut_normal": "[end_nx, end_ny, end_nz]"
+      }
+     },
+     {
+      "id": "axis",
+      "op": "path3",
+      "args": {
+       "points": "path"
+      }
+     }
+    ],
+    "opo::representations": [
+     {
+      "id": "model.medium",
+      "context": "model",
+      "lod": "medium",
+      "source": "authored",
+      "ifc": {
+       "context": "Body",
+       "targetView": "MODEL_VIEW"
+      },
+      "items": [
+       {
+        "geometry": "body"
+       }
+      ]
+     },
+     {
+      "id": "model.high",
+      "context": "model",
+      "lod": "high",
+      "source": "authored",
+      "ifc": {
+       "context": "Body",
+       "targetView": "MODEL_VIEW"
+      },
+      "items": [
+       {
+        "geometry": "body"
+       }
+      ]
+     }
+    ],
+    "opo::ifc": {
+     "class": "IfcBeam",
+     "predefinedType": "null"
+    }
+   }
+  }
+ ]
+}

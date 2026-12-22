@@ -1,0 +1,165 @@
+{
+  "header": {
+    "id": "opo-format.org/examples/roofs/roof-planes/object.ifcx",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "opo-format.org",
+    "timestamp": "2026-12-20"
+  },
+  "imports": [
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/ifc@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/prop@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@openusd.org/usd@v1.ifcx"
+    },
+    {
+      "uri": "https://opo-format.org/schema/0.1/opo@v0.1.ifcx"
+    }
+  ],
+  "schemas": {},
+  "data": [
+    {
+      "path": "927fc211-db20-52bc-a44c-eaadd90d1d5e",
+      "children": {
+        "Model_marker_1": "073cf4d8-6af8-5692-a6ad-43cb3e984104"
+      },
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcBuildingElementProxy",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuildingElementProxy"
+        },
+        "bsi::ifc::prop::Name": "Roof planes (fixture)",
+        "bsi::ifc::prop::TypeName": "Roof planes (fixture)",
+        "opo::object": {
+          "id": "opo-format.org/examples/roofs/roof-planes",
+          "name": "Roof planes (fixture)",
+          "version": "0.1.0",
+          "opo": "0.1",
+          "license": "CC0-1.0",
+          "author": "OPO format contributors",
+          "description": "A box that stands for an object, so that the `roof_planes` cases (proposal 0034) have one to run in; the cases are expressions over the roofs of given boundaries. Numbers are geometry, not norm values.",
+          "tags": [
+            "roof",
+            "proposal 0034"
+          ],
+          "references": [
+            {
+              "role": "conformance",
+              "name": "Proposal 0034: roof planes over any boundary",
+              "used": "Fixture for the roof-planes conformance cases."
+            }
+          ]
+        },
+        "opo::parameters": [],
+        "opo::rules": {
+          "derived": [],
+          "checks": [],
+          "rulesets": []
+        },
+        "opo::recipe": [
+          {
+            "id": "marker",
+            "op": "box",
+            "args": {
+              "min": "[0, 0, 0]",
+              "max": "[1, 1, 1]"
+            }
+          }
+        ],
+        "opo::representations": [
+          {
+            "id": "model.low",
+            "context": "model",
+            "lod": "low",
+            "source": "authored",
+            "ifc": {
+              "context": "Body",
+              "targetView": "MODEL_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "marker",
+                "material": "\"glass\""
+              }
+            ]
+          },
+          {
+            "id": "model.medium",
+            "context": "model",
+            "lod": "medium",
+            "source": "authored",
+            "ifc": {
+              "context": "Body",
+              "targetView": "MODEL_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "marker",
+                "material": "\"glass\""
+              }
+            ]
+          },
+          {
+            "id": "model.high",
+            "context": "model",
+            "lod": "high",
+            "source": "authored",
+            "ifc": {
+              "context": "Body",
+              "targetView": "MODEL_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "marker",
+                "material": "\"glass\""
+              }
+            ]
+          }
+        ],
+        "opo::host": {
+          "is_host": false
+        },
+        "opo::materials": {
+          "glass": {
+            "label": "Glass",
+            "category": "glass",
+            "colour": "#bcd4dc",
+            "cut": {
+              "hatch": "solid_dark"
+            },
+            "ifc_name": "Glass"
+          }
+        },
+        "opo::hatches": {
+          "solid_dark": {
+            "label": "Solid, dark",
+            "kind": "solid",
+            "colour": "#3a3a3a"
+          }
+        },
+        "opo::ifc": {
+          "class": "IfcBuildingElementProxy",
+          "predefinedType": "\"USERDEFINED\""
+        }
+      }
+    },
+    {
+      "path": "073cf4d8-6af8-5692-a6ad-43cb3e984104",
+      "attributes": {
+        "opo::representation": "model.medium",
+        "usd::usdgeom::mesh": {
+          "points": [[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [1.0, 1.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0], [1.0, 0.0, 1.0], [1.0, 1.0, 1.0], [0.0, 1.0, 1.0]],
+          "faceVertexIndices": [2, 0, 3, 0, 2, 1, 6, 7, 4, 4, 5, 6, 0, 1, 5, 0, 5, 4, 1, 2, 6, 1, 6, 5, 2, 3, 7, 2, 7, 6, 3, 0, 4, 3, 4, 7]
+        },
+        "bsi::ifc::material": {
+          "code": "glass",
+          "uri": ""
+        }
+      }
+    }
+  ]
+}

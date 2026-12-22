@@ -695,6 +695,178 @@
           4.0
         ]
       ]
+    },
+    {
+      "id": "roof-against-slab",
+      "elements": [
+        {
+          "kind": "slab",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0,
+                3
+              ],
+              "z": [
+                -0.06,
+                0
+              ],
+              "core": false
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0,
+                3
+              ],
+              "z": [
+                -0.26,
+                -0.06
+              ],
+              "core": true
+            }
+          ]
+        },
+        {
+          "kind": "roof",
+          "layers": [
+            {
+              "x": [
+                3,
+                7
+              ],
+              "y": [
+                0,
+                3
+              ],
+              "z": [
+                -0.1,
+                0
+              ],
+              "core": false
+            },
+            {
+              "x": [
+                3,
+                7
+              ],
+              "y": [
+                0,
+                3
+              ],
+              "z": [
+                -0.3,
+                -0.1
+              ],
+              "core": true
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          0.54,
+          2.4
+        ],
+        [
+          1.2,
+          2.4
+        ]
+      ],
+      "note": "slab 4 x 3 m (screed 0.06 on concrete 0.2 core), flat roof 4 x 3 m (a non-core layer 0.1 on a core 0.2) overlapping it by 1 m: finish against finish, the roof keeps the 1 x 3 x 0.06 m3 it shares with the screed (0.72 -> 0.54); the roof's finish against the slab's concrete and core against core stay whole"
+    },
+    {
+      "id": "roof-against-slab-swapped",
+      "elements": [
+        {
+          "kind": "roof",
+          "layers": [
+            {
+              "x": [
+                3,
+                7
+              ],
+              "y": [
+                0,
+                3
+              ],
+              "z": [
+                -0.1,
+                0
+              ],
+              "core": false
+            },
+            {
+              "x": [
+                3,
+                7
+              ],
+              "y": [
+                0,
+                3
+              ],
+              "z": [
+                -0.3,
+                -0.1
+              ],
+              "core": true
+            }
+          ]
+        },
+        {
+          "kind": "slab",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0,
+                3
+              ],
+              "z": [
+                -0.06,
+                0
+              ],
+              "core": false
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0,
+                3
+              ],
+              "z": [
+                -0.26,
+                -0.06
+              ],
+              "core": true
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          1.2,
+          2.4
+        ],
+        [
+          0.54,
+          2.4
+        ]
+      ],
+      "note": "the same, roof listed first: the order does not change the result"
     }
   ]
 }
