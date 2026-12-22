@@ -258,7 +258,7 @@ Each recipe step is `{ "id", "op", "plane"?, "when"?, "args" }`. Arguments are F
 
 ## 4.6 Representations
 Each representation is tagged with:
-- **View context:** model (3D), plan, reflected plan, elevation, section
+- **View context:** model (3D), plan, plan of the floor above (`plan_above`, proposal 0057: the object seen from the floor it arrives at, for a stair going down; an object that has none returns a clear error), reflected plan, elevation, section
 - **Detail level / scale range:** e.g. low (≤1:200), medium (1:100–1:50), high (≥1:20)
 - **Source:** authored 2D (symbols, drawing conventions) or derived from 3D (cut / projected)
 
