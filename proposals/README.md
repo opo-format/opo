@@ -21,6 +21,7 @@ Changes to the standard move through stages 0–3 (`docs/workflow.md`, decision 
 | [0025](0025-end-cuts-on-arcs-for-linear-members.md) | End cuts on arcs for linear members | 2 (candidate) |
 | [0024](0024-wall-top-line-on-bent-paths-bottom-line-and-face-cut.md) | Walls: top line on bent paths, a bottom line, and a top cut by a face | 2 (candidate) |
 | [0027](0027-exact-loft.md) | Exact loft: winders and other twisted solids | 2 (candidate) |
+| [0041](0041-roofs-over-curved-edges.md) | Roofs over curved edges: true cones | 1 (draft) |
 | [0040](0040-overlap-area-of-two-polygons.md) | The area two polygons have in common | 2 (candidate) |
 | [0034](0034-roof-planes-over-any-boundary.md) | Roof planes over any boundary: the weighted straight skeleton | 2 (candidate) |
 | [0033](0033-a-flat-face-as-a-part.md) | A flat face as a part: a surface with no volume | 2 (candidate) |
