@@ -1,0 +1,308 @@
+{
+  "suite": "hosted",
+  "spec": "0.2",
+  "description": "Objects hosted in a ceiling cut it (proposal 0048). The host is a slab of the class template `IfcSlab` (`../fixtures/library/templates/IfcSlab`) 6 x 4 m, with the layers and `elevation_offset` given in `slab`: a finish of 0.06 m over a core of 0.2 m, its top at 3 m, so its underside (`bottom`) is at 2.74 m and its thickness 0.26 m. The object is the fixture `../fixtures/examples/hosted/ceiling-terminal`: a plate 0.01 m thick on the underside and a void that starts 0.01 m below it and goes up `recess` metres (a housing, a pocket) or, with `through`, through the whole thickness and 0.01 m beyond (a neck). It is evaluated with the values its host provides (`host.bottom`, `host.thickness`) and placed in the slab: `at` is its origin in plan and `angle` its turn in degrees. Expected: `volume` of the slab's solid after the cuts (relative `tolerance`), `layer_volume` of each layer, `layer_area` the plan area of each layer (a void that goes right through a layer takes its hole from the plan area; one that stops inside leaves it whole; a circle is a polygon in plan, so the plan area of a round hole has the larger `area_tolerance`). `hosting is explicit`: an object in `objects` with `host: false` is not placed in the slab and cuts nothing, however close it is; it reads its underside from the storey height (3 m).",
+  "tolerance": 1e-06,
+  "slab": "../fixtures/library/templates/IfcSlab",
+  "object": "../fixtures/examples/hosted/ceiling-terminal",
+  "slab_values": {
+    "layers": [
+      {
+        "material": "plaster",
+        "thickness": 0.06,
+        "function": "finish"
+      },
+      {
+        "material": "concrete",
+        "thickness": 0.2,
+        "function": "structure",
+        "core": true
+      }
+    ],
+    "elevation_offset": 3.0
+  },
+  "boundary": [
+    [
+      0,
+      0
+    ],
+    [
+      6,
+      0
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      0,
+      4
+    ]
+  ],
+  "provides": {
+    "bottom": 2.74,
+    "top": 3.0,
+    "thickness": 0.26
+  },
+  "cases": [
+    {
+      "id": "no-object",
+      "note": "The slab alone: 24 x 0.26 = 6.24 m3.",
+      "objects": [],
+      "expected": {
+        "volume": 6.24,
+        "layer_volume": [
+          1.44,
+          4.8
+        ],
+        "layer_area": [
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "id": "neck-through",
+      "note": "A 0.4 m square neck through the whole thickness: 0.16 x 0.26 = 0.0416 m3 gone, 0.0096 from the finish and 0.032 from the core. Both layers lose the plan area of the hole.",
+      "objects": [
+        {
+          "values": {
+            "through": true
+          },
+          "at": [
+            3,
+            2
+          ]
+        }
+      ],
+      "expected": {
+        "volume": 6.1984,
+        "layer_volume": [
+          1.4304,
+          4.768
+        ],
+        "layer_area": [
+          23.84,
+          23.84
+        ]
+      }
+    },
+    {
+      "id": "housing-pocket",
+      "note": "A housing 0.1 m high on the underside (2.74 to 2.84 m): a pocket in the core, not a hole. 0.016 m3 gone; the finish is whole and both plan areas are whole.",
+      "objects": [
+        {
+          "values": {
+            "recess": 0.1
+          },
+          "at": [
+            3,
+            2
+          ]
+        }
+      ],
+      "expected": {
+        "volume": 6.224,
+        "layer_volume": [
+          1.44,
+          4.784
+        ],
+        "layer_area": [
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "id": "pocket-into-the-finish",
+      "note": "A void 0.23 m high: through the core (0.2 m, a hole in its plan area) and 0.03 m into the finish (a pocket).",
+      "objects": [
+        {
+          "values": {
+            "recess": 0.23
+          },
+          "at": [
+            3,
+            2
+          ]
+        }
+      ],
+      "expected": {
+        "volume": 6.2032,
+        "layer_volume": [
+          1.4352,
+          4.768
+        ],
+        "layer_area": [
+          24,
+          23.84
+        ]
+      }
+    },
+    {
+      "id": "round-neck",
+      "note": "A round neck of 0.4 m diameter through the slab: the true circle (pi x 0.2 x 0.2 = 0.12566 m2), not its 0.16 m2 box.",
+      "objects": [
+        {
+          "values": {
+            "shape": "round",
+            "through": true
+          },
+          "at": [
+            3,
+            2
+          ]
+        }
+      ],
+      "expected": {
+        "volume": 6.207327436402666,
+        "layer_volume": [
+          1.4324601776313843,
+          4.774867258771281
+        ],
+        "layer_area": [
+          23.87433629385641,
+          23.87433629385641
+        ],
+        "tolerance": 1e-05,
+        "area_tolerance": 0.003
+      }
+    },
+    {
+      "id": "at-the-edge",
+      "note": "Half of the square neck lies outside the slab: only 0.08 x 0.26 m3 is taken.",
+      "objects": [
+        {
+          "values": {
+            "through": true
+          },
+          "at": [
+            0,
+            2
+          ]
+        }
+      ],
+      "expected": {
+        "volume": 6.2192,
+        "layer_volume": [
+          1.4352,
+          4.784
+        ],
+        "layer_area": [
+          23.92,
+          23.92
+        ]
+      }
+    },
+    {
+      "id": "outside",
+      "note": "An object placed in the slab but wholly off it cuts nothing.",
+      "objects": [
+        {
+          "values": {
+            "through": true
+          },
+          "at": [
+            20,
+            2
+          ]
+        }
+      ],
+      "expected": {
+        "volume": 6.24,
+        "layer_volume": [
+          1.44,
+          4.8
+        ],
+        "layer_area": [
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "id": "not-named-as-host",
+      "note": "The same neck right under the slab, with no host: it is not placed in the slab and cuts nothing; its plate sits on the storey height (3 m), not on the underside.",
+      "objects": [
+        {
+          "values": {
+            "through": true
+          },
+          "at": [
+            3,
+            2
+          ],
+          "host": false,
+          "plate_top": 3.0
+        }
+      ],
+      "expected": {
+        "volume": 6.24,
+        "layer_volume": [
+          1.44,
+          4.8
+        ],
+        "layer_area": [
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "id": "hosted-plate-on-the-underside",
+      "note": "Named as the host, the plate's top is the slab's underside (2.74 m).",
+      "objects": [
+        {
+          "values": {
+            "recess": 0.1
+          },
+          "at": [
+            3,
+            2
+          ],
+          "plate_top": 2.74
+        }
+      ],
+      "expected": {
+        "volume": 6.224,
+        "layer_volume": [
+          1.44,
+          4.784
+        ]
+      }
+    },
+    {
+      "id": "two-objects-and-a-turn",
+      "note": "A neck turned 45 degrees (a 0.4 m square keeps its area) and a 0.3 m housing 0.1 m deep: 0.0416 + 0.009 m3 gone.",
+      "objects": [
+        {
+          "values": {
+            "through": true
+          },
+          "at": [
+            1.5,
+            1
+          ],
+          "angle": 45
+        },
+        {
+          "values": {
+            "recess": 0.1,
+            "size": 0.3
+          },
+          "at": [
+            4.5,
+            3
+          ]
+        }
+      ],
+      "expected": {
+        "volume": 6.1894,
+        "layer_volume": [
+          1.4304,
+          4.7589999999999995
+        ]
+      }
+    }
+  ]
+}
