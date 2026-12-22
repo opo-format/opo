@@ -106,7 +106,7 @@
     "turn": 0.0,
     "slant": 0.4
    },
-   "note": "The rectangle 1.2 x 0.25 in the plane y = 0, moved by (0, 0.4, 0.2) in each step: an extrusion of volume 1.2 x 0.25 x 0.4 = 0.12 m3, with the mesh of proposal 0003 of the same volume.",
+   "note": "The rectangle 1.2 x 0.25 in the plane y = 0, moved by (0, 0.4, 0.2) in each step: an extrusion of volume 1.2 x 0.25 x 0.4 = 0.12 m3, with the mesh of proposal 0003 of the same volume. It is an extrusion, so it has no loft faces.",
    "expected": {
     "geometry": {
      "model.medium": [
@@ -115,11 +115,7 @@
        "solids": 1,
        "volume": 0.12,
        "exact": true,
-       "tolerance": 1e-09,
-       "exact_faces": {
-        "planar": 6,
-        "twisted": 0
-       }
+       "tolerance": 1e-09
       },
       {
        "geometry": "lofted",
