@@ -98,7 +98,9 @@ The fixture objects live in `fixtures/`, at the paths their ids name (`opo-forma
 | File | Object | Cases |
 |---|---|---|
 | `door-single-swing.json` | `fixtures/examples/door/single-swing-door` | sizes for four markets × ISO 21542 / ADA rule sets |
-| `template-*.json` | `fixtures/library/templates/<IfcClass>` | the nine class templates |
+| `template-*.json` | `fixtures/library/templates/<IfcClass>` | the nine class templates, frozen. `template-IfcWall.json` is the older `IfcWall`: three layers (plaster, block, plaster), no arc paths, no join inputs. It is kept as it is, so the tests that use it keep their numbers; use `wall-ifc-default.json` for today's wall |
+
+| `wall-ifc-default.json` | `fixtures/examples/walls/ifc-wall-default` | the default wall of the library `IfcWall` template as it is now (a copy made on 2026-12-22): one 0.2 m layer, arc paths, wall join inputs, top and bottom lines; the cases of the older `IfcWall` redone with these numbers (0.2 m thick, `layer_start` [0], 3.0 m³ for 5 m × 3 m). Frozen like the others: when the library template changes again, add a new fixture, do not edit this one |
 | `grid-stick-wall.json` | `fixtures/examples/grid/stick-wall` (with `mullion` and `panel`) | proposal 0001: default, joins, module, overrides, sloped face |
 | `curve-arc-stair.json` | `fixtures/examples/curves/arc-stair` | proposal 0015: treads from `sub_curve` and `band` along an arc walkline, a waist slab by `revolve` with `rise`, a helical handrail, a spiral tread; refusals (a tread beyond the walkline, a climb that overlaps itself). `curve-arc-beam.json` also checks the exact volume of sweeps along lines and arcs (`exact: true`) |
 | `linear-cuts.json` | `fixtures/examples/linear/cut-beam` | proposal 0008: a beam with square, sheared (plane, vertical, horizontal) ends and a mitred bend; refusals (a cut normal 85 degrees from the path, a bend sharper than 150 degrees) |
