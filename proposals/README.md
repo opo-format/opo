@@ -12,7 +12,7 @@ Changes to the standard move through stages 0–3 (`docs/workflow.md`, decision 
 | [0006](0006-wall-joins.md) | Wall joins | 2 (candidate) |
 | [0007](0007-layer-joins-core-to-core.md) | Layer joins: core to core | 2 (candidate) |
 | [0008](0008-linear-ends-and-bends.md) | Linear members: cut ends and mitred bends | 2 (candidate) |
-| [0020](0020-rotate-about-any-axis.md) | Rotate about any axis: windows that open on a level hinge | 1 (draft) |
+| [0020](0020-rotate-about-any-axis.md) | Rotate about any axis: windows that open on a level hinge | 2 (candidate) |
 | [0019](0019-the-engine-reads-the-wall-top-line.md) | The engine reads the wall top line | 2 (candidate) |
 | [0028](0028-empty-cell-in-a-grid.md) | An empty cell in a grid | 1 (draft) |
 | [0029](0029-openings-of-any-size-in-a-grid.md) | Openings of any size and place in a grid | 2 (candidate) |

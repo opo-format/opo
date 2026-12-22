@@ -1,0 +1,484 @@
+{
+  "header": {
+    "id": "opo-format.org/examples/solids/sloped-slab/object.ifcx",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "opo-format.org",
+    "timestamp": "2026-12-20"
+  },
+  "imports": [
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/ifc@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/prop@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@openusd.org/usd@v1.ifcx"
+    },
+    {
+      "uri": "https://opo-format.org/schema/0.1/opo@v0.1.ifcx"
+    }
+  ],
+  "schemas": {},
+  "data": [
+    {
+      "path": "2b4a55e7-429c-5cff-a832-682a19c00f90",
+      "children": {
+        "Model_result_1": "20a961e3-bb3b-525f-83d7-4327411477da"
+      },
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcBuildingElementProxy",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuildingElementProxy"
+        },
+        "bsi::ifc::prop::Name": "Rotate about any axis (fixture)",
+        "bsi::ifc::prop::TypeName": "Rotate about any axis (fixture)",
+        "opo::object": {
+          "id": "opo-format.org/examples/transforms/rotate-axis",
+          "name": "Rotate about any axis (fixture)",
+          "version": "0.1.0",
+          "opo": "0.1",
+          "license": "CC0-1.0",
+          "author": "OPO format contributors",
+          "description": "A leaf 1 m wide, 0.1 m deep and `height` high turned about a line (proposal 0020). Turn A is the result; turn B, if any, is cut away from it. The parameters pick the case. Numbers are geometry, not norm values.",
+          "tags": [
+            "rotate",
+            "proposal 0020"
+          ],
+          "references": [
+            {
+              "role": "conformance",
+              "name": "Proposal 0020: rotate about any axis",
+              "used": "Fixture for the rotate-axis conformance cases."
+            }
+          ]
+        },
+        "opo::parameters": [
+          {
+            "name": "height",
+            "type": "length",
+            "default": 2.0,
+            "label": "Height of the leaf",
+            "group": "Turn"
+          },
+          {
+            "name": "a_mode",
+            "type": "choice",
+            "default": "axis",
+            "label": "Turn A",
+            "group": "Turn",
+            "options": [
+              "plain",
+              "axis",
+              "twice",
+              "centre_2d",
+              "region"
+            ]
+          },
+          {
+            "name": "a_angle",
+            "type": "angle",
+            "default": 90.0,
+            "label": "Angle A",
+            "group": "Turn"
+          },
+          {
+            "name": "a_ax",
+            "type": "number",
+            "default": 1.0,
+            "label": "Axis x A",
+            "group": "Turn"
+          },
+          {
+            "name": "a_ay",
+            "type": "number",
+            "default": 0.0,
+            "label": "Axis y A",
+            "group": "Turn"
+          },
+          {
+            "name": "a_az",
+            "type": "number",
+            "default": 0.0,
+            "label": "Axis z A",
+            "group": "Turn"
+          },
+          {
+            "name": "a_cz",
+            "type": "length",
+            "default": 2.0,
+            "label": "Centre z A",
+            "group": "Turn"
+          },
+          {
+            "name": "b_mode",
+            "type": "choice",
+            "default": "none",
+            "label": "Turn B",
+            "group": "Turn",
+            "options": [
+              "none",
+              "unrotated",
+              "cutter",
+              "plain",
+              "axis",
+              "twice"
+            ]
+          },
+          {
+            "name": "b_angle",
+            "type": "angle",
+            "default": 90.0,
+            "label": "Angle B",
+            "group": "Turn"
+          },
+          {
+            "name": "b_ax",
+            "type": "number",
+            "default": 1.0,
+            "label": "Axis x B",
+            "group": "Turn"
+          },
+          {
+            "name": "b_ay",
+            "type": "number",
+            "default": 0.0,
+            "label": "Axis y B",
+            "group": "Turn"
+          },
+          {
+            "name": "b_az",
+            "type": "number",
+            "default": 0.0,
+            "label": "Axis z B",
+            "group": "Turn"
+          },
+          {
+            "name": "b_cz",
+            "type": "length",
+            "default": 2.0,
+            "label": "Centre z B",
+            "group": "Turn"
+          }
+        ],
+        "opo::rules": {
+          "derived": [],
+          "checks": [],
+          "rulesets": []
+        },
+        "opo::recipe": [
+          {
+            "id": "leaf",
+            "op": "box",
+            "args": {
+              "min": "[0, 0, 0]",
+              "max": "[1, 0.1, height]"
+            }
+          },
+          {
+            "id": "flat",
+            "op": "rectangle",
+            "plane": "xy",
+            "args": {
+              "min": "[0, 0]",
+              "max": "[1, 1]"
+            }
+          },
+          {
+            "id": "cutter",
+            "op": "box",
+            "args": {
+              "min": "[-1, -5, -5]",
+              "max": "[2, 1, 5]"
+            }
+          },
+          {
+            "id": "a_plain",
+            "op": "rotate",
+            "when": "a_mode = \"plain\"",
+            "args": {
+              "geometry": "leaf",
+              "center": "[0, 0, a_cz]",
+              "angle": "a_angle"
+            }
+          },
+          {
+            "id": "a_axis",
+            "op": "rotate",
+            "when": "a_mode = \"axis\"",
+            "args": {
+              "geometry": "leaf",
+              "center": "[0, 0, a_cz]",
+              "angle": "a_angle",
+              "axis": "[a_ax, a_ay, a_az]"
+            }
+          },
+          {
+            "id": "a_once",
+            "op": "rotate",
+            "when": "a_mode = \"twice\"",
+            "args": {
+              "geometry": "leaf",
+              "center": "[0, 0, a_cz]",
+              "angle": "a_angle",
+              "axis": "[a_ax, a_ay, a_az]"
+            }
+          },
+          {
+            "id": "a_twice",
+            "op": "rotate",
+            "when": "a_mode = \"twice\"",
+            "args": {
+              "geometry": "a_once",
+              "center": "[0, 0, a_cz]",
+              "angle": "a_angle",
+              "axis": "[a_ax, a_ay, a_az]"
+            }
+          },
+          {
+            "id": "b_plain",
+            "op": "rotate",
+            "when": "b_mode = \"plain\"",
+            "args": {
+              "geometry": "leaf",
+              "center": "[0, 0, b_cz]",
+              "angle": "b_angle"
+            }
+          },
+          {
+            "id": "b_axis",
+            "op": "rotate",
+            "when": "b_mode = \"axis\"",
+            "args": {
+              "geometry": "leaf",
+              "center": "[0, 0, b_cz]",
+              "angle": "b_angle",
+              "axis": "[b_ax, b_ay, b_az]"
+            }
+          },
+          {
+            "id": "b_once",
+            "op": "rotate",
+            "when": "b_mode = \"twice\"",
+            "args": {
+              "geometry": "leaf",
+              "center": "[0, 0, b_cz]",
+              "angle": "b_angle",
+              "axis": "[b_ax, b_ay, b_az]"
+            }
+          },
+          {
+            "id": "b_twice",
+            "op": "rotate",
+            "when": "b_mode = \"twice\"",
+            "args": {
+              "geometry": "b_once",
+              "center": "[0, 0, b_cz]",
+              "angle": "b_angle",
+              "axis": "[b_ax, b_ay, b_az]"
+            }
+          },
+          {
+            "id": "a_centre_2d",
+            "op": "rotate",
+            "when": "a_mode = \"centre_2d\"",
+            "args": {
+              "geometry": "leaf",
+              "center": "[0, 0]",
+              "angle": "a_angle",
+              "axis": "[a_ax, a_ay, a_az]"
+            }
+          },
+          {
+            "id": "a_region",
+            "op": "rotate",
+            "when": "a_mode = \"region\"",
+            "args": {
+              "geometry": "flat",
+              "center": "[0, 0, 0]",
+              "angle": "a_angle",
+              "axis": "[a_ax, a_ay, a_az]"
+            }
+          },
+          {
+            "id": "result",
+            "op": "difference",
+            "args": {
+              "a": "if a_mode = \"plain\" then a_plain else if a_mode = \"axis\" then a_axis else if a_mode = \"twice\" then a_twice else if a_mode = \"centre_2d\" then a_centre_2d else a_region",
+              "b": "if b_mode = \"none\" then [] else if b_mode = \"unrotated\" then leaf else if b_mode = \"cutter\" then cutter else if b_mode = \"plain\" then b_plain else if b_mode = \"axis\" then b_axis else b_twice"
+            }
+          }
+        ],
+        "opo::representations": [
+          {
+            "id": "model.medium",
+            "context": "model",
+            "lod": "medium",
+            "scale": {
+              "min_scale": 50,
+              "max_scale": 200
+            },
+            "source": "authored",
+            "ifc": {
+              "context": "Body",
+              "targetView": "MODEL_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "result",
+                "material": "\"reinforced_concrete\""
+              }
+            ]
+          }
+        ],
+        "opo::host": {
+          "is_host": false
+        },
+        "opo::materials": {
+          "reinforced_concrete": {
+            "label": "Reinforced concrete",
+            "category": "concrete",
+            "colour": "#a9a69c",
+            "cut": {
+              "hatch": "reinforced_concrete"
+            },
+            "density": 2500,
+            "ifc_name": "Reinforced concrete"
+          }
+        },
+        "opo::hatches": {
+          "reinforced_concrete": {
+            "label": "Reinforced concrete",
+            "kind": "lines",
+            "scale_mode": "paper",
+            "lines": [
+              {
+                "angle": 45,
+                "origin": [
+                  0.0,
+                  0.0
+                ],
+                "offset": [
+                  0,
+                  0.0024
+                ]
+              },
+              {
+                "angle": 0,
+                "origin": [
+                  0.0,
+                  0.0
+                ],
+                "offset": [
+                  0.0011,
+                  0.0019
+                ],
+                "dashes": [
+                  0,
+                  -0.0027
+                ]
+              }
+            ]
+          }
+        },
+        "opo::ifc": {
+          "class": "IfcBuildingElementProxy",
+          "predefinedType": "\"USERDEFINED\""
+        }
+      }
+    },
+    {
+      "path": "20a961e3-bb3b-525f-83d7-4327411477da",
+      "attributes": {
+        "opo::representation": "model.medium",
+        "usd::usdgeom::mesh": {
+          "points": [
+            [
+              0,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              0,
+              2,
+              2.1
+            ],
+            [
+              1,
+              2,
+              2.1
+            ],
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              2.1
+            ],
+            [
+              1,
+              0,
+              2.1
+            ]
+          ],
+          "faceVertexIndices": [
+            0,
+            1,
+            3,
+            0,
+            3,
+            2,
+            4,
+            6,
+            7,
+            4,
+            7,
+            5,
+            0,
+            4,
+            5,
+            0,
+            5,
+            1,
+            2,
+            3,
+            7,
+            2,
+            7,
+            6,
+            0,
+            2,
+            6,
+            0,
+            6,
+            4,
+            1,
+            5,
+            7,
+            1,
+            7,
+            3
+          ]
+        },
+        "bsi::ifc::material": {
+          "code": "reinforced_concrete",
+          "uri": ""
+        }
+      }
+    }
+  ]
+}

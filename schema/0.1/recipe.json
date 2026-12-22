@@ -653,7 +653,8 @@
                 "enum": [
                   "geometry",
                   "center",
-                  "angle"
+                  "angle",
+                  "axis"
                 ]
               }
             }
