@@ -156,6 +156,16 @@
             "name": "overrides",
             "type": "overrides",
             "default": []
+          },
+          {
+            "name": "holes",
+            "type": "holes",
+            "default": []
+          },
+          {
+            "name": "supports",
+            "type": "supports",
+            "default": []
           }
         ],
         "opo::rules": {
@@ -172,14 +182,16 @@
               "v": "{pattern: [{size: spandrel_height, cls: \"spandrel\"}, {size: 2.4, flexible: true, cls: \"vision\"}], distribution: \"best_division\"}",
               "join": "join",
               "overrides": "overrides",
-              "widths": "{boundary: reported(component_for(frame_classes, \"boundary\"), \"face_width\"), mullion: reported(component_for(frame_classes, \"mullion\"), \"face_width\"), transom: reported(component_for(frame_classes, \"transom\"), \"face_width\"), corner: reported(component_for(frame_classes, \"corner\"), \"face_width\")}"
+              "holes": "holes",
+              "widths": "{boundary: reported(component_for(frame_classes, \"boundary\"), \"face_width\"), mullion: reported(component_for(frame_classes, \"mullion\"), \"face_width\"), transom: reported(component_for(frame_classes, \"transom\"), \"face_width\"), corner: reported(component_for(frame_classes, \"corner\"), \"face_width\")}",
+              "supports": "supports"
             }
           },
           {
             "id": "frames",
             "op": "for_each",
             "args": {
-              "items": "g.segments",
+              "items": "runs(g)",
               "as": "s",
               "do": "instance(if s.component != null then s.component else component_for(frame_classes, s.cls), if s.values != null then s.values else {}, {path: s.path, normal: s.normal, trim_start: s.trim_start, trim_end: s.trim_end, left_cell: null, right_cell: null})"
             }
@@ -188,7 +200,7 @@
             "id": "panels",
             "op": "for_each",
             "args": {
-              "items": "cells_with_component(g)",
+              "items": "pieces(g)",
               "as": "c",
               "do": "instance(if c.component != null then c.component else component_for(panel_classes, c.cls), if c.values != null then c.values else {}, {outline: c.panel_outline, normal: c.normal, insets: c.insets})"
             }

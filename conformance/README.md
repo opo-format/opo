@@ -41,6 +41,16 @@ Exact loft (proposal 0027) — `objects/loft-exact-twisted.json` (fixture `examp
 
 Empty cell in a grid (proposal 0028) — `objects/grid-empty-cell.json` (fixture `examples/grid/stick-wall` on a straight wall of 6 m, `module` 1.5 m, 3.3 m high: 4 columns, 2 rows, 22 segments): an empty cell, one on the border, a later edit on the same cell, a merged cell, an id that does not exist, an id gone after a merge, invalid edits, and the order of the list of cells. Steps read the cells and `unused_overrides`; `geometry` counts the frame members and panels placed over `cells_with_component(g)`.
 
+Openings of any size and place in a grid (proposal 0029) — `objects/grid-holes.json` (fixture `examples/grid/stick-wall` on a straight wall of 6 m, `module` 1.5 m, 3.3 m high; the fixture's frames are placed over `runs(g)` and its panels over `pieces(g)`): no holes, a door off the grid, a door that starts below `base`, a hole that is a cell, a hole that splits a cell, a hole inside a cell (a void), two holes that overlap, a hole cut off at the end of the wall and two invalid holes, the same hole on a wall with another `module`, an edit on a cell that is wholly open, and a hole over a merged cell. Steps read `open_area`, `pieces`, `runs`, `holes`, `unused_holes` and `unused_overrides`; `geometry` counts the frame members and their volume (each run, trimmed at the ends the hole did not make); the number of panels is `count(pieces(g))`.
+
+A grid inside one cell (proposal 0031) — `objects/grid-subgrid.json` (same fixture and wall as the empty cell): a 2 x 2 grid in one cell, an empty sub-cell, a sub-grid over a merged cell, invalid edits, and the later edit on a cell winning in either order. Steps read the cells, the inner segments (after the 22 of the main grid) and `unused_overrides`. `layout` with `sections` — `feel/cases.json`, `layout-sections-*`: rows of different heights, the `break` line, index numbering, sections that do not add up, a length of 0, and `sections` with `pattern` or `within`.
+
+Holes on a polygon surface (proposal 0032) — `objects/grid-holes-face.json` (fixture `examples/grid/polygon-wall`, which now has the slot `holes`; no members): a face that is a rectangle gives the results of the baseline wall (a door, a hole that is a cell, a hole cut at the edge), a gable with a door, a hole cut by the sloping edge (two pieces, runs of the transom and of the edge member), invalid holes outside the polygon, and a leaning face where v is the slope distance. Steps read `open_area`, `pieces`, `runs`, `holes` and `unused_holes`.
+
+Supports behind the panels (proposal 0030) — `objects/grid-supports.json` (fixture `examples/grid/stick-wall` with the slot `supports`, on a straight wall of 6 m, 3.3 m high, and a wall of two runs, 6 m and 3 m): uprights every 1.2 m or less, with the ends, behind and in front of the surface, shifted along (inside, past the end and below 0), the turn of the profile (90°, −90°, 360°), level members and their turn, two rules, two runs, invalid rules (`unused_supports`) and edits by id. Steps read `g.supports`, `g.unused_supports` and `g.unused_overrides`.
+
+Supports cut at openings (proposals 0030 and 0029) — `objects/grid-supports-holes.json` (same fixture and wall; the fixture's own geometry is unchanged): a wall without holes (one run each), uprights under a door, cut through (no runs), split by a window, on the edge of a hole, level members across a door, behind the surface, a hole below `base`, a hole at the wall's start with `ends`, a second run of the baseline (upright and level), and an edit that removes a cut support. Steps read `runs` of each support and `support_runs(g)`.
+
 Cases cover: the defaults, every predefined type, every option of every choice parameter, every boolean flipped, every variant in the object's layer files, every rule set (alone and with each variant), and hand-picked cases (L-shaped walls, a slab with a hole, a sloped beam with extensions, a stair under a rule set, an arched opening, a slab opening).
 
 ## Wall meetings — `joins/*.json`
@@ -79,5 +89,10 @@ The fixture objects live in `fixtures/`, at the paths their ids name (`opo-forma
 | `grid-empty-cell.json` | `fixtures/examples/grid/stick-wall` | proposal 0028: see "Empty cell in a grid" above |
 | `loft-twisted-block.json` | `fixtures/examples/loft/twisted-block` | proposal 0003: a block lofted through three sections; proposal 0027: the same sections as a loft body of the same volume, every face planar |
 | `loft-exact-twisted.json` | `fixtures/examples/loft/exact-twisted` | proposal 0027: see "Exact loft" above |
+| `grid-holes.json` | `fixtures/examples/grid/stick-wall` | proposal 0029: see "Openings of any size and place in a grid" above |
+| `grid-subgrid.json` | `fixtures/examples/grid/stick-wall` | proposal 0031: see "A grid inside one cell" above |
+| `grid-supports.json` | `fixtures/examples/grid/stick-wall` | proposal 0030: see "Supports behind the panels" above |
+| `grid-supports-holes.json` | `fixtures/examples/grid/stick-wall` | proposals 0030 and 0029: see "Supports cut at openings" above |
+| `grid-holes-face.json` | `fixtures/examples/grid/polygon-wall` | proposal 0032: holes on a polygon surface, in the frame of the face |
 
 The objects moved to the library repository in migration phase 4; the fixtures stay here as copies under `conformance/fixtures/`.
