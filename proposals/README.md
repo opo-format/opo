@@ -28,7 +28,7 @@ Changes to the standard move through stages 0–3 (`docs/workflow.md`, decision 
 | [0013](0013-curved-walls.md) | Walls along arcs and free curves, with openings in them | 1 (draft) |
 | [0031](0031-a-grid-inside-one-cell-and-rows-of-different-heights.md) | A grid inside one cell, and rows of different heights | 2 (candidate) |
 | [0032](0032-holes-in-a-grid-on-a-polygon-surface.md) | Holes in a grid on a polygon surface | 2 (candidate) |
-| [0012](0012-arcs-and-curves-in-inputs.md) | Arcs and curves in drawn inputs | 1 (draft) |
-| [0011](0011-cuts-between-elements.md) | Cuts between elements: who keeps the space | 1 (draft) |
-| [0010](0010-layers-wrap-openings-and-ends.md) | Wall layers wrap round openings and wall ends | 1 (draft) |
-| [0009](0009-choose-how-walls-meet.md) | Choose how walls meet: not joined, mitre or butt | 1 (draft) |
+| [0012](0012-arcs-and-curves-in-inputs.md) | Arcs and curves in drawn inputs | 2 (candidate) |
+| [0011](0011-cuts-between-elements.md) | Cuts between elements: who keeps the space | 2 (candidate) |
+| [0010](0010-layers-wrap-openings-and-ends.md) | Wall layers wrap round openings and wall ends | 2 (candidate) |
+| [0009](0009-choose-how-walls-meet.md) | Choose how walls meet: not joined, mitre or butt | 2 (candidate) |
