@@ -1,5 +1,5 @@
 ---
-stage: 1          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
+stage: 2          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
 issue: "opo-format/library#249"
 spec_version: "0.2"
 ---
@@ -92,6 +92,15 @@ All values come from the geometry of the example above. No norm value is used. A
 7. **Cut off and invalid.** `[[5, 2], [7, 2], [7, 3], [5, 3]]` reaches past the end of the run: kept as `[[5, 2], [6, 2], [6, 3], [5, 3]]`, `holes[0].area` 1.0. `[[7, 0], [8, 0], [8, 1]]` is wholly outside: in `unused_holes`, nothing changes. A bow tie `[[1, 1], [2, 2], [2, 1], [1, 2]]` is invalid: in `unused_holes`.
 8. **A place that holds when the module changes.** The case 1 hole on a wall with `module` 1.2 (5 bays: lines at u = 0, 1.2, 2.4, 3.6, 4.8, 6). The hole still spans u 1.37 to 2.27, now inside column 1 (1.2 to 2.4). Expected: `c1.0` open area 0.9 x 0.9 = 0.81 and `c1.1` 0.9 x 1.2 = 1.08; every other cell 0; total 1.89. Vertical lines at u = 1.2 and 2.4 are outside the hole, so no vertical segment is cut. `h1.1` (v = 0.9, u 1.2 to 2.4) has two runs: u 1.2 to 1.37 (0.17) and 2.27 to 2.4 (0.13).
 9. **An edit on an open cell.** Case 3's hole with `overrides: [{cell: "c1.1", component: "door"}]`: `c1.1` stays empty and the edit is in `unused_overrides`.
+
+## Implementation notes (stage 2)
+
+- `runs(g)` and `pieces(g)` are built in (the FEEL subset has no list filter or flatten over a nested list). The fixture `examples/grid/stick-wall` places its frames over `runs(g)` and its panels over `pieces(g)`; with no holes the result is the same as before.
+- The fields of a run are `{start, end, path, length, from, to, trim_start, trim_end, start_cut_normal, end_cut_normal}`: `start`, `end` and `path` as for a segment, `from` and `to` the position on the line in the units of the hole outlines. A cut end has trim 0 and a square cut (open question 2 stays open). A piece has `{outline, voids, area, panel_outline, insets}`; an edge made by a hole has inset 0 (open question 1 stays open).
+- Case 2 fixes how members read a hole: against the outline as drawn, not the part cut to the surface. So a hole that goes past the end of the wall also removes the border member there. Areas, pieces and `holes[].area` use the part inside the surface.
+- `holes` lists the valid holes in the order given; the invalid ones are in `unused_holes`.
+- A hole on a polygon surface (0014) is returned in `unused_holes` in this version.
+- Open questions 3 to 5 stay open.
 
 ## Open questions
 

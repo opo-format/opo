@@ -762,6 +762,7 @@
                   "join",
                   "classes",
                   "overrides",
+                  "holes",
                   "widths"
                 ]
               },

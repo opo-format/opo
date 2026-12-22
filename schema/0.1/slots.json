@@ -31,14 +31,15 @@
           "region",
           "surface",
           "points",
-          "overrides"
+          "overrides",
+          "holes"
         ]
       },
       "plane": {
         "$ref": "https://opo-format.org/schema/0.1/common.json#/$defs/plane"
       },
       "default": {
-        "description": "Default geometry: a list of points, a curve value ({start, segments, closed} or {circle}, spec §4.3), a list of curve values, a surface ({baseline, base, top, lean?} or {face}), a list of overrides, or null.",
+        "description": "Default geometry: a list of points, a curve value ({start, segments, closed} or {circle}, spec §4.3), a list of curve values, a surface ({baseline, base, top, lean?} or {face}), a list of overrides, a list of holes, or null.",
         "type": [
           "array",
           "object",
@@ -236,10 +237,57 @@
             }
           }
         }
+      },
+      {
+        "if": {
+          "properties": {
+            "type": {
+              "const": "holes"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "default": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "$ref": "#/$defs/hole"
+              }
+            }
+          }
+        }
       }
     ]
   },
   "$defs": {
+    "hole": {
+      "type": "object",
+      "description": "One opening of a grid (proposal 0029 §1): a closed shape in the plane of the surface, in metres. u is the distance along the developed baseline from its start, v the height above base. It belongs to the placed instance, never to a variant or type.",
+      "required": [
+        "outline"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "outline": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    },
     "override": {
       "type": "object",
       "description": "One instance edit of a grid (proposal 0001 §5).",
