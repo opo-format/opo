@@ -54,7 +54,7 @@ Each point below was asked for by an application. The issue is closed on GitHub;
 | Plan symbols that match OPO's plan, and the parts to leave out of the cut | opo-rs 65 |
 | Finished layer areas, not "band minus opening" trees | opo-rs 68 |
 | Placement with a height and an offset across the wall | opo-rs 77 |
-| Loading an object type from memory, not only from a folder | opo-rs 72 (`Library::load_bytes`) |
+| Loading an object type from memory, not only from a folder | opo-rs 72: `Library::load_bytes(name, bytes)`, already in the early pins. An application that ships built-in objects needs no temporary folder |
 | Plan areas that carry their own material key (a door's open leaf hatched with the leaf's material) | Already in the early pins: `DrawingItem.material` on each plan item, so no need to guess it from the leaf |
 | Hinge and swing flips that mirror the geometry | opo 48 and decision 0030 |
 | Joins that choose mitre, butt or none | opo 69, proposal 0009 |
