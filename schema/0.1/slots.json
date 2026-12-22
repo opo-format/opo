@@ -105,6 +105,11 @@
                   "type": "null"
                 },
                 {
+                  "type": "array",
+                  "maxItems": 0,
+                  "description": "No geometry: an empty list, for an optional slot (proposal 0019: a wall without a top line)."
+                },
+                {
                   "$ref": "https://opo-format.org/schema/0.1/common.json#/$defs/curveValue"
                 }
               ]
@@ -283,10 +288,31 @@
               "type": "string"
             },
             "component": {
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "An object id, or null for an empty cell (proposal 0028): the cell stays in the grid and no component is placed in it."
             },
             "values": {
               "type": "object"
+            }
+          },
+          "if": {
+            "required": [
+              "component"
+            ],
+            "properties": {
+              "component": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "values"
+              ]
             }
           }
         }

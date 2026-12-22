@@ -1,0 +1,339 @@
+{
+ "suite": "objects",
+ "spec": "0.1",
+ "object": "../fixtures/examples/linear/cut-beam",
+ "label": "Proposal 0008: cut ends and mitred bends",
+ "cases": [
+  {
+   "id": "square-ends",
+   "note": "No cuts: 4 m of 0.2 \u00d7 0.2 m, 0.16 m\u00b3.",
+   "values": {},
+   "inputs": {
+    "path": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      4,
+      0,
+      0
+     ]
+    ]
+   },
+   "expected": {
+    "derived": {
+     "axis_length": 4.0
+    },
+    "checks": {},
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.16,
+       "tolerance": 1e-06
+      }
+     ],
+     "model.high": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.16,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "end-cut-plane-45",
+   "note": "End cut by the plane with normal (1,0,1): the top face ends at x = 3.9 and the bottom face at x = 4.1; the volume stays 0.16 m\u00b3 (the cut is a shear).",
+   "values": {
+    "end_cut": "plane",
+    "end_nx": 1,
+    "end_nz": 1
+   },
+   "inputs": {
+    "path": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      4,
+      0,
+      0
+     ]
+    ]
+   },
+   "expected": {
+    "derived": {
+     "axis_length": 4.0
+    },
+    "checks": {},
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.16,
+       "tolerance": 1e-06
+      }
+     ],
+     "model.high": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.16,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "both-ends-cut",
+   "note": "Both ends sheared the same way, a parallelogram in elevation, 0.16 m\u00b3.",
+   "values": {
+    "start_cut": "plane",
+    "start_nx": -1,
+    "start_nz": -1,
+    "end_cut": "plane",
+    "end_nx": 1,
+    "end_nz": 1
+   },
+   "inputs": {
+    "path": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      4,
+      0,
+      0
+     ]
+    ]
+   },
+   "expected": {
+    "derived": {
+     "axis_length": 4.0
+    },
+    "checks": {},
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.16,
+       "tolerance": 1e-06
+      }
+     ],
+     "model.high": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.16,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "bend-mitred",
+   "note": "Path (0,0,0)\u2013(2,0,0)\u2013(2,2,0): the two pieces meet on the bisecting plane, no overlap, 0.16 m\u00b3 (the mitre of two 2 m legs keeps the centre line, 4 m).",
+   "values": {},
+   "inputs": {
+    "path": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      0
+     ],
+     [
+      2,
+      2,
+      0
+     ]
+    ]
+   },
+   "expected": {
+    "derived": {
+     "axis_length": 4.0
+    },
+    "checks": {},
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "body",
+       "solids": 2,
+       "volume": 0.16,
+       "tolerance": 1e-06
+      }
+     ],
+     "model.high": [
+      {
+       "geometry": "body",
+       "solids": 2,
+       "volume": 0.16,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "rising-vertical-end",
+   "note": "Path rising at 30 degrees; the vertical end is the plane x = 3.4641 (normal (1,0,0)). A plumb end shears the section: the volume stays area \u00d7 length = 0.04 \u00d7 4 = 0.16 m\u00b3.",
+   "values": {
+    "end_cut": "vertical"
+   },
+   "inputs": {
+    "path": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      3.4641016151377544,
+      0,
+      2
+     ]
+    ]
+   },
+   "expected": {
+    "derived": {
+     "axis_length": 4.0
+    },
+    "checks": {},
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.16,
+       "tolerance": 1e-06
+      }
+     ],
+     "model.high": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.16,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "rising-horizontal-end",
+   "note": "Same path, horizontal end, the plane z = 2 (normal (0,0,1)); 0.16 m\u00b3.",
+   "values": {
+    "end_cut": "horizontal"
+   },
+   "inputs": {
+    "path": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      3.4641016151377544,
+      0,
+      2
+     ]
+    ]
+   },
+   "expected": {
+    "derived": {
+     "axis_length": 4.0
+    },
+    "checks": {},
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.16,
+       "tolerance": 1e-06
+      }
+     ],
+     "model.high": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.16,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "normal-too-steep",
+   "note": "A normal 85 degrees from the path is refused.",
+   "values": {
+    "end_cut": "plane",
+    "end_nx": 0.0871557427476582,
+    "end_nz": 0.9961946980917455
+   },
+   "inputs": {
+    "path": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      4,
+      0,
+      0
+     ]
+    ]
+   },
+   "expected": {
+    "error": "cut"
+   }
+  },
+  {
+   "id": "bend-too-sharp",
+   "note": "A bend sharper than 150 degrees between the directions is refused.",
+   "values": {},
+   "inputs": {
+    "path": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      0
+     ],
+     [
+      0.134,
+      0.5,
+      0
+     ]
+    ]
+   },
+   "expected": {
+    "error": "bend"
+   }
+  }
+ ]
+}
