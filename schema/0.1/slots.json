@@ -33,7 +33,8 @@
           "points",
           "overrides",
           "holes",
-          "supports"
+          "supports",
+          "solid_list"
         ]
       },
       "plane": {
@@ -282,10 +283,59 @@
             }
           }
         }
+      },
+      {
+        "if": {
+          "properties": {
+            "type": {
+              "const": "solid_list"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "default": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "$ref": "#/$defs/solid_entry"
+              }
+            }
+          }
+        }
       }
     ]
   },
   "$defs": {
+    "solid_entry": {
+      "type": "object",
+      "description": "One entry of a solid list (proposal 0047): add a solid to the object or subtract it, the solid inline in the form `opo exact` writes. An entry that cannot be used is not an error of the file: the engine reports it with its position and leaves it out.",
+      "required": [
+        "op",
+        "solid"
+      ],
+      "properties": {
+        "op": {
+          "enum": [
+            "add",
+            "subtract"
+          ]
+        },
+        "solid": {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
     "hole": {
       "type": "object",
       "description": "One opening of a grid (proposal 0029 §1): a closed shape in the plane of the surface, in metres. u is the distance along the developed baseline from its start, v the height above base. It belongs to the placed instance, never to a variant or type.",

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://opo-format.org/schema/0.1/values.json",
   "title": "opo::values",
-  "description": "Parameter values of a variant or instance, by parameter name.",
+  "description": "Parameter values of a variant or instance, by parameter name. On the type node: named constants that formulas read by name (proposal 0042).",
   "type": "object",
   "propertyNames": {
     "pattern": "^[a-z][a-z0-9_]*$"

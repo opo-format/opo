@@ -22,9 +22,11 @@ Changes to the standard move through stages 0–3 (`docs/workflow.md`, decision 
 | [0025](0025-end-cuts-on-arcs-for-linear-members.md) | End cuts on arcs for linear members | 2 (candidate) |
 | [0024](0024-wall-top-line-on-bent-paths-bottom-line-and-face-cut.md) | Walls: top line on bent paths, a bottom line, and a top cut by a face | 2 (candidate) |
 | [0027](0027-exact-loft.md) | Exact loft: winders and other twisted solids | 2 (candidate) |
+| [0041](0041-roofs-over-curved-edges.md) | Roofs over curved edges: true cones | 2 (candidate) |
 | [0040](0040-overlap-area-of-two-polygons.md) | The area two polygons have in common | 2 (candidate) |
 | [0050](0050-holes-may-touch.md) | Holes in a drawn area may touch each other | 2 (candidate) |
-| [0047](0047-added-and-subtracted-solids-on-walls-slabs-and-roofs.md) | Added and subtracted solids on walls, slabs and roofs | 1 (draft) |
+| [0048](0048-ceiling-hosted-voids.md) | Ceiling-hosted objects cut a hole in their ceiling | 2 (candidate) |
+| [0047](0047-added-and-subtracted-solids-on-walls-slabs-and-roofs.md) | Added and subtracted solids on walls, slabs and roofs | 2 (candidate) |
 | [0046](0046-wall-join-per-end-saved-on-the-wall.md) | How a wall meets another is saved on the wall, per end | 1 (draft) |
 | [0042](0042-provenance-for-constants-and-options.md) | Provenance for constants in formulas and for options of a choice | 2 (candidate) |
 | [0034](0034-roof-planes-over-any-boundary.md) | Roof planes over any boundary: the weighted straight skeleton | 2 (candidate) |

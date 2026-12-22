@@ -1,5 +1,5 @@
 ---
-stage: 1          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
+stage: 2          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
 issue: "opo-format/library#276"
 spec_version: "0.2"
 ---
@@ -25,7 +25,7 @@ All lengths are metres (decision 0005).
 `solids` is a slot of a new type `solid_list` on the class templates of walls, slabs and roofs (archetypes `wall` and `area`, and the roof classes). Each entry is `{op, solid}`:
 
 - `op`: `add` or `subtract`.
-- `solid`: an exact solid, **inline**: the closed solid in the form the engine uses for its exact output (decision 0029: faces on NURBS surfaces, or planar faces with straight edges). The format is the one the engine writes for `opo exact`; the stage-2 text pins it down.
+- `solid`: an exact solid, **inline**: the closed solid in the form the engine writes for its exact output (`opo exact`, decision 0029), that is the JSON of a solid: `{"kind": "extrusion", "outer": loop, "holes": [loop, ...], "direction": [x, y, z]}` or `{"kind": "union", "of": [solid, ...]}`, where a loop is a list of curves `{"degree": 1, "knots": [...], "points": [[x, y, z], [x, y, z]], "weights": [1, 1]}` that join end to end. Stage 2 supports the solids that are extrusions of flat loops of straight edges (with holes), and unions of them. Every other kind of solid the engine can write (a revolution, a loft body, a face, a difference) and any curved edge is **refused**, never meshed, with the reason and the entry's position (decision 0029). An entry may carry other keys (an id, a `ref`); the engine ignores them.
 
 An empty list or a missing slot gives exactly the object of today.
 
@@ -37,13 +37,16 @@ After the recipe, before everything that reads the body:
 2. for each entry in list order: `add` replaces the body by its union with the solid, `subtract` by its difference;
 3. the result is the body.
 
-A later solid works on the result of the earlier ones (question 3 of the issue: yes, in order). A subtract that touches nothing, or an add that lies wholly inside the body, changes nothing. A solid that is not closed is invalid: the entry is reported and left out.
+A later solid works on the result of the earlier ones (question 3 of the issue: yes, in order). A subtract that touches nothing, or an add that lies wholly inside the body, changes nothing. A solid that is not closed, or one the engine cannot use, is invalid: the entry is reported (its position in the list, `solids: entry 2 (subtract): …`) and left out, so the body is as it was before that entry. An entry after it is still applied.
+
+**The result.** The result is written so that its parts never overlap ("last writer wins": each part of the body, and each added solid, is cut by the later entries that overlap it), so a union of the parts has the volume of its parts, and an application builds it with its own booleans. A subtract-only list is one difference of the body. The **layer solids** (items with `role: layer_solid`, decision 0031) follow the same list: they lose what is subtracted and what an add covers, and the core layer gains what is added, as one part of its material. So the layers still add up to the body, layers stay hatches, and an added solid is not a new layer (decisions 0028 and 0031).
 
 ### Reaching IFC, quantities and drawings
 
 - **IFC:** the body is written as one solid, as for every wall (decision 0028). The list is not written as an entity, so no new IFC class is needed.
 - **Quantities:** volumes and areas are measured on the body after the list (proposal 0021). A subtract that removes part of a wall's side face changes the side and footprint areas accordingly.
-- **Plan and section:** the cut is the cut of the body at the plan height. The layer bands of a wall are cut by the subtracted solids like an opening (proposal 0011); an added solid is drawn as one part with the material of the core layer (open question 3).
+- **Plan and section:** the cut is the cut of the body at the plan height. Plans and sections derived from the model follow the changed solids. The authored cut areas of a plan (a wall's layer bands and outline) are cut by the section of the subtracted solids at the plan's cut height, like an opening (proposal 0011); the outline and the core layer gain the section of an added solid, drawn as one part with the material of the core layer. Projected lines (a slab's edges) do not change.
+- **Joins and cuts between elements:** how a list works with the joins of walls and the cuts between elements (proposal 0011) is a later slice. A wall of a scene gets the list in its solid, its plan layers and its layer volumes; its vertical section across the wall and the cuts with other elements are made without it, and an element with a list is left whole in those cuts.
 - **Openings and doors** keep their path. Their cuts are made first; the list is applied after.
 
 ### Which objects
@@ -64,6 +67,8 @@ Walls, slabs and roofs first (open question 1: other objects with one solid body
 
 ## Conformance tests
 
+`conformance/objects/solid-list-slab.json` and `solid-list-wall.json` (fixtures `examples/solids/solid-list-slab` and `solid-list-wall`) hold cases 1 to 7 and more: the wall's plan areas, entries with an `ref`, a hole filled again, refusals. Case 6 counts the volume of the wall and the plan areas of its layers; the side area is a quantity of IFC (proposal 0021) and follows from the volume.
+
 1. A slab with the list above: volume 4.625 m³, to 1e-9.
 2. The same list in the other order: the same body.
 3. An empty list, and no list: the same body as without the slot.
@@ -72,9 +77,9 @@ Walls, slabs and roofs first (open question 1: other objects with one solid body
 6. A wall with an opening and a subtract: the opening's cut and the subtract's cut are both in the body; the side area counts both.
 7. An open (not closed) solid is reported and the body is as without it.
 
-## Open questions
+## Questions, answered at stage 2
 
-1. **Which objects.** Recommendation: walls, slabs and roofs now, then every object with one solid body.
-2. **Inline or by id.** Recommendation: inline.
-3. **Material and layers of an added solid in a wall.** Recommendation: the material of the core layer, one part, until a use shows the need for more.
-4. **The exact form of an inline solid.** Recommendation: the form of `opo exact`, fixed in the stage-2 spec text.
+1. **Which objects.** Walls, slabs and roofs now (the class templates `IfcWall`, `IfcSlab` and `IfcRoof` of the library), then every object with one solid body, with the same slot.
+2. **Inline or by id.** Inline. An id may stand beside the solid (`ref`); the engine ignores it.
+3. **Material and layers of an added solid in a wall.** The material of the core layer, one part: the core layer's solid gains it. It is not a new layer, and the other layers lose what it covers.
+4. **The exact form of an inline solid.** The JSON of `opo exact`, as in *The input*. Supported: extrusions of flat loops of straight edges (with holes), and unions of them. Refused with a reason: curved edges, revolutions, loft bodies, faces, differences, loops that do not close, solids with no thickness, an entry that would leave nothing.

@@ -1,5 +1,5 @@
 ---
-stage: 1          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
+stage: 2          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
 issue: "opo-format/library#275"
 spec_version: "0.2"
 ---
@@ -8,7 +8,7 @@ spec_version: "0.2"
 
 ## Summary
 
-A wall gets two optional values, `join_start` and `join_end`: how the wall meets the wall it touches at that end of its path. Each is `automatic` (the default), `none`, `mitre` or `butt`. They are the kinds of proposal 0009 stored on the wall, so a file carries them. The engine reads them as overrides on that wall end; an override that the application passes in the call still wins. A `butt` on a wall end means this wall stops at the other wall, which runs through. The second half of library#275, the wrapping of a finish layer, is already proposal 0010 (`wrap` on a layer) and needs nothing new.
+A wall gets two optional values, `join_start` and `join_end`: how the wall meets the wall it touches at that end of its path. Each is `automatic` (the default), `none`, `mitre` or `butt`. They are the kinds of proposal 0009 stored on the wall, so a file carries them. The engine reads them as overrides on that wall end; an override that the application passes in the call still wins. The second half of library#275, the wrapping of a finish layer, is already proposal 0010 (`wrap` on a layer) and needs nothing new.
 
 ## Motivation
 
@@ -40,21 +40,16 @@ The wall class templates (archetype `wall`) get two parameters, both optional:
 
 The engine takes each wall's `join_start` and `join_end` that are not `automatic` as a `JoinOverride` (proposal 0009) on that wall end. Overrides passed in the call are applied after them and replace them for the same wall end, so an application can still decide for itself.
 
-Which wall runs through at a butt follows the wall that says `butt`:
-
-- If the end of one wall says `butt` and the end of the wall it meets says nothing (or `automatic`), the wall that says `butt` is the one that stops. The other runs through. The order of the list does not matter.
-- If both ends say `butt`, the wall placed first in the list runs through (proposal 0009).
-- If the two ends say different kinds (for example `mitre` and `butt`), the wall placed first in the list decides, as in proposal 0009.
-- A `butt` on a wall that meets another at a T, where the meeting wall is the only one with an end there, is the T of proposal 0007, as in 0009.
+Which wall runs through at a butt is not changed: the wall placed first in the list (proposal 0009). The application that wants "this wall stops" lists the other wall first, as it does today. A value on a wall does not reorder anything. If the two ends at one L carry different kinds (for example `mitre` on one and `butt` on the other), the override of the wall placed first counts, as in proposal 0009.
 
 `mitre` and `butt` are otherwise as in proposal 0009: layer group by layer group, with a core, an outer and an inner finish.
 
 ### Worked corner (both walls 230 mm: 15 plaster, 200 block, 15 plaster)
 
-Zones are counted from the outside of the corner. Plan areas in m², from the geometry (to be confirmed by the engine when the fixtures are written).
+Zones are counted from the outside of the corner. Plan areas in m², from the geometry (confirmed by the engine in the conformance fixtures).
 
 - **Mitre** at the corner. Each layer meets the layer of the same kind on a 45° line. The outer corner of the plaster is the point (−0.115, −0.115), the outer corner of the block core (−0.1, −0.1) and the inner corner of the core (0.1, 0.1). A: outer finish 0.0766125, core 1.0, inner finish 0.0733875, together 1.15. B: outer finish 0.0616125 (4.1075 × 0.015), core 0.8 (4.0 × 0.2), inner finish 0.0583875 (3.8925 × 0.015), together 0.92. No two layers share area.
-- **Butt**, wall A through, B says `join_start: butt`. A's outer finish runs to x = −0.115 (5.115 × 0.015 = 0.076725), its core to x = −0.1 (5.1 × 0.2 = 1.02), its inner finish to x = 0.1 (4.9 × 0.015 = 0.0735): together 1.170225. B's outer finish starts at y = −0.1 (4.1 × 0.015 = 0.0615), its core at y = 0.1 (3.9 × 0.2 = 0.78), its inner finish at y = 0.115 (3.885 × 0.015 = 0.058275): together 0.899775. The two walls together are 2.07 m², as for the mitre; the outer corner of the plan outline is the same point (−0.115, −0.115) in both cases.
+- **Butt**, wall A listed first (through), B says `join_start: butt`. A's outer finish runs to x = −0.115 (5.115 × 0.015 = 0.076725), its core to x = −0.1 (5.1 × 0.2 = 1.02), its inner finish to x = 0.1 (4.9 × 0.015 = 0.0735): together 1.170225. B's outer finish starts at y = −0.1 (4.1 × 0.015 = 0.0615), its core at y = 0.1 (3.9 × 0.2 = 0.78), its inner finish at y = 0.115 (3.885 × 0.015 = 0.058275): together 0.899775. The two walls together are 2.07 m², as for the mitre; the outer corner of the plan outline is the same point (−0.115, −0.115) in both cases.
 
 The issue describes the butt as "wall A covers x from −0.115 to 5 across its full thickness". That is the picture for a wall of one block. With layers, proposal 0009 stops each layer of A on the face of the layer of B that matches it, so A's core ends at −0.1, not −0.115 (open question 2).
 
@@ -87,9 +82,9 @@ No change. A finish layer that should turn into the reveal of an opening or roun
 New object-level and scene fixtures, walls A and B as above.
 
 1. `join_start: mitre` on B, `automatic` on A: the layer areas of the mitre above, to 1e-9 m².
-2. `join_start: butt` on B: the layer areas of the butt above, A running through; the same when A is listed second.
-3. `join_start: butt` on A and `join_start: automatic` on B with A listed first: B runs through and A stops (mirror result).
-4. Both ends `butt`: the wall listed first runs through.
+2. `join_start: butt` on B, A listed first: the layer areas of the butt above.
+3. `join_start: butt` on B with B listed first: B runs through (mirror result).
+4. `join_start: butt` on both walls: the wall listed first runs through.
 5. `mitre` on one wall and `butt` on the other: the wall listed first decides.
 6. An override in the call replaces the value on the wall for the same end.
 7. A value on an end that meets nothing changes nothing.
@@ -99,5 +94,5 @@ New object-level and scene fixtures, walls A and B as above.
 
 1. **Names.** `join_start` and `join_end`, as in the issue. Recommendation: keep.
 2. **Butt, full thickness or zone by zone?** Recommendation: zone by zone, as proposal 0009; the issue's numbers hold for a wall of one layer.
-3. **Which wall runs through when only one end says `butt`.** Recommendation: the wall that says `butt` stops (this proposal). The alternative is list order only.
+3. **Which wall runs through when only one end says `butt`.** Recommendation: list order only, as proposal 0009 (this text). The alternative, that the wall which says `butt` always stops whatever its place in the list, would change the meaning of an override passed in the call; it can be a later proposal if Curva needs it.
 4. **Should the library's wall objects set `wrap` on their finish layers by default?** Recommendation: no, the default stays `none` ("today's result"); the user chooses.
