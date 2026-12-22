@@ -1,6 +1,6 @@
 # Upgrading the engine: from the first pins to opo-rs 0.4
 
-Non-normative guidance for applications that use `opo-engine` (Curva, a Rhino plug-in). It says what stops compiling, what quietly behaves differently, and what has become possible since an application pinned an early `opo-rs` commit. It was written from Curva's pin of 21 December 2026 (a commit after 0.1.0, before 0.2.0), checked against `opo-rs` 0.3.0 and the next version, 0.4.0 (not yet published when this was written; see the changelog in `opo-rs`).
+Non-normative guidance for applications that use `opo-engine` (Curva, a Rhino plug-in). It says what stops compiling, what quietly behaves differently, and what has become possible since an application pinned an early `opo-rs` commit. It was written from Curva's pin of 21 December 2026 (a commit after 0.1.0, before 0.2.0), checked against `opo-rs` 0.3.0 and 0.4.0 (published; the changelog in `opo-rs` lists every breaking change, including ones in `opo-ifc` that this guide does not repeat).
 
 **Upgrade once, to 0.4.0, and skip 0.3.0.** 0.4.0 is the version that makes the types applications read `#[non_exhaustive]`, so that adding a field or a variant later no longer breaks an application's build. Moving to 0.3.0 first means two breaking upgrades instead of one.
 
@@ -43,6 +43,7 @@ Since 0.2.0 the engine gives exact solids for sweeps along lines and arcs, revol
 
 ## What behaves differently
 
+- **Layer solids are left out of the model** (decision 0031, 0.4.0). A representation item with `role: layer_solid` is no longer in `Evaluated::model`, so not in the 3D shape either; read it with `Evaluated::layer_parts` if you want it. Wall layers stay a hatch (decision 0028).
 - **Layers wrap round openings and free wall ends** (proposal 0010). `SceneWall.layers` still holds the finished plan areas, but a finish layer may now turn into the reveal of an opening instead of stopping square. A drawn section across a wall comes from `SceneWall::section(at)`.
 - **Cuts between elements** (proposal 0011). `build_scene_with_elements` takes slabs, columns and the like and decides, layer by layer, who keeps shared space. The parts that remain are in `SceneWall.cut` and `Scene.elements`. `build_scene` alone does not cut them.
 - **Walls under a roof or a slab** (proposals 0019, 0024). A wall can take a top line, a bottom line or a top face. Where the engine cannot use one, it says so in `SceneWall.notes`. Show these notes to the user.
