@@ -2,11 +2,11 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://opo-format.org/schema/0.1/provenance.json",
   "title": "opo::provenance",
-  "description": "Where the values on this node come from (decision 0017, proposals 0002 and 0042): value path → source, status and note. Paths name a value of an attribute on the same node, e.g. parameters.handle_height.default, values.nominal_width, ruleset.values.min_clear_width. A path may name one option of a choice (parameters.plate_preset.options.eu_86), and may end in a selector @<number> or @<number>#<n> that names the numeric literal(s) of that value when it is a formula (rules.derived.tube_count.expr@0.046).",
+  "description": "Where the values on this node come from (decision 0017, proposals 0002 and 0042): value path → source, status and note. Paths name a value of an attribute on the same node, e.g. parameters.handle_height.default, values.nominal_width, ruleset.values.min_clear_width. A path may name one option of a choice (parameters.plate_preset.options.eu_86),.",
   "type": "object",
   "propertyNames": {
     "type": "string",
-    "pattern": "^[a-z][a-z_]*(\\.[A-Za-z0-9_]+)+(@[0-9]+(\\.[0-9]+)?([eE][+-]?[0-9]+)?(#[1-9][0-9]*)?)?$"
+    "pattern": "^[a-z][a-z_]*(\\.[A-Za-z0-9_]+)+$"
   },
   "additionalProperties": {
     "type": "object",
