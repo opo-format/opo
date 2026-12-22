@@ -1,0 +1,441 @@
+{
+ "suite": "objects",
+ "spec": "0.1",
+ "object": "../fixtures/examples/linear/cut-arc-beam",
+ "label": "Proposal 0025: end cuts on arcs for linear members",
+ "cases": [
+  {
+   "id": "square-ends",
+   "note": "No cuts: a quarter circle of radius 4 m, 0.2 m radial by 0.4 m tall: 0.502655 m\u00b3.",
+   "expected": {
+    "derived": {
+     "axis_length": 6.283185307179586
+    },
+    "checks": {},
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.5026548245743669,
+       "tolerance": 1e-06,
+       "exact": true
+      }
+     ],
+     "model.high": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.5026548245743669,
+       "tolerance": 1e-06,
+       "exact": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "end-cut-square",
+   "note": "end_cut square: the end face lies in the plane x = 0; the same volume.",
+   "values": {
+    "end_cut": "square"
+   },
+   "expected": {
+    "derived": {
+     "axis_length": 6.283185307179586
+    },
+    "checks": {},
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.5026548245743669,
+       "tolerance": 1e-06,
+       "exact": true
+      }
+     ],
+     "model.high": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.5026548245743669,
+       "tolerance": 1e-06,
+       "exact": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "end-cut-vertical",
+   "note": "end_cut vertical: the radial plane x = 0; the same volume.",
+   "values": {
+    "end_cut": "vertical"
+   },
+   "expected": {
+    "derived": {
+     "axis_length": 6.283185307179586
+    },
+    "checks": {},
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.5026548245743669,
+       "tolerance": 1e-06,
+       "exact": true
+      }
+     ],
+     "model.high": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.5026548245743669,
+       "tolerance": 1e-06,
+       "exact": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "end-cut-plane-45",
+   "note": "end_cut plane with normal (-cos 45\u00b0, 0, sin 45\u00b0) through (0, 4, 0): the cut off and the added wedges are equal, so the volume is unchanged.",
+   "values": {
+    "end_cut": "plane",
+    "end_nx": -0.7071067811865476,
+    "end_nz": 0.7071067811865476
+   },
+   "expected": {
+    "derived": {
+     "axis_length": 6.283185307179586
+    },
+    "checks": {},
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.5026548245743669,
+       "tolerance": 1e-06,
+       "exact": true
+      }
+     ],
+     "model.high": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.5026548245743669,
+       "tolerance": 1e-06,
+       "exact": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "end-cut-plane-80",
+   "note": "A normal 80 degrees from the tangent is accepted; the plane holds the radial line, so the volume is unchanged.",
+   "values": {
+    "end_cut": "plane",
+    "end_nx": -0.17364817766693041,
+    "end_nz": 0.984807753012208
+   },
+   "expected": {
+    "derived": {
+     "axis_length": 6.283185307179586
+    },
+    "checks": {},
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.5026548245743669,
+       "tolerance": 1e-06,
+       "exact": true
+      }
+     ],
+     "model.high": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.5026548245743669,
+       "tolerance": 1e-06,
+       "exact": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "end-cut-plane-85",
+   "note": "A normal 85 degrees from the tangent is refused.",
+   "values": {
+    "end_cut": "plane",
+    "end_nx": -0.08715574274765814,
+    "end_nz": 0.9961946980917455
+   },
+   "expected": {
+    "error": "80 degrees"
+   }
+  },
+  {
+   "id": "end-cut-horizontal",
+   "note": "end_cut horizontal: the plane z = 0 contains the tangent (90 degrees), so it is refused.",
+   "values": {
+    "end_cut": "horizontal"
+   },
+   "expected": {
+    "error": "horizontal"
+   }
+  },
+  {
+   "id": "both-ends-plane",
+   "note": "A 45 degree plane at each end: the volume is unchanged.",
+   "values": {
+    "start_cut": "plane",
+    "start_nx": 0,
+    "start_ny": -0.7071067811865476,
+    "start_nz": 0.7071067811865476,
+    "end_cut": "plane",
+    "end_nx": -0.7071067811865476,
+    "end_nz": 0.7071067811865476
+   },
+   "expected": {
+    "derived": {
+     "axis_length": 6.283185307179586
+    },
+    "checks": {},
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.5026548245743669,
+       "tolerance": 1e-06,
+       "exact": true
+      }
+     ],
+     "model.high": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.5026548245743669,
+       "tolerance": 1e-06,
+       "exact": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "arch-on-a-level-springing",
+   "note": "An arch in the plane y = 0, centre (0,0,0), radius 4 m, from 30\u00b0 to 90\u00b0, 0.2 m radial by 0.2 m across, with start_cut horizontal (the plane z = 2). Uncut 0.167552 m\u00b3; cut 0.167548 m\u00b3.",
+   "values": {
+    "width": 0.2,
+    "depth": 0.2,
+    "start_cut": "horizontal"
+   },
+   "inputs": {
+    "path": {
+     "start": [
+      3.464101615137755,
+      0,
+      2
+     ],
+     "segments": [
+      {
+       "arc": {
+        "through": [
+         2.0000000000000004,
+         0,
+         3.4641016151377544
+        ],
+        "to": [
+         0,
+         0,
+         4
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "expected": {
+    "derived": {
+     "axis_length": 4.1887902047863905
+    },
+    "checks": {},
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.16754839741169128,
+       "tolerance": 1e-06,
+       "exact": true
+      }
+     ],
+     "model.high": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.16754839741169128,
+       "tolerance": 1e-06,
+       "exact": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "vertical-tangent-vertical-cut",
+   "note": "An arc from 0\u00b0 in the plane y = 0 whose start tangent is vertical: start_cut vertical is refused.",
+   "values": {
+    "start_cut": "vertical"
+   },
+   "inputs": {
+    "path": {
+     "start": [
+      4,
+      0,
+      0
+     ],
+     "segments": [
+      {
+       "arc": {
+        "through": [
+         2.8284271247461903,
+         0,
+         2.82842712474619
+        ],
+        "to": [
+         0,
+         0,
+         4
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "expected": {
+    "error": "vertical"
+   }
+  },
+  {
+   "id": "vertical-tangent-horizontal-cut",
+   "note": "The same arc with start_cut horizontal: the plane z = 0 is square to the tangent, so the volume equals the uncut solid.",
+   "values": {
+    "start_cut": "horizontal"
+   },
+   "inputs": {
+    "path": {
+     "start": [
+      4,
+      0,
+      0
+     ],
+     "segments": [
+      {
+       "arc": {
+        "through": [
+         2.8284271247461903,
+         0,
+         2.82842712474619
+        ],
+        "to": [
+         0,
+         0,
+         4
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "expected": {
+    "derived": {
+     "axis_length": 6.283185307179586
+    },
+    "checks": {},
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.5026548245743669,
+       "tolerance": 1e-06,
+       "exact": true
+      }
+     ],
+     "model.high": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 0.5026548245743669,
+       "tolerance": 1e-06,
+       "exact": true
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "spline-end",
+   "note": "A path ending in a spline with end_cut plane is refused.",
+   "values": {
+    "end_cut": "plane",
+    "end_nx": -0.7071067811865476,
+    "end_nz": 0.7071067811865476
+   },
+   "inputs": {
+    "path": {
+     "start": [
+      0,
+      0,
+      0
+     ],
+     "segments": [
+      {
+       "line": {
+        "to": [
+         2,
+         0,
+         0
+        ]
+       }
+      },
+      {
+       "spline": {
+        "controls": [
+         [
+          3,
+          1,
+          0
+         ],
+         [
+          3.5,
+          1.5,
+          0
+         ]
+        ],
+        "to": [
+         4,
+         2,
+         0
+        ]
+       }
+      }
+     ]
+    }
+   },
+   "expected": {
+    "error": "spline"
+   }
+  }
+ ]
+}

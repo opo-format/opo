@@ -11,7 +11,13 @@ Changes to the standard move through stages 0–3 (`docs/workflow.md`, decision 
 | [0005](0005-lod-part-categories.md) | Levels of detail follow part categories | 2 (candidate) |
 | [0006](0006-wall-joins.md) | Wall joins | 2 (candidate) |
 | [0007](0007-layer-joins-core-to-core.md) | Layer joins: core to core | 2 (candidate) |
-| [0008](0008-linear-ends-and-bends.md) | Linear members: cut ends and mitred bends | 1 (draft) |
+| [0008](0008-linear-ends-and-bends.md) | Linear members: cut ends and mitred bends | 2 (candidate) |
+| [0019](0019-the-engine-reads-the-wall-top-line.md) | The engine reads the wall top line | 2 (candidate) |
+| [0028](0028-empty-cell-in-a-grid.md) | An empty cell in a grid | 2 (candidate) |
+| [0026](0026-rounded-corners-on-paths.md) | Rounded corners on paths: a corner radius, and openings that keep their place | 2 (candidate) |
+| [0025](0025-end-cuts-on-arcs-for-linear-members.md) | End cuts on arcs for linear members | 2 (candidate) |
+| [0024](0024-wall-top-line-on-bent-paths-bottom-line-and-face-cut.md) | Walls: top line on bent paths, a bottom line, and a top cut by a face | 2 (candidate) |
+| [0027](0027-exact-loft.md) | Exact loft: winders and other twisted solids | 2 (candidate) |
 | [0017](0017-exact-solid-difference.md) | Exact solid difference: holes and level edges in sloped slabs | 1 (draft) |
 | [0016](0016-curve-helpers-bounds-and-offset.md) | Curve helpers: bounds and offset | 1 (draft) |
 | [0015](0015-exact-curved-sweeps.md) | Exact curved sweeps: stairs, railings and beams along arcs | 1 (draft) |
