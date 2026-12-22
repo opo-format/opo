@@ -1,0 +1,613 @@
+{
+  "suite": "joins",
+  "spec": "0.2",
+  "description": "Wall quantities measured from the solid (proposal 0021): the IFC base quantities `GrossFootprintArea`, `NetFootprintArea`, `GrossSideArea`, `NetSideArea` (m2), `GrossWeight` and `NetWeight` (kg) a writer gives each wall. Walls are the fixture `wall` with `values` and each wall's `layers` (front to back) and `path`; they join as the engine joins them. `openings` are the fixture `opening` placed in a wall: `at` the distance of its centre along the path, `width`, `height`, `sill`, and for a niche `predefined_type` `RECESS`, `recess_depth` and `recess_side`. Expected: for each quantity, one value per wall in order; `null` means the quantity is not written.",
+  "tolerance": 1e-09,
+  "wall": "../fixtures/examples/walls/quantities-wall",
+  "opening": "../fixtures/library/templates/IfcOpeningElement",
+  "values": {
+    "top_mode": "unconnected",
+    "unconnected_height": 3.0
+  },
+  "cases": [
+    {
+      "id": "straight",
+      "note": "Proposal 0021 test 1: a straight wall 5 m long, 3 m high, one layer of 0.2 m. Weights: 3 m3 at 2000 kg/m3.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "layers": [
+            {
+              "material": "test_dense",
+              "thickness": 0.2
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "GrossFootprintArea": [
+          1.0
+        ],
+        "NetFootprintArea": [
+          1.0
+        ],
+        "GrossSideArea": [
+          15.0
+        ],
+        "NetSideArea": [
+          15.0
+        ],
+        "GrossWeight": [
+          6000.0
+        ],
+        "NetWeight": [
+          6000.0
+        ]
+      }
+    },
+    {
+      "id": "door",
+      "note": "Test 2: a door opening 1 m wide and 2.1 m high through the whole thickness, from the floor. The wall above the door still covers the plan; the middle surface loses 1 x 2.1 m2. Net volume 3 - 0.42 m3.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "layers": [
+            {
+              "material": "test_dense",
+              "thickness": 0.2
+            }
+          ]
+        }
+      ],
+      "openings": [
+        {
+          "wall": 0,
+          "at": 2.5,
+          "width": 1.0,
+          "height": 2.1,
+          "sill": 0.0
+        }
+      ],
+      "expected": {
+        "GrossFootprintArea": [
+          1.0
+        ],
+        "NetFootprintArea": [
+          1.0
+        ],
+        "GrossSideArea": [
+          15.0
+        ],
+        "NetSideArea": [
+          12.9
+        ],
+        "GrossWeight": [
+          6000.0
+        ],
+        "NetWeight": [
+          5160.0
+        ]
+      }
+    },
+    {
+      "id": "full-height",
+      "note": "Test 3: an opening 1 m wide through the whole height and thickness. The plan loses 1 x 0.2 m2; net volume 2.4 m3.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "layers": [
+            {
+              "material": "test_dense",
+              "thickness": 0.2
+            }
+          ]
+        }
+      ],
+      "openings": [
+        {
+          "wall": 0,
+          "at": 2.5,
+          "width": 1.0,
+          "height": 3.0,
+          "sill": 0.0
+        }
+      ],
+      "expected": {
+        "GrossFootprintArea": [
+          1.0
+        ],
+        "NetFootprintArea": [
+          0.8
+        ],
+        "GrossSideArea": [
+          15.0
+        ],
+        "NetSideArea": [
+          12.0
+        ],
+        "GrossWeight": [
+          6000.0
+        ],
+        "NetWeight": [
+          4800.0
+        ]
+      }
+    },
+    {
+      "id": "niche-shallow",
+      "note": "Test 4: a niche 1 m wide and 1 m high, 0.05 m deep from the front face. It does not reach the middle surface (0.1 m in), so the side area is unchanged; the volume loses 0.05 m3.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "layers": [
+            {
+              "material": "test_dense",
+              "thickness": 0.2
+            }
+          ]
+        }
+      ],
+      "openings": [
+        {
+          "wall": 0,
+          "at": 2.5,
+          "width": 1.0,
+          "height": 1.0,
+          "sill": 1.0,
+          "predefined_type": "RECESS",
+          "recess_depth": 0.05,
+          "recess_side": "front"
+        }
+      ],
+      "expected": {
+        "GrossFootprintArea": [
+          1.0
+        ],
+        "NetFootprintArea": [
+          1.0
+        ],
+        "GrossSideArea": [
+          15.0
+        ],
+        "NetSideArea": [
+          15.0
+        ],
+        "GrossWeight": [
+          6000.0
+        ],
+        "NetWeight": [
+          5900.0
+        ]
+      }
+    },
+    {
+      "id": "niche-deep",
+      "note": "A niche 0.15 m deep from the front face reaches past the middle surface: the side area loses 1 x 1 m2; the volume loses 0.15 m3.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "layers": [
+            {
+              "material": "test_dense",
+              "thickness": 0.2
+            }
+          ]
+        }
+      ],
+      "openings": [
+        {
+          "wall": 0,
+          "at": 2.5,
+          "width": 1.0,
+          "height": 1.0,
+          "sill": 1.0,
+          "predefined_type": "RECESS",
+          "recess_depth": 0.15,
+          "recess_side": "front"
+        }
+      ],
+      "expected": {
+        "GrossFootprintArea": [
+          1.0
+        ],
+        "NetFootprintArea": [
+          1.0
+        ],
+        "GrossSideArea": [
+          15.0
+        ],
+        "NetSideArea": [
+          14.0
+        ],
+        "GrossWeight": [
+          6000.0
+        ],
+        "NetWeight": [
+          5700.0
+        ]
+      }
+    },
+    {
+      "id": "half-circle",
+      "note": "Test 5: a half circle of radius 2 m along the wall's centre line. Footprint pi (2.1^2 - 1.9^2) / 2 = 0.4 pi; side area half the circumference at radius 2 times 3 m = 6 pi; weight 0.4 pi x 3 x 2000 = 2400 pi.",
+      "walls": [
+        {
+          "path": {
+            "type": "path",
+            "segments": [
+              {
+                "arc": {
+                  "start": [
+                    2,
+                    0
+                  ],
+                  "end": [
+                    -2,
+                    0
+                  ],
+                  "center": [
+                    0,
+                    0
+                  ],
+                  "ccw": true
+                }
+              }
+            ]
+          },
+          "layers": [
+            {
+              "material": "test_dense",
+              "thickness": 0.2
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "GrossFootprintArea": [
+          1.2566370614359172
+        ],
+        "NetFootprintArea": [
+          1.2566370614359172
+        ],
+        "GrossSideArea": [
+          18.84955592153876
+        ],
+        "NetSideArea": [
+          18.84955592153876
+        ],
+        "GrossWeight": [
+          7539.822368615503
+        ],
+        "NetWeight": [
+          7539.822368615503
+        ]
+      }
+    },
+    {
+      "id": "mitred-corner",
+      "note": "Test 6: two walls in a mitred corner, 4 m and 3 m along their centre lines. Each mitred plan is 0.2 m times its centre line; the middle surface runs to the mitre.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "layers": [
+            {
+              "material": "test_dense",
+              "thickness": 0.2
+            }
+          ]
+        },
+        {
+          "path": [
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "layers": [
+            {
+              "material": "test_dense",
+              "thickness": 0.2
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "GrossFootprintArea": [
+          0.8,
+          0.6
+        ],
+        "NetFootprintArea": [
+          0.8,
+          0.6
+        ],
+        "GrossSideArea": [
+          12.0,
+          9.0
+        ],
+        "NetSideArea": [
+          12.0,
+          9.0
+        ],
+        "GrossWeight": [
+          4800.0,
+          3600.0
+        ],
+        "NetWeight": [
+          4800.0,
+          3600.0
+        ]
+      }
+    },
+    {
+      "id": "two-densities",
+      "note": "Test 7: two layers of 0.1 m, 2000 and 500 kg/m3: 5 x 3 x 0.1 x (2000 + 500).",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "layers": [
+            {
+              "material": "test_dense",
+              "thickness": 0.1
+            },
+            {
+              "material": "test_light",
+              "thickness": 0.1
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "GrossFootprintArea": [
+          1.0
+        ],
+        "NetFootprintArea": [
+          1.0
+        ],
+        "GrossSideArea": [
+          15.0
+        ],
+        "NetSideArea": [
+          15.0
+        ],
+        "GrossWeight": [
+          3750.0
+        ],
+        "NetWeight": [
+          3750.0
+        ]
+      }
+    },
+    {
+      "id": "two-densities-no-density",
+      "note": "Test 7, second part: the back layer's material (plaster) has no density, so no weight is written.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "layers": [
+            {
+              "material": "test_dense",
+              "thickness": 0.1
+            },
+            {
+              "material": "plaster",
+              "thickness": 0.1
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "GrossFootprintArea": [
+          1.0
+        ],
+        "NetFootprintArea": [
+          1.0
+        ],
+        "GrossSideArea": [
+          15.0
+        ],
+        "NetSideArea": [
+          15.0
+        ],
+        "GrossWeight": [
+          null
+        ],
+        "NetWeight": [
+          null
+        ]
+      }
+    },
+    {
+      "id": "two-densities-door",
+      "note": "Two layers with the door of test 2: each layer loses 1 x 2.1 x 0.1 m3. Net (1.5 - 0.21) x (2000 + 500).",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "layers": [
+            {
+              "material": "test_dense",
+              "thickness": 0.1
+            },
+            {
+              "material": "test_light",
+              "thickness": 0.1
+            }
+          ]
+        }
+      ],
+      "openings": [
+        {
+          "wall": 0,
+          "at": 2.5,
+          "width": 1.0,
+          "height": 2.1,
+          "sill": 0.0
+        }
+      ],
+      "expected": {
+        "GrossFootprintArea": [
+          1.0
+        ],
+        "NetFootprintArea": [
+          1.0
+        ],
+        "GrossSideArea": [
+          15.0
+        ],
+        "NetSideArea": [
+          12.9
+        ],
+        "GrossWeight": [
+          3750.0
+        ],
+        "NetWeight": [
+          3225.0
+        ]
+      }
+    },
+    {
+      "id": "two-densities-niche",
+      "note": "Two layers with the niche of test 4: only the front layer (2000 kg/m3) loses 0.05 m3. Net 3750 - 0.05 x 2000. Sharing the net volume by thickness would give 3687.5.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "layers": [
+            {
+              "material": "test_dense",
+              "thickness": 0.1
+            },
+            {
+              "material": "test_light",
+              "thickness": 0.1
+            }
+          ]
+        }
+      ],
+      "openings": [
+        {
+          "wall": 0,
+          "at": 2.5,
+          "width": 1.0,
+          "height": 1.0,
+          "sill": 1.0,
+          "predefined_type": "RECESS",
+          "recess_depth": 0.05,
+          "recess_side": "front"
+        }
+      ],
+      "expected": {
+        "GrossFootprintArea": [
+          1.0
+        ],
+        "NetFootprintArea": [
+          1.0
+        ],
+        "GrossSideArea": [
+          15.0
+        ],
+        "NetSideArea": [
+          15.0
+        ],
+        "GrossWeight": [
+          3750.0
+        ],
+        "NetWeight": [
+          3650.0
+        ]
+      }
+    }
+  ]
+}
