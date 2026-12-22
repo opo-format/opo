@@ -17,12 +17,13 @@
     "properties": {
       "id": {
         "type": "string",
-        "pattern": "^(model|plan|rcp|elevation|section|axis)(\\.(low|medium|high))?$"
+        "pattern": "^(model|plan|plan_above|rcp|elevation|section|axis)(\\.(low|medium|high))?$"
       },
       "context": {
         "enum": [
           "model",
           "plan",
+          "plan_above",
           "rcp",
           "elevation",
           "section",
