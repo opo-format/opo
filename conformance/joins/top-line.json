@@ -1,0 +1,1646 @@
+{
+  "suite": "joins",
+  "spec": "0.2",
+  "description": "The wall top line, bottom line and top face (proposals 0019 and 0024): the volume of each wall's solid (m3, exact) and the notes the engine gives. Walls are the fixture `wall`; `values` set its parameters, `path`, `top_line` and `bottom_line` its slots. `openings` are the fixture `opening` placed in a wall: `at` the distance of its centre along the path, `width`, `height`, `sill` (m).",
+  "tolerance": 1e-09,
+  "wall": "../fixtures/examples/walls/top-line-wall",
+  "opening": "../fixtures/library/templates/IfcOpeningElement",
+  "cases": [
+    {
+      "id": "flat-row",
+      "note": "Row 1 of the table: flat at 3 m, 18 m2 x 0.23 m.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "top_line": []
+        }
+      ],
+      "expected": {
+        "volume": [
+          4.14
+        ],
+        "notes": [
+          []
+        ]
+      }
+    },
+    {
+      "id": "gable",
+      "note": "3 m at both ends, 4.5 m in the middle: 22.5 m2.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "top_line": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              4.5
+            ],
+            [
+              6,
+              3
+            ]
+          ]
+        }
+      ],
+      "expected": {
+        "volume": [
+          5.175
+        ],
+        "notes": [
+          []
+        ]
+      }
+    },
+    {
+      "id": "stepped",
+      "note": "Steps of 2 m at 3, 3.5 and 4 m: 21 m2.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "top_line": [
+            [
+              0,
+              3
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              3.5
+            ],
+            [
+              4,
+              3.5
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              6,
+              4
+            ]
+          ]
+        }
+      ],
+      "expected": {
+        "volume": [
+          4.83
+        ],
+        "notes": [
+          []
+        ]
+      }
+    },
+    {
+      "id": "sloped",
+      "note": "3.2 to 3.8 m over the first 3 m, then 2.7 m: 18.6 m2.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "top_line": [
+            [
+              0,
+              3.2
+            ],
+            [
+              3,
+              3.8
+            ],
+            [
+              3,
+              2.7
+            ],
+            [
+              6,
+              2.7
+            ]
+          ]
+        }
+      ],
+      "expected": {
+        "volume": [
+          4.278
+        ],
+        "notes": [
+          []
+        ]
+      }
+    },
+    {
+      "id": "gable-opening",
+      "note": "The gable with an opening of 1 m x 2.1 m, its head under the line everywhere: 20.4 m2.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "top_line": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              4.5
+            ],
+            [
+              6,
+              3
+            ]
+          ]
+        }
+      ],
+      "openings": [
+        {
+          "wall": 0,
+          "at": 3.0,
+          "width": 1.0,
+          "height": 2.1,
+          "sill": 0.0
+        }
+      ],
+      "expected": {
+        "volume": [
+          4.692
+        ],
+        "notes": [
+          []
+        ]
+      }
+    },
+    {
+      "id": "opening-cut-off",
+      "note": "An opening 2 m wide and 3.2 m high from 0 to 2 m along the gable, where the line rises from 3 m at the start and passes 3.2 m at 0.4 m: its head is above the line over the first 0.4 m, so there the opening is cut off at the line, and a note says so. Area taken from the wall: 3 x 0.4 + 0.5 x 0.5 x 0.4 x 0.4 under the line over the first 0.4 m (1.24 m2), and 1.6 m x 3.2 m = 5.12 m2 for the rest: 6.36 m2, so 22.5 - 6.36 = 16.14 m2, 3.7122 m3.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "top_line": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              4.5
+            ],
+            [
+              6,
+              3
+            ]
+          ]
+        }
+      ],
+      "openings": [
+        {
+          "wall": 0,
+          "at": 1.0,
+          "width": 2.0,
+          "height": 3.2,
+          "sill": 0.0
+        }
+      ],
+      "expected": {
+        "volume": [
+          3.7122
+        ],
+        "notes": [
+          [
+            "top line"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "corner-with-a-sloped-wall",
+      "note": "Two walls 4 m long and 0.2 m thick, one layer, meeting at an L (mitre). The first has a flat top at 3 m, the second a top line from 3 m at the corner to 4 m at the far end. The corner end is level at 3 m, and the mitre takes and gives the same: 0.2 x (3 + 4) / 2 x 4 = 2.8 m3 for the second; 0.2 x 4 x 3 = 2.4 m3 for the first.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "top_line": [],
+          "values": {
+            "layers": [
+              {
+                "material": "concrete_block",
+                "thickness": 0.2,
+                "function": "structure",
+                "core": true
+              }
+            ]
+          }
+        },
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "top_line": [
+            [
+              0,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "values": {
+            "layers": [
+              {
+                "material": "concrete_block",
+                "thickness": 0.2,
+                "function": "structure",
+                "core": true
+              }
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "volume": [
+          2.4,
+          2.8
+        ],
+        "notes": [
+          [],
+          []
+        ]
+      }
+    },
+    {
+      "id": "bent-path",
+      "note": "A top line on a bent path that climbs through the bend (proposal 0024 case 2 on shorter legs): it is not level over the bend, so the wall keeps its flat top (3 m) and a note says so. Two legs of 3 m, 0.2 m thick, mitred at the bend: 1.2 m2 x 3 m = 3.6 m3, as `bent-path-flat`.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "top_line": [
+            [
+              0,
+              3
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "values": {
+            "layers": [
+              {
+                "material": "concrete_block",
+                "thickness": 0.2,
+                "function": "structure",
+                "core": true
+              }
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "volume": [
+          3.6
+        ],
+        "notes": [
+          [
+            "level"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bent-level",
+      "note": "Proposal 0024 case 1. Path (0,0)-(4,0)-(4,3), 0.2 m thick, one layer, mitre at the bend; top line [[0,2],[3.5,3],[4.5,3],[7,4]], level over the bend (e = 0.1 x tan 45 = 0.1). Side area of the path 20.5 m2 (8.75 + 3 + 8.75): volume 0.2 x 20.5 = 4.1 m3. The outer face is 21.1 m2 and the inner 19.9 m2.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "top_line": [
+            [
+              0,
+              2
+            ],
+            [
+              3.5,
+              3
+            ],
+            [
+              4.5,
+              3
+            ],
+            [
+              7,
+              4
+            ]
+          ],
+          "values": {
+            "layers": [
+              {
+                "material": "concrete_block",
+                "thickness": 0.2,
+                "function": "structure",
+                "core": true
+              }
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "volume": [
+          4.1
+        ],
+        "notes": [
+          []
+        ]
+      }
+    },
+    {
+      "id": "bent-climbs",
+      "note": "Proposal 0024 case 2. The same path with top line [[0,2],[7,4]], which climbs through the bend: a note says so and the top is the flat top (3 m): 0.2 x 7 x 3 = 4.2 m3.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "top_line": [
+            [
+              0,
+              2
+            ],
+            [
+              7,
+              4
+            ]
+          ],
+          "values": {
+            "layers": [
+              {
+                "material": "concrete_block",
+                "thickness": 0.2,
+                "function": "structure",
+                "core": true
+              }
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "volume": [
+          4.2
+        ],
+        "notes": [
+          [
+            "level"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bent-three-legs",
+      "note": "A U: path (0,0)-(4,0)-(4,3)-(0,3), bends at 4 m and 7 m along, 0.2 m thick, one layer, mitres at both bends. Top line [[0,2],[3.5,3],[7.5,3],[11,4]], level over both bends: 8.75 + 12 + 12.25 = 33 m2 on the path (the last slope is 3.5 m long and rises from 3 m to 4 m), volume 0.2 x 33 = 6.6 m3.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "top_line": [
+            [
+              0,
+              2
+            ],
+            [
+              3.5,
+              3
+            ],
+            [
+              7.5,
+              3
+            ],
+            [
+              11,
+              4
+            ]
+          ],
+          "values": {
+            "layers": [
+              {
+                "material": "concrete_block",
+                "thickness": 0.2,
+                "function": "structure",
+                "core": true
+              }
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "volume": [
+          6.6
+        ],
+        "notes": [
+          []
+        ]
+      }
+    },
+    {
+      "id": "bottom-line-bent-level",
+      "note": "Proposal 0024 part 2: the bottom line on a bent path, same rules as the top line. Path (0,0)-(4,0)-(4,3), 0.2 m thick, one layer, mitre at the bend, flat top at 3 m; bottom line [[0,0],[3.5,1],[4.5,1],[7,2]], level over the bend zone (3.9 m to 4.1 m). The area under the bottom line along the path is 1.75 + 1 + 3.75 = 6.5 m2; the side area on the path is 21 - 6.5 = 14.5 m2; volume 0.2 x 14.5 = 2.9 m3.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "top_line": [],
+          "values": {
+            "layers": [
+              {
+                "material": "concrete_block",
+                "thickness": 0.2,
+                "function": "structure",
+                "core": true
+              }
+            ]
+          },
+          "bottom_line": [
+            [
+              0,
+              0
+            ],
+            [
+              3.5,
+              1
+            ],
+            [
+              4.5,
+              1
+            ],
+            [
+              7,
+              2
+            ]
+          ]
+        }
+      ],
+      "expected": {
+        "volume": [
+          2.9
+        ],
+        "notes": [
+          []
+        ]
+      }
+    },
+    {
+      "id": "bent-top-and-bottom-line",
+      "note": "Top line [[0,2],[3.5,3],[4.5,3],[7,4]] (20.5 m2 on the path) and bottom line [[0,0],[3.5,1],[4.5,1],[7,2]] (6.5 m2) on the L of case 1: side area 14 m2, volume 0.2 x 14 = 2.8 m3.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "top_line": [
+            [
+              0,
+              2
+            ],
+            [
+              3.5,
+              3
+            ],
+            [
+              4.5,
+              3
+            ],
+            [
+              7,
+              4
+            ]
+          ],
+          "values": {
+            "layers": [
+              {
+                "material": "concrete_block",
+                "thickness": 0.2,
+                "function": "structure",
+                "core": true
+              }
+            ]
+          },
+          "bottom_line": [
+            [
+              0,
+              0
+            ],
+            [
+              3.5,
+              1
+            ],
+            [
+              4.5,
+              1
+            ],
+            [
+              7,
+              2
+            ]
+          ]
+        }
+      ],
+      "expected": {
+        "volume": [
+          2.8
+        ],
+        "notes": [
+          []
+        ]
+      }
+    },
+    {
+      "id": "bent-path-flat",
+      "note": "The same bent wall without a top line.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "top_line": [],
+          "values": {
+            "layers": [
+              {
+                "material": "concrete_block",
+                "thickness": 0.2,
+                "function": "structure",
+                "core": true
+              }
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "volume": [
+          3.6
+        ],
+        "notes": [
+          []
+        ]
+      }
+    },
+    {
+      "id": "tee-under-a-lower-top",
+      "note": "A T. The through wall is 6 m long, 0.2 m thick, one layer, with a top line that steps from 2 m to 4 m at 3 m along. The meeting wall is 0.2 m thick, one layer, flat at 4 m, and runs from (1.5, 3) to the axis of the through wall at (1.5, 0), where the through wall is 2 m high. They join only up to 2 m, so the meeting wall is cut at the face of the through wall (y = 0.1) up to 2 m and is not cut above it, where it runs to the axis: 0.2 x (2.9 x 2 + 3 x 2) = 2.36 m3. The through wall is not cut: 0.2 x (3 x 2 + 3 x 4) = 3.6 m3.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "top_line": [
+            [
+              0,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "values": {
+            "layers": [
+              {
+                "material": "concrete_block",
+                "thickness": 0.2,
+                "function": "structure",
+                "core": true
+              }
+            ]
+          }
+        },
+        {
+          "path": [
+            [
+              1.5,
+              3
+            ],
+            [
+              1.5,
+              0
+            ]
+          ],
+          "top_line": [],
+          "values": {
+            "layers": [
+              {
+                "material": "concrete_block",
+                "thickness": 0.2,
+                "function": "structure",
+                "core": true
+              }
+            ],
+            "top_mode": "unconnected",
+            "unconnected_height": 4
+          }
+        }
+      ],
+      "expected": {
+        "volume": [
+          3.6,
+          2.36
+        ],
+        "notes": [
+          [],
+          []
+        ]
+      }
+    },
+    {
+      "id": "ramp",
+      "note": "Proposal 0024 case 3. Wall 6 m long, 0.23 m thick, default layers, flat top at 3 m, bottom line from 0 m to 1 m: side area 15 m2, volume 3.45 m3.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "top_line": [],
+          "bottom_line": [
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              1
+            ]
+          ],
+          "values": {}
+        }
+      ],
+      "expected": {
+        "volume": [
+          3.45
+        ],
+        "notes": [
+          []
+        ]
+      }
+    },
+    {
+      "id": "stepped-footing",
+      "note": "Case 4. The same wall on a stepped footing, bottom line [[0,0],[3,0],[3,0.5],[6,0.5]]: side area 16.5 m2, volume 3.795 m3.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "top_line": [],
+          "bottom_line": [
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              0.5
+            ],
+            [
+              6,
+              0.5
+            ]
+          ],
+          "values": {}
+        }
+      ],
+      "expected": {
+        "volume": [
+          3.795
+        ],
+        "notes": [
+          []
+        ]
+      }
+    },
+    {
+      "id": "gable-on-a-ramp",
+      "note": "Case 5. The gable of 0019 (3 m, 4.5 m in the middle, 3 m) on the ramp: side area 19.5 m2, volume 4.485 m3.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "top_line": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              4.5
+            ],
+            [
+              6,
+              3
+            ]
+          ],
+          "bottom_line": [
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              1
+            ]
+          ],
+          "values": {}
+        }
+      ],
+      "expected": {
+        "volume": [
+          4.485
+        ],
+        "notes": [
+          []
+        ]
+      }
+    },
+    {
+      "id": "footing-below-the-base",
+      "note": "A bottom line below the base: heights may be negative. 6 m x (3 - -0.5) x 0.23 m: 4.83 m3.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "top_line": [],
+          "bottom_line": [
+            [
+              0,
+              -0.5
+            ],
+            [
+              6,
+              -0.5
+            ]
+          ],
+          "values": {}
+        }
+      ],
+      "expected": {
+        "volume": [
+          4.83
+        ],
+        "notes": [
+          []
+        ]
+      }
+    },
+    {
+      "id": "bottom-above-top",
+      "note": "Case 6. Bottom line [[0,0],[6,3.5]] under a flat top of 3 m: the lines cross. The wall keeps its flat bottom (4.14 m3) and a note says so.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "top_line": [],
+          "bottom_line": [
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              3.5
+            ]
+          ],
+          "values": {}
+        }
+      ],
+      "expected": {
+        "volume": [
+          4.14
+        ],
+        "notes": [
+          [
+            "bottom line is above"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bottom-line-backwards",
+      "note": "Case 10, part. Distances of a bottom line that decrease: the wall keeps its flat bottom and a note says so.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "top_line": [],
+          "bottom_line": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              0.5
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              6,
+              1
+            ]
+          ],
+          "values": {}
+        }
+      ],
+      "expected": {
+        "volume": [
+          4.14
+        ],
+        "notes": [
+          [
+            "must follow along the wall"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bottom-line-bent-climbs",
+      "note": "A bottom line on a bent path that climbs through the bend (proposal 0024, part 2): it is not level over the bend, so the wall keeps its flat bottom (3.6 m3) and a note says so.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "top_line": [],
+          "bottom_line": [
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              1
+            ]
+          ],
+          "values": {
+            "layers": [
+              {
+                "material": "concrete_block",
+                "thickness": 0.2,
+                "function": "structure",
+                "core": true
+              }
+            ]
+          }
+        }
+      ],
+      "expected": {
+        "volume": [
+          3.6
+        ],
+        "notes": [
+          [
+            "level"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "opening-below-the-bottom-line",
+      "note": "A door 1 m wide, 2 m high, with its sill at 0.2 m, centred at 3 m along the ramp [[0,0],[6,1]]: the bottom line is 0.5833 m high at the far side of the opening, so the opening starts below it, is cut off at the line, and a note says so. The wall loses the part of the door above the line: 0.23 x (2.2 x 1 - (3.5^2 - 2.5^2) / 12) = 0.391 m3, so 3.45 - 0.391 = 3.059 m3.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "top_line": [],
+          "bottom_line": [
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              1
+            ]
+          ],
+          "values": {}
+        }
+      ],
+      "openings": [
+        {
+          "wall": 0,
+          "at": 3,
+          "width": 1,
+          "height": 2.0,
+          "sill": 0.2
+        }
+      ],
+      "expected": {
+        "volume": [
+          3.059
+        ],
+        "notes": [
+          [
+            "below the bottom line"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "face-across",
+      "note": "Case 7. Wall 5 m long, 0.2 m thick, one layer, centred on its path; top face {height 3, slope_across 30}, the flat top (4 m) above it. The right side is 2.942265 m high, the left 3.057735 m; volume 5 x 0.2 x 3 = 3 m3.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "top_line": [],
+          "values": {
+            "layers": [
+              {
+                "material": "concrete_block",
+                "thickness": 0.2,
+                "function": "structure",
+                "core": true
+              }
+            ],
+            "top_mode": "unconnected",
+            "unconnected_height": 4,
+            "top_face_on": true,
+            "top_face_height": 3,
+            "top_face_slope_across": 30
+          }
+        }
+      ],
+      "expected": {
+        "volume": [
+          3.0
+        ],
+        "notes": [
+          []
+        ]
+      }
+    },
+    {
+      "id": "face-and-flat-top",
+      "note": "Case 8. The same wall with a flat top at 3 m: the left side is cut at 3 m, so the cross-section loses a triangle of 0.5 x 0.1 x 0.057735 m2: volume 3 - 5 x 0.0028868 = 2.985566 m3.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "top_line": [],
+          "values": {
+            "layers": [
+              {
+                "material": "concrete_block",
+                "thickness": 0.2,
+                "function": "structure",
+                "core": true
+              }
+            ],
+            "top_mode": "unconnected",
+            "unconnected_height": 3,
+            "top_face_on": true,
+            "top_face_height": 3,
+            "top_face_slope_across": 30
+          }
+        }
+      ],
+      "expected": {
+        "volume": [
+          2.9855662432702
+        ],
+        "notes": [
+          []
+        ]
+      }
+    },
+    {
+      "id": "face-along",
+      "note": "Case 9. Wall 4 m long, 0.2 m thick, face {height 3, slope_along 45}, flat top (8 m) above it: 3 m at the start and 7 m at the end; volume 0.2 x 4 x 5 = 4 m3.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "top_line": [],
+          "values": {
+            "layers": [
+              {
+                "material": "concrete_block",
+                "thickness": 0.2,
+                "function": "structure",
+                "core": true
+              }
+            ],
+            "top_mode": "unconnected",
+            "unconnected_height": 8,
+            "top_face_on": true,
+            "top_face_height": 3,
+            "top_face_slope_along": 45
+          }
+        }
+      ],
+      "expected": {
+        "volume": [
+          4.0
+        ],
+        "notes": [
+          []
+        ]
+      }
+    },
+    {
+      "id": "face-and-top-line",
+      "note": "A face and a top line together: the top is the lower of the two at each point. Top line flat at 2.5 m under a face of 3 m: the line is the lower, 5 x 0.2 x 2.5 = 2.5 m3.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "top_line": [
+            [
+              0,
+              2.5
+            ],
+            [
+              5,
+              2.5
+            ]
+          ],
+          "values": {
+            "layers": [
+              {
+                "material": "concrete_block",
+                "thickness": 0.2,
+                "function": "structure",
+                "core": true
+              }
+            ],
+            "top_mode": "unconnected",
+            "unconnected_height": 4,
+            "top_face_on": true,
+            "top_face_height": 3
+          }
+        }
+      ],
+      "expected": {
+        "volume": [
+          2.5
+        ],
+        "notes": [
+          []
+        ]
+      }
+    },
+    {
+      "id": "face-with-an-opening",
+      "note": "The wall of case 7 with a door 1 m wide, sill 0.5 m, head 3.0 m at 2.5 m along. The right side is 2.942265 m high, so the head reaches past the face: the opening is cut off there and a note says so. The cut is 1 x (0.1 x 3 + (0.1 x 3 - 0.5 x 0.1 x 0.1 x tan 30)) - 0.5 x 0.2 ... volume 2.502886751 m3.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "top_line": [],
+          "values": {
+            "layers": [
+              {
+                "material": "concrete_block",
+                "thickness": 0.2,
+                "function": "structure",
+                "core": true
+              }
+            ],
+            "top_mode": "unconnected",
+            "unconnected_height": 4,
+            "top_face_on": true,
+            "top_face_height": 3,
+            "top_face_slope_across": 30
+          }
+        }
+      ],
+      "openings": [
+        {
+          "wall": 0,
+          "at": 2.5,
+          "width": 1,
+          "height": 2.5,
+          "sill": 0.5
+        }
+      ],
+      "expected": {
+        "volume": [
+          2.5028867513459
+        ],
+        "notes": [
+          [
+            "past the top face"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "face-slope-too-steep",
+      "note": "Case 10, part. A slope of 80 degrees or more is refused: the wall keeps its flat top (4 m): 5 x 0.2 x 4 = 4 m3, and a note says so.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "top_line": [],
+          "values": {
+            "layers": [
+              {
+                "material": "concrete_block",
+                "thickness": 0.2,
+                "function": "structure",
+                "core": true
+              }
+            ],
+            "top_mode": "unconnected",
+            "unconnected_height": 4,
+            "top_face_on": true,
+            "top_face_height": 3,
+            "top_face_slope_across": 80
+          }
+        }
+      ],
+      "expected": {
+        "volume": [
+          4.0
+        ],
+        "notes": [
+          [
+            "less than 80 degrees"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "face-on-a-bent-path-across",
+      "note": "Proposal 0024 part 3 on a bent path. The plane is one plane in plan, set in the frame of the first leg: distance 0 at the start of the path, `slope_along` rises along the first leg, `slope_across` towards its left. L of case 1, 0.2 m thick, face height 3 m, slope_across 45: z = 3 + y. The plan shape is 1.4 m2 (a 4.1 x 0.2 strip and a 0.2 x 2.9 strip) with its centroid at y = 0.899 / 1.4 m, so the volume is 1.4 x 3 + 0.899 = 5.099 m3; the flat top (7 m) is above the face (6 m at most).",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "top_line": [],
+          "values": {
+            "layers": [
+              {
+                "material": "concrete_block",
+                "thickness": 0.2,
+                "function": "structure",
+                "core": true
+              }
+            ],
+            "top_mode": "unconnected",
+            "top_face_on": true,
+            "top_face_height": 3,
+            "unconnected_height": 7,
+            "top_face_slope_across": 45
+          }
+        }
+      ],
+      "expected": {
+        "volume": [
+          5.099
+        ],
+        "notes": [
+          []
+        ]
+      }
+    },
+    {
+      "id": "face-on-a-bent-path-along",
+      "note": "The same wall with slope_along 45 (z = 3 + x): the centroid is at x = 4.001 / 1.4 m, so the volume is 4.2 + 4.001 = 8.201 m3 (the face reaches 7.1 m; flat top 8 m).",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "top_line": [],
+          "values": {
+            "layers": [
+              {
+                "material": "concrete_block",
+                "thickness": 0.2,
+                "function": "structure",
+                "core": true
+              }
+            ],
+            "top_mode": "unconnected",
+            "top_face_on": true,
+            "top_face_height": 3,
+            "unconnected_height": 8,
+            "top_face_slope_along": 45
+          }
+        }
+      ],
+      "expected": {
+        "volume": [
+          8.201
+        ],
+        "notes": [
+          []
+        ]
+      }
+    },
+    {
+      "id": "face-on-a-bent-path-both",
+      "note": "Both slopes 45 (z = 3 + x + y): 4.2 + 4.001 + 0.899 = 9.1 m3 (the face reaches 10.1 m; flat top 11 m).",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "top_line": [],
+          "values": {
+            "layers": [
+              {
+                "material": "concrete_block",
+                "thickness": 0.2,
+                "function": "structure",
+                "core": true
+              }
+            ],
+            "top_mode": "unconnected",
+            "top_face_on": true,
+            "top_face_height": 3,
+            "unconnected_height": 11,
+            "top_face_slope_along": 45,
+            "top_face_slope_across": 45
+          }
+        }
+      ],
+      "expected": {
+        "volume": [
+          9.1
+        ],
+        "notes": [
+          []
+        ]
+      }
+    },
+    {
+      "id": "face-on-a-bent-path-and-flat-top",
+      "note": "Slope_across 45 under a flat top at 4 m: the face is the lower where y < 1 m. The first leg (y from -0.1 to 0.1) has 0.82 x 3 = 2.46 m3; the second leg (y from 0.1 to 3, 0.2 m wide) has 0.2 x (3 x 0.9 + 0.99 / 2) = 0.639 m3 under the face and 0.2 x 2 x 4 = 1.6 m3 under the flat top: 4.699 m3.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "top_line": [],
+          "values": {
+            "layers": [
+              {
+                "material": "concrete_block",
+                "thickness": 0.2,
+                "function": "structure",
+                "core": true
+              }
+            ],
+            "top_mode": "unconnected",
+            "top_face_on": true,
+            "top_face_height": 3,
+            "unconnected_height": 4,
+            "top_face_slope_across": 45
+          }
+        }
+      ],
+      "expected": {
+        "volume": [
+          4.699
+        ],
+        "notes": [
+          []
+        ]
+      }
+    }
+  ]
+}
