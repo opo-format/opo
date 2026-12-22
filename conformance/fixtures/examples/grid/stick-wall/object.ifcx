@@ -156,6 +156,11 @@
             "name": "overrides",
             "type": "overrides",
             "default": []
+          },
+          {
+            "name": "supports",
+            "type": "supports",
+            "default": []
           }
         ],
         "opo::rules": {
@@ -172,7 +177,8 @@
               "v": "{pattern: [{size: spandrel_height, cls: \"spandrel\"}, {size: 2.4, flexible: true, cls: \"vision\"}], distribution: \"best_division\"}",
               "join": "join",
               "overrides": "overrides",
-              "widths": "{boundary: reported(component_for(frame_classes, \"boundary\"), \"face_width\"), mullion: reported(component_for(frame_classes, \"mullion\"), \"face_width\"), transom: reported(component_for(frame_classes, \"transom\"), \"face_width\"), corner: reported(component_for(frame_classes, \"corner\"), \"face_width\")}"
+              "widths": "{boundary: reported(component_for(frame_classes, \"boundary\"), \"face_width\"), mullion: reported(component_for(frame_classes, \"mullion\"), \"face_width\"), transom: reported(component_for(frame_classes, \"transom\"), \"face_width\"), corner: reported(component_for(frame_classes, \"corner\"), \"face_width\")}",
+              "supports": "supports"
             }
           },
           {

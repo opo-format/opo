@@ -43,6 +43,8 @@ Empty cell in a grid (proposal 0028) — `objects/grid-empty-cell.json` (fixture
 
 A grid inside one cell (proposal 0031) — `objects/grid-subgrid.json` (same fixture and wall as the empty cell): a 2 x 2 grid in one cell, an empty sub-cell, a sub-grid over a merged cell, invalid edits, and the later edit on a cell winning in either order. Steps read the cells, the inner segments (after the 22 of the main grid) and `unused_overrides`. `layout` with `sections` — `feel/cases.json`, `layout-sections-*`: rows of different heights, the `break` line, index numbering, sections that do not add up, a length of 0, and `sections` with `pattern` or `within`.
 
+Supports behind the panels (proposal 0030) — `objects/grid-supports.json` (fixture `examples/grid/stick-wall` with the slot `supports`, on a straight wall of 6 m, 3.3 m high, and a wall of two runs, 6 m and 3 m): uprights every 1.2 m or less, with the ends, behind and in front of the surface, shifted along (inside, past the end and below 0), the turn of the profile (90°, −90°, 360°), level members and their turn, two rules, two runs, invalid rules (`unused_supports`) and edits by id. Steps read `g.supports`, `g.unused_supports` and `g.unused_overrides`.
+
 Cases cover: the defaults, every predefined type, every option of every choice parameter, every boolean flipped, every variant in the object's layer files, every rule set (alone and with each variant), and hand-picked cases (L-shaped walls, a slab with a hole, a sloped beam with extensions, a stair under a rule set, an arched opening, a slab opening).
 
 ## Wall meetings — `joins/*.json`
