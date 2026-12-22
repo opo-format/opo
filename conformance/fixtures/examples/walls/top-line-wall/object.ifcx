@@ -1,0 +1,1872 @@
+{
+  "header": {
+    "id": "opo-format.org/examples/walls/top-line-wall/object.ifcx",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "opo-format.org",
+    "timestamp": "2026-12-21"
+  },
+  "imports": [
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/ifc@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/prop@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@openusd.org/usd@v1.ifcx"
+    },
+    {
+      "uri": "https://opo-format.org/schema/0.1/opo@v0.1.ifcx"
+    }
+  ],
+  "schemas": {},
+  "data": [
+    {
+      "path": "a41e731a-35e8-5a90-b59d-f64bbbcc63eb",
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcWall",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWall"
+        },
+        "bsi::ifc::prop::Name": "Wall (class template)",
+        "bsi::ifc::prop::TypeName": "Wall (class template)",
+        "opo::object": {
+          "id": "opo-format.org/examples/walls/top-line-wall",
+          "name": "Wall with a top line (proposal 0019)",
+          "kind": "object",
+          "archetype": "wall",
+          "version": "0.1.0",
+          "opo": "0.1",
+          "license": "CC0-1.0",
+          "author": "OPO format contributors",
+          "description": "The wall class template with an optional top line: a straight wall whose top slopes or steps. Fixture of proposal 0019.",
+          "tags": [
+            "wall",
+            "top line",
+            "fixture"
+          ],
+          "references": [
+            {
+              "role": "proposal",
+              "name": "Proposal 0019, the engine reads the wall top line",
+              "used": "The slot, the quantities and the checks of the top line."
+            }
+          ]
+        },
+        "opo::parameters": [
+          {
+            "name": "predefined_type",
+            "type": "choice",
+            "default": "STANDARD",
+            "label": "Predefined type",
+            "group": "IFC",
+            "options": [
+              "ELEMENTEDWALL",
+              "MOVABLE",
+              "PARAPET",
+              "PARTITIONING",
+              "PLUMBINGWALL",
+              "POLYGONAL",
+              "RETAININGWALL",
+              "SHEAR",
+              "SOLIDWALL",
+              "STANDARD",
+              "WAVEWALL",
+              "USERDEFINED",
+              "NOTDEFINED"
+            ],
+            "description": "IFC 4.3 IfcWallTypeEnum. Property sets that apply only to some types follow this choice."
+          },
+          {
+            "name": "object_type",
+            "type": "text",
+            "default": "",
+            "label": "Object type (user-defined)",
+            "group": "IFC",
+            "visible": "predefined_type = \"USERDEFINED\""
+          },
+          {
+            "name": "layers",
+            "type": "layers",
+            "default": [
+              {
+                "material": "plaster",
+                "thickness": 0.015,
+                "function": "finish"
+              },
+              {
+                "material": "concrete_block",
+                "thickness": 0.2,
+                "function": "structure",
+                "core": true
+              },
+              {
+                "material": "plaster",
+                "thickness": 0.015,
+                "function": "finish"
+              }
+            ],
+            "label": "Layers (left to right)",
+            "group": "Construction",
+            "description": "Layer build-up: list of {material, thickness, function, core}. Each material carries its cut hatch (opo::materials, opo::hatches), so the type keeps its look when shared.",
+            "limits": {
+              "thickness": {
+                "min": 0.001,
+                "max": 2.0
+              }
+            }
+          },
+          {
+            "name": "location_line",
+            "type": "choice",
+            "default": "wall_centre",
+            "label": "Location line",
+            "group": "Construction",
+            "options": [
+              "wall_centre",
+              "core_centre",
+              "finish_left",
+              "finish_right",
+              "core_left",
+              "core_right"
+            ],
+            "description": "Which line of the build-up sits on the path."
+          },
+          {
+            "name": "top_mode",
+            "type": "choice",
+            "default": "storey",
+            "label": "Top constraint",
+            "group": "Height",
+            "options": [
+              "storey",
+              "unconnected"
+            ],
+            "option_labels": {
+              "storey": "Up to the next storey (+ top offset)",
+              "unconnected": "Unconnected height"
+            }
+          },
+          {
+            "name": "unconnected_height",
+            "type": "length",
+            "default": 2.7,
+            "label": "Unconnected height",
+            "group": "Height",
+            "visible": "top_mode = \"unconnected\"",
+            "limits": {
+              "min": 0.05,
+              "max": 50
+            }
+          },
+          {
+            "name": "base_offset",
+            "type": "length",
+            "default": 0.0,
+            "label": "Base offset",
+            "group": "Height",
+            "limits": {
+              "min": -10,
+              "max": 10
+            }
+          },
+          {
+            "name": "top_offset",
+            "type": "length",
+            "default": 0.0,
+            "label": "Top offset",
+            "group": "Height",
+            "visible": "top_mode = \"storey\"",
+            "limits": {
+              "min": -10,
+              "max": 10
+            }
+          },
+          {
+            "name": "top_face_on",
+            "type": "boolean",
+            "default": false,
+            "label": "Top cut by a face",
+            "group": "Height",
+            "description": "Proposal 0024: the top of a wall is cut by a plane (the face)."
+          },
+          {
+            "name": "top_face_height",
+            "type": "length",
+            "default": 3.0,
+            "label": "Face height",
+            "group": "Height",
+            "visible": "top_face_on",
+            "description": "Height of the plane above the wall base, on the path at distance 0.",
+            "limits": {
+              "min": -10,
+              "max": 50
+            }
+          },
+          {
+            "name": "top_face_slope_along",
+            "type": "angle",
+            "default": 0.0,
+            "label": "Face slope along the wall",
+            "group": "Height",
+            "visible": "top_face_on",
+            "description": "Degrees; positive rises with the distance along the path.",
+            "limits": {
+              "min": -79.99,
+              "max": 79.99
+            }
+          },
+          {
+            "name": "top_face_slope_across",
+            "type": "angle",
+            "default": 0.0,
+            "label": "Face slope across the wall",
+            "group": "Height",
+            "visible": "top_face_on",
+            "description": "Degrees; positive rises towards the left of the path direction.",
+            "limits": {
+              "min": -79.99,
+              "max": 79.99
+            }
+          },
+          {
+            "name": "load_bearing",
+            "type": "boolean",
+            "default": false,
+            "label": "Load bearing",
+            "group": "Data"
+          },
+          {
+            "name": "is_external",
+            "type": "boolean",
+            "default": false,
+            "label": "External",
+            "group": "Data"
+          },
+          {
+            "name": "Pset_ConcreteElementGeneral",
+            "type": "property_set",
+            "default": {},
+            "label": "Pset_ConcreteElementGeneral",
+            "group": "IFC data",
+            "properties": [
+              {
+                "name": "AssemblyPlace",
+                "measure": "IfcLabel",
+                "enum": [
+                  "FACTORY",
+                  "OFFSITE",
+                  "SITE",
+                  "OTHER",
+                  "NOTKNOWN",
+                  "UNSET"
+                ]
+              },
+              {
+                "name": "CastingMethod",
+                "measure": "IfcLabel",
+                "enum": [
+                  "INSITU",
+                  "MIXED",
+                  "PRECAST",
+                  "PRINTED",
+                  "OTHER",
+                  "NOTKNOWN",
+                  "UNSET"
+                ]
+              },
+              {
+                "name": "StructuralClass",
+                "measure": "IfcLabel"
+              },
+              {
+                "name": "StrengthClass",
+                "measure": "IfcLabel"
+              },
+              {
+                "name": "ExposureClass",
+                "measure": "IfcLabel"
+              },
+              {
+                "name": "ReinforcementVolumeRatio",
+                "measure": "IfcMassDensityMeasure"
+              },
+              {
+                "name": "ReinforcementAreaRatio",
+                "measure": "IfcAreaDensityMeasure"
+              },
+              {
+                "name": "DimensionalAccuracyClass",
+                "measure": "IfcLabel"
+              },
+              {
+                "name": "ConstructionToleranceClass",
+                "measure": "IfcLabel"
+              },
+              {
+                "name": "ConcreteCover",
+                "measure": "IfcPositiveLengthMeasure"
+              },
+              {
+                "name": "ConcreteCoverAtMainBars",
+                "measure": "IfcPositiveLengthMeasure"
+              },
+              {
+                "name": "ConcreteCoverAtLinks",
+                "measure": "IfcPositiveLengthMeasure"
+              },
+              {
+                "name": "ReinforcementStrengthClass",
+                "measure": "IfcLabel"
+              }
+            ],
+            "optional": true
+          },
+          {
+            "name": "Pset_PrecastConcreteElementFabrication",
+            "type": "property_set",
+            "default": {},
+            "label": "Pset_PrecastConcreteElementFabrication",
+            "group": "IFC data",
+            "properties": [
+              {
+                "name": "TypeDesignation",
+                "measure": "IfcLabel"
+              },
+              {
+                "name": "ProductionLotId",
+                "measure": "IfcIdentifier"
+              },
+              {
+                "name": "SerialNumber",
+                "measure": "IfcIdentifier"
+              },
+              {
+                "name": "PieceMark",
+                "measure": "IfcLabel"
+              },
+              {
+                "name": "AsBuiltLocationNumber",
+                "measure": "IfcLabel"
+              },
+              {
+                "name": "ActualProductionDate",
+                "measure": "IfcDateTime"
+              },
+              {
+                "name": "ActualErectionDate",
+                "measure": "IfcDateTime"
+              }
+            ],
+            "optional": true
+          },
+          {
+            "name": "Pset_PrecastConcreteElementGeneral",
+            "type": "property_set",
+            "default": {},
+            "label": "Pset_PrecastConcreteElementGeneral",
+            "group": "IFC data",
+            "properties": [
+              {
+                "name": "TypeDesignation",
+                "measure": "IfcLabel"
+              },
+              {
+                "name": "CornerChamfer",
+                "measure": "IfcPositiveLengthMeasure"
+              },
+              {
+                "name": "ManufacturingToleranceClass",
+                "measure": "IfcLabel"
+              },
+              {
+                "name": "FormStrippingStrength",
+                "measure": "IfcPressureMeasure"
+              },
+              {
+                "name": "LiftingStrength",
+                "measure": "IfcPressureMeasure"
+              },
+              {
+                "name": "ReleaseStrength",
+                "measure": "IfcPressureMeasure"
+              },
+              {
+                "name": "MinimumAllowableSupportLength",
+                "measure": "IfcPositiveLengthMeasure"
+              },
+              {
+                "name": "InitialTension",
+                "measure": "IfcPressureMeasure"
+              },
+              {
+                "name": "TendonRelaxation",
+                "measure": "IfcPositiveRatioMeasure"
+              },
+              {
+                "name": "TransportationStrength",
+                "measure": "IfcPressureMeasure"
+              },
+              {
+                "name": "SupportDuringTransportDescription",
+                "measure": "IfcText"
+              },
+              {
+                "name": "SupportDuringTransportDocReference",
+                "measure": "IfcExternalReference"
+              },
+              {
+                "name": "HollowCorePlugging",
+                "measure": "IfcLabel"
+              },
+              {
+                "name": "CamberAtMidspan",
+                "measure": "IfcRatioMeasure"
+              },
+              {
+                "name": "BatterAtStart",
+                "measure": "IfcPlaneAngleMeasure"
+              },
+              {
+                "name": "BatterAtEnd",
+                "measure": "IfcPlaneAngleMeasure"
+              },
+              {
+                "name": "Twisting",
+                "measure": "IfcPlaneAngleMeasure"
+              },
+              {
+                "name": "Shortening",
+                "measure": "IfcRatioMeasure"
+              },
+              {
+                "name": "PieceMark",
+                "measure": "IfcLabel"
+              },
+              {
+                "name": "DesignLocationNumber",
+                "measure": "IfcLabel"
+              }
+            ],
+            "optional": true
+          },
+          {
+            "name": "Pset_ReinforcementBarPitchOfWall",
+            "type": "property_set",
+            "default": {},
+            "label": "Pset_ReinforcementBarPitchOfWall",
+            "group": "IFC data",
+            "properties": [
+              {
+                "name": "Description",
+                "measure": "IfcText"
+              },
+              {
+                "name": "Reference",
+                "measure": "IfcLabel"
+              },
+              {
+                "name": "BarAllocationType",
+                "measure": "IfcLabel",
+                "enum": [
+                  "ALTERNATE",
+                  "DOUBLE",
+                  "SINGLE",
+                  "OTHER",
+                  "USERDEFINED",
+                  "NOTDEFINED"
+                ]
+              },
+              {
+                "name": "VerticalBarPitch",
+                "measure": "IfcPositiveLengthMeasure"
+              },
+              {
+                "name": "HorizontalBarPitch",
+                "measure": "IfcPositiveLengthMeasure"
+              },
+              {
+                "name": "SpacingBarPitch",
+                "measure": "IfcPositiveLengthMeasure"
+              }
+            ],
+            "optional": false
+          },
+          {
+            "name": "Pset_WallCommon",
+            "type": "property_set",
+            "default": {},
+            "label": "Pset_WallCommon",
+            "group": "IFC data",
+            "properties": [
+              {
+                "name": "Reference",
+                "measure": "IfcIdentifier"
+              },
+              {
+                "name": "Status",
+                "measure": "IfcLabel",
+                "enum": [
+                  "DEMOLISH",
+                  "EXISTING",
+                  "NEW",
+                  "TEMPORARY",
+                  "OTHER",
+                  "NOTKNOWN",
+                  "UNSET"
+                ]
+              },
+              {
+                "name": "AcousticRating",
+                "measure": "IfcLabel"
+              },
+              {
+                "name": "FireRating",
+                "measure": "IfcLabel"
+              },
+              {
+                "name": "Combustible",
+                "measure": "IfcBoolean"
+              },
+              {
+                "name": "SurfaceSpreadOfFlame",
+                "measure": "IfcLabel"
+              },
+              {
+                "name": "ThermalTransmittance",
+                "measure": "IfcThermalTransmittanceMeasure"
+              },
+              {
+                "name": "IsExternal",
+                "measure": "IfcBoolean",
+                "value": "is_external"
+              },
+              {
+                "name": "LoadBearing",
+                "measure": "IfcBoolean",
+                "value": "load_bearing"
+              },
+              {
+                "name": "ExtendToStructure",
+                "measure": "IfcBoolean"
+              },
+              {
+                "name": "Compartmentation",
+                "measure": "IfcBoolean"
+              }
+            ],
+            "optional": false
+          }
+        ],
+        "opo::slots": [
+          {
+            "name": "path",
+            "type": "path",
+            "plane": "xy",
+            "default": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                5.0,
+                0.0
+              ]
+            ],
+            "rules": {
+              "open": true,
+              "min_segment_length": 0.01
+            },
+            "description": "Wall path in plan. Layers are listed from the left of the direction of travel to the right."
+          },
+          {
+            "name": "top_line",
+            "type": "polyline",
+            "plane": "xz",
+            "optional": true,
+            "default": [],
+            "description": "Optional top of the wall as points (s, h): s is the distance along the wall path from its start, through its bends, h the height above the wall base. Straight lines join the points; two points at the same s make a step. The first point is at s = 0 and the last at the end of the path. Over each bend the line must be level. Empty: flat top at the wall height."
+          },
+          {
+            "name": "bottom_line",
+            "type": "polyline",
+            "plane": "xz",
+            "optional": true,
+            "default": [],
+            "description": "Optional underside of the wall as points (s, h), like top_line (proposal 0024). Heights may be negative. Empty: flat bottom at the wall base."
+          }
+        ],
+        "opo::rules": {
+          "derived": [
+            {
+              "name": "total_thickness",
+              "expr": "sum(layers.thickness)"
+            },
+            {
+              "name": "layer_start",
+              "expr": "for i in 1..count(layers) return sum(sublist(layers.thickness, 1, i)) - layers[i].thickness",
+              "note": "Distance of each layer's left face from the wall's left face."
+            },
+            {
+              "name": "core_index",
+              "expr": "if count(index_of(layers.core, true)) > 0 then index_of(layers.core, true)[1] else ceiling(count(layers) / 2)",
+              "note": "First layer marked core, else the middle layer."
+            },
+            {
+              "name": "core_start",
+              "expr": "layer_start[core_index]"
+            },
+            {
+              "name": "core_end",
+              "expr": "core_start + layers[core_index].thickness"
+            },
+            {
+              "name": "left_face",
+              "expr": "if location_line = \"wall_centre\" then total_thickness / 2 else if location_line = \"core_centre\" then (core_start + core_end) / 2 else if location_line = \"finish_left\" then 0 else if location_line = \"finish_right\" then total_thickness else if location_line = \"core_left\" then core_start else core_end",
+              "note": "Offset of the left face from the path (positive = left)."
+            },
+            {
+              "name": "height",
+              "expr": "if top_mode = \"storey\" then level.height + top_offset - base_offset else unconnected_height"
+            },
+            {
+              "name": "bottom",
+              "expr": "base_offset"
+            },
+            {
+              "name": "top",
+              "expr": "base_offset + height"
+            },
+            {
+              "name": "path_length",
+              "expr": "length(path)"
+            },
+            {
+              "name": "path_seg",
+              "expr": "for k in 1..count(path) - 1 return sqrt((path[k + 1][1] - path[k][1]) ** 2 + (path[k + 1][2] - path[k][2]) ** 2)",
+              "note": "Length of each straight segment of the path."
+            },
+            {
+              "name": "path_s",
+              "expr": "for k in 1..count(path) return if k = 1 then 0 else sum(sublist(path_seg, 1, k - 1))",
+              "note": "Distance along the path of each of its points."
+            },
+            {
+              "name": "bend_zones",
+              "expr": "if count(path) < 3 then [] else for k in 2..count(path) - 1 return {a: path_s[k] - (if path_seg[k - 1] * path_seg[k] + (path[k][1] - path[k - 1][1]) * (path[k + 1][1] - path[k][1]) + (path[k][2] - path[k - 1][2]) * (path[k + 1][2] - path[k][2]) < 0.000000001 then 1000000 else max(left_face, total_thickness - left_face) * abs((path[k][1] - path[k - 1][1]) * (path[k + 1][2] - path[k][2]) - (path[k][2] - path[k - 1][2]) * (path[k + 1][1] - path[k][1])) / (path_seg[k - 1] * path_seg[k] + (path[k][1] - path[k - 1][1]) * (path[k + 1][1] - path[k][1]) + (path[k][2] - path[k - 1][2]) * (path[k + 1][2] - path[k][2]))), b: path_s[k] + (if path_seg[k - 1] * path_seg[k] + (path[k][1] - path[k - 1][1]) * (path[k + 1][1] - path[k][1]) + (path[k][2] - path[k - 1][2]) * (path[k + 1][2] - path[k][2]) < 0.000000001 then 1000000 else max(left_face, total_thickness - left_face) * abs((path[k][1] - path[k - 1][1]) * (path[k + 1][2] - path[k][2]) - (path[k][2] - path[k - 1][2]) * (path[k + 1][1] - path[k][1])) / (path_seg[k - 1] * path_seg[k] + (path[k][1] - path[k - 1][1]) * (path[k + 1][1] - path[k][1]) + (path[k][2] - path[k - 1][2]) * (path[k + 1][2] - path[k][2])))}",
+              "note": "For each bend of the path (proposal 0024): the distances from d - e to d + e, e = f * tan(turn / 2), f the distance from the path to the farthest face. The top line and the bottom line must be level over them."
+            },
+            {
+              "name": "has_top_line",
+              "expr": "count(top_line) >= 2"
+            },
+            {
+              "name": "top_segments",
+              "expr": "if has_top_line then for k in 1..count(top_line) - 1 return {a: top_line[k], b: top_line[k + 1]} else []",
+              "note": "Pieces of the wall between neighbouring top-line points."
+            },
+            {
+              "name": "has_bottom_line",
+              "expr": "count(bottom_line) >= 2"
+            },
+            {
+              "name": "has_top_face",
+              "expr": "top_face_on"
+            },
+            {
+              "name": "top_face",
+              "expr": "if top_face_on then {height: top_face_height, slope_along: top_face_slope_along, slope_across: top_face_slope_across} else null",
+              "note": "The face as one value (proposal 0024)."
+            },
+            {
+              "name": "top_eff",
+              "expr": "if has_top_line then top_line else [[0, height], [path_length, height]]",
+              "note": "The top as a line: the top line, or the flat top."
+            },
+            {
+              "name": "bottom_eff",
+              "expr": "if has_bottom_line then bottom_line else [[0, 0], [path_length, 0]]",
+              "note": "The underside as a line: the bottom line, or the flat base."
+            },
+            {
+              "name": "top_eff_segments",
+              "expr": "for k in 1..count(top_eff) - 1 return {a: top_eff[k], b: top_eff[k + 1]}"
+            },
+            {
+              "name": "bottom_eff_segments",
+              "expr": "for k in 1..count(bottom_eff) - 1 return {a: bottom_eff[k], b: bottom_eff[k + 1]}"
+            },
+            {
+              "name": "bottom_area",
+              "expr": "if has_bottom_line then sum(for q in bottom_eff_segments return (q.a[2] + q.b[2]) / 2 * (q.b[1] - q.a[1])) else 0",
+              "note": "Area between the base and the bottom line, along the path."
+            },
+            {
+              "name": "face_left_0",
+              "expr": "top_face_height + left_face * tan(top_face_slope_across)",
+              "note": "Face height on the left face at the start of the path."
+            },
+            {
+              "name": "face_left_1",
+              "expr": "face_left_0 + path_length * tan(top_face_slope_along)"
+            },
+            {
+              "name": "face_right_0",
+              "expr": "top_face_height + (left_face - total_thickness) * tan(top_face_slope_across)"
+            },
+            {
+              "name": "face_right_1",
+              "expr": "face_right_0 + path_length * tan(top_face_slope_along)"
+            },
+            {
+              "name": "face_centre_0",
+              "expr": "top_face_height + (left_face - total_thickness / 2) * tan(top_face_slope_across)"
+            },
+            {
+              "name": "face_centre_1",
+              "expr": "face_centre_0 + path_length * tan(top_face_slope_along)"
+            },
+            {
+              "name": "face_left_area",
+              "expr": "if has_top_face and not(has_top_line) and count(path) = 2 then if face_left_0 <= height and face_left_1 <= height then (face_left_0 + face_left_1) / 2 * path_length else if face_left_0 >= height and face_left_1 >= height then height * path_length else if face_left_0 < height then (face_left_0 + height) / 2 * ((height - face_left_0) / (face_left_1 - face_left_0) * path_length) + height * (path_length - ((height - face_left_0) / (face_left_1 - face_left_0) * path_length)) else height * ((height - face_left_0) / (face_left_1 - face_left_0) * path_length) + (height + face_left_1) / 2 * (path_length - ((height - face_left_0) / (face_left_1 - face_left_0) * path_length)) - bottom_area else null",
+              "note": "Side area of the left face under a face (proposal 0024); not given with a top line or on a bent path."
+            },
+            {
+              "name": "face_right_area",
+              "expr": "if has_top_face and not(has_top_line) and count(path) = 2 then if face_right_0 <= height and face_right_1 <= height then (face_right_0 + face_right_1) / 2 * path_length else if face_right_0 >= height and face_right_1 >= height then height * path_length else if face_right_0 < height then (face_right_0 + height) / 2 * ((height - face_right_0) / (face_right_1 - face_right_0) * path_length) + height * (path_length - ((height - face_right_0) / (face_right_1 - face_right_0) * path_length)) else height * ((height - face_right_0) / (face_right_1 - face_right_0) * path_length) + (height + face_right_1) / 2 * (path_length - ((height - face_right_0) / (face_right_1 - face_right_0) * path_length)) - bottom_area else null",
+              "note": "Side area of the right face under a face."
+            },
+            {
+              "name": "face_centre_area",
+              "expr": "if has_top_face and not(has_top_line) and count(path) = 2 then if face_centre_0 <= height and face_centre_1 <= height then (face_centre_0 + face_centre_1) / 2 * path_length else if face_centre_0 >= height and face_centre_1 >= height then height * path_length else if face_centre_0 < height then (face_centre_0 + height) / 2 * ((height - face_centre_0) / (face_centre_1 - face_centre_0) * path_length) + height * (path_length - ((height - face_centre_0) / (face_centre_1 - face_centre_0) * path_length)) else height * ((height - face_centre_0) / (face_centre_1 - face_centre_0) * path_length) + (height + face_centre_1) / 2 * (path_length - ((height - face_centre_0) / (face_centre_1 - face_centre_0) * path_length)) - bottom_area else null",
+              "note": "Area on the path under a face; the volume is this times the thickness."
+            },
+            {
+              "name": "side_area",
+              "expr": "if has_top_face and not(has_top_line) then face_centre_area else sum(for q in top_eff_segments return (q.a[2] + q.b[2]) / 2 * (q.b[1] - q.a[1])) - bottom_area",
+              "note": "Side area of the true shape (one face), along the path; under a face (no top line) the face on the path."
+            },
+            {
+              "name": "wall_volume",
+              "expr": "if has_top_face then (if has_top_line or count(path) > 2 or max(face_left_0, face_left_1, face_right_0, face_right_1) > height + 0.000000001 then null else side_area * total_thickness) else side_area * total_thickness",
+              "note": "Volume of the true shape. Under a face it is given where the flat top does not cut the face and there is no top line."
+            },
+            {
+              "name": "max_height",
+              "expr": "if has_top_face then (if has_top_line or has_bottom_line or count(path) > 2 then null else min(max(face_left_0, face_left_1, face_right_0, face_right_1), height)) else max(max(for p in top_eff return max(for q in top_eff_segments return if q.a[1] <= p[1] + 0.000000001 and p[1] <= q.b[1] + 0.000000001 then if q.b[1] - q.a[1] < 0.000000001 then max(q.a[2], q.b[2]) else q.a[2] + (q.b[2] - q.a[2]) * (p[1] - q.a[1]) / (q.b[1] - q.a[1]) else -1000000) - min(for q in bottom_eff_segments return if q.a[1] <= p[1] + 0.000000001 and p[1] <= q.b[1] + 0.000000001 then if q.b[1] - q.a[1] < 0.000000001 then min(q.a[2], q.b[2]) else q.a[2] + (q.b[2] - q.a[2]) * (p[1] - q.a[1]) / (q.b[1] - q.a[1]) else 1000000)), max(for p in bottom_eff return max(for q in top_eff_segments return if q.a[1] <= p[1] + 0.000000001 and p[1] <= q.b[1] + 0.000000001 then if q.b[1] - q.a[1] < 0.000000001 then max(q.a[2], q.b[2]) else q.a[2] + (q.b[2] - q.a[2]) * (p[1] - q.a[1]) / (q.b[1] - q.a[1]) else -1000000) - min(for q in bottom_eff_segments return if q.a[1] <= p[1] + 0.000000001 and p[1] <= q.b[1] + 0.000000001 then if q.b[1] - q.a[1] < 0.000000001 then min(q.a[2], q.b[2]) else q.a[2] + (q.b[2] - q.a[2]) * (p[1] - q.a[1]) / (q.b[1] - q.a[1]) else 1000000)))",
+              "note": "Height quantity: the largest vertical distance between the top and the bottom; under a face, the highest point."
+            }
+          ],
+          "checks": [
+            {
+              "id": "has_layers",
+              "expr": "count(layers) >= 1",
+              "severity": "error",
+              "message": "A wall needs at least one layer."
+            },
+            {
+              "id": "layer_thickness",
+              "expr": "min(layers.thickness) > 0",
+              "severity": "error",
+              "message": "Every layer needs a thickness above zero."
+            },
+            {
+              "id": "height_positive",
+              "expr": "height > 0",
+              "severity": "error",
+              "message": "The wall top is below its base."
+            },
+            {
+              "id": "top_line_level_at_bends",
+              "expr": "not(has_top_line) or count(path) = 2 or sum(for z in bend_zones return sum(for q in top_segments return if abs(q.b[2] - q.a[2]) > 0.000000001 and q.a[1] < z.b - 0.000000001 and q.b[1] > z.a + 0.000000001 then 1 else 0)) = 0",
+              "severity": "warning",
+              "message": "Over each bend of a bent path the top line must be level, from the bend's distance less to plus the half-width of its mitre; otherwise the wall keeps its flat top."
+            },
+            {
+              "id": "top_line_ends",
+              "expr": "not(has_top_line) or (abs(top_line[1][1]) < 0.0001 and abs(top_line[count(top_line)][1] - path_length) < 0.0001)",
+              "severity": "warning",
+              "message": "The top line should start at the wall start (s = 0) and end at the wall end."
+            },
+            {
+              "id": "top_line_order",
+              "expr": "not(has_top_line) or min(for k in 1..count(top_line) - 1 return top_line[k + 1][1] - top_line[k][1]) >= 0",
+              "severity": "error",
+              "message": "The points of the top line must follow along the wall."
+            },
+            {
+              "id": "bottom_line_level_at_bends",
+              "expr": "not(has_bottom_line) or count(path) = 2 or sum(for z in bend_zones return sum(for q in bottom_eff_segments return if abs(q.b[2] - q.a[2]) > 0.000000001 and q.a[1] < z.b - 0.000000001 and q.b[1] > z.a + 0.000000001 then 1 else 0)) = 0",
+              "severity": "warning",
+              "message": "Over each bend of a bent path the bottom line must be level, from the bend's distance less to plus the half-width of its mitre; otherwise the wall keeps its flat bottom."
+            },
+            {
+              "id": "bottom_line_ends",
+              "expr": "not(has_bottom_line) or (abs(bottom_line[1][1]) < 0.0001 and abs(bottom_line[count(bottom_line)][1] - path_length) < 0.0001)",
+              "severity": "warning",
+              "message": "The bottom line should start at the wall start (s = 0) and end at the wall end."
+            },
+            {
+              "id": "bottom_line_order",
+              "expr": "not(has_bottom_line) or min(for k in 1..count(bottom_line) - 1 return bottom_line[k + 1][1] - bottom_line[k][1]) >= 0",
+              "severity": "error",
+              "message": "The points of the bottom line must follow along the wall."
+            },
+            {
+              "id": "bottom_below_top",
+              "expr": "not(has_bottom_line) or (min(for p in bottom_eff return min(for q in top_eff_segments return if q.a[1] <= p[1] + 0.000000001 and p[1] <= q.b[1] + 0.000000001 then if q.b[1] - q.a[1] < 0.000000001 then min(q.a[2], q.b[2]) else q.a[2] + (q.b[2] - q.a[2]) * (p[1] - q.a[1]) / (q.b[1] - q.a[1]) else 1000000) - p[2]) >= -0.000000001 and min(for p in top_eff return p[2] - max(for q in bottom_eff_segments return if q.a[1] <= p[1] + 0.000000001 and p[1] <= q.b[1] + 0.000000001 then if q.b[1] - q.a[1] < 0.000000001 then max(q.a[2], q.b[2]) else q.a[2] + (q.b[2] - q.a[2]) * (p[1] - q.a[1]) / (q.b[1] - q.a[1]) else -1000000)) >= -0.000000001)",
+              "severity": "error",
+              "message": "The bottom line is above the top of the wall."
+            },
+            {
+              "id": "top_face_slopes",
+              "expr": "not(has_top_face) or (abs(top_face_slope_along) < 80 and abs(top_face_slope_across) < 80)",
+              "severity": "error",
+              "message": "The slopes of the top face must be less than 80 degrees."
+            }
+          ],
+          "rulesets": []
+        },
+        "opo::recipe": [
+          {
+            "id": "layer_bands",
+            "op": "for_each",
+            "plane": "xy",
+            "args": {
+              "items": "layers",
+              "as": "layer",
+              "index": "i",
+              "do": "band(path, left_face - layer_start[i], left_face - layer_start[i] - layer.thickness)"
+            }
+          },
+          {
+            "id": "layer_solids",
+            "op": "for_each",
+            "plane": "xy",
+            "args": {
+              "items": "layer_bands",
+              "as": "b",
+              "index": "i",
+              "do": "extrude(b, bottom, top)"
+            },
+            "note": "Each item keeps its layer (each.material) from layer_bands."
+          },
+          {
+            "id": "outline",
+            "op": "band",
+            "plane": "xy",
+            "args": {
+              "path": "path",
+              "left": "left_face",
+              "right": "left_face - total_thickness"
+            }
+          },
+          {
+            "id": "body",
+            "op": "extrude",
+            "plane": "xy",
+            "args": {
+              "profile": "outline",
+              "from": "bottom",
+              "to": "top"
+            }
+          },
+          {
+            "id": "axis",
+            "op": "polyline",
+            "plane": "xy",
+            "args": {
+              "points": "path"
+            }
+          }
+        ],
+        "opo::representations": [
+          {
+            "id": "model.low",
+            "context": "model",
+            "lod": "low",
+            "scale": {
+              "min_scale": 200
+            },
+            "source": "authored",
+            "ifc": {
+              "context": "Body",
+              "targetView": "MODEL_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "body",
+                "material": "layers[core_index].material"
+              }
+            ]
+          },
+          {
+            "id": "model.medium",
+            "context": "model",
+            "lod": "medium",
+            "scale": {
+              "min_scale": 50,
+              "max_scale": 200
+            },
+            "source": "authored",
+            "ifc": {
+              "context": "Body",
+              "targetView": "MODEL_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "layer_solids",
+                "material": "each.material",
+                "part": "Layer"
+              }
+            ]
+          },
+          {
+            "id": "model.high",
+            "context": "model",
+            "lod": "high",
+            "scale": {
+              "max_scale": 50
+            },
+            "source": "authored",
+            "ifc": {
+              "context": "Body",
+              "targetView": "MODEL_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "layer_solids",
+                "material": "each.material",
+                "part": "Layer"
+              }
+            ]
+          },
+          {
+            "id": "plan.low",
+            "context": "plan",
+            "lod": "low",
+            "scale": {
+              "min_scale": 200
+            },
+            "source": "authored",
+            "ifc": {
+              "context": "Plan",
+              "targetView": "PLAN_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "outline",
+                "class": "cut",
+                "hatch": "layers[core_index].material",
+                "role": "outline"
+              }
+            ],
+            "note": "Whole wall in one outline, hatched with the core material."
+          },
+          {
+            "id": "plan.medium",
+            "context": "plan",
+            "lod": "medium",
+            "scale": {
+              "min_scale": 50,
+              "max_scale": 200
+            },
+            "source": "authored",
+            "ifc": {
+              "context": "Plan",
+              "targetView": "PLAN_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "layer_bands",
+                "class": "cut",
+                "hatch": "each.material",
+                "role": "layer"
+              },
+              {
+                "geometry": "outline",
+                "class": "cut",
+                "role": "outline"
+              }
+            ],
+            "note": "Each layer hatched with its material's cut hatch; layer lines thin, outline heavy (weights from the drawing style)."
+          },
+          {
+            "id": "plan.high",
+            "context": "plan",
+            "lod": "high",
+            "scale": {
+              "max_scale": 50
+            },
+            "source": "derived",
+            "ifc": {
+              "context": "Plan",
+              "targetView": "PLAN_VIEW"
+            },
+            "derive": {
+              "from": "model.high",
+              "method": "cut"
+            },
+            "note": "Cut from the layer solids; hatches from each layer's material."
+          },
+          {
+            "id": "elevation",
+            "context": "elevation",
+            "lod": "all",
+            "source": "derived",
+            "ifc": {
+              "context": "Profile",
+              "targetView": "ELEVATION_VIEW"
+            },
+            "derive": {
+              "from": "model.{lod}",
+              "method": "project"
+            },
+            "surface": "each layer's material surface pattern on visible faces (e.g. brick coursing)"
+          },
+          {
+            "id": "section",
+            "context": "section",
+            "lod": "all",
+            "source": "derived",
+            "ifc": {
+              "context": "Profile",
+              "targetView": "SECTION_VIEW"
+            },
+            "derive": {
+              "from": "model.{lod}",
+              "method": "cut"
+            }
+          },
+          {
+            "id": "axis",
+            "context": "axis",
+            "lod": "all",
+            "source": "authored",
+            "ifc": {
+              "context": "Axis",
+              "targetView": "GRAPH_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "axis",
+                "class": "annotation"
+              }
+            ]
+          }
+        ],
+        "opo::host": {
+          "is_host": true,
+          "accepts": [
+            "IfcDoor",
+            "IfcWindow",
+            "IfcOpeningElement",
+            "IfcVoidingFeature",
+            "IfcProjectionElement",
+            "IfcShadingDevice"
+          ],
+          "provides": {
+            "thickness": "total_thickness",
+            "y_max": "left_face",
+            "y_min": "left_face - total_thickness",
+            "bottom": "bottom",
+            "top": "top"
+          },
+          "joins": {
+            "by": "material",
+            "rule": "Where walls meet, layers of the same material join without a line; core joins core, finishes wrap. Done by the application."
+          },
+          "level": "Placed on a storey; z = 0 is the storey elevation."
+        },
+        "opo::handles": [
+          {
+            "slot": "path",
+            "kind": "points",
+            "view": [
+              "plan"
+            ]
+          },
+          {
+            "parameter": "unconnected_height",
+            "view": [
+              "elevation",
+              "model"
+            ],
+            "at": "[path[1][1], path[1][2], top]",
+            "axis": "z",
+            "visible": "top_mode = \"unconnected\""
+          }
+        ],
+        "opo::materials": {
+          "brick_masonry": {
+            "label": "Brick masonry",
+            "category": "masonry",
+            "colour": "#b5653f",
+            "cut": {
+              "hatch": "masonry"
+            },
+            "surface": {
+              "hatch": "brick_stretcher_elevation"
+            },
+            "ifc_name": "Brick masonry"
+          },
+          "concrete_block": {
+            "label": "Concrete block masonry",
+            "category": "masonry",
+            "colour": "#9e9b94",
+            "cut": {
+              "hatch": "block"
+            },
+            "ifc_name": "Concrete block masonry"
+          },
+          "mineral_wool": {
+            "label": "Mineral wool insulation",
+            "category": "insulation",
+            "colour": "#e9d27a",
+            "cut": {
+              "hatch": "insulation_soft"
+            },
+            "ifc_name": "Mineral wool insulation"
+          },
+          "plaster": {
+            "label": "Gypsum plaster",
+            "category": "finish",
+            "colour": "#efece5",
+            "cut": {
+              "hatch": "plaster"
+            },
+            "ifc_name": "Gypsum plaster"
+          },
+          "plasterboard": {
+            "label": "Plasterboard",
+            "category": "finish",
+            "colour": "#f2f2f2",
+            "cut": {
+              "hatch": "solid_light"
+            },
+            "ifc_name": "Plasterboard"
+          },
+          "reinforced_concrete": {
+            "label": "Reinforced concrete",
+            "category": "concrete",
+            "colour": "#a9a69c",
+            "cut": {
+              "hatch": "reinforced_concrete"
+            },
+            "density": 2500,
+            "ifc_name": "Reinforced concrete"
+          },
+          "render": {
+            "label": "External render",
+            "category": "finish",
+            "colour": "#e6e0d2",
+            "cut": {
+              "hatch": "plaster"
+            },
+            "ifc_name": "External render"
+          },
+          "rigid_insulation": {
+            "label": "Rigid insulation board",
+            "category": "insulation",
+            "colour": "#e3e3e3",
+            "cut": {
+              "hatch": "insulation_rigid"
+            },
+            "ifc_name": "Rigid insulation board"
+          }
+        },
+        "opo::hatches": {
+          "block": {
+            "label": "Concrete block",
+            "kind": "lines",
+            "scale_mode": "paper",
+            "lines": [
+              {
+                "angle": 45,
+                "origin": [
+                  0.0,
+                  0.0
+                ],
+                "offset": [
+                  0,
+                  0.0028
+                ]
+              },
+              {
+                "angle": 135,
+                "origin": [
+                  0.0,
+                  0.0
+                ],
+                "offset": [
+                  0,
+                  0.0028
+                ]
+              }
+            ]
+          },
+          "brick_stretcher_elevation": {
+            "label": "Brickwork, stretcher bond (elevation, real size)",
+            "kind": "lines",
+            "scale_mode": "model",
+            "lines": [
+              {
+                "angle": 0,
+                "origin": [
+                  0.0,
+                  0.0
+                ],
+                "offset": [
+                  0,
+                  0.075
+                ]
+              },
+              {
+                "angle": 90,
+                "origin": [
+                  0.0,
+                  0.0
+                ],
+                "offset": [
+                  0.075,
+                  -0.1125
+                ],
+                "dashes": [
+                  0.075,
+                  -0.075
+                ]
+              }
+            ],
+            "note": "225 \u00d7 75 mm module (brick + joint), illustrative."
+          },
+          "insulation_rigid": {
+            "label": "Insulation, rigid",
+            "kind": "lines",
+            "scale_mode": "paper",
+            "lines": [
+              {
+                "angle": 45,
+                "origin": [
+                  0.0,
+                  0.0
+                ],
+                "offset": [
+                  0,
+                  0.0035
+                ]
+              },
+              {
+                "angle": 135,
+                "origin": [
+                  0.0,
+                  0.0
+                ],
+                "offset": [
+                  0,
+                  0.0035
+                ]
+              },
+              {
+                "angle": 0,
+                "origin": [
+                  0.0,
+                  0.0
+                ],
+                "offset": [
+                  0,
+                  0.0035
+                ],
+                "dashes": [
+                  0.0005,
+                  -0.003
+                ]
+              }
+            ]
+          },
+          "insulation_soft": {
+            "label": "Insulation, soft (zigzag)",
+            "kind": "lines",
+            "scale_mode": "paper",
+            "lines": [
+              {
+                "angle": 51.34019174590991,
+                "origin": [
+                  0,
+                  0
+                ],
+                "offset": [
+                  0.001952172,
+                  0.001561738
+                ],
+                "dashes": [
+                  0.003201562,
+                  -0.003201562
+                ]
+              },
+              {
+                "angle": -51.34019174590991,
+                "origin": [
+                  0.002,
+                  0.0025
+                ],
+                "offset": [
+                  -0.001952172,
+                  0.001561738
+                ],
+                "dashes": [
+                  0.003201562,
+                  -0.003201562
+                ]
+              }
+            ]
+          },
+          "masonry": {
+            "label": "Masonry",
+            "kind": "lines",
+            "scale_mode": "paper",
+            "lines": [
+              {
+                "angle": 45,
+                "origin": [
+                  0.0,
+                  0.0
+                ],
+                "offset": [
+                  0,
+                  0.0014
+                ]
+              }
+            ]
+          },
+          "plaster": {
+            "label": "Plaster / render",
+            "kind": "lines",
+            "scale_mode": "paper",
+            "lines": [
+              {
+                "angle": 0,
+                "origin": [
+                  0.0,
+                  0.0
+                ],
+                "offset": [
+                  0.0006,
+                  0.0009
+                ],
+                "dashes": [
+                  0,
+                  -0.0013
+                ]
+              }
+            ]
+          },
+          "reinforced_concrete": {
+            "label": "Reinforced concrete",
+            "kind": "lines",
+            "scale_mode": "paper",
+            "lines": [
+              {
+                "angle": 45,
+                "origin": [
+                  0.0,
+                  0.0
+                ],
+                "offset": [
+                  0,
+                  0.0024
+                ]
+              },
+              {
+                "angle": 0,
+                "origin": [
+                  0.0,
+                  0.0
+                ],
+                "offset": [
+                  0.0011,
+                  0.0019
+                ],
+                "dashes": [
+                  0,
+                  -0.0027
+                ]
+              }
+            ]
+          },
+          "solid_light": {
+            "label": "Solid, light grey",
+            "kind": "solid",
+            "colour": "#d4d4d4"
+          }
+        },
+        "opo::ifc": {
+          "class": "IfcWall",
+          "predefinedType": "if predefined_type = \"USERDEFINED\" or predefined_type = \"NOTDEFINED\" then predefined_type else predefined_type",
+          "objectType": "if predefined_type = \"USERDEFINED\" then object_type else null",
+          "property_sets": "all parameters of type property_set, with the values set by `value` formulas",
+          "properties": {
+            "Pset_WallCommon.LoadBearing": "load_bearing",
+            "Pset_WallCommon.IsExternal": "is_external"
+          },
+          "quantities": {
+            "Qto_WallBaseQuantities": {
+              "values": {
+                "Length": "path_length",
+                "Width": "total_thickness",
+                "Height": "max_height"
+              },
+              "from_geometry": [
+                "GrossFootPrintArea",
+                "NetFootPrintArea",
+                "GrossSideArea",
+                "NetSideArea",
+                "GrossVolume",
+                "NetVolume",
+                "GrossWeight",
+                "NetWeight"
+              ]
+            }
+          },
+          "parameter_pset": "OPO_Parameters",
+          "material_layer_set": {
+            "layers": "layers",
+            "LayerSetDirection": "\"AXIS2\"",
+            "DirectionSense": "\"NEGATIVE\"",
+            "OffsetFromReferenceLine": "left_face",
+            "note": "First layer = left of the path; IfcMaterialLayer.Material from each layer's material."
+          }
+        }
+      },
+      "children": {
+        "Model_layer_solids_1": "b85a0556-7602-5382-b0ce-2d0ba7c955fa",
+        "Model_layer_solids_2": "2496a844-7a25-5e40-8208-5862a1808b30",
+        "Model_layer_solids_3": "d610fa51-708f-56e4-8ad3-cadea9a92bd7",
+        "Plan_layer_bands_1": "39d2c28c-1dcc-5e39-aeec-f8c4cec112c0",
+        "Plan_layer_bands_2": "6bba4f4f-c27d-58e6-bdbd-07524ae9fd16",
+        "Plan_layer_bands_3": "2d7f33a6-52d1-5d6c-b354-d5a96bbecfc2",
+        "Plan_outline_1": "384c31ea-0bdf-59df-99ed-883f5ffc3623"
+      }
+    },
+    {
+      "path": "b85a0556-7602-5382-b0ce-2d0ba7c955fa",
+      "attributes": {
+        "opo::representation": "model.medium",
+        "usd::usdgeom::mesh": {
+          "points": [
+            [
+              0.0,
+              0.115,
+              0.0
+            ],
+            [
+              0.0,
+              0.1,
+              0.0
+            ],
+            [
+              5.0,
+              0.1,
+              0.0
+            ],
+            [
+              5.0,
+              0.115,
+              0.0
+            ],
+            [
+              0.0,
+              0.115,
+              3.0
+            ],
+            [
+              0.0,
+              0.1,
+              3.0
+            ],
+            [
+              5.0,
+              0.1,
+              3.0
+            ],
+            [
+              5.0,
+              0.115,
+              3.0
+            ]
+          ],
+          "faceVertexIndices": [
+            2,
+            0,
+            3,
+            2,
+            1,
+            0,
+            6,
+            7,
+            4,
+            6,
+            4,
+            5,
+            0,
+            1,
+            5,
+            0,
+            5,
+            4,
+            1,
+            2,
+            6,
+            1,
+            6,
+            5,
+            2,
+            3,
+            7,
+            2,
+            7,
+            6,
+            3,
+            0,
+            4,
+            3,
+            4,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "path": "2496a844-7a25-5e40-8208-5862a1808b30",
+      "attributes": {
+        "opo::representation": "model.medium",
+        "usd::usdgeom::mesh": {
+          "points": [
+            [
+              0.0,
+              0.1,
+              0.0
+            ],
+            [
+              0.0,
+              -0.1,
+              0.0
+            ],
+            [
+              5.0,
+              -0.1,
+              0.0
+            ],
+            [
+              5.0,
+              0.1,
+              0.0
+            ],
+            [
+              0.0,
+              0.1,
+              3.0
+            ],
+            [
+              0.0,
+              -0.1,
+              3.0
+            ],
+            [
+              5.0,
+              -0.1,
+              3.0
+            ],
+            [
+              5.0,
+              0.1,
+              3.0
+            ]
+          ],
+          "faceVertexIndices": [
+            2,
+            0,
+            3,
+            2,
+            1,
+            0,
+            6,
+            7,
+            4,
+            6,
+            4,
+            5,
+            0,
+            1,
+            5,
+            0,
+            5,
+            4,
+            1,
+            2,
+            6,
+            1,
+            6,
+            5,
+            2,
+            3,
+            7,
+            2,
+            7,
+            6,
+            3,
+            0,
+            4,
+            3,
+            4,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "path": "d610fa51-708f-56e4-8ad3-cadea9a92bd7",
+      "attributes": {
+        "opo::representation": "model.medium",
+        "usd::usdgeom::mesh": {
+          "points": [
+            [
+              0.0,
+              -0.1,
+              0.0
+            ],
+            [
+              0.0,
+              -0.115,
+              0.0
+            ],
+            [
+              5.0,
+              -0.115,
+              0.0
+            ],
+            [
+              5.0,
+              -0.1,
+              0.0
+            ],
+            [
+              0.0,
+              -0.1,
+              3.0
+            ],
+            [
+              0.0,
+              -0.115,
+              3.0
+            ],
+            [
+              5.0,
+              -0.115,
+              3.0
+            ],
+            [
+              5.0,
+              -0.1,
+              3.0
+            ]
+          ],
+          "faceVertexIndices": [
+            2,
+            0,
+            3,
+            2,
+            1,
+            0,
+            6,
+            7,
+            4,
+            6,
+            4,
+            5,
+            0,
+            1,
+            5,
+            0,
+            5,
+            4,
+            1,
+            2,
+            6,
+            1,
+            6,
+            5,
+            2,
+            3,
+            7,
+            2,
+            7,
+            6,
+            3,
+            0,
+            4,
+            3,
+            4,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "path": "39d2c28c-1dcc-5e39-aeec-f8c4cec112c0",
+      "attributes": {
+        "opo::representation": "plan.medium",
+        "usd::usdgeom::basiscurves": {
+          "points": [
+            [
+              0.0,
+              0.115,
+              0.0
+            ],
+            [
+              5.0,
+              0.115,
+              0.0
+            ],
+            [
+              5.0,
+              0.1,
+              0.0
+            ],
+            [
+              0.0,
+              0.1,
+              0.0
+            ],
+            [
+              0.0,
+              0.115,
+              0.0
+            ]
+          ],
+          "curveVertexCounts": [
+            5
+          ]
+        },
+        "opo::line_class": "cut"
+      }
+    },
+    {
+      "path": "6bba4f4f-c27d-58e6-bdbd-07524ae9fd16",
+      "attributes": {
+        "opo::representation": "plan.medium",
+        "usd::usdgeom::basiscurves": {
+          "points": [
+            [
+              0.0,
+              0.1,
+              0.0
+            ],
+            [
+              5.0,
+              0.1,
+              0.0
+            ],
+            [
+              5.0,
+              -0.1,
+              0.0
+            ],
+            [
+              0.0,
+              -0.1,
+              0.0
+            ],
+            [
+              0.0,
+              0.1,
+              0.0
+            ]
+          ],
+          "curveVertexCounts": [
+            5
+          ]
+        },
+        "opo::line_class": "cut"
+      }
+    },
+    {
+      "path": "2d7f33a6-52d1-5d6c-b354-d5a96bbecfc2",
+      "attributes": {
+        "opo::representation": "plan.medium",
+        "usd::usdgeom::basiscurves": {
+          "points": [
+            [
+              0.0,
+              -0.1,
+              0.0
+            ],
+            [
+              5.0,
+              -0.1,
+              0.0
+            ],
+            [
+              5.0,
+              -0.115,
+              0.0
+            ],
+            [
+              0.0,
+              -0.115,
+              0.0
+            ],
+            [
+              0.0,
+              -0.1,
+              0.0
+            ]
+          ],
+          "curveVertexCounts": [
+            5
+          ]
+        },
+        "opo::line_class": "cut"
+      }
+    },
+    {
+      "path": "384c31ea-0bdf-59df-99ed-883f5ffc3623",
+      "attributes": {
+        "opo::representation": "plan.medium",
+        "usd::usdgeom::basiscurves": {
+          "points": [
+            [
+              0.0,
+              0.115,
+              0.0
+            ],
+            [
+              5.0,
+              0.115,
+              0.0
+            ],
+            [
+              5.0,
+              -0.115,
+              0.0
+            ],
+            [
+              0.0,
+              -0.115,
+              0.0
+            ],
+            [
+              0.0,
+              0.115,
+              0.0
+            ]
+          ],
+          "curveVertexCounts": [
+            5
+          ]
+        },
+        "opo::line_class": "cut"
+      }
+    }
+  ]
+}

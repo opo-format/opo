@@ -467,7 +467,11 @@
                 "enum": [
                   "profile",
                   "path",
-                  "roll"
+                  "roll",
+                  "start_cut",
+                  "end_cut",
+                  "start_cut_normal",
+                  "end_cut_normal"
                 ]
               }
             }
@@ -758,7 +762,9 @@
                   "join",
                   "classes",
                   "overrides",
-                  "widths"
+                  "holes",
+                  "widths",
+                  "supports"
                 ]
               },
               "properties": {
