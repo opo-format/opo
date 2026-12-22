@@ -45,6 +45,14 @@ top_line: [[0, 2.5785], [2, 3.7332], [4, 2.5785]]
 
 For a hipped or more complex roof, one point for each place the underside bends.
 
+**Run the line past both ends of the path.** Beyond the first and last point the line stays level, and the corner of the wall beyond the end of its path (where it meets the eaves wall) is then higher than the roof's underside there. The result is a small wedge of wall inside the roof at each end. Add a point beyond each end that continues the slope, for example half a metre out:
+
+```
+top_line: [[-0.5, 2.2898], [0, 2.5785], [2, 3.7332], [4, 2.5785], [4.5, 2.2898]]
+```
+
+The same goes for a partition that ends at a gable or eaves wall under the roof. In the example house this leaves no shared space at any corner (opo-rs#284).
+
 ## What the engine does
 
 - The wall's layers end on the face or the line, in 3D, in IFC, and in sections.
