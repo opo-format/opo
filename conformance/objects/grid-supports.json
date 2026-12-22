@@ -270,7 +270,7 @@
       "expected": 2.0
      },
      {
-      "expr": "g.supports[0].path",
+      "expr": "g.supports[1].path",
       "expected": [
        [
         0.4,
@@ -285,7 +285,7 @@
       ]
      },
      {
-      "expr": "g.supports[0].length",
+      "expr": "g.supports[1].length",
       "expected": 5.2
      },
      {
