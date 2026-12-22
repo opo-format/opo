@@ -1,5 +1,5 @@
 ---
-stage: 1          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
+stage: 2          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
 issue: "opo-format/library#249"
 spec_version: "0.2"
 ---
@@ -77,6 +77,17 @@ All values come from the geometry of the example above. No norm value is used.
 6. **Rows of different heights.** A surface of height 5.7 m (`base` 0, `top` 5.7) and `v: {sections: [{length: 3.3, pattern: [{size: 0.9, cls: "spandrel"}, {size: 2.4, cls: "vision"}], distribution: "fixed"}, {length: 2.4, pattern: [{size: 0.9, cls: "spandrel"}, {size: 1.5, cls: "vision"}], distribution: "fixed"}]}`. 3.3 + 2.4 = 5.7. Expected lines at v = 0, 0.9, 3.3, 4.2, 5.7: classes `border`, `division`, `break`, `division`, `border`. Four rows: 0.9 (spandrel), 2.4 (vision), 0.9 (spandrel), 1.5 (vision); indices 0 to 3. With `u` as in the example (4 columns): 16 cells, 40 segments (20 horizontal, 5 lines x 4 columns; 20 vertical, 5 lines x 4 rows).
 7. **Sections that do not add up.** Lengths 3.3 and 2.0 over 5.7: invalid, a check fails. A section of length 0 or negative: invalid. `sections` together with `pattern` or `within`: invalid.
 8. **One section equals no sections.** `sections: [{length: 3.3, pattern: [{size: 0.9, cls: "spandrel"}, {size: 2.4, cls: "vision"}], distribution: "fixed"}]` over 3.3 m gives the same lines and bays as the same `pattern` and `distribution` without `sections`: lines 0, 0.9, 3.3.
+
+## Implementation notes (stage 2)
+
+- Order in the results: sub-cells and inner segments come after all the main cells and segments, so existing ids and positions do not move. The conformance cases read them by position.
+- A cell has `subdivided`, `parts` and `parent` always; a segment has `parent` only if it is an inner segment of a sub-grid.
+- `classes` in a `grid` edit is a context of two class names, `segment` and `cell` (the proposal said "unless `classes` says otherwise" without a form). The FEEL class rules of 0001 §2 are not used in an edit.
+- A `grid` edit on a cell that already has a sub-grid replaces it (the proposal says both "replaces" and "invalid"; the invalid case is a sub-cell). A `values` edit with `grid` is invalid, like `values` with `component: null`.
+- A `grid` edit on a polygon surface (proposal 0014) is invalid in this stage.
+- `line_cls` of an inner segment is always `"division"`.
+- Open questions 1 to 4 stay open.
+- Conformance: case 6 to 8 are `layout` cases in `feel/cases.json`; the cell cases are in `objects/grid-subgrid.json`. Case 6 on a whole wall (16 cells, 40 segments) is tested in opo-rs, since the fixture has a fixed `v`.
 
 ## Open questions
 
