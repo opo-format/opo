@@ -47,6 +47,8 @@ A grid inside one cell (proposal 0031) — `objects/grid-subgrid.json` (same fix
 
 Supports behind the panels (proposal 0030) — `objects/grid-supports.json` (fixture `examples/grid/stick-wall` with the slot `supports`, on a straight wall of 6 m, 3.3 m high, and a wall of two runs, 6 m and 3 m): uprights every 1.2 m or less, with the ends, behind and in front of the surface, shifted along (inside, past the end and below 0), the turn of the profile (90°, −90°, 360°), level members and their turn, two rules, two runs, invalid rules (`unused_supports`) and edits by id. Steps read `g.supports`, `g.unused_supports` and `g.unused_overrides`.
 
+Supports cut at openings (proposals 0030 and 0029) — `objects/grid-supports-holes.json` (same fixture and wall; the fixture's own geometry is unchanged): a wall without holes (one run each), uprights under a door, cut through (no runs), split by a window, on the edge of a hole, level members across a door, behind the surface, a hole below `base`, a hole at the wall's start with `ends`, a second run of the baseline (upright and level), and an edit that removes a cut support. Steps read `runs` of each support and `support_runs(g)`.
+
 Cases cover: the defaults, every predefined type, every option of every choice parameter, every boolean flipped, every variant in the object's layer files, every rule set (alone and with each variant), and hand-picked cases (L-shaped walls, a slab with a hole, a sloped beam with extensions, a stair under a rule set, an arched opening, a slab opening).
 
 ## Wall meetings — `joins/*.json`
