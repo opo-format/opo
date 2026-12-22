@@ -1,0 +1,1089 @@
+{
+ "description": "Added and subtracted solids on a wall in a scene (proposal 0047, stage 3): the vertical section across the wall, the volume of each layer and the plan areas follow the list. The wall is the fixture `examples/solids/solid-list-layered-wall` (the class template IfcWall with the slot `solids`): 5 m along x from 0, 3 m high from z = 0 (`top_mode` `unconnected`), layers of 15 mm finish, 200 mm structure (the core) and 15 mm finish, front to back, centred on its path, so the front face is at y = 0.115. `solids` is the input of the case. `volume` is the exact volume of the wall's solid. `layer_volumes` is `[gross, net]` of each layer in m3 (gross: the layer before the openings and cuts, plus what the list adds to the core layer; net: what is left). `section` is the area of each layer in a vertical section across the wall at x = `section_at`, `section_away` at x = `section_away_at` (a distance along the path); `plan` the area of each layer in the plan cut at 1.2 m (to `plan_tolerance`: the engine's polygon operations are good to a few nanometres). The layers add up to the wall: the sum of the net volumes is `volume`. `warnings` are texts the notes of the wall must contain beyond the standing note (empty: none). Every number was worked out by hand from the geometry.",
+ "tolerance": 1e-09,
+ "wall": "../fixtures/examples/solids/solid-list-layered-wall",
+ "values": {
+  "top_mode": "unconnected",
+  "unconnected_height": 3.0
+ },
+ "path": [
+  [
+   0,
+   0
+  ],
+  [
+   5,
+   0
+  ]
+ ],
+ "section_at": 2.5,
+ "section_away_at": 1.0,
+ "cases": [
+  {
+   "id": "no list",
+   "note": "The wall of today: 5 x 3 x 0.23 = 3.45 m3; layers 0.225, 3.0 and 0.225 m3. A section across it: 3 x each thickness (0.045, 0.6, 0.045 m2). Plan at 1.2 m: 5 x each thickness (0.075, 1.0, 0.075 m2).",
+   "solids": [],
+   "expected": {
+    "volume": 3.45,
+    "layer_volumes": [
+     [
+      0.22499999999999998,
+      0.22499999999999998
+     ],
+     [
+      3.0,
+      3.0
+     ],
+     [
+      0.22499999999999998,
+      0.22499999999999998
+     ]
+    ],
+    "section": [
+     0.045,
+     0.6,
+     0.045
+    ],
+    "section_away": [
+     0.045,
+     0.6,
+     0.045
+    ],
+    "plan": [
+     0.075,
+     1.0,
+     0.075
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "id": "niche",
+   "note": "A niche 0.6 x 0.12 x 1.0 m in the middle of the front face, not through: it takes all of the front finish (0.6 x 0.015 x 1 = 0.009) and 0.105 of the core (0.063) = 0.072. Body 3.45 - 0.072 = 3.378; layers 0.216, 2.937, 0.225 (the sum is the body). Section at x = 2.5: finish 0.045 - 0.015 = 0.030, core 0.6 - 1.0 x 0.105 = 0.495; at x = 1 nothing is taken. Plan at 1.2 m (inside the niche's height): 0.075 - 0.009 = 0.066, 1.0 - 0.063 = 0.937.",
+   "solids": [
+    {
+     "op": "subtract",
+     "solid": {
+      "kind": "extrusion",
+      "outer": [
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.5999999999999996,
+         0.5999999999999996
+        ],
+        "points": [
+         [
+          2.2,
+          -0.005,
+          1.0
+         ],
+         [
+          2.8,
+          -0.005,
+          1.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.12000000000000001,
+         0.12000000000000001
+        ],
+        "points": [
+         [
+          2.8,
+          -0.005,
+          1.0
+         ],
+         [
+          2.8,
+          0.115,
+          1.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.5999999999999996,
+         0.5999999999999996
+        ],
+        "points": [
+         [
+          2.8,
+          0.115,
+          1.0
+         ],
+         [
+          2.2,
+          0.115,
+          1.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.12000000000000001,
+         0.12000000000000001
+        ],
+        "points": [
+         [
+          2.2,
+          0.115,
+          1.0
+         ],
+         [
+          2.2,
+          -0.005,
+          1.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       }
+      ],
+      "holes": [],
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    }
+   ],
+   "expected": {
+    "volume": 3.378,
+    "layer_volumes": [
+     [
+      0.22499999999999998,
+      0.21599999999999997
+     ],
+     [
+      3.0,
+      2.937
+     ],
+     [
+      0.22499999999999998,
+      0.22499999999999998
+     ]
+    ],
+    "section": [
+     0.03,
+     0.495,
+     0.045
+    ],
+    "section_away": [
+     0.045,
+     0.6,
+     0.045
+    ],
+    "plan": [
+     0.066,
+     0.937,
+     0.075
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "id": "pilaster",
+   "note": "A pilaster 0.4 x 0.1 x 3 m on the front face (0.12 m3). The core layer gains it as one part: body 3.45 + 0.12 = 3.57; layers 0.225, 3.12, 0.225. Section at x = 2.5: core 0.6 + 3 x 0.1 = 0.9 m2, the finishes as before. Plan at 1.2 m: core 1.0 + 0.4 x 0.1 = 1.04.",
+   "solids": [
+    {
+     "op": "add",
+     "solid": {
+      "kind": "extrusion",
+      "outer": [
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.40000000000000036,
+         0.40000000000000036
+        ],
+        "points": [
+         [
+          2.3,
+          0.115,
+          0.0
+         ],
+         [
+          2.7,
+          0.115,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.09999999999999999,
+         0.09999999999999999
+        ],
+        "points": [
+         [
+          2.7,
+          0.115,
+          0.0
+         ],
+         [
+          2.7,
+          0.215,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.40000000000000036,
+         0.40000000000000036
+        ],
+        "points": [
+         [
+          2.7,
+          0.215,
+          0.0
+         ],
+         [
+          2.3,
+          0.215,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.09999999999999999,
+         0.09999999999999999
+        ],
+        "points": [
+         [
+          2.3,
+          0.215,
+          0.0
+         ],
+         [
+          2.3,
+          0.115,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       }
+      ],
+      "holes": [],
+      "direction": [
+       0.0,
+       0.0,
+       3.0
+      ]
+     }
+    }
+   ],
+   "expected": {
+    "volume": 3.5700000000000003,
+    "layer_volumes": [
+     [
+      0.22499999999999998,
+      0.22499999999999998
+     ],
+     [
+      3.12,
+      3.12
+     ],
+     [
+      0.22499999999999998,
+      0.22499999999999998
+     ]
+    ],
+    "section": [
+     0.045,
+     0.9,
+     0.045
+    ],
+    "section_away": [
+     0.045,
+     0.6,
+     0.045
+    ],
+    "plan": [
+     0.075,
+     1.04,
+     0.075
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "id": "pilaster over the finish",
+   "note": "The same pilaster starting at the core (y from 0.1): it covers the front finish where it stands (0.4 x 0.015 x 3 = 0.018), the core layer gains the whole of it (0.4 x 0.115 x 3 = 0.138). Body 3.45 - 0.018 + 0.138 = 3.57; layers 0.207, 3.138, 0.225. Section at x = 2.5: the finish is gone (0.045 - 0.045 = 0), the core 0.6 + 3 x 0.115 = 0.945. Plan at 1.2 m: finish 0.075 - 0.006 = 0.069, core 1.0 + 0.046 = 1.046.",
+   "solids": [
+    {
+     "op": "add",
+     "solid": {
+      "kind": "extrusion",
+      "outer": [
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.40000000000000036,
+         0.40000000000000036
+        ],
+        "points": [
+         [
+          2.3,
+          0.1,
+          0.0
+         ],
+         [
+          2.7,
+          0.1,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.11499999999999999,
+         0.11499999999999999
+        ],
+        "points": [
+         [
+          2.7,
+          0.1,
+          0.0
+         ],
+         [
+          2.7,
+          0.215,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.40000000000000036,
+         0.40000000000000036
+        ],
+        "points": [
+         [
+          2.7,
+          0.215,
+          0.0
+         ],
+         [
+          2.3,
+          0.215,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.11499999999999999,
+         0.11499999999999999
+        ],
+        "points": [
+         [
+          2.3,
+          0.215,
+          0.0
+         ],
+         [
+          2.3,
+          0.1,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       }
+      ],
+      "holes": [],
+      "direction": [
+       0.0,
+       0.0,
+       3.0
+      ]
+     }
+    }
+   ],
+   "expected": {
+    "volume": 3.5700000000000003,
+    "layer_volumes": [
+     [
+      0.22499999999999998,
+      0.207
+     ],
+     [
+      3.138,
+      3.138
+     ],
+     [
+      0.22499999999999998,
+      0.22499999999999998
+     ]
+    ],
+    "section": [
+     0.0,
+     0.945,
+     0.045
+    ],
+    "section_away": [
+     0.045,
+     0.6,
+     0.045
+    ],
+    "plan": [
+     0.069,
+     1.046,
+     0.075
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "id": "niche and pilaster",
+   "note": "Both, the niche first: they do not meet, so the numbers are those of the two cases together: body 3.45 - 0.072 + 0.12 = 3.498; layers 0.216, 3.057, 0.225.",
+   "solids": [
+    {
+     "op": "subtract",
+     "solid": {
+      "kind": "extrusion",
+      "outer": [
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.5999999999999996,
+         0.5999999999999996
+        ],
+        "points": [
+         [
+          2.2,
+          -0.005,
+          1.0
+         ],
+         [
+          2.8,
+          -0.005,
+          1.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.12000000000000001,
+         0.12000000000000001
+        ],
+        "points": [
+         [
+          2.8,
+          -0.005,
+          1.0
+         ],
+         [
+          2.8,
+          0.115,
+          1.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.5999999999999996,
+         0.5999999999999996
+        ],
+        "points": [
+         [
+          2.8,
+          0.115,
+          1.0
+         ],
+         [
+          2.2,
+          0.115,
+          1.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.12000000000000001,
+         0.12000000000000001
+        ],
+        "points": [
+         [
+          2.2,
+          0.115,
+          1.0
+         ],
+         [
+          2.2,
+          -0.005,
+          1.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       }
+      ],
+      "holes": [],
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "op": "add",
+     "solid": {
+      "kind": "extrusion",
+      "outer": [
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.40000000000000036,
+         0.40000000000000036
+        ],
+        "points": [
+         [
+          2.3,
+          0.115,
+          0.0
+         ],
+         [
+          2.7,
+          0.115,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.09999999999999999,
+         0.09999999999999999
+        ],
+        "points": [
+         [
+          2.7,
+          0.115,
+          0.0
+         ],
+         [
+          2.7,
+          0.215,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.40000000000000036,
+         0.40000000000000036
+        ],
+        "points": [
+         [
+          2.7,
+          0.215,
+          0.0
+         ],
+         [
+          2.3,
+          0.215,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.09999999999999999,
+         0.09999999999999999
+        ],
+        "points": [
+         [
+          2.3,
+          0.215,
+          0.0
+         ],
+         [
+          2.3,
+          0.115,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       }
+      ],
+      "holes": [],
+      "direction": [
+       0.0,
+       0.0,
+       3.0
+      ]
+     }
+    }
+   ],
+   "expected": {
+    "volume": 3.498,
+    "layer_volumes": [
+     [
+      0.22499999999999998,
+      0.21599999999999997
+     ],
+     [
+      3.12,
+      3.057
+     ],
+     [
+      0.22499999999999998,
+      0.22499999999999998
+     ]
+    ],
+    "section": [
+     0.03,
+     0.795,
+     0.045
+    ],
+    "section_away": [
+     0.045,
+     0.6,
+     0.045
+    ],
+    "plan": [
+     0.066,
+     0.977,
+     0.075
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "id": "niche, with a slab on top",
+   "slab": true,
+   "note": "The niche of the case above in a scene with the slab: the layers cut where the wall meets the slab lose the niche as the wall's layers do: -0.009 m3 from the front finish and -0.063 m3 from the core. They add up to the wall's solid. A section drawn from the cut layers at x = 2.5 changes by -0.015 and -0.105 m2.",
+   "solids": [
+    {
+     "op": "subtract",
+     "solid": {
+      "kind": "extrusion",
+      "outer": [
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.5999999999999996,
+         0.5999999999999996
+        ],
+        "points": [
+         [
+          2.2,
+          -0.005,
+          1.0
+         ],
+         [
+          2.8,
+          -0.005,
+          1.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.12000000000000001,
+         0.12000000000000001
+        ],
+        "points": [
+         [
+          2.8,
+          -0.005,
+          1.0
+         ],
+         [
+          2.8,
+          0.115,
+          1.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.5999999999999996,
+         0.5999999999999996
+        ],
+        "points": [
+         [
+          2.8,
+          0.115,
+          1.0
+         ],
+         [
+          2.2,
+          0.115,
+          1.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.12000000000000001,
+         0.12000000000000001
+        ],
+        "points": [
+         [
+          2.2,
+          0.115,
+          1.0
+         ],
+         [
+          2.2,
+          -0.005,
+          1.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       }
+      ],
+      "holes": [],
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    }
+   ],
+   "expected": {
+    "cut_change": [
+     -0.009,
+     -0.063,
+     0.0
+    ],
+    "cut_section_change": [
+     -0.015,
+     -0.105,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "pilaster over the finish 2.5 m high, with a slab on top",
+   "slab": true,
+   "note": "A pilaster 0.4 x 0.115 x 2.5 m starting at the core: the front finish loses 0.4 x 0.015 x 2.5 = 0.015 m3, the core gains 0.4 x 0.115 x 2.5 = 0.115 m3 (as one part); in a section at x = 2.5 -0.0375 and +0.2875 m2.",
+   "solids": [
+    {
+     "op": "add",
+     "solid": {
+      "kind": "extrusion",
+      "outer": [
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.40000000000000036,
+         0.40000000000000036
+        ],
+        "points": [
+         [
+          2.3,
+          0.1,
+          0.0
+         ],
+         [
+          2.7,
+          0.1,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.11499999999999999,
+         0.11499999999999999
+        ],
+        "points": [
+         [
+          2.7,
+          0.1,
+          0.0
+         ],
+         [
+          2.7,
+          0.215,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.40000000000000036,
+         0.40000000000000036
+        ],
+        "points": [
+         [
+          2.7,
+          0.215,
+          0.0
+         ],
+         [
+          2.3,
+          0.215,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.11499999999999999,
+         0.11499999999999999
+        ],
+        "points": [
+         [
+          2.3,
+          0.215,
+          0.0
+         ],
+         [
+          2.3,
+          0.1,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       }
+      ],
+      "holes": [],
+      "direction": [
+       0.0,
+       0.0,
+       2.5
+      ]
+     }
+    }
+   ],
+   "expected": {
+    "cut_change": [
+     -0.015,
+     0.115,
+     0.0
+    ],
+    "cut_section_change": [
+     -0.0375,
+     0.2875,
+     0.0
+    ]
+   }
+  }
+ ],
+ "plan_tolerance": 1e-07,
+ "slab": {
+  "note": "A slab on top of the wall: its top at z = 3, a screed of 0.06 m over a core of 0.2 m, its boundary 5 x 2 m centred on the wall. Where it meets the wall the layers are cut by the table of proposal 0011. The list works lower down (z up to 2.5), where the slab is not, so each part of the wall loses and gains exactly what the list takes and adds.",
+  "top": 3.0,
+  "layers": [
+   {
+    "material": "screed",
+    "thickness": 0.06,
+    "function": "finish"
+   },
+   {
+    "material": "concrete",
+    "thickness": 0.2,
+    "function": "structure",
+    "core": true
+   }
+  ],
+  "boundary": [
+   [
+    0,
+    -1
+   ],
+   [
+    5,
+    -1
+   ],
+   [
+    5,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ]
+ }
+}
