@@ -55,7 +55,7 @@ A boundary that crosses itself, arcs that cross other edges, a slope angle other
 ## Staging
 
 1. This proposal at stage 1.
-2. Round and rounded-rectangle boundaries with one angle (cones joined to planes by straight generators), built from `revolve` and `extrude`: the first library object release.
+2. **Done** (library `roof-pitched` 0.10.0, library#404): a convex boundary whose corners are rounded with one radius, one angle, hip form. No engine or spec change was needed. The roof is the roof of the boundary moved in by the radius, raised by `radius × tan(angle)`, with a flat strip along every straight edge and a true cone, an exact `revolve` of a parallelogram profile, over every corner. The input stays the boundary polygon plus a radius (`corner_radius`), so the general stage can read the same boundary with real arcs. Plumb cut only, no holes, no cutting roofs. Check against the proposal: 10 × 6 m, radius 1 m, 30°: slopes 68.291 m², volume 24.926 m³ (exact).
 3. Any boundary of lines and arcs with one angle: the medial axis of lines and arcs and the prism between surfaces.
 4. One angle for each edge, gable edges, flat cut-off.
 
