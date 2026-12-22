@@ -288,10 +288,31 @@
               "type": "string"
             },
             "component": {
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "An object id, or null for an empty cell (proposal 0028): the cell stays in the grid and no component is placed in it."
             },
             "values": {
               "type": "object"
+            }
+          },
+          "if": {
+            "required": [
+              "component"
+            ],
+            "properties": {
+              "component": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "values"
+              ]
             }
           }
         }

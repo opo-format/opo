@@ -1,0 +1,742 @@
+{
+ "suite": "objects",
+ "spec": "0.2",
+ "object": "../fixtures/examples/grid/stick-wall",
+ "label": "An empty cell in a grid (proposal 0028): a straight wall of 6 m, 4 columns and 2 rows",
+ "cases": [
+  {
+   "id": "one-empty-cell",
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3.3
+    },
+    "overrides": [
+     {
+      "cell": "c1.1",
+      "component": null
+     }
+    ]
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "count(g.cells)",
+      "expected": 8.0
+     },
+     {
+      "expr": "for c in g.cells return c.empty",
+      "expected": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       true,
+       false,
+       false
+      ]
+     },
+     {
+      "expr": "g.cells[6].id",
+      "expected": "c1.1"
+     },
+     {
+      "expr": "g.cells[6].outline",
+      "expected": [
+       [
+        1.5,
+        0.0,
+        0.9
+       ],
+       [
+        3.0,
+        0.0,
+        0.9
+       ],
+       [
+        3.0,
+        0.0,
+        3.3
+       ],
+       [
+        1.5,
+        0.0,
+        3.3
+       ]
+      ]
+     },
+     {
+      "expr": "g.cells[6].width",
+      "expected": 1.5
+     },
+     {
+      "expr": "g.cells[6].height",
+      "expected": 2.4
+     },
+     {
+      "expr": "g.cells[6].area",
+      "expected": 3.6
+     },
+     {
+      "expr": "count(g.segments)",
+      "expected": 22.0
+     },
+     {
+      "expr": "count(cells_with_component(g))",
+      "expected": 7.0
+     },
+     {
+      "expr": "g.unused_overrides",
+      "expected": []
+     }
+    ],
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "frames",
+       "solids": 22,
+       "volume": 0.256125,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "panels",
+       "solids": 7,
+       "volume": 0.454575,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "empty-cell-on-the-border",
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3.3
+    },
+    "overrides": [
+     {
+      "cell": "c0.1",
+      "component": null
+     }
+    ]
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "for c in g.cells return c.empty",
+      "expected": [
+       false,
+       false,
+       false,
+       false,
+       true,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "expr": "count(g.segments)",
+      "expected": 22.0
+     },
+     {
+      "expr": "count(cells_with_component(g))",
+      "expected": 7.0
+     },
+     {
+      "expr": "g.unused_overrides",
+      "expected": []
+     }
+    ],
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "frames",
+       "solids": 22,
+       "volume": 0.256125,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "panels",
+       "solids": 7,
+       "volume": 0.454575,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "empty-then-component",
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3.3
+    },
+    "overrides": [
+     {
+      "cell": "c2.0",
+      "component": null
+     },
+     {
+      "cell": "c2.0",
+      "component": "opo-format.org/examples/grid/panel"
+     }
+    ]
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "for c in g.cells return c.empty",
+      "expected": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "expr": "count(cells_with_component(g))",
+      "expected": 8.0
+     },
+     {
+      "expr": "g.unused_overrides",
+      "expected": []
+     }
+    ],
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "frames",
+       "solids": 22,
+       "volume": 0.256125,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "panels",
+       "solids": 8,
+       "volume": 0.5568,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "component-then-empty",
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3.3
+    },
+    "overrides": [
+     {
+      "cell": "c2.0",
+      "component": "opo-format.org/examples/grid/panel"
+     },
+     {
+      "cell": "c2.0",
+      "component": null
+     }
+    ]
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "for c in g.cells return c.empty",
+      "expected": [
+       false,
+       false,
+       true,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "expr": "count(cells_with_component(g))",
+      "expected": 7.0
+     },
+     {
+      "expr": "g.unused_overrides",
+      "expected": []
+     }
+    ],
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "frames",
+       "solids": 22,
+       "volume": 0.256125,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "panels",
+       "solids": 7,
+       "volume": 0.519825,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "merged-cell",
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3.3
+    },
+    "overrides": [
+     {
+      "remove": "h1.1"
+     },
+     {
+      "cell": "c1.0",
+      "component": null
+     }
+    ]
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "count(g.cells)",
+      "expected": 7.0
+     },
+     {
+      "expr": "for c in g.cells return c.id",
+      "expected": [
+       "c0.0",
+       "c1.0",
+       "c2.0",
+       "c3.0",
+       "c0.1",
+       "c2.1",
+       "c3.1"
+      ]
+     },
+     {
+      "expr": "g.cells[2].id",
+      "expected": "c1.0"
+     },
+     {
+      "expr": "g.cells[2].empty",
+      "expected": true
+     },
+     {
+      "expr": "g.cells[2].width",
+      "expected": 1.5
+     },
+     {
+      "expr": "g.cells[2].height",
+      "expected": 3.3
+     },
+     {
+      "expr": "count(g.segments)",
+      "expected": 21.0
+     },
+     {
+      "expr": "count(cells_with_component(g))",
+      "expected": 6.0
+     },
+     {
+      "expr": "g.unused_overrides",
+      "expected": []
+     }
+    ],
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "frames",
+       "solids": 21,
+       "volume": 0.24525,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "panels",
+       "solids": 6,
+       "volume": 0.4176,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "id-that-does-not-exist",
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3.3
+    },
+    "overrides": [
+     {
+      "cell": "c9.9",
+      "component": null
+     }
+    ]
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "for c in g.cells return c.empty",
+      "expected": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "expr": "g.unused_overrides",
+      "expected": [
+       {
+        "cell": "c9.9",
+        "component": null
+       }
+      ]
+     }
+    ],
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "frames",
+       "solids": 22,
+       "volume": 0.256125,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "panels",
+       "solids": 8,
+       "volume": 0.5568,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "stale-id-after-a-merge",
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3.3
+    },
+    "overrides": [
+     {
+      "remove": "h1.1"
+     },
+     {
+      "cell": "c1.1",
+      "component": null
+     }
+    ]
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "count(g.cells)",
+      "expected": 7.0
+     },
+     {
+      "expr": "g.cells[2].id",
+      "expected": "c1.0"
+     },
+     {
+      "expr": "g.cells[2].empty",
+      "expected": false
+     },
+     {
+      "expr": "for c in g.cells return c.empty",
+      "expected": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "expr": "g.unused_overrides",
+      "expected": [
+       {
+        "cell": "c1.1",
+        "component": null
+       }
+      ]
+     }
+    ],
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "frames",
+       "solids": 21,
+       "volume": 0.24525,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "panels",
+       "solids": 7,
+       "volume": 0.558975,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "invalid-edits",
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3.3
+    },
+    "overrides": [
+     {
+      "cell": "c1.1",
+      "component": null,
+      "values": {
+       "face": 0.1
+      }
+     },
+     {
+      "segment": "v1.0",
+      "component": null
+     }
+    ]
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "for c in g.cells return c.empty",
+      "expected": [
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false,
+       false
+      ]
+     },
+     {
+      "expr": "count(g.segments)",
+      "expected": 22.0
+     },
+     {
+      "expr": "g.unused_overrides",
+      "expected": [
+       {
+        "cell": "c1.1",
+        "component": null,
+        "values": {
+         "face": 0.1
+        }
+       },
+       {
+        "segment": "v1.0",
+        "component": null
+       }
+      ]
+     }
+    ],
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "frames",
+       "solids": 22,
+       "volume": 0.256125,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "panels",
+       "solids": 8,
+       "volume": 0.5568,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "list-of-cells-keeps-its-order",
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3.3
+    },
+    "overrides": [
+     {
+      "cell": "c1.1",
+      "component": null
+     }
+    ]
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "for c in g.cells return c.id",
+      "expected": [
+       "c0.0",
+       "c1.0",
+       "c2.0",
+       "c3.0",
+       "c0.1",
+       "c1.1",
+       "c2.1",
+       "c3.1"
+      ]
+     },
+     {
+      "expr": "for c in g.cells return c.row",
+      "expected": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     {
+      "expr": "for c in g.cells return c.column",
+      "expected": [
+       0.0,
+       1.0,
+       2.0,
+       3.0,
+       0.0,
+       1.0,
+       2.0,
+       3.0
+      ]
+     }
+    ],
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "frames",
+       "solids": 22,
+       "volume": 0.256125,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "panels",
+       "solids": 7,
+       "volume": 0.454575,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,460 @@
+{
+  "description": "Cuts between sloped elements (proposal 0011). The same form as `cuts.json`, and a layer may have `slope`: `[gx, gy]`. Then its bottom and top are planes, z = z0 + gx (x - x[0]) + gy (y - y[0]) with z0 the bottom and the top of `z`, and its sides are vertical; without `slope` the layer is flat. `expected` is the volume of each layer after the cuts, in m\u00b3 (relative tolerance 1e-6). The values were worked out by hand and agree with opo-rs (cuts with convex solids).",
+  "tolerance_relative": 1e-06,
+  "cases": [
+    {
+      "id": "sloped-slab-through-wall",
+      "elements": [
+        {
+          "kind": "wall",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                -0.1
+              ],
+              "z": [
+                -1,
+                3
+              ],
+              "core": false
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.1,
+                0.1
+              ],
+              "z": [
+                -1,
+                3
+              ],
+              "core": true
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0.1,
+                0.12
+              ],
+              "z": [
+                -1,
+                3
+              ],
+              "core": false
+            }
+          ]
+        },
+        {
+          "kind": "slab",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                3
+              ],
+              "z": [
+                -0.06,
+                0
+              ],
+              "core": false,
+              "slope": [
+                0,
+                0.1
+              ]
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                3
+              ],
+              "z": [
+                -0.26,
+                -0.06
+              ],
+              "core": true,
+              "slope": [
+                0,
+                0.1
+              ]
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          0.304,
+          3.2,
+          0.304
+        ],
+        [
+          0.7008,
+          2.336
+        ]
+      ],
+      "note": "test 1 with the slab rising 1 in 10 away from the wall and the wall taller: the slab's layers keep their vertical thickness, so each overlap is the same as in test 1. Each plaster loses 4 x 0.02 x 0.2 to the concrete; the screed loses 4 x 0.2 x 0.06 and the concrete 4 x 0.2 x 0.2 to the brick"
+    },
+    {
+      "id": "sloped-slab-through-wall-swapped",
+      "elements": [
+        {
+          "kind": "slab",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                3
+              ],
+              "z": [
+                -0.06,
+                0
+              ],
+              "core": false,
+              "slope": [
+                0,
+                0.1
+              ]
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                3
+              ],
+              "z": [
+                -0.26,
+                -0.06
+              ],
+              "core": true,
+              "slope": [
+                0,
+                0.1
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "wall",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.12,
+                -0.1
+              ],
+              "z": [
+                -1,
+                3
+              ],
+              "core": false
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.1,
+                0.1
+              ],
+              "z": [
+                -1,
+                3
+              ],
+              "core": true
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0.1,
+                0.12
+              ],
+              "z": [
+                -1,
+                3
+              ],
+              "core": false
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          0.7008,
+          2.336
+        ],
+        [
+          0.304,
+          3.2,
+          0.304
+        ]
+      ],
+      "note": "the same, slab listed first"
+    },
+    {
+      "id": "sloped-roof-on-slab",
+      "elements": [
+        {
+          "kind": "slab",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0,
+                3
+              ],
+              "z": [
+                -0.06,
+                0
+              ],
+              "core": false
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0,
+                3
+              ],
+              "z": [
+                -0.26,
+                -0.06
+              ],
+              "core": true
+            }
+          ]
+        },
+        {
+          "kind": "roof",
+          "layers": [
+            {
+              "x": [
+                3,
+                6
+              ],
+              "y": [
+                0,
+                3
+              ],
+              "z": [
+                -0.1,
+                0
+              ],
+              "core": false,
+              "slope": [
+                0.05,
+                0
+              ]
+            },
+            {
+              "x": [
+                3,
+                6
+              ],
+              "y": [
+                0,
+                3
+              ],
+              "z": [
+                -0.3,
+                -0.1
+              ],
+              "core": true,
+              "slope": [
+                0.05,
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          0.543,
+          2.4
+        ],
+        [
+          0.9,
+          1.8
+        ]
+      ],
+      "note": "a roof 3 x 3 m rising 1 in 20 along x overlaps a flat slab by 1 m. Finish against finish, the roof keeps it: the roof's 0.1 m layer covers the 0.06 m screed fully for x from 3 to 3.8 and down to 0.05 m at x = 4, so the screed loses (0.8 x 0.06 + 0.2 x 0.055) x 3 = 0.177 (0.72 -> 0.543); everything else stays whole"
+    },
+    {
+      "id": "whole-sloped-roof-wall",
+      "elements": [
+        {
+          "kind": "wall",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -0.1,
+                0.1
+              ],
+              "z": [
+                0,
+                3
+              ],
+              "core": true
+            }
+          ]
+        },
+        {
+          "kind": "roof",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                -1,
+                1
+              ],
+              "z": [
+                2,
+                2.3
+              ],
+              "core": true,
+              "slope": [
+                0,
+                0.5
+              ]
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          2.4
+        ],
+        [
+          2.4
+        ]
+      ],
+      "note": "a roof and a wall stay whole, also where a sloped roof runs through the wall"
+    },
+    {
+      "id": "two-sloped-slabs",
+      "elements": [
+        {
+          "kind": "slab",
+          "layers": [
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0,
+                3
+              ],
+              "z": [
+                0.24,
+                0.3
+              ],
+              "core": false,
+              "slope": [
+                0.1,
+                0
+              ]
+            },
+            {
+              "x": [
+                0,
+                4
+              ],
+              "y": [
+                0,
+                3
+              ],
+              "z": [
+                0.04,
+                0.24
+              ],
+              "core": true,
+              "slope": [
+                0.1,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "slab",
+          "layers": [
+            {
+              "x": [
+                3,
+                7
+              ],
+              "y": [
+                0,
+                3
+              ],
+              "z": [
+                0.4,
+                0.6
+              ],
+              "core": true,
+              "slope": [
+                0.1,
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "expected": [
+        [
+          0.54,
+          2.4
+        ],
+        [
+          1.98
+        ]
+      ],
+      "note": "test 4 with both slabs rising 1 in 10 along x, tops flush: the second slab's core beats the first slab's screed (0.72 -> 0.54), and of the two cores the slab listed first keeps the 1 x 3 x 0.14 they share (2.4 -> 1.98)"
+    }
+  ]
+}
