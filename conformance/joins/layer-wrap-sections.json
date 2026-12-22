@@ -1,0 +1,381 @@
+{
+  "description": "Layers that wrap at the head, the sill and the frame of an opening (proposal 0010, conformance tests 7 to 9). A wall of 5 m along x from z = 0 to 3, layers of 15 mm finish, 200 mm structure and 15 mm finish (front to back) centred on its path, the front face at y = 0.115. `front` and `back` are the `wrap` values of the first and last layer. Each void runs through the wall, along it over `x` and up it over `z` (sill, head); `frame`, if given, is the range across the wall (offsets from the path, positive to the front) of the faces of a part of category `frame` in it. `view` `section`: a vertical section across the wall at x = 2.5, which cuts every void; `expected` is the area of each layer in the section, in m\u00b2. `view` `plan`: the plan areas of the layers, the plan cutting every void, both ends of the wall free. Tolerance 1e-9 m\u00b2. The values were worked out by hand from the rule in proposal 0010 and agree with opo-rs.",
+  "tolerance": 1e-09,
+  "wall": {
+    "length": 5,
+    "bottom": 0,
+    "top": 3,
+    "layers": [
+      0.015,
+      0.2,
+      0.015
+    ]
+  },
+  "cases": [
+    {
+      "id": "section-window-none",
+      "view": "section",
+      "front": "none",
+      "back": "none",
+      "voids": [
+        {
+          "x": [
+            2,
+            3
+          ],
+          "z": [
+            0.9,
+            2.1
+          ]
+        }
+      ],
+      "expected": [
+        0.027,
+        0.36,
+        0.027
+      ],
+      "note": "the window cut square: each layer is 1.8 m high"
+    },
+    {
+      "id": "section-window-openings",
+      "view": "section",
+      "front": "openings",
+      "back": "none",
+      "voids": [
+        {
+          "x": [
+            2,
+            3
+          ],
+          "z": [
+            0.9,
+            2.1
+          ]
+        }
+      ],
+      "expected": [
+        0.03345,
+        0.354,
+        0.02655
+      ],
+      "note": "returns under the head and over the sill, 15 mm by 215 mm each: the front finish gains 2 x 0.015 x 0.215, the core loses 2 x 0.015 x 0.2, the back finish 2 x 0.015 x 0.015"
+    },
+    {
+      "id": "section-door-to-floor-none",
+      "view": "section",
+      "front": "none",
+      "back": "none",
+      "voids": [
+        {
+          "x": [
+            2,
+            3
+          ],
+          "z": [
+            0,
+            2.1
+          ]
+        }
+      ],
+      "expected": [
+        0.0135,
+        0.18,
+        0.0135
+      ]
+    },
+    {
+      "id": "section-door-to-floor-openings",
+      "view": "section",
+      "front": "openings",
+      "back": "none",
+      "voids": [
+        {
+          "x": [
+            2,
+            3
+          ],
+          "z": [
+            0,
+            2.1
+          ]
+        }
+      ],
+      "expected": [
+        0.016725,
+        0.177,
+        0.013275
+      ],
+      "note": "a void that reaches the base of the wall has no sill: one return, under the head"
+    },
+    {
+      "id": "section-window-frame-openings",
+      "view": "section",
+      "front": "openings",
+      "back": "none",
+      "voids": [
+        {
+          "x": [
+            2,
+            3
+          ],
+          "z": [
+            0.9,
+            2.1
+          ],
+          "frame": [
+            -0.05,
+            0.05
+          ]
+        }
+      ],
+      "expected": [
+        0.0285,
+        0.3585,
+        0.027
+      ],
+      "note": "the frame lies from y = -0.05 to 0.05: the returns stop on its front face, 0.05 m into the core; the back finish is cut square"
+    },
+    {
+      "id": "section-door-to-floor-frame-openings",
+      "view": "section",
+      "front": "openings",
+      "back": "none",
+      "voids": [
+        {
+          "x": [
+            2,
+            3
+          ],
+          "z": [
+            0,
+            2.1
+          ],
+          "frame": [
+            -0.05,
+            0.05
+          ]
+        }
+      ],
+      "expected": [
+        0.01425,
+        0.17925,
+        0.0135
+      ],
+      "note": "one return, under the head, stopping on the frame"
+    },
+    {
+      "id": "section-two-close-voids-none",
+      "view": "section",
+      "front": "none",
+      "back": "none",
+      "voids": [
+        {
+          "x": [
+            2,
+            3
+          ],
+          "z": [
+            0.9,
+            1.5
+          ]
+        },
+        {
+          "x": [
+            2,
+            3
+          ],
+          "z": [
+            1.51,
+            2.1
+          ]
+        }
+      ],
+      "expected": [
+        0.02715,
+        0.362,
+        0.02715
+      ]
+    },
+    {
+      "id": "section-two-close-voids-openings",
+      "view": "section",
+      "front": "openings",
+      "back": "none",
+      "voids": [
+        {
+          "x": [
+            2,
+            3
+          ],
+          "z": [
+            0.9,
+            1.5
+          ]
+        },
+        {
+          "x": [
+            2,
+            3
+          ],
+          "z": [
+            1.51,
+            2.1
+          ]
+        }
+      ],
+      "expected": [
+        0.03575,
+        0.354,
+        0.02655
+      ],
+      "note": "the 10 mm between the voids is narrower than a return: the head return of the lower void and the sill return of the upper one overlap and are taken once; returns 0.015 + 0.01 + 0.015 m high"
+    },
+    {
+      "id": "section-window-both-faces",
+      "view": "section",
+      "front": "openings",
+      "back": "openings",
+      "voids": [
+        {
+          "x": [
+            2,
+            3
+          ],
+          "z": [
+            0.9,
+            2.1
+          ]
+        }
+      ],
+      "expected": [
+        0.03,
+        0.354,
+        0.03
+      ],
+      "note": "both finishes wrap: their returns meet in the middle of the core (y = 0)"
+    },
+    {
+      "id": "plan-frame-openings",
+      "view": "plan",
+      "front": "openings",
+      "back": "none",
+      "voids": [
+        {
+          "x": [
+            2,
+            3
+          ],
+          "z": [
+            0.9,
+            2.1
+          ],
+          "frame": [
+            -0.05,
+            0.05
+          ]
+        }
+      ],
+      "expected": [
+        0.0615,
+        0.7985,
+        0.06
+      ],
+      "note": "the returns at the sides stop on the frame's front face"
+    },
+    {
+      "id": "plan-frame-both",
+      "view": "plan",
+      "front": "both",
+      "back": "none",
+      "voids": [
+        {
+          "x": [
+            2,
+            3
+          ],
+          "z": [
+            0.9,
+            2.1
+          ],
+          "frame": [
+            -0.05,
+            0.05
+          ]
+        }
+      ],
+      "expected": [
+        0.06795,
+        0.7925,
+        0.05955
+      ],
+      "note": "the returns at the sides stop on the frame; the returns at the two free ends run through the wall"
+    },
+    {
+      "id": "plan-two-close-voids-none",
+      "view": "plan",
+      "front": "none",
+      "back": "none",
+      "voids": [
+        {
+          "x": [
+            1,
+            2
+          ],
+          "z": [
+            0.9,
+            2.1
+          ]
+        },
+        {
+          "x": [
+            2.01,
+            3
+          ],
+          "z": [
+            0.9,
+            2.1
+          ]
+        }
+      ],
+      "expected": [
+        0.04515,
+        0.602,
+        0.04515
+      ]
+    },
+    {
+      "id": "plan-two-close-voids-openings",
+      "view": "plan",
+      "front": "openings",
+      "back": "none",
+      "voids": [
+        {
+          "x": [
+            1,
+            2
+          ],
+          "z": [
+            0.9,
+            2.1
+          ]
+        },
+        {
+          "x": [
+            2.01,
+            3
+          ],
+          "z": [
+            0.9,
+            2.1
+          ]
+        }
+      ],
+      "expected": [
+        0.05375,
+        0.594,
+        0.04455
+      ],
+      "note": "the 10 mm pier between the voids is narrower than a return: it is all front finish, taken once; returns 0.015 + 0.01 + 0.015 m long"
+    }
+  ]
+}
