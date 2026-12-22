@@ -32,14 +32,15 @@
           "surface",
           "points",
           "overrides",
-          "holes"
+          "holes",
+          "supports"
         ]
       },
       "plane": {
         "$ref": "https://opo-format.org/schema/0.1/common.json#/$defs/plane"
       },
       "default": {
-        "description": "Default geometry: a list of points, a curve value ({start, segments, closed} or {circle}, spec §4.3), a list of curve values, a surface ({baseline, base, top, lean?} or {face}), a list of overrides, a list of holes, or null.",
+        "description": "Default geometry: a list of points, a curve value ({start, segments, closed} or {circle}, spec §4.3), a list of curve values, a surface ({baseline, base, top, lean?} or {face}), a list of overrides, a list of holes, a list of support rules, or null.",
         "type": [
           "array",
           "object",
@@ -259,6 +260,28 @@
             }
           }
         }
+      },
+      {
+        "if": {
+          "properties": {
+            "type": {
+              "const": "supports"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "default": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "$ref": "#/$defs/support_rule"
+              }
+            }
+          }
+        }
       }
     ]
   },
@@ -285,6 +308,38 @@
               "type": "number"
             }
           }
+        }
+      }
+    },
+    "support_rule": {
+      "type": "object",
+      "description": "One rule for supports behind the panels of a grid (proposal 0030 §1). A rule with a direction that is not upright or level, an invalid layout or a turn that is not a number is not an error of the file: the grid returns it in unused_supports.",
+      "required": [
+        "direction",
+        "layout"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "direction": {
+          "type": "string"
+        },
+        "layout": {
+          "type": "object"
+        },
+        "ends": {
+          "type": "boolean"
+        },
+        "offset_along": {
+          "type": "number"
+        },
+        "offset_across": {
+          "type": "number"
+        },
+        "turn": {
+          "type": "number"
+        },
+        "cls": {
+          "type": "string"
         }
       }
     },
@@ -320,6 +375,44 @@
             },
             "values": {
               "type": "object"
+            }
+          }
+        },
+        {
+          "required": [
+            "support"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "support": {
+              "type": "string"
+            },
+            "component": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "An object id, or null to remove the support (proposal 0030 §4)."
+            },
+            "values": {
+              "type": "object"
+            }
+          },
+          "if": {
+            "required": [
+              "component"
+            ],
+            "properties": {
+              "component": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "values"
+              ]
             }
           }
         },

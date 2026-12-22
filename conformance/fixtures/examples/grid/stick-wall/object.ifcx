@@ -161,6 +161,11 @@
             "name": "holes",
             "type": "holes",
             "default": []
+          },
+          {
+            "name": "supports",
+            "type": "supports",
+            "default": []
           }
         ],
         "opo::rules": {
@@ -178,7 +183,8 @@
               "join": "join",
               "overrides": "overrides",
               "holes": "holes",
-              "widths": "{boundary: reported(component_for(frame_classes, \"boundary\"), \"face_width\"), mullion: reported(component_for(frame_classes, \"mullion\"), \"face_width\"), transom: reported(component_for(frame_classes, \"transom\"), \"face_width\"), corner: reported(component_for(frame_classes, \"corner\"), \"face_width\")}"
+              "widths": "{boundary: reported(component_for(frame_classes, \"boundary\"), \"face_width\"), mullion: reported(component_for(frame_classes, \"mullion\"), \"face_width\"), transom: reported(component_for(frame_classes, \"transom\"), \"face_width\"), corner: reported(component_for(frame_classes, \"corner\"), \"face_width\")}",
+              "supports": "supports"
             }
           },
           {

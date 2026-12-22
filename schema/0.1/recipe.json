@@ -763,7 +763,8 @@
                   "classes",
                   "overrides",
                   "holes",
-                  "widths"
+                  "widths",
+                  "supports"
                 ]
               },
               "properties": {
