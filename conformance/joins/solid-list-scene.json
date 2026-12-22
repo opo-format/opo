@@ -1,5 +1,5 @@
 {
- "description": "Added and subtracted solids on a wall in a scene (proposal 0047, stage 3): the vertical section across the wall, the volume of each layer and the plan areas follow the list. The wall is the fixture `examples/solids/solid-list-layered-wall` (the class template IfcWall with the slot `solids`): 5 m along x from 0, 3 m high from z = 0 (`top_mode` `unconnected`), layers of 15 mm finish, 200 mm structure (the core) and 15 mm finish, front to back, centred on its path, so the front face is at y = 0.115. `solids` is the input of the case. `volume` is the exact volume of the wall's solid. `layer_volumes` is `[gross, net]` of each layer in m3 (gross: the layer before the openings and cuts, plus what the list adds to the core layer; net: what is left). `section` is the area of each layer in a vertical section across the wall at x = `section_at`, `section_away` at x = `section_away_at` (a distance along the path); `plan` the area of each layer in the plan cut at 1.2 m (to `plan_tolerance`: the engine's polygon operations are good to a few nanometres). The layers add up to the wall: the sum of the net volumes is `volume`. `warnings` are texts the notes of the wall must contain beyond the standing note (empty: none). Every number was worked out by hand from the geometry.",
+ "description": "Added and subtracted solids on a wall in a scene (proposal 0047, stage 3): the vertical section across the wall, the volume of each layer and the plan areas follow the list. The wall is the fixture `examples/solids/solid-list-layered-wall` (the class template IfcWall with the slot `solids`): 5 m along x from 0, 3 m high from z = 0 (`top_mode` `unconnected`), layers of 15 mm finish, 200 mm structure (the core) and 15 mm finish, front to back, centred on its path, so the front face is at y = 0.115. `solids` is the input of the case. `volume` is the exact volume of the wall's solid. `layer_volumes` is `[gross, net]` of each layer in m3 (gross: the layer before the openings and cuts, plus what the list adds to the core layer; net: what is left). `section` is the area of each layer in a vertical section across the wall at x = `section_at`, `section_away` at x = `section_away_at` (a distance along the path); `plan` the area of each layer in the plan cut at 1.2 m (to `plan_tolerance`: the engine's polygon operations are good to a few nanometres). The layers add up to the wall: the sum of the net volumes is `volume`. `warnings` are texts the notes of the wall must contain beyond the standing note (empty: none). Every number was worked out by hand from the geometry. Round bars (cylinders, proposal 0047 stage 3 part 2): `bars` gives each round solid of a case as `start`, `end` and `radius`, and the solid in `solids` is what `opo exact` writes for that bar; the volumes of a round solid are exact to the true circle, the section and the plan are drawn from 64 chords (they pass through the bar's axis, where the chords give the width 2r exactly, or are given by the formula of the chords).",
  "tolerance": 1e-09,
  "wall": "../fixtures/examples/solids/solid-list-layered-wall",
  "values": {
@@ -784,6 +784,980 @@
    }
   },
   {
+   "id": "pipe",
+   "note": "A round bar of radius 0.05 m from y = -0.2 to 0.2 across the wall at x = 2.5, z = 1.2 (a pipe hole; `bars` gives the bar as `start`, `end`, `radius`, and the solid is what `opo exact` writes for it): it passes right through every layer. The wall loses pi x 0.05^2 x 0.23: 3.45 - 0.0018064 = 3.4481936 m3, exact to 1e-9 (the true cylinder, no chords); each layer loses pi r^2 times its thickness (0.015, 0.2, 0.015). The section at x = 2.5 and the plan at 1.2 m both pass through the axis, where the bar is 2r = 0.1 m wide: each layer loses 0.1 times its thickness (0.0015, 0.02, 0.0015 m2).",
+   "solids": [
+    {
+     "op": "subtract",
+     "solid": {
+      "kind": "extrusion",
+      "outer": [
+       {
+        "degree": 2,
+        "knots": [
+         0.0,
+         0.0,
+         0.0,
+         1.5707963267948966,
+         1.5707963267948966,
+         3.141592653589793,
+         3.141592653589793,
+         4.71238898038469,
+         4.71238898038469,
+         6.283185307179586,
+         6.283185307179586,
+         6.283185307179586
+        ],
+        "points": [
+         [
+          2.45,
+          -0.2,
+          1.2
+         ],
+         [
+          2.45,
+          -0.2,
+          1.25
+         ],
+         [
+          2.5,
+          -0.2,
+          1.25
+         ],
+         [
+          2.55,
+          -0.2,
+          1.25
+         ],
+         [
+          2.55,
+          -0.2,
+          1.2
+         ],
+         [
+          2.55,
+          -0.2,
+          1.15
+         ],
+         [
+          2.5,
+          -0.2,
+          1.15
+         ],
+         [
+          2.45,
+          -0.2,
+          1.15
+         ],
+         [
+          2.45,
+          -0.2,
+          1.2
+         ]
+        ],
+        "weights": [
+         1.0,
+         0.7071067811865476,
+         1.0,
+         0.7071067811865476,
+         1.0,
+         0.7071067811865476,
+         1.0,
+         0.7071067811865476,
+         1.0
+        ]
+       }
+      ],
+      "holes": [],
+      "direction": [
+       0.0,
+       0.4,
+       0.0
+      ]
+     }
+    }
+   ],
+   "bars": [
+    {
+     "start": [
+      2.5,
+      -0.2,
+      1.2
+     ],
+     "end": [
+      2.5,
+      0.2,
+      1.2
+     ],
+     "radius": 0.05
+    }
+   ],
+   "expected": {
+    "volume": 3.448193584224186,
+    "layer_volumes": [
+     [
+      0.225,
+      0.2248821902754904
+     ],
+     [
+      3.0,
+      2.998429203673205
+     ],
+     [
+      0.225,
+      0.2248821902754904
+     ]
+    ],
+    "section": [
+     0.0435,
+     0.58,
+     0.0435
+    ],
+    "section_away": [
+     0.045,
+     0.6,
+     0.045
+    ],
+    "plan": [
+     0.0735,
+     0.98,
+     0.0735
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "id": "blind pipe",
+   "note": "The same bar from in front of the wall to 0.05 m behind the middle of the wall (y from 0.2 to -0.05): it enters at the front face (y = 0.115), so 0.165 m of it is in the wall, 0.015 in the front finish and 0.15 in the core. The wall loses pi x 0.05^2 x 0.165 (3.4504 m3), the core pi r^2 x 0.15, the front finish pi r^2 x 0.015, the back finish nothing. The bar ends in a flat face, so it is measured exactly.",
+   "solids": [
+    {
+     "op": "subtract",
+     "solid": {
+      "kind": "extrusion",
+      "outer": [
+       {
+        "degree": 2,
+        "knots": [
+         0.0,
+         0.0,
+         0.0,
+         1.5707963267948966,
+         1.5707963267948966,
+         3.141592653589793,
+         3.141592653589793,
+         4.71238898038469,
+         4.71238898038469,
+         6.283185307179586,
+         6.283185307179586,
+         6.283185307179586
+        ],
+        "points": [
+         [
+          2.55,
+          0.2,
+          1.2
+         ],
+         [
+          2.55,
+          0.2,
+          1.25
+         ],
+         [
+          2.5,
+          0.2,
+          1.25
+         ],
+         [
+          2.45,
+          0.2,
+          1.25
+         ],
+         [
+          2.45,
+          0.2,
+          1.2
+         ],
+         [
+          2.45,
+          0.2,
+          1.15
+         ],
+         [
+          2.5,
+          0.2,
+          1.15
+         ],
+         [
+          2.55,
+          0.2,
+          1.15
+         ],
+         [
+          2.55,
+          0.2,
+          1.2
+         ]
+        ],
+        "weights": [
+         1.0,
+         0.7071067811865476,
+         1.0,
+         0.7071067811865476,
+         1.0,
+         0.7071067811865476,
+         1.0,
+         0.7071067811865476,
+         1.0
+        ]
+       }
+      ],
+      "holes": [],
+      "direction": [
+       0.0,
+       -0.25,
+       0.0
+      ]
+     }
+    }
+   ],
+   "bars": [
+    {
+     "start": [
+      2.5,
+      0.2,
+      1.2
+     ],
+     "end": [
+      2.5,
+      -0.05,
+      1.2
+     ],
+     "radius": 0.05
+    }
+   ],
+   "expected": {
+    "volume": 3.4487040930303943,
+    "layer_volumes": [
+     [
+      0.225,
+      0.2248821902754904
+     ],
+     [
+      3.0,
+      2.9988219027549037
+     ],
+     [
+      0.225,
+      0.225
+     ]
+    ],
+    "section": [
+     0.0435,
+     0.585,
+     0.045
+    ],
+    "section_away": [
+     0.045,
+     0.6,
+     0.045
+    ],
+    "plan": [
+     0.0735,
+     0.985,
+     0.075
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "id": "niche and pipe",
+   "note": "The niche of the case `niche` and a pipe at x = 1.0 (they do not meet): 3.45 - 0.072 - 0.0018064 = 3.3761936 m3; layers 0.225 - 0.009 - pi r^2 x 0.015, 3.0 - 0.063 - pi r^2 x 0.2, 0.225 - pi r^2 x 0.015. The section at x = 2.5 is that of the niche, and the section at x = 1.0 passes through the pipe's axis.",
+   "solids": [
+    {
+     "op": "subtract",
+     "solid": {
+      "kind": "extrusion",
+      "outer": [
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.5999999999999996,
+         0.5999999999999996
+        ],
+        "points": [
+         [
+          2.2,
+          -0.005,
+          1.0
+         ],
+         [
+          2.8,
+          -0.005,
+          1.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.12000000000000001,
+         0.12000000000000001
+        ],
+        "points": [
+         [
+          2.8,
+          -0.005,
+          1.0
+         ],
+         [
+          2.8,
+          0.115,
+          1.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.5999999999999996,
+         0.5999999999999996
+        ],
+        "points": [
+         [
+          2.8,
+          0.115,
+          1.0
+         ],
+         [
+          2.2,
+          0.115,
+          1.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.12000000000000001,
+         0.12000000000000001
+        ],
+        "points": [
+         [
+          2.2,
+          0.115,
+          1.0
+         ],
+         [
+          2.2,
+          -0.005,
+          1.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       }
+      ],
+      "holes": [],
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "op": "subtract",
+     "solid": {
+      "kind": "extrusion",
+      "outer": [
+       {
+        "degree": 2,
+        "knots": [
+         0.0,
+         0.0,
+         0.0,
+         1.5707963267948966,
+         1.5707963267948966,
+         3.141592653589793,
+         3.141592653589793,
+         4.71238898038469,
+         4.71238898038469,
+         6.283185307179586,
+         6.283185307179586,
+         6.283185307179586
+        ],
+        "points": [
+         [
+          0.95,
+          -0.2,
+          1.2
+         ],
+         [
+          0.95,
+          -0.2,
+          1.25
+         ],
+         [
+          1.0,
+          -0.2,
+          1.25
+         ],
+         [
+          1.05,
+          -0.2,
+          1.25
+         ],
+         [
+          1.05,
+          -0.2,
+          1.2
+         ],
+         [
+          1.05,
+          -0.2,
+          1.15
+         ],
+         [
+          1.0,
+          -0.2,
+          1.15
+         ],
+         [
+          0.95,
+          -0.2,
+          1.15
+         ],
+         [
+          0.95,
+          -0.2,
+          1.2
+         ]
+        ],
+        "weights": [
+         1.0,
+         0.7071067811865476,
+         1.0,
+         0.7071067811865476,
+         1.0,
+         0.7071067811865476,
+         1.0,
+         0.7071067811865476,
+         1.0
+        ]
+       }
+      ],
+      "holes": [],
+      "direction": [
+       0.0,
+       0.4,
+       0.0
+      ]
+     }
+    }
+   ],
+   "bars": [
+    {
+     "start": [
+      1.0,
+      -0.2,
+      1.2
+     ],
+     "end": [
+      1.0,
+      0.2,
+      1.2
+     ],
+     "radius": 0.05
+    }
+   ],
+   "expected": {
+    "volume": 3.376193584224186,
+    "layer_volumes": [
+     [
+      0.225,
+      0.21588219027549038
+     ],
+     [
+      3.0,
+      2.935429203673205
+     ],
+     [
+      0.225,
+      0.2248821902754904
+     ]
+    ],
+    "section": [
+     0.03,
+     0.495,
+     0.045
+    ],
+    "section_away": [
+     0.0435,
+     0.58,
+     0.0435
+    ],
+    "plan": [
+     0.0645,
+     0.917,
+     0.0735
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "id": "round post on the wall",
+   "note": "A round bar of radius 0.05 m standing on the top of the wall (z from 3 to 3.5, x = 2.5, on the path): it is added to the core layer as one part. The wall gains pi r^2 x 0.5 = 0.0039270 m3 (3.4539270), exact to 1e-9 (a bar that only touches the wall's top face adds its whole volume). The core layer gains it too. In the section at x = 2.5 the core's area gains 0.1 x 0.5 = 0.05 m2 (the bar is 0.1 m wide at its axis); the plan at 1.2 m is below the bar and does not change.",
+   "solids": [
+    {
+     "op": "add",
+     "solid": {
+      "kind": "extrusion",
+      "outer": [
+       {
+        "degree": 2,
+        "knots": [
+         0.0,
+         0.0,
+         0.0,
+         1.5707963267948966,
+         1.5707963267948966,
+         3.141592653589793,
+         3.141592653589793,
+         4.71238898038469,
+         4.71238898038469,
+         6.283185307179586,
+         6.283185307179586,
+         6.283185307179586
+        ],
+        "points": [
+         [
+          2.5,
+          -0.05,
+          3.0
+         ],
+         [
+          2.55,
+          -0.05,
+          3.0
+         ],
+         [
+          2.55,
+          -3.061616997868383e-18,
+          3.0
+         ],
+         [
+          2.55,
+          0.049999999999999996,
+          3.0
+         ],
+         [
+          2.5,
+          0.05,
+          3.0
+         ],
+         [
+          2.45,
+          0.05000000000000001,
+          3.0
+         ],
+         [
+          2.45,
+          9.184850993605149e-18,
+          3.0
+         ],
+         [
+          2.45,
+          -0.04999999999999999,
+          3.0
+         ],
+         [
+          2.5,
+          -0.05,
+          3.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         0.7071067811865476,
+         1.0,
+         0.7071067811865476,
+         1.0,
+         0.7071067811865476,
+         1.0,
+         0.7071067811865476,
+         1.0
+        ]
+       }
+      ],
+      "holes": [],
+      "direction": [
+       0.0,
+       0.0,
+       0.5
+      ]
+     }
+    }
+   ],
+   "bars": [
+    {
+     "start": [
+      2.5,
+      0.0,
+      3.0
+     ],
+     "end": [
+      2.5,
+      0.0,
+      3.5
+     ],
+     "radius": 0.05
+    }
+   ],
+   "expected": {
+    "volume": 3.4539269908169876,
+    "layer_volumes": [
+     [
+      0.225,
+      0.225
+     ],
+     [
+      3.0039269908169874,
+      3.0039269908169874
+     ],
+     [
+      0.225,
+      0.225
+     ]
+    ],
+    "section": [
+     0.045,
+     0.65,
+     0.045
+    ],
+    "section_away": [
+     0.045,
+     0.6,
+     0.045
+    ],
+    "plan": [
+     0.075,
+     1.0,
+     0.075
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "id": "round pin",
+   "bars": [
+    {
+     "start": [
+      2.5,
+      0.3,
+      1.2
+     ],
+     "end": [
+      2.5,
+      -0.05,
+      1.2
+     ],
+     "radius": 0.05
+    }
+   ],
+   "note": "A round bar added from 0.185 m in front of the wall to 0.05 m behind its middle (y from 0.3 to -0.05): it enters at the front face (y = 0.115), 0.165 m of it is in the wall (0.015 in the front finish, 0.15 in the core) and 0.185 m stands out. The wall gains pi x 0.05^2 x 0.185 (3.4514530 m3: the part of the bar that was not there). The front finish loses pi r^2 x 0.015 where the bar stands, the core loses pi r^2 x 0.15 and gains the whole bar (pi r^2 x 0.35, one part). Section at x = 2.5 and plan at 1.2 m through the axis: the front finish loses 0.1 x 0.015, the core gains the 0.2 m of the bar beyond its face: 0.1 x 0.2 = 0.02 m2.",
+   "solids": [
+    {
+     "op": "add",
+     "solid": {
+      "kind": "extrusion",
+      "outer": [
+       {
+        "degree": 2,
+        "knots": [
+         0.0,
+         0.0,
+         0.0,
+         1.5707963267948966,
+         1.5707963267948966,
+         3.141592653589793,
+         3.141592653589793,
+         4.71238898038469,
+         4.71238898038469,
+         6.283185307179586,
+         6.283185307179586,
+         6.283185307179586
+        ],
+        "points": [
+         [
+          2.55,
+          0.3,
+          1.2
+         ],
+         [
+          2.55,
+          0.3,
+          1.25
+         ],
+         [
+          2.5,
+          0.3,
+          1.25
+         ],
+         [
+          2.45,
+          0.3,
+          1.25
+         ],
+         [
+          2.45,
+          0.3,
+          1.2
+         ],
+         [
+          2.45,
+          0.3,
+          1.15
+         ],
+         [
+          2.5,
+          0.3,
+          1.15
+         ],
+         [
+          2.55,
+          0.3,
+          1.15
+         ],
+         [
+          2.55,
+          0.3,
+          1.2
+         ]
+        ],
+        "weights": [
+         1.0,
+         0.7071067811865476,
+         1.0,
+         0.7071067811865476,
+         1.0,
+         0.7071067811865476,
+         1.0,
+         0.7071067811865476,
+         1.0
+        ]
+       }
+      ],
+      "holes": [],
+      "direction": [
+       0.0,
+       -0.35,
+       0.0
+      ]
+     }
+    }
+   ],
+   "expected": {
+    "volume": 3.4514529866022854,
+    "layer_volumes": [
+     [
+      0.225,
+      0.2248821902754904
+     ],
+     [
+      3.002748893571891,
+      3.001570796326795
+     ],
+     [
+      0.225,
+      0.225
+     ]
+    ],
+    "section": [
+     0.0435,
+     0.62,
+     0.045
+    ],
+    "section_away": [
+     0.045,
+     0.6,
+     0.045
+    ],
+    "plan": [
+     0.0735,
+     1.02,
+     0.075
+    ],
+    "warnings": []
+   }
+  },
+  {
+   "id": "pipe at the end of the wall",
+   "note": "A pipe whose circle reaches past the end of the wall (x = 0.02 and radius 0.05: it is half out): the length of the bar inside the wall changes across its width, so it cannot be measured exactly with the circle. The entry is refused and reported with its position, the wall is as before: 3.45 m3.",
+   "solids": [
+    {
+     "op": "subtract",
+     "solid": {
+      "kind": "extrusion",
+      "outer": [
+       {
+        "degree": 2,
+        "knots": [
+         0.0,
+         0.0,
+         0.0,
+         1.5707963267948966,
+         1.5707963267948966,
+         3.141592653589793,
+         3.141592653589793,
+         4.71238898038469,
+         4.71238898038469,
+         6.283185307179586,
+         6.283185307179586,
+         6.283185307179586
+        ],
+        "points": [
+         [
+          -0.030000000000000002,
+          -0.2,
+          1.2
+         ],
+         [
+          -0.030000000000000002,
+          -0.2,
+          1.25
+         ],
+         [
+          0.019999999999999997,
+          -0.2,
+          1.25
+         ],
+         [
+          0.06999999999999999,
+          -0.2,
+          1.25
+         ],
+         [
+          0.07,
+          -0.2,
+          1.2
+         ],
+         [
+          0.07,
+          -0.2,
+          1.15
+         ],
+         [
+          0.02000000000000001,
+          -0.2,
+          1.15
+         ],
+         [
+          -0.02999999999999999,
+          -0.2,
+          1.15
+         ],
+         [
+          -0.030000000000000002,
+          -0.2,
+          1.2
+         ]
+        ],
+        "weights": [
+         1.0,
+         0.7071067811865476,
+         1.0,
+         0.7071067811865476,
+         1.0,
+         0.7071067811865476,
+         1.0,
+         0.7071067811865476,
+         1.0
+        ]
+       }
+      ],
+      "holes": [],
+      "direction": [
+       0.0,
+       0.4,
+       0.0
+      ]
+     }
+    }
+   ],
+   "bars": [
+    {
+     "start": [
+      0.02,
+      -0.2,
+      1.2
+     ],
+     "end": [
+      0.02,
+      0.2,
+      1.2
+     ],
+     "radius": 0.05
+    }
+   ],
+   "expected": {
+    "volume": 3.45,
+    "layer_volumes": [
+     [
+      0.225,
+      0.225
+     ],
+     [
+      3.0,
+      3.0
+     ],
+     [
+      0.225,
+      0.225
+     ]
+    ],
+    "section": [
+     0.045,
+     0.6,
+     0.045
+    ],
+    "section_away": [
+     0.045,
+     0.6,
+     0.045
+    ],
+    "plan": [
+     0.075,
+     1.0,
+     0.075
+    ],
+    "warnings": [
+     "entry 1 (subtract)"
+    ]
+   }
+  },
+  {
    "id": "niche, with a slab on top",
    "slab": true,
    "note": "The niche of the case above in a scene with the slab: the layers cut where the wall meets the slab lose the niche as the wall's layers do: -0.009 m3 from the front finish and -0.063 m3 from the core. They add up to the wall's solid. A section drawn from the cut layers at x = 2.5 changes by -0.015 and -0.105 m2.",
@@ -1046,6 +2020,129 @@
      -0.0375,
      0.2875,
      0.0
+    ]
+   }
+  },
+  {
+   "id": "pipe, with a slab on top",
+   "slab": true,
+   "bars": [
+    {
+     "start": [
+      2.5,
+      -0.2,
+      1.2
+     ],
+     "end": [
+      2.5,
+      0.2,
+      1.2
+     ],
+     "radius": 0.05
+    }
+   ],
+   "note": "The pipe of the case `pipe` in the scene with the slab: each layer cut where the wall meets the slab loses pi x 0.05^2 times its thickness (0.015, 0.2, 0.015 m3, exact to 1e-9), and a section drawn from them at x = 2.5 (through the axis) loses 0.1 times the thickness (0.0015, 0.02, 0.0015 m2).",
+   "solids": [
+    {
+     "op": "subtract",
+     "solid": {
+      "kind": "extrusion",
+      "outer": [
+       {
+        "degree": 2,
+        "knots": [
+         0.0,
+         0.0,
+         0.0,
+         1.5707963267948966,
+         1.5707963267948966,
+         3.141592653589793,
+         3.141592653589793,
+         4.71238898038469,
+         4.71238898038469,
+         6.283185307179586,
+         6.283185307179586,
+         6.283185307179586
+        ],
+        "points": [
+         [
+          2.45,
+          -0.2,
+          1.2
+         ],
+         [
+          2.45,
+          -0.2,
+          1.25
+         ],
+         [
+          2.5,
+          -0.2,
+          1.25
+         ],
+         [
+          2.55,
+          -0.2,
+          1.25
+         ],
+         [
+          2.55,
+          -0.2,
+          1.2
+         ],
+         [
+          2.55,
+          -0.2,
+          1.15
+         ],
+         [
+          2.5,
+          -0.2,
+          1.15
+         ],
+         [
+          2.45,
+          -0.2,
+          1.15
+         ],
+         [
+          2.45,
+          -0.2,
+          1.2
+         ]
+        ],
+        "weights": [
+         1.0,
+         0.7071067811865476,
+         1.0,
+         0.7071067811865476,
+         1.0,
+         0.7071067811865476,
+         1.0,
+         0.7071067811865476,
+         1.0
+        ]
+       }
+      ],
+      "holes": [],
+      "direction": [
+       0.0,
+       0.4,
+       0.0
+      ]
+     }
+    }
+   ],
+   "expected": {
+    "cut_change": [
+     -0.00011780972450961725,
+     -0.0015707963267948969,
+     -0.00011780972450961725
+    ],
+    "cut_section_change": [
+     -0.0015,
+     -0.02,
+     -0.0015
     ]
    }
   }
