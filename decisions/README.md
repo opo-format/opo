@@ -35,6 +35,7 @@ One file per decision (MADR style, see 0001). Accepted records are not rewritten
 | 0029 | [Applications get exact geometry only; no meshes](0029-applications-get-exact-geometry-only.md) | 2026-12-06 | accepted |
 | 0030 | [The engine mirrors hosted objects for their flips](0030-the-engine-mirrors-hosted-objects-for-their-flips.md) | 2026-12-14 | accepted |
 | 0031 | [Every layered element is one solid; its layers are drawn, not modelled](0031-every-layered-element-is-one-solid-layers-are-drawn.md) | 2026-12-22 | accepted |
+| 0032 | [Two layers of one element keep the line between them](0032-layers-of-one-element-keep-their-line.md) | 2026-12-22 | accepted |
 | 0054 | [Screw-shaped parts are approximated in IFC, within a stated distance](0054-screw-shaped-parts-are-approximated-in-ifc.md) | 2026-12-22 | accepted |
 
 New record: copy `template.md`, take the next number, open a pull request.
