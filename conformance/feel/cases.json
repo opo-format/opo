@@ -1177,6 +1177,54 @@
    "expr": "offset([[0, 0], [1, 0], [1, 2], [0, 2]], 0.1, \"bevel\")",
    "expected": null,
    "note": "join is mitre or round."
+  },
+  {
+   "id": "overlap-area-squares",
+   "expr": "overlap_area([[0, 0], [2, 0], [2, 2], [0, 2]], [[1, 1], [3, 1], [3, 3], [1, 3]])",
+   "expected": 1.0,
+   "note": "Two squares of 2 m that overlap in a square of 1 m."
+  },
+  {
+   "id": "overlap-area-inside",
+   "expr": "overlap_area([[0, 0], [4, 0], [4, 4], [0, 4]], [[1, 1], [2, 1], [2, 2], [1, 2]])",
+   "expected": 1.0,
+   "note": "One polygon inside the other: the smaller area."
+  },
+  {
+   "id": "overlap-area-disjoint",
+   "expr": "overlap_area([[0, 0], [1, 0], [1, 1], [0, 1]], [[5, 5], [6, 5], [6, 6], [5, 6]])",
+   "expected": 0.0,
+   "note": "No overlap gives 0, not null."
+  },
+  {
+   "id": "overlap-area-shared-edge",
+   "expr": "overlap_area([[0, 0], [1, 0], [1, 1], [0, 1]], [[1, 0], [2, 0], [2, 1], [1, 1]])",
+   "expected": 0.0,
+   "note": "Polygons that only touch along an edge."
+  },
+  {
+   "id": "overlap-area-concave",
+   "expr": "overlap_area([[0, 0], [4, 0], [4, 2], [2, 2], [2, 4], [0, 4]], [[1, 1], [3, 1], [3, 3], [1, 3]])",
+   "expected": 3.0,
+   "note": "A square across the inner corner of an L."
+  },
+  {
+   "id": "overlap-area-concave-swapped",
+   "expr": "overlap_area([[1, 1], [3, 1], [3, 3], [1, 3]], [[0, 0], [4, 0], [4, 2], [2, 2], [2, 4], [0, 4]])",
+   "expected": 3.0,
+   "note": "The same, arguments swapped."
+  },
+  {
+   "id": "overlap-area-clockwise",
+   "expr": "overlap_area([[0, 0], [0, 2], [2, 2], [2, 0]], [[1, 1], [3, 1], [3, 3], [1, 3]])",
+   "expected": 1.0,
+   "note": "The direction of the points does not matter."
+  },
+  {
+   "id": "overlap-area-not-a-polygon",
+   "expr": "overlap_area([[0, 0], [1, 1]], [[0, 0], [1, 0], [1, 1]])",
+   "expected": null,
+   "note": "Fewer than three points."
   }
  ]
 }

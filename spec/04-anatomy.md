@@ -132,6 +132,7 @@ Applications edit slots in their own way (in Curva: double-click → sketch mode
 | `offset(shape, distance[, join])` | the outline moved `distance` metres square to itself (proposal 0016): a closed curve grows for a positive distance and shrinks for a negative one; an open curve moves to the left of its direction of travel for a positive one. `join` is `"mitre"` (default) or `"round"`. Gives a curve value, `[]` where nothing is left, a list for a list; `null` for a spline or a bad argument |
 | `roof_planes(boundary, slopes[, options])` | the slopes of a hip roof over a polygon, as a context (below, proposal 0034); `null` where there is no roof |
 | `roof_planes_problem(boundary, slopes[, options])` | `null` when `roof_planes` with the same arguments gives a roof, else the text of the reason it gives none |
+| `overlap_area(a, b)` | the area two simple polygons (lists of `[x, y]` points) have in common, in m²: `0` when they only touch or do not meet, `null` when an argument is not a list of at least three points (proposal 0040) |
 
 For an arc the area is that of the circular segment between chord and arc, r²(θ − sin θ)/2; the area of a spline is integrated to a relative 1e-9. A value that is not a valid curve gives `null`.
 
