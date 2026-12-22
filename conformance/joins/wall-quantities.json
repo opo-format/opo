@@ -1,0 +1,531 @@
+{
+ "suite": "joins",
+ "spec": "0.2",
+ "tolerance": 1e-09,
+ "wall": "../fixtures/library/templates/IfcWall",
+ "opening": "../fixtures/library/templates/IfcOpeningElement",
+ "values": {
+  "layers": [
+   {
+    "material": "reinforced_concrete",
+    "thickness": 0.2,
+    "function": "structure"
+   }
+  ],
+  "top_mode": "unconnected",
+  "unconnected_height": 3.0
+ },
+ "description": "Wall quantities measured from the solid (proposal 0021): the IFC base quantities of `Qto_WallBaseQuantities` that a writer gives from the wall's exact solid, for a wall of the class template `IfcWall` (one layer of 0.2 m of reinforced concrete, 3 m high, unless a case sets `values`) with `openings` of the `IfcOpeningElement` template placed `at` the distance of their centre along the path (`recess_depth` and `recess_side` make a niche). `expected.walls` gives, for each wall, the six quantities in m\u00b2, kg (1e-9); `null` means the writer does not write it. Densities are the fixture's own test values, not norm values.",
+ "cases": [
+  {
+   "id": "straight",
+   "note": "Test 1: a straight wall 5 m long, 3 m high, one layer of 0.2 m. Weights use the density 2500 kg/m\u00b3 that the fixture gives reinforced_concrete: 5 \u00d7 3 \u00d7 0.2 \u00d7 2500.",
+   "walls": [
+    {
+     "path": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ]
+     ]
+    }
+   ],
+   "openings": [],
+   "expected": {
+    "walls": [
+     {
+      "GrossFootprintArea": 1.0,
+      "NetFootprintArea": 1.0,
+      "GrossSideArea": 15.0,
+      "NetSideArea": 15.0,
+      "GrossWeight": 7500.0,
+      "NetWeight": 7500.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "door",
+   "note": "Test 2: a door 1 m wide and 2.1 m high through the whole thickness, from the floor. The wall above it still covers the plan. Net side area 15 \u2212 1 \u00d7 2.1 = 12.9; net weight 12.9 \u00d7 0.2 \u00d7 2500 = 6450.",
+   "walls": [
+    {
+     "path": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ]
+     ]
+    }
+   ],
+   "openings": [
+    {
+     "wall": 0,
+     "at": 2.5,
+     "width": 1.0,
+     "height": 2.1,
+     "sill": 0.0
+    }
+   ],
+   "expected": {
+    "walls": [
+     {
+      "GrossFootprintArea": 1.0,
+      "NetFootprintArea": 1.0,
+      "GrossSideArea": 15.0,
+      "NetSideArea": 12.9,
+      "GrossWeight": 7500.0,
+      "NetWeight": 6450.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "gap",
+   "note": "Test 3: an opening 1 m wide through the whole height and thickness takes its plan away: net footprint 1.0 \u2212 1 \u00d7 0.2 = 0.8, net side area 15 \u2212 3 = 12, net weight 12 \u00d7 0.2 \u00d7 2500 = 6000.",
+   "walls": [
+    {
+     "path": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ]
+     ]
+    }
+   ],
+   "openings": [
+    {
+     "wall": 0,
+     "at": 2.5,
+     "width": 1.0,
+     "height": 3.0,
+     "sill": 0.0
+    }
+   ],
+   "expected": {
+    "walls": [
+     {
+      "GrossFootprintArea": 1.0,
+      "NetFootprintArea": 0.8,
+      "GrossSideArea": 15.0,
+      "NetSideArea": 12.0,
+      "GrossWeight": 7500.0,
+      "NetWeight": 6000.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "window",
+   "note": "A window 1.2 m wide and 1 m high from 0.9 m: net side area 15 \u2212 1.2 = 13.8, the footprint stays, net weight 13.8 \u00d7 0.2 \u00d7 2500 = 6900.",
+   "walls": [
+    {
+     "path": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ]
+     ]
+    }
+   ],
+   "openings": [
+    {
+     "wall": 0,
+     "at": 2.5,
+     "width": 1.2,
+     "height": 1.0,
+     "sill": 0.9
+    }
+   ],
+   "expected": {
+    "walls": [
+     {
+      "GrossFootprintArea": 1.0,
+      "NetFootprintArea": 1.0,
+      "GrossSideArea": 15.0,
+      "NetSideArea": 13.8,
+      "GrossWeight": 7500.0,
+      "NetWeight": 6900.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "niche-shallow",
+   "note": "Test 4: a niche 1 m wide, 1 m high and 0.05 m deep from the front face does not reach the middle surface (0.1 m): net side area stays 15. Its volume is taken off the weight: (3 \u2212 1 \u00d7 1 \u00d7 0.05) \u00d7 2500 = 7375.",
+   "walls": [
+    {
+     "path": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ]
+     ]
+    }
+   ],
+   "openings": [
+    {
+     "wall": 0,
+     "at": 2.5,
+     "width": 1.0,
+     "height": 1.0,
+     "sill": 0.9,
+     "recess_depth": 0.05,
+     "recess_side": "front"
+    }
+   ],
+   "expected": {
+    "walls": [
+     {
+      "GrossFootprintArea": 1.0,
+      "NetFootprintArea": 1.0,
+      "GrossSideArea": 15.0,
+      "NetSideArea": 15.0,
+      "GrossWeight": 7500.0,
+      "NetWeight": 7375.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "niche-deep",
+   "note": "A niche 1 m wide, 1 m high and 0.15 m deep from the front face passes the middle surface: net side area 15 \u2212 1 = 14; weight (3 \u2212 0.15) \u00d7 2500 = 7125.",
+   "walls": [
+    {
+     "path": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ]
+     ]
+    }
+   ],
+   "openings": [
+    {
+     "wall": 0,
+     "at": 2.5,
+     "width": 1.0,
+     "height": 1.0,
+     "sill": 0.9,
+     "recess_depth": 0.15,
+     "recess_side": "front"
+    }
+   ],
+   "expected": {
+    "walls": [
+     {
+      "GrossFootprintArea": 1.0,
+      "NetFootprintArea": 1.0,
+      "GrossSideArea": 15.0,
+      "NetSideArea": 14.0,
+      "GrossWeight": 7500.0,
+      "NetWeight": 7125.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "niche-back-and-front",
+   "note": "A niche 0.15 m deep from the front and one 0.15 m deep from the back, side by side (2 m and 4 m from the start, each 1 m \u00d7 1 m): each passes the middle surface, net side area 15 \u2212 2 = 13.",
+   "walls": [
+    {
+     "path": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ]
+     ]
+    }
+   ],
+   "openings": [
+    {
+     "wall": 0,
+     "at": 1.5,
+     "width": 1.0,
+     "height": 1.0,
+     "sill": 0.9,
+     "recess_depth": 0.15,
+     "recess_side": "front"
+    },
+    {
+     "wall": 0,
+     "at": 3.5,
+     "width": 1.0,
+     "height": 1.0,
+     "sill": 0.9,
+     "recess_depth": 0.15,
+     "recess_side": "back"
+    }
+   ],
+   "expected": {
+    "walls": [
+     {
+      "GrossFootprintArea": 1.0,
+      "NetFootprintArea": 1.0,
+      "GrossSideArea": 15.0,
+      "NetSideArea": 13.0,
+      "GrossWeight": 7500.0,
+      "NetWeight": 6750.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "two-through-openings-overlap",
+   "note": "Two doors that overlap by 0.5 m (each 1 m \u00d7 2.1 m): the union is 1.5 m wide, net side area 15 \u2212 1.5 \u00d7 2.1 = 11.85, weight 11.85 \u00d7 0.2 \u00d7 2500 = 5925.",
+   "walls": [
+    {
+     "path": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ]
+     ]
+    }
+   ],
+   "openings": [
+    {
+     "wall": 0,
+     "at": 2.0,
+     "width": 1.0,
+     "height": 2.1,
+     "sill": 0.0
+    },
+    {
+     "wall": 0,
+     "at": 2.5,
+     "width": 1.0,
+     "height": 2.1,
+     "sill": 0.0
+    }
+   ],
+   "expected": {
+    "walls": [
+     {
+      "GrossFootprintArea": 1.0,
+      "NetFootprintArea": 1.0,
+      "GrossSideArea": 15.0,
+      "NetSideArea": 11.85,
+      "GrossWeight": 7500.0,
+      "NetWeight": 5925.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "half-circle",
+   "note": "Test 5: a half circle of radius 2 m along the centre line, 3 m high, 0.2 m thick: footprint \u03c0 \u00d7 (2.1\u00b2 \u2212 1.9\u00b2) / 2 = 0.4\u03c0, side area (half the circumference at radius 2) \u00d7 3 = 6\u03c0, weight 6\u03c0 \u00d7 0.2 \u00d7 2500.",
+   "walls": [
+    {
+     "path": {
+      "type": "path",
+      "segments": [
+       {
+        "arc": {
+         "start": [
+          2,
+          0
+         ],
+         "end": [
+          -2,
+          0
+         ],
+         "center": [
+          0,
+          0
+         ],
+         "ccw": true
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "openings": [],
+   "expected": {
+    "walls": [
+     {
+      "GrossFootprintArea": 1.2566370614359172,
+      "NetFootprintArea": 1.2566370614359172,
+      "GrossSideArea": 18.84955592153876,
+      "NetSideArea": 18.84955592153876,
+      "GrossWeight": 9424.77796076938,
+      "NetWeight": 9424.77796076938
+     }
+    ]
+   }
+  },
+  {
+   "id": "mitred-corner",
+   "note": "Test 6: two walls meeting at a corner, 4 m and 3 m along their centre lines. The middle surface of each ends at the corner point of the centre lines, so each side area is its centre-line length \u00d7 3 m: 12 and 9. The footprints are the plan areas of the mitred ends: 4 \u00d7 0.2 = 0.8 and 3 \u00d7 0.2 = 0.6.",
+   "walls": [
+    {
+     "path": [
+      [
+       0,
+       0
+      ],
+      [
+       4,
+       0
+      ]
+     ]
+    },
+    {
+     "path": [
+      [
+       4,
+       0
+      ],
+      [
+       4,
+       3
+      ]
+     ]
+    }
+   ],
+   "openings": [],
+   "expected": {
+    "walls": [
+     {
+      "GrossFootprintArea": 0.8,
+      "NetFootprintArea": 0.8,
+      "GrossSideArea": 12.0,
+      "NetSideArea": 12.0,
+      "GrossWeight": 6000.0,
+      "NetWeight": 6000.0
+     },
+     {
+      "GrossFootprintArea": 0.6,
+      "NetFootprintArea": 0.6,
+      "GrossSideArea": 9.0,
+      "NetSideArea": 9.0,
+      "GrossWeight": 4500.0,
+      "NetWeight": 4500.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "two-layers",
+   "note": "Test 7: two layers of 0.1 m, both reinforced_concrete (density 2500): weight 5 \u00d7 3 \u00d7 0.1 \u00d7 (2500 + 2500) = 7500.",
+   "walls": [
+    {
+     "path": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ]
+     ]
+    }
+   ],
+   "openings": [],
+   "expected": {
+    "walls": [
+     {
+      "GrossFootprintArea": 1.0,
+      "NetFootprintArea": 1.0,
+      "GrossSideArea": 15.0,
+      "NetSideArea": 15.0,
+      "GrossWeight": 7500.0,
+      "NetWeight": 7500.0
+     }
+    ]
+   },
+   "values": {
+    "layers": [
+     {
+      "material": "reinforced_concrete",
+      "thickness": 0.1,
+      "function": "structure"
+     },
+     {
+      "material": "reinforced_concrete",
+      "thickness": 0.1,
+      "function": "structure"
+     }
+    ]
+   }
+  },
+  {
+   "id": "layer-without-density",
+   "note": "Test 7: the second layer is plaster, which has no density in the fixture: no weight is written. The areas are as for one layer.",
+   "walls": [
+    {
+     "path": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ]
+     ]
+    }
+   ],
+   "openings": [],
+   "expected": {
+    "walls": [
+     {
+      "GrossFootprintArea": 1.0,
+      "NetFootprintArea": 1.0,
+      "GrossSideArea": 15.0,
+      "NetSideArea": 15.0,
+      "GrossWeight": null,
+      "NetWeight": null
+     }
+    ]
+   },
+   "values": {
+    "layers": [
+     {
+      "material": "reinforced_concrete",
+      "thickness": 0.1,
+      "function": "structure"
+     },
+     {
+      "material": "plaster",
+      "thickness": 0.1,
+      "function": "finish"
+     }
+    ]
+   }
+  }
+ ]
+}
