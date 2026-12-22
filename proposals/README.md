@@ -24,6 +24,7 @@ Changes to the standard move through stages 0–3 (`docs/workflow.md`, decision 
 | [0027](0027-exact-loft.md) | Exact loft: winders and other twisted solids | 2 (candidate) |
 | [0041](0041-roofs-over-curved-edges.md) | Roofs over curved edges: true cones | 2 (candidate) |
 | [0040](0040-overlap-area-of-two-polygons.md) | The area two polygons have in common | 2 (candidate) |
+| [0055](0055-overhead-items-in-derived-plans.md) | Items of a derived plan drawn from above and not cut | 2 (candidate) |
 | [0050](0050-holes-may-touch.md) | Holes in a drawn area may touch each other | 2 (candidate) |
 | [0048](0048-ceiling-hosted-voids.md) | Ceiling-hosted objects cut a hole in their ceiling | 2 (candidate) |
 | [0047](0047-added-and-subtracted-solids-on-walls-slabs-and-roofs.md) | Added and subtracted solids on walls, slabs and roofs | 2 (candidate) |

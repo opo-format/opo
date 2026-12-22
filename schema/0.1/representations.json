@@ -204,6 +204,13 @@
               "cut_or_project"
             ]
           },
+          "overhead_items": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Items (geometry ids) of the source representation that a derived plan draws whole, from above, in the overhead class, neither cut nor clipped at the cut height (proposal 0055)."
+          },
           "exclude_parts": {
             "type": "array",
             "items": {
