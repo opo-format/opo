@@ -1,0 +1,707 @@
+{
+ "description": "Wall join values saved on the wall (proposal 0046). As wall-meetings.json, with `join_start` and `join_end` on a wall: `automatic`, `none`, `mitre` or `butt`. Each is read as an override on that wall end, before the overrides of the case, which replace it for the same end. Walls of 230 mm (15 mm finish, 200 mm structure, 15 mm finish); A runs from (0, 0) to (5, 0), B from (0, 0) to (0, 4). Plan areas in m\u00b2; layers front (left of the path) to back.",
+ "tolerance": 1e-09,
+ "cases": [
+  {
+   "id": "mitre-value",
+   "walls": [
+    {
+     "path": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ]
+     ],
+     "thickness": 0.23,
+     "layers": [
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      },
+      {
+       "thickness": 0.2,
+       "function": "structure"
+      },
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      }
+     ]
+    },
+    {
+     "path": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       4
+      ]
+     ],
+     "thickness": 0.23,
+     "layers": [
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      },
+      {
+       "thickness": 0.2,
+       "function": "structure"
+      },
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      }
+     ],
+     "join_start": "mitre"
+    }
+   ],
+   "expected": {
+    "area": [
+     1.15,
+     0.92
+    ],
+    "shared": [
+     [
+      0,
+      1,
+      0
+     ]
+    ],
+    "layer_area": [
+     [
+      0.0733875,
+      1.0,
+      0.0766125
+     ],
+     [
+      0.0616125,
+      0.8,
+      0.0583875
+     ]
+    ]
+   }
+  },
+  {
+   "id": "butt-value",
+   "walls": [
+    {
+     "path": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ]
+     ],
+     "thickness": 0.23,
+     "layers": [
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      },
+      {
+       "thickness": 0.2,
+       "function": "structure"
+      },
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      }
+     ]
+    },
+    {
+     "path": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       4
+      ]
+     ],
+     "thickness": 0.23,
+     "layers": [
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      },
+      {
+       "thickness": 0.2,
+       "function": "structure"
+      },
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      }
+     ],
+     "join_start": "butt"
+    }
+   ],
+   "expected": {
+    "area": [
+     1.170225,
+     0.899775
+    ],
+    "shared": [
+     [
+      0,
+      1,
+      0
+     ]
+    ],
+    "layer_area": [
+     [
+      0.0735,
+      1.02,
+      0.076725
+     ],
+     [
+      0.0615,
+      0.78,
+      0.058275
+     ]
+    ]
+   }
+  },
+  {
+   "id": "butt-value-b-first",
+   "walls": [
+    {
+     "path": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       4
+      ]
+     ],
+     "thickness": 0.23,
+     "layers": [
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      },
+      {
+       "thickness": 0.2,
+       "function": "structure"
+      },
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      }
+     ]
+    },
+    {
+     "path": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ]
+     ],
+     "thickness": 0.23,
+     "layers": [
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      },
+      {
+       "thickness": 0.2,
+       "function": "structure"
+      },
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      }
+     ],
+     "join_start": "butt"
+    }
+   ],
+   "expected": {
+    "area": [
+     0.940225,
+     1.129775
+    ],
+    "shared": [
+     [
+      0,
+      1,
+      0
+     ]
+    ],
+    "layer_area": [
+     [
+      0.061725,
+      0.82,
+      0.0585
+     ],
+     [
+      0.073275,
+      0.98,
+      0.0765
+     ]
+    ]
+   }
+  },
+  {
+   "id": "butt-value-on-both",
+   "walls": [
+    {
+     "path": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ]
+     ],
+     "thickness": 0.23,
+     "layers": [
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      },
+      {
+       "thickness": 0.2,
+       "function": "structure"
+      },
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      }
+     ],
+     "join_start": "butt"
+    },
+    {
+     "path": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       4
+      ]
+     ],
+     "thickness": 0.23,
+     "layers": [
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      },
+      {
+       "thickness": 0.2,
+       "function": "structure"
+      },
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      }
+     ],
+     "join_start": "butt"
+    }
+   ],
+   "expected": {
+    "area": [
+     1.170225,
+     0.899775
+    ],
+    "shared": [
+     [
+      0,
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "mitre-and-butt-first-wall-decides",
+   "walls": [
+    {
+     "path": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ]
+     ],
+     "thickness": 0.23,
+     "layers": [
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      },
+      {
+       "thickness": 0.2,
+       "function": "structure"
+      },
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      }
+     ],
+     "join_start": "mitre"
+    },
+    {
+     "path": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       4
+      ]
+     ],
+     "thickness": 0.23,
+     "layers": [
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      },
+      {
+       "thickness": 0.2,
+       "function": "structure"
+      },
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      }
+     ],
+     "join_start": "butt"
+    }
+   ],
+   "expected": {
+    "area": [
+     1.15,
+     0.92
+    ],
+    "shared": [
+     [
+      0,
+      1,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "override-replaces-value",
+   "walls": [
+    {
+     "path": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ]
+     ],
+     "thickness": 0.23,
+     "layers": [
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      },
+      {
+       "thickness": 0.2,
+       "function": "structure"
+      },
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      }
+     ]
+    },
+    {
+     "path": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       4
+      ]
+     ],
+     "thickness": 0.23,
+     "layers": [
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      },
+      {
+       "thickness": 0.2,
+       "function": "structure"
+      },
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      }
+     ],
+     "join_start": "butt"
+    }
+   ],
+   "overrides": [
+    {
+     "wall": 1,
+     "end": "start",
+     "kind": "mitre"
+    }
+   ],
+   "expected": {
+    "area": [
+     1.15,
+     0.92
+    ],
+    "shared": [
+     [
+      0,
+      1,
+      0
+     ]
+    ],
+    "layer_area": [
+     [
+      0.0733875,
+      1.0,
+      0.0766125
+     ],
+     [
+      0.0616125,
+      0.8,
+      0.0583875
+     ]
+    ]
+   }
+  },
+  {
+   "id": "none-value",
+   "walls": [
+    {
+     "path": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ]
+     ],
+     "thickness": 0.23,
+     "layers": [
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      },
+      {
+       "thickness": 0.2,
+       "function": "structure"
+      },
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      }
+     ]
+    },
+    {
+     "path": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       4
+      ]
+     ],
+     "thickness": 0.23,
+     "layers": [
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      },
+      {
+       "thickness": 0.2,
+       "function": "structure"
+      },
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      }
+     ],
+     "join_start": "none"
+    }
+   ],
+   "expected": {
+    "area": [
+     1.15,
+     0.92
+    ],
+    "shared": [
+     [
+      0,
+      1,
+      0.013225
+     ]
+    ],
+    "meetings": [
+     [
+      1,
+      "start",
+      0,
+      "none"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "value-on-an-end-that-meets-nothing",
+   "walls": [
+    {
+     "path": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ]
+     ],
+     "thickness": 0.23,
+     "layers": [
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      },
+      {
+       "thickness": 0.2,
+       "function": "structure"
+      },
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      }
+     ]
+    },
+    {
+     "path": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       4
+      ]
+     ],
+     "thickness": 0.23,
+     "layers": [
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      },
+      {
+       "thickness": 0.2,
+       "function": "structure"
+      },
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      }
+     ],
+     "join_end": "butt"
+    }
+   ],
+   "same_as": "no values"
+  },
+  {
+   "id": "automatic-values",
+   "walls": [
+    {
+     "path": [
+      [
+       0,
+       0
+      ],
+      [
+       5,
+       0
+      ]
+     ],
+     "thickness": 0.23,
+     "layers": [
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      },
+      {
+       "thickness": 0.2,
+       "function": "structure"
+      },
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      }
+     ],
+     "join_start": "automatic",
+     "join_end": "automatic"
+    },
+    {
+     "path": [
+      [
+       0,
+       0
+      ],
+      [
+       0,
+       4
+      ]
+     ],
+     "thickness": 0.23,
+     "layers": [
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      },
+      {
+       "thickness": 0.2,
+       "function": "structure"
+      },
+      {
+       "thickness": 0.015,
+       "function": "finish"
+      }
+     ],
+     "join_start": "automatic",
+     "join_end": "automatic"
+    }
+   ],
+   "same_as": "no values"
+  }
+ ]
+}
