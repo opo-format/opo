@@ -25,7 +25,7 @@ Changes to the standard move through stages 0–3 (`docs/workflow.md`, decision 
 | [0041](0041-roofs-over-curved-edges.md) | Roofs over curved edges: true cones | 2 (candidate) |
 | [0040](0040-overlap-area-of-two-polygons.md) | The area two polygons have in common | 2 (candidate) |
 | [0056](0056-cut-height-of-a-derived-plan.md) | A derived plan may set its own cut height | 2 (candidate) |
-| [0055](0055-overhead-items-in-derived-plans.md) | Items of a derived plan drawn from above and not cut | 2 (candidate) |
+| [0055](0055-overhead-items-in-derived-plans.md) | Items of a derived plan drawn from above and not cut | replaced by 0056 |
 | [0050](0050-holes-may-touch.md) | Holes in a drawn area may touch each other | 2 (candidate) |
 | [0048](0048-ceiling-hosted-voids.md) | Ceiling-hosted objects cut a hole in their ceiling | 2 (candidate) |
 | [0047](0047-added-and-subtracted-solids-on-walls-slabs-and-roofs.md) | Added and subtracted solids on walls, slabs and roofs | 2 (candidate) |

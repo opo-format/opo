@@ -1,10 +1,12 @@
 ---
-stage: 2          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
+stage: replaced   # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
 issue: "library#632"
 spec_version: "0.2"
 ---
 
 # 0055. Items of a derived plan that are drawn from above and not cut
+
+**Replaced by [0056](0056-cut-height-of-a-derived-plan.md) before any release. `derive.overhead_items` was removed from the schema, the spec and the engine; nothing in the library used it.**
 
 **Decided by the coordinator under the maintainer's standing delegation on 2026-12-22** ("your decisions count as mine", 11:14 UTC), not by the maintainer himself.
 

@@ -27,7 +27,8 @@ What would change: the stair says where its plan is cut (the top of the step its
 1. A plan with the setting is cut and projected at that height: the section at it (method `cut`) and the edges below it as projected lines (method `project`), exactly as at the view's height.
 2. An expression that gives no number (or a negative number) is ignored and the view's height is used.
 3. Only the derived plan it is set on is affected. The 3D, volumes, quantities, IFC and what the object cuts out of its host never change. Other plans of the object and other objects are not affected.
-4. Applications get the height from the engine: `Evaluated::plan_cut_height(lod)` is the number where the plan sets it (and `None` where it does not, so the application uses its own view height); the parts from `Evaluated::plan_cut` are cut at it.
+4. If an application draws its plan at another height (its own `view.cut_height`), the plan's `derive.cut_height` wins for this object: the object is cut at its own height. Other objects in the same drawing, such as a wall beside the stair, keep using the application's height. The setting never changes a neighbour.
+5. Applications get the height from the engine: `Evaluated::plan_cut_height(lod)` is the number where the plan sets it (and `None` where it does not, so the application uses its own view height); the parts from `Evaluated::plan_cut` are cut at it.
 
 Schema: `derive.cut_height`, a string (`schema/0.1/representations.json`).
 
@@ -50,7 +51,7 @@ An object that sets the height gives up the application's choice of cut height f
 
 ## Alternatives considered
 
-- Proposal 0055 (`overhead_items`): draws named items whole from above. It leaves posts and seams between pieces to be handled separately, and keeps the real cut where it is. It stays in the standard for objects that want it.
+- Proposal 0055 (`overhead_items`): draws named items whole from above. It leaves posts and seams between pieces to be handled separately, and keeps the real cut where it is. It is replaced by this proposal and removed (it was never released).
 - A cut-height offset per item: more settings for the same effect.
 - Changing the view's height per object in the application: the application cannot know where a stair breaks.
 
