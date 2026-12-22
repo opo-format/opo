@@ -17,7 +17,7 @@ An `.opo` is an IFCX (IFC5) document with an `opo::` extension, packaged as a zi
 
 ## How the project is organised
 
-One source of truth, everything else generated, everything checked: see [`docs/architecture.md`](docs/architecture.md), [`docs/workflow.md`](docs/workflow.md), [`decisions/`](decisions/README.md) and, for AI agents, [`AGENTS.md`](AGENTS.md). The repository is being split into `opo`, `opo-rs` and `library` ([`docs/migration.md`](docs/migration.md)).
+One source of truth, everything else generated, everything checked: see [`docs/architecture.md`](docs/architecture.md), [`docs/workflow.md`](docs/workflow.md), [`decisions/`](decisions/README.md) and, for AI agents, [`AGENTS.md`](AGENTS.md). The project is split into three repositories: `opo` (this one, the standard), [`opo-rs`](https://github.com/opo-format/opo-rs) (the reference implementation) and [`library`](https://github.com/opo-format/library) (objects and class templates); [`docs/migration.md`](docs/migration.md) tracks what is left of the move.
 
 ## Repository contents
 
@@ -25,9 +25,11 @@ One source of truth, everything else generated, everything checked: see [`docs/a
 |---|---|
 | [`spec/`](spec/00-index.md) | Draft specification (v0.1), one file per chapter |
 | [`spec/objects/`](spec/objects/README.md) | The archetypes of the class templates (150 IFC 4.3 element classes on nine archetypes), and where the catalogue, sheets, family rules and rule sets live in the library repository |
-| [`schema/`](schema/) | `opo@v0.1.ifcx`: IFCX declaration of the `opo::` attributes (draft). Will be published at `https://opo-format.org/schema/<version>/` |
-| [`conformance/`](conformance/README.md) | Conformance suite: FEEL and object cases, with fixture objects (the reference door and nine class templates, frozen) in `conformance/fixtures/` |
-| `crates/` *(planned)* | Rust reference reader and validator CLI |
+| [`schema/`](schema/README.md) | `opo@v0.1.ifcx`: IFCX declaration of the `opo::` attributes (draft); a JSON Schema for each attribute (`0.1/`) and for the YAML sources (`source/0.1/`). Will be published at `https://opo-format.org/schema/<version>/` |
+| [`conformance/`](conformance/README.md) | Conformance suite: FEEL cases, object cases, and cases for walls, layers and elements that meet (`joins/`: wall joins, layers that wrap, top and bottom lines, rounded corners, cuts between elements and how they are drawn), with frozen fixture objects in `conformance/fixtures/` |
+| [`decisions/`](decisions/README.md), [`proposals/`](proposals/README.md) | Decision records, and proposals to change the standard with their stages |
+| `docs/` | How the project is organised and worked on ([`architecture.md`](docs/architecture.md), [`workflow.md`](docs/workflow.md)); the [glossary](docs/glossary.md) |
+| `opo-rs-version` | The `opo-rs` commit whose tests CI runs against this repository |
 
 ## Licences
 
