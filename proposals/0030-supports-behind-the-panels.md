@@ -87,14 +87,13 @@ All values come from the geometry of the example above. No norm value is used. P
 8. **Two runs.** A baseline (0, 0) → (6, 0) → (6, 3), height 3.3, and case 1's rule. Run 1 (6 m) gives 4 members. Run 2 (3 m): the fewest equal bays ≤ 1.2 are 3 bays of 1.0: lines at 1 and 2: 2 members, from (6, 1, 0) to (6, 1, 3.3) and from (6, 2, 0) to (6, 2, 3.3). Numbers run on: `s0.4` and `s0.5`; `run` is 0 for the first four and 1 for the other two. Total 6 members; `at` of the last is 2.0 (from the start of run 2).
 9. **Invalid rules.** `{direction: "diagonal", …}` and a rule whose `layout` has `distribution: "best_division"` with no flexible entry are in `unused_supports`, and place nothing.
 10. **Edits.** Case 1 with `overrides: [{support: "s0.1", component: null}, {support: "s0.9", component: null}]`: `s0.1` is removed (3 members placed), and the edit for `s0.9` is in `unused_overrides`.
-
 11. **Cut at a door.** Case 1 with a hole `[2, 0] [3, 0] [3, 2.1] [2, 2.1]`: `s0.1` (at 2.4) has one run from height 2.1 to 3.3, path (2.4, 0, 2.1) to (2.4, 0, 3.3), length 1.2; the others have one run of 3.3. A hole `[2.4, 0] [3, 0] [3, 2.1] [2.4, 2.1]` leaves `s0.1` whole (it lies on the edge).
 12. **Wholly open and split.** A hole from height −0.5 to 3.8 over u 2 to 3: `s0.1` has no runs and stays in `supports`. A hole `[2.2, 1] [2.6, 1] [2.6, 2] [2.2, 2]`: `s0.1` has two runs, 0 to 1.0 and 2.0 to 3.3.
 13. **Level and second run.** A level rule (case 6) with the door of case 11: `s0.0` (at 1.1) has two runs, from u 0 to 2 and 3 to 6; `s0.1` (at 2.2) is whole. Two runs of the baseline (case 8) with a hole at u 6.5 to 7.5, height 0 to 2: `s0.4` has one run from height 2.0 to 3.3.
 
 ## Implementation notes (stage 2)
 
-- Open question 2 is **not decided**: in this build supports run to the ends of their run and are not cut or dropped at an opening. It is open for the maintainer.
+- Open question 2 is decided (§5): supports are cut at openings and carry `runs`.
 - `{support: id, component: null}` removes the member from `g.supports`; the ids of the others do not change (unlike an empty cell, which stays in `cells`).
 - The new slot type `supports` (a list of rules) lets an object take its rules as an input; the grid argument `supports` is any expression that gives the list.
 - `level` members are numbered run by run (all heights of run 0, then run 1).
