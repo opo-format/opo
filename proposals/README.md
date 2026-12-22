@@ -13,6 +13,8 @@ Changes to the standard move through stages 0–3 (`docs/workflow.md`, decision 
 | [0007](0007-layer-joins-core-to-core.md) | Layer joins: core to core | 2 (candidate) |
 | [0008](0008-linear-ends-and-bends.md) | Linear members: cut ends and mitred bends | 2 (candidate) |
 | [0019](0019-the-engine-reads-the-wall-top-line.md) | The engine reads the wall top line | 2 (candidate) |
+| [0028](0028-empty-cell-in-a-grid.md) | An empty cell in a grid | 1 (draft) |
+| [0029](0029-openings-of-any-size-in-a-grid.md) | Openings of any size and place in a grid | 1 (draft) |
 | [0028](0028-empty-cell-in-a-grid.md) | An empty cell in a grid | 2 (candidate) |
 | [0026](0026-rounded-corners-on-paths.md) | Rounded corners on paths: a corner radius, and openings that keep their place | 2 (candidate) |
 | [0025](0025-end-cuts-on-arcs-for-linear-members.md) | End cuts on arcs for linear members | 2 (candidate) |
