@@ -51,11 +51,15 @@ A rule is invalid if `direction` is neither value, if the layout is invalid, or 
 - `path` is the 3D line from start to end; `length` its length.
 - `component` and `values` are null unless an override gives them (see §4).
 
-The members are placed with `for_each` and `instance` over `g.supports`, as for segments. The component is a class map entry for the member's `cls`; it uses the `frame` interface of 0001 §3 (`path`, `normal`, `trim_start`, `trim_end`), with the new inputs `turn` and `depth_axis`. `trim_start` and `trim_end` are 0: a support is not joined to the frame members, and runs to the ends of its run. Cutting supports where the surface has an opening is left to 0029 if it is accepted (open question 2).
+The members are placed with `for_each` and `instance` over `g.supports`, as for segments. The component is a class map entry for the member's `cls`; it uses the `frame` interface of 0001 §3 (`path`, `normal`, `trim_start`, `trim_end`), with the new inputs `turn` and `depth_axis`. `trim_start` and `trim_end` are 0: a support is not joined to the frame members, and runs to the ends of its run. Cutting supports where the surface has an opening is decided in §5.
 
 ### 4. Edits
 
 The instance `overrides` of 0001 §5 may address a support by its id: `{support: "s0.2", component: …, values: …}` changes its object or values, and `{support: "s0.2", component: null}` removes it (the `null` of 0028, here for a support). The edit `remove` is not used for supports.
+
+### 5. Openings (decided 2026-12-22)
+
+Supports stop at openings, like frame members (open question 2, answered by the maintainer). Each support gets `runs` as a segment does in 0029 §2: the parts not covered by a hole, each `{start, end, path, length, from, to, trim_start, trim_end}`, trims 0. `from` and `to` are heights for an `upright` member and distances along the baseline for a `level` one. The support is read against the holes on its line in the surface, whatever its `offset_across`; the edge of a hole is not open. A support the opening does not touch has one run; one wholly open has none and stays in `supports`. The helper `support_runs(g)` lists every run of every support, with `part` its position. Grids without holes or without supports are unchanged. Conformance cases 11 to 13 below.
 
 ## Drawbacks
 
@@ -84,6 +88,10 @@ All values come from the geometry of the example above. No norm value is used. P
 9. **Invalid rules.** `{direction: "diagonal", …}` and a rule whose `layout` has `distribution: "best_division"` with no flexible entry are in `unused_supports`, and place nothing.
 10. **Edits.** Case 1 with `overrides: [{support: "s0.1", component: null}, {support: "s0.9", component: null}]`: `s0.1` is removed (3 members placed), and the edit for `s0.9` is in `unused_overrides`.
 
+11. **Cut at a door.** Case 1 with a hole `[2, 0] [3, 0] [3, 2.1] [2, 2.1]`: `s0.1` (at 2.4) has one run from height 2.1 to 3.3, path (2.4, 0, 2.1) to (2.4, 0, 3.3), length 1.2; the others have one run of 3.3. A hole `[2.4, 0] [3, 0] [3, 2.1] [2.4, 2.1]` leaves `s0.1` whole (it lies on the edge).
+12. **Wholly open and split.** A hole from height −0.5 to 3.8 over u 2 to 3: `s0.1` has no runs and stays in `supports`. A hole `[2.2, 1] [2.6, 1] [2.6, 2] [2.2, 2]`: `s0.1` has two runs, 0 to 1.0 and 2.0 to 3.3.
+13. **Level and second run.** A level rule (case 6) with the door of case 11: `s0.0` (at 1.1) has two runs, from u 0 to 2 and 3 to 6; `s0.1` (at 2.2) is whole. Two runs of the baseline (case 8) with a hole at u 6.5 to 7.5, height 0 to 2: `s0.4` has one run from height 2.0 to 3.3.
+
 ## Implementation notes (stage 2)
 
 - Open question 2 is **not decided**: in this build supports run to the ends of their run and are not cut or dropped at an opening. It is open for the maintainer.
@@ -96,6 +104,6 @@ All values come from the geometry of the example above. No norm value is used. P
 ## Open questions
 
 1. Should the profile come from the component only (`frame` interface, as here), or should a rule also name a profile directly?
-2. Should supports be cut or dropped at an opening of 0029 as the members of the grid are?
+2. ~~Should supports be cut or dropped at an opening of 0029 as the members of the grid are?~~ Resolved: cut (§5).
 3. Should a rule be allowed to say `from` and `to` (a part of the wall) or `within` (storeys), so that supports run storey by storey with a break at each slab?
 4. Is `ends` needed, or are `positions` and an offset enough?
