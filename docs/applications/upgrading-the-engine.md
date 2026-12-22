@@ -2,7 +2,9 @@
 
 Non-normative guidance for applications that use `opo-engine` (Curva, a Rhino plug-in). It says what stops compiling, what quietly behaves differently, and what has become possible since an application pinned an early `opo-rs` commit. It was written from Curva's pin of 21 December 2026 (a commit after 0.1.0, before 0.2.0), checked against `opo-rs` 0.3.0 and 0.4.0 (published; the changelog in `opo-rs` lists every breaking change, including ones in `opo-ifc` that this guide does not repeat).
 
-**Upgrade once, to 0.4.0, and skip 0.3.0.** 0.4.0 is the version that makes the types applications read `#[non_exhaustive]`, so that adding a field or a variant later no longer breaks an application's build. Moving to 0.3.0 first means two breaking upgrades instead of one.
+**Known fault in 0.4.0: go to 0.5.0.** In 0.4.0 `Body::exact_volume` counts the shared space twice when a body that is already a difference is cut again by a cutter that overlaps the first cutters (opo-rs#305). The volume comes out too small; geometry is not affected. 0.5.0 fixes it. Where one of the overlapping cutters is curved, `exact_volume` now returns an error instead of a number: handle that answer (for example, measure the body in pieces). 0.5.0 also adds a field `warnings` to `opo_recipe::Evaluation`: end a struct literal with `warnings: Vec::new()`. Curva and Curva Lite should pin 0.5.0 directly and not stop at 0.4.0.
+
+**Upgrade once, to 0.5.0, and skip 0.3.0 and 0.4.0.** 0.4.0 is the version that makes the types applications read `#[non_exhaustive]`, so that adding a field or a variant later no longer breaks an application's build. Moving to 0.3.0 first means two breaking upgrades instead of one.
 
 Nothing here changes the standard. The behaviour is defined by the spec and the conformance suite; the engine's API is not part of the standard and can change between 0.x versions.
 
