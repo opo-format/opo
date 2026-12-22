@@ -1,0 +1,214 @@
+{
+  "header": {
+    "id": "opo-format.org/examples/property-sets/lookup-order/object.ifcx",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "opo-format.org",
+    "timestamp": "2026-12-22"
+  },
+  "imports": [
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/ifc@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/prop@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@openusd.org/usd@v1.ifcx"
+    },
+    {
+      "uri": "https://opo-format.org/schema/0.1/opo@v0.1.ifcx"
+    }
+  ],
+  "schemas": {},
+  "data": [
+    {
+      "path": "21d0103c-37cf-53ad-a274-6ec7d490c3f5",
+      "children": {
+        "Model_marker_1": "b112cb0b-ded5-54e3-a213-ba073be12170"
+      },
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcBuildingElementProxy",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuildingElementProxy"
+        },
+        "bsi::ifc::prop::Name": "Property set lookup order (fixture)",
+        "bsi::ifc::prop::TypeName": "Property set lookup order (fixture)",
+        "opo::object": {
+          "id": "opo-format.org/examples/property-sets/lookup-order",
+          "name": "Property set lookup order (fixture)",
+          "version": "0.1.0",
+          "opo": "0.1",
+          "license": "CC0-1.0",
+          "author": "OPO format contributors",
+          "description": "A box that lists names in an IFC property set, each with a different source: the expression in `opo::ifc.properties`, a parameter of the same name, both, or neither (proposal 0022). The values are labels and flags for the test, not norm values.",
+          "tags": [
+            "ifc",
+            "property set",
+            "proposal 0022"
+          ],
+          "references": [
+            {
+              "role": "conformance",
+              "name": "Proposal 0022: property set values from opo::ifc.properties first",
+              "used": "Fixture for the property set conformance cases."
+            }
+          ]
+        },
+        "opo::parameters": [
+          {
+            "name": "reference",
+            "type": "text",
+            "default": "PX-01",
+            "label": "Reference (read from the parameter)",
+            "group": "Case"
+          },
+          {
+            "name": "external",
+            "type": "boolean",
+            "default": true,
+            "label": "External",
+            "group": "Case"
+          },
+          {
+            "name": "load_bearing",
+            "type": "boolean",
+            "default": false,
+            "label": "Load bearing",
+            "group": "Case"
+          },
+          {
+            "name": "strength_class",
+            "type": "text",
+            "default": "",
+            "label": "Strength class (empty: none)",
+            "group": "Case"
+          }
+        ],
+        "opo::rules": {
+          "derived": [],
+          "checks": [],
+          "rulesets": []
+        },
+        "opo::recipe": [
+          {
+            "id": "marker",
+            "op": "box",
+            "args": {
+              "min": "[0, 0, 0]",
+              "max": "[1, 1, 1]"
+            }
+          }
+        ],
+        "opo::representations": [
+          {
+            "id": "model.low",
+            "context": "model",
+            "lod": "low",
+            "source": "authored",
+            "ifc": {
+              "context": "Body",
+              "targetView": "MODEL_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "marker",
+                "material": "\"glass\""
+              }
+            ]
+          },
+          {
+            "id": "model.medium",
+            "context": "model",
+            "lod": "medium",
+            "source": "authored",
+            "ifc": {
+              "context": "Body",
+              "targetView": "MODEL_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "marker",
+                "material": "\"glass\""
+              }
+            ]
+          },
+          {
+            "id": "model.high",
+            "context": "model",
+            "lod": "high",
+            "source": "authored",
+            "ifc": {
+              "context": "Body",
+              "targetView": "MODEL_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "marker",
+                "material": "\"glass\""
+              }
+            ]
+          }
+        ],
+        "opo::host": {
+          "is_host": false
+        },
+        "opo::materials": {
+          "glass": {
+            "label": "Glass",
+            "category": "glass",
+            "colour": "#bcd4dc",
+            "cut": {
+              "hatch": "solid_dark"
+            },
+            "ifc_name": "Glass"
+          }
+        },
+        "opo::hatches": {
+          "solid_dark": {
+            "label": "Solid, dark",
+            "kind": "solid",
+            "colour": "#3a3a3a"
+          }
+        },
+        "opo::ifc": {
+          "class": "IfcBuildingElementProxy",
+          "predefinedType": "\"USERDEFINED\"",
+          "properties": {
+            "bsi::ifc::prop::IsExternal": "external",
+            "bsi::ifc::prop::LoadBearing": "load_bearing",
+            "bsi::ifc::prop::StrengthClass": "if strength_class = \"\" then null else strength_class"
+          },
+          "property_sets": {
+            "Pset_BuildingElementProxyCommon": [
+              "IsExternal",
+              "LoadBearing",
+              "FireRating"
+            ],
+            "OPO_FixtureData": [
+              "reference"
+            ],
+            "Pset_ConcreteElementGeneral": [
+              "StrengthClass"
+            ]
+          },
+          "note": "IsExternal and LoadBearing come from opo::ifc.properties, reference in OPO_FixtureData from the parameter of that name, FireRating has no source and is not written, StrengthClass is null unless strength_class is given and then the set is written (proposal 0022)."
+        }
+      }
+    },
+    {
+      "path": "b112cb0b-ded5-54e3-a213-ba073be12170",
+      "attributes": {
+        "opo::representation": "model.medium",
+        "usd::usdgeom::mesh": {
+          "points": [[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [1.0, 1.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0], [1.0, 0.0, 1.0], [1.0, 1.0, 1.0], [0.0, 1.0, 1.0]],
+          "faceVertexIndices": [2, 0, 3, 0, 2, 1, 6, 7, 4, 4, 5, 6, 0, 1, 5, 0, 5, 4, 1, 2, 6, 1, 6, 5, 2, 3, 7, 2, 7, 6, 3, 0, 4, 3, 4, 7]
+        },
+        "bsi::ifc::material": {
+          "code": "glass",
+          "uri": ""
+        }
+      }
+    }
+  ]
+}

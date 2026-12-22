@@ -1,0 +1,329 @@
+{
+ "suite": "ifc-property-sets",
+ "spec": "0.2",
+ "proposal": "0022",
+ "label": "Property set values: opo::ifc.properties first, then parameters",
+ "context": "A door or window is written in a straight wall of one layer `host.thickness` thick (0.115 m, the example door's own default in opo::host.inputs, so its values match objects/door-single-swing.json), in a storey 3.0 m high; any other object is written on its own.",
+ "host": {
+  "thickness": 0.115
+ },
+ "tolerance": 1e-09,
+ "cases": [
+  {
+   "id": "door-default",
+   "object": "../fixtures/examples/door/single-swing-door",
+   "note": "Every listed name has a formula in opo::ifc.properties and none is a parameter; ThresholdDepth is null (no threshold) and is not written. Values as in objects/door-single-swing.json, case default.",
+   "expected": {
+    "property_sets": {
+     "Pset_DoorLiningProperties": {
+      "LiningDepth": {
+       "value": 0.115,
+       "type": "IfcPositiveLengthMeasure"
+      },
+      "LiningThickness": {
+       "value": 0.017,
+       "type": "IfcNonNegativeLengthMeasure"
+      },
+      "CasingThickness": {
+       "value": 0.06,
+       "type": "IfcPositiveLengthMeasure"
+      },
+      "CasingDepth": {
+       "value": 0.01,
+       "type": "IfcPositiveLengthMeasure"
+      },
+      "ThresholdThickness": {
+       "value": 0.0,
+       "type": "IfcNonNegativeLengthMeasure"
+      }
+     },
+     "Pset_DoorPanelProperties": {
+      "PanelDepth": {
+       "value": 0.04,
+       "type": "IfcPositiveLengthMeasure"
+      },
+      "PanelWidth": {
+       "value": 1.0,
+       "type": "IfcNormalisedRatioMeasure"
+      },
+      "PanelOperation": {
+       "value": "SWINGING",
+       "type": "IfcLabel",
+       "enumerated": true
+      },
+      "PanelPosition": {
+       "value": "MIDDLE",
+       "type": "IfcLabel",
+       "enumerated": true
+      }
+     }
+    },
+    "check_warnings": []
+   }
+  },
+  {
+   "id": "door-block-frame",
+   "object": "../fixtures/examples/door/single-swing-door",
+   "values": {
+    "frame_type": "block"
+   },
+   "note": "A block frame has no casing: CasingThickness and CasingDepth are null and are not written. Values as in case frame-type-block.",
+   "expected": {
+    "property_sets": {
+     "Pset_DoorLiningProperties": {
+      "LiningDepth": {
+       "value": 0.1,
+       "type": "IfcPositiveLengthMeasure"
+      },
+      "LiningThickness": {
+       "value": 0.017,
+       "type": "IfcNonNegativeLengthMeasure"
+      },
+      "ThresholdThickness": {
+       "value": 0.0,
+       "type": "IfcNonNegativeLengthMeasure"
+      }
+     },
+     "Pset_DoorPanelProperties": {
+      "PanelDepth": {
+       "value": 0.04,
+       "type": "IfcPositiveLengthMeasure"
+      },
+      "PanelWidth": {
+       "value": 1.0,
+       "type": "IfcNormalisedRatioMeasure"
+      },
+      "PanelOperation": {
+       "value": "SWINGING",
+       "type": "IfcLabel",
+       "enumerated": true
+      },
+      "PanelPosition": {
+       "value": "MIDDLE",
+       "type": "IfcLabel",
+       "enumerated": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "door-threshold",
+   "object": "../fixtures/examples/door/single-swing-door",
+   "values": {
+    "threshold": true
+   },
+   "note": "With a threshold, ThresholdDepth is written. Values as in case threshold-true.",
+   "expected": {
+    "property_sets": {
+     "Pset_DoorLiningProperties": {
+      "LiningDepth": {
+       "value": 0.115,
+       "type": "IfcPositiveLengthMeasure"
+      },
+      "LiningThickness": {
+       "value": 0.017,
+       "type": "IfcNonNegativeLengthMeasure"
+      },
+      "CasingThickness": {
+       "value": 0.06,
+       "type": "IfcPositiveLengthMeasure"
+      },
+      "CasingDepth": {
+       "value": 0.01,
+       "type": "IfcPositiveLengthMeasure"
+      },
+      "ThresholdThickness": {
+       "value": 0.015,
+       "type": "IfcNonNegativeLengthMeasure"
+      },
+      "ThresholdDepth": {
+       "value": 0.115,
+       "type": "IfcPositiveLengthMeasure"
+      }
+     },
+     "Pset_DoorPanelProperties": {
+      "PanelDepth": {
+       "value": 0.04,
+       "type": "IfcPositiveLengthMeasure"
+      },
+      "PanelWidth": {
+       "value": 1.0,
+       "type": "IfcNormalisedRatioMeasure"
+      },
+      "PanelOperation": {
+       "value": "SWINGING",
+       "type": "IfcLabel",
+       "enumerated": true
+      },
+      "PanelPosition": {
+       "value": "MIDDLE",
+       "type": "IfcLabel",
+       "enumerated": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "door-uk-flush-35",
+   "object": "../fixtures/examples/door/single-swing-door",
+   "values": {
+    "nominal_reference": "leaf",
+    "frame_type": "lining",
+    "leaf_type": "flush",
+    "lining_thickness": 0.032,
+    "casing_width": 0.069,
+    "casing_depth": 0.015,
+    "stop_width": 0.012,
+    "stop_depth": 0.038,
+    "fit_gap": 0.005,
+    "fit_gap_top": 0.005,
+    "leaf_gap": 0.003,
+    "floor_gap": 0.008,
+    "handle_height": 1.0,
+    "backset": 0.044,
+    "key_rose": false,
+    "leaf_thickness": 0.035
+   },
+   "note": "Other sizes flow through the same formulas. Values as in case sizes-uk-imperial-uk-imperial-doors-lining-flush-leaf-35-mm.",
+   "expected": {
+    "property_sets": {
+     "Pset_DoorLiningProperties": {
+      "LiningDepth": {
+       "value": 0.115,
+       "type": "IfcPositiveLengthMeasure"
+      },
+      "LiningThickness": {
+       "value": 0.032,
+       "type": "IfcNonNegativeLengthMeasure"
+      },
+      "CasingThickness": {
+       "value": 0.069,
+       "type": "IfcPositiveLengthMeasure"
+      },
+      "CasingDepth": {
+       "value": 0.015,
+       "type": "IfcPositiveLengthMeasure"
+      },
+      "ThresholdThickness": {
+       "value": 0.0,
+       "type": "IfcNonNegativeLengthMeasure"
+      }
+     },
+     "Pset_DoorPanelProperties": {
+      "PanelDepth": {
+       "value": 0.035,
+       "type": "IfcPositiveLengthMeasure"
+      },
+      "PanelWidth": {
+       "value": 1.0,
+       "type": "IfcNormalisedRatioMeasure"
+      },
+      "PanelOperation": {
+       "value": "SWINGING",
+       "type": "IfcLabel",
+       "enumerated": true
+      },
+      "PanelPosition": {
+       "value": "MIDDLE",
+       "type": "IfcLabel",
+       "enumerated": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "each-source",
+   "object": "../fixtures/examples/property-sets/lookup-order",
+   "note": "IsExternal and LoadBearing come from opo::ifc.properties; reference has no such key and comes from the parameter of that name, typed by its kind (text, no IFC template); FireRating has neither source: it is not written and opo check warns; StrengthClass is null, so Pset_ConcreteElementGeneral is empty and not written.",
+   "expected": {
+    "property_sets": {
+     "Pset_BuildingElementProxyCommon": {
+      "IsExternal": {
+       "value": true,
+       "type": "IfcBoolean"
+      },
+      "LoadBearing": {
+       "value": false,
+       "type": "IfcBoolean"
+      }
+     },
+     "OPO_FixtureData": {
+      "reference": {
+       "value": "PX-01",
+       "type": "IfcLabel"
+      }
+     }
+    },
+    "check_warnings": [
+     "Pset_BuildingElementProxyCommon.FireRating"
+    ]
+   }
+  },
+  {
+   "id": "expression-follows-parameters",
+   "object": "../fixtures/examples/property-sets/lookup-order",
+   "values": {
+    "external": false,
+    "load_bearing": true
+   },
+   "note": "The formulas are evaluated with the case's values.",
+   "expected": {
+    "property_sets": {
+     "Pset_BuildingElementProxyCommon": {
+      "IsExternal": {
+       "value": false,
+       "type": "IfcBoolean"
+      },
+      "LoadBearing": {
+       "value": true,
+       "type": "IfcBoolean"
+      }
+     },
+     "OPO_FixtureData": {
+      "reference": {
+       "value": "PX-01",
+       "type": "IfcLabel"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "null-then-value",
+   "object": "../fixtures/examples/property-sets/lookup-order",
+   "values": {
+    "strength_class": "class A"
+   },
+   "note": "A value for StrengthClass makes the set non-empty, so it is written. The label is a test value, not a norm value.",
+   "expected": {
+    "property_sets": {
+     "Pset_BuildingElementProxyCommon": {
+      "IsExternal": {
+       "value": true,
+       "type": "IfcBoolean"
+      },
+      "LoadBearing": {
+       "value": false,
+       "type": "IfcBoolean"
+      }
+     },
+     "OPO_FixtureData": {
+      "reference": {
+       "value": "PX-01",
+       "type": "IfcLabel"
+      }
+     },
+     "Pset_ConcreteElementGeneral": {
+      "StrengthClass": {
+       "value": "class A",
+       "type": "IfcLabel"
+      }
+     }
+    }
+   }
+  }
+ ]
+}

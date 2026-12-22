@@ -75,6 +75,15 @@ Cuts between elements (proposal 0011) — `joins/cuts.json`: elements made of re
 
 Drawings of cuts (proposal 0011, §4 "Joins merge by material") — `joins/cuts-drawings.json`: elements as in `cuts.json`, each layer with a `material`; after the cuts, a section (`x = c` or `y = c`) or a plan (`z = c`) cuts the layers, and regions of the same material merge. `expected.regions` gives, per material in name order, the area of each merged region, largest first; `expected.lines` the total length of cut lines drawn, each shared line once (relative 1e-6). Cases: a wall core and a slab, a beam under a slab, a column in a wall and two overlapping slabs, each with the same and with different materials. Finishes of different materials that stay whole and overlap are left out: the spec does not say how they are drawn.
 
+## IFC property sets — `ifc/property-sets.json`
+
+Proposal 0022: each name listed in `opo::ifc.property_sets` takes its value from the expression at `bsi::ifc::prop::<name>` in `opo::ifc.properties` first, then from the parameter of that name; a `null` value, or a name with neither source, is not written, and a set left empty is not written. A case: `id`, `object` (a fixture folder relative to the file), optional `values` and `note`, and `expected`:
+
+- `property_sets`: for every set the object lists in `opo::ifc.property_sets`, the properties written in the IFC file, each with its `value`, its IFC `type` and `enumerated: true` for a value of an enumeration (`IfcPropertyEnumeratedValue`). The set must hold exactly these; a listed set the case leaves out must not be written. Other sets (the parameter set, `Pset_….<Property>` keys) are not compared.
+- `check_warnings`: pieces of text that `opo check` must warn about for the object (`Set.Name` of a listed name with no source); an empty list: no such warning.
+
+Types are those of the IFC 4.3 property set templates (proposal 0022 §3), so a writer runs these cases with the templates. The file's `host.thickness` is the thickness of the one-layer wall a door or window is written in (0.115 m, the example door's own default, so its values are those of `objects/door-single-swing.json`); other objects are written on their own. Values to 1e-9 (relative above 1). Cases: the example door at its defaults, with a block frame (no casing written), with a threshold and with the UK flush leaf of 35 mm; and the fixture `examples/property-sets/lookup-order`, whose names each have one source (a formula, a parameter, or none) and whose second set is empty until a value is given.
+
 ## Fixtures
 
 The fixture objects live in `fixtures/`, at the paths their ids name (`opo-format.org/<path>` resolves to `fixtures/<path>`). They are frozen copies of the prototype door and class templates; the maintained objects are in the library repository.
@@ -93,5 +102,6 @@ The fixture objects live in `fixtures/`, at the paths their ids name (`opo-forma
 | `roof-planes.json` | `fixtures/examples/roofs/roof-planes` | proposal 0034: slopes, ridges, hips, valleys and gables of roofs over polygons; flat tops; refusals |
 | `face-flat.json` | `fixtures/examples/faces/flat-face` | proposal 0033: flat faces with no volume: area, normal, holes, arcs, moves, refusals |
 | `grid-holes-face.json` | `fixtures/examples/grid/polygon-wall` | proposal 0032: holes on a polygon surface, in the frame of the face |
+| `ifc/property-sets.json` | `fixtures/examples/door/single-swing-door`, `fixtures/examples/property-sets/lookup-order` | proposal 0022: property set values from `opo::ifc.properties` first, then parameters; types from the IFC 4.3 templates; names with no source |
 
 When objects move to the library repository (migration phase 4), the fixtures stay here as copies under `conformance/fixtures/`.
