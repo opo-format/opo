@@ -1,5 +1,5 @@
 ---
-stage: 1          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
+stage: 2          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
 issue: "opo-format/library#136"
 spec_version: "0.2"
 ---
@@ -58,7 +58,7 @@ A boundary that crosses itself, arcs that cross other edges, a slope angle other
 2. **Done** (library `roof-pitched` 0.10.0, library#404): a convex boundary whose corners are rounded with one radius, one angle, hip form. No engine or spec change was needed. The roof is the roof of the boundary moved in by the radius, raised by `radius × tan(angle)`, with a flat strip along every straight edge and a true cone, an exact `revolve` of a parallelogram profile, over every corner. The input stays the boundary polygon plus a radius (`corner_radius`), so the general stage can read the same boundary with real arcs. Plumb cut only, no holes, no cutting roofs. Check against the proposal: 10 × 6 m, radius 1 m, 30°: slopes 68.291 m², volume 24.926 m³ (exact).
 3. Any boundary of lines and arcs with one angle, in slices that each merge on their own (existing roofs build the same in every slice):
    - 3a. Engine: `roof_planes` reads a curve with arcs and gives `null` with a reason ("arcs not supported yet") instead of a wrong answer; conformance cases for the refusals.
-   - 3b. Engine: the wavefront of lines and arcs, convex arcs only. Each edge moves inwards at the same speed: a line moves as a line, a convex arc keeps its centre and loses radius. Events: an arc reaches radius 0 (a cone apex), an edge shrinks to nothing, a corner meets another edge. Ridges are lines or circle arcs in this slice. Result in the shape of section 3.
+   - 3b. **Done in the engine** (opo-rs#244, #248; spec in 04-anatomy, conformance `roof-planes-arcs-*`): the wavefront of lines and arcs, convex arcs only. Each edge moves inwards at the same speed: a line moves as a line, a convex arc keeps its centre and loses radius. Events: an arc reaches radius 0 (a cone apex), an edge shrinks to nothing, a corner meets another edge. Ridges are lines or circle arcs in this slice. Result in the shape of section 3.
    - 3c. Engine: concave arcs (radius grows) and the conic ridges (a line against an arc: parabola; two arcs with different centres: ellipse or hyperbola) as rational quadratic NURBS.
    - 3d. Engine and library: the prism between surfaces as an exact body, so `roof-pitched` can build the roof over a drawn outline with arcs; the object's inputs do not change.
 4. One angle for each edge, gable edges, flat cut-off.
