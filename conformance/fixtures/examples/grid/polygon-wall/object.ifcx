@@ -121,6 +121,11 @@
                 ]
               ]
             }
+          },
+          {
+            "name": "holes",
+            "type": "holes",
+            "default": []
           }
         ],
         "opo::rules": {
@@ -140,7 +145,8 @@
               "surface": "surface",
               "u": "{pattern: [{size: module}], distribution: \"fixed\"}",
               "v": "{pattern: [{size: 1}], distribution: \"count\", within: levels}",
-              "widths": "{boundary: edge_width, mullion: frame_width, transom: frame_width, corner: frame_width}"
+              "widths": "{boundary: edge_width, mullion: frame_width, transom: frame_width, corner: frame_width}",
+              "holes": "holes"
             }
           }
         ],
