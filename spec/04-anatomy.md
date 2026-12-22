@@ -89,7 +89,7 @@ An arc is given by a third point, not by a centre and angles, so that dragging a
 **Validity of curves** (checked on the true curves; an arc or spline is tested to 1e-5 m or better, and curves closer than 4e-5 m count as touching):
 - an arc's `through` point must not lie on the line between its ends; a segment has length;
 - a loop is closed, and no two of its segments touch except neighbours at their shared end (tangent touching included);
-- a hole lies inside the boundary named by the slot's `inside` rule, and it is at least 1 mm from the boundary and from every other hole.
+- a hole lies inside the boundary named by the slot's `inside` rule and is at least 1 mm from it; two holes may touch (in a point or along an edge; proposal 0050), but must not overlap, and must not lie within 1 mm of each other without touching.
 
 An application that refuses a value names the slot.
 Applications edit slots in their own way (in Curva: double-click → sketch mode). The format only defines the slot.
