@@ -16,6 +16,13 @@
    "expected": {
     "geometry": {"model.medium": [{"geometry": "body", "solids": 1, "volume": 1.5, "tolerance": 1e-06}]}
    }
+  },
+  {
+   "id": "exact",
+   "note": "Proposal 0027: the same three sections give a loft body of the same volume, every face planar.",
+   "expected": {
+    "geometry": {"model.medium": [{"geometry": "body", "solids": 1, "volume": 1.0, "exact": true, "tolerance": 1e-09, "exact_faces": {"planar": 10, "twisted": 0}}]}
+   }
   }
  ]
 }
