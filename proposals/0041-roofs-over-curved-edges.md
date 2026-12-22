@@ -61,7 +61,7 @@ A boundary that crosses itself, arcs that cross other edges, a slope angle other
    - 3b. **Done in the engine** (opo-rs#244, #248; spec in 04-anatomy, conformance `roof-planes-arcs-*`): the wavefront of lines and arcs, convex arcs only. Each edge moves inwards at the same speed: a line moves as a line, a convex arc keeps its centre and loses radius. Events: an arc reaches radius 0 (a cone apex), an edge shrinks to nothing, a corner meets another edge. Ridges are lines or circle arcs in this slice. Result in the shape of section 3.
    - 3c. Engine: concave arcs (radius grows) and the conic ridges (a line against an arc: parabola; two arcs with different centres: ellipse or hyperbola) as rational quadratic NURBS.
    - 3d. Engine and library: the prism between surfaces as an exact body, so `roof-pitched` can build the roof over a drawn outline with arcs; the object's inputs do not change.
-4. One angle for each edge, gable edges, flat cut-off.
+4. One angle for each edge, gable edges, flat cut-off. **Done for arcs** (opo-rs#318; `roof_planes` over arcs takes a list of angles and `cut_height`): each edge has its own slope (a weighted skeleton); all arcs share one angle and an arc and the edge it meets without a corner share an angle, because otherwise the roof would tear; angles may differ at corners. Gable edges (90°) over arcs, and a different slope on each arc, are not done.
 
 ## Conformance tests
 

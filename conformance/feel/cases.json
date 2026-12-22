@@ -1267,6 +1267,30 @@
    "expr": "roof_planes({start: [0, 0], closed: true, segments: [{line: {to: [4, 0]}}, {arc: {through: [3, 1], to: [4, 2]}}, {line: {to: [0, 2]}}]}, 30)",
    "expected": null,
    "note": "A boundary that is not convex gives null for now."
+  },
+  {
+   "id": "roof-planes-arcs-angles-plan",
+   "expr": "sum(for s in roof_planes({start: [-3, 0], closed: true, segments: [{line: {to: [3, 0]}}, {arc: {through: [0, 3], to: [-3, 0]}}]}, [45, 30]).slopes return s.plan_area)",
+   "expected": 14.137166941154069,
+   "note": "A half disc of radius 3, base at 45 degrees and the round part at 30: the cells still fill the half disc, 4.5 pi."
+  },
+  {
+   "id": "roof-planes-arcs-angles-base",
+   "expr": "roof_planes({start: [-3, 0], closed: true, segments: [{line: {to: [3, 0]}}, {arc: {through: [0, 3], to: [-3, 0]}}]}, [45, 30]).slopes[1].area",
+   "expected": 5.864732586011653,
+   "note": "The base is steeper, so its plane is smaller in plan (4.147 m2) and its slope area is plan / cos 45."
+  },
+  {
+   "id": "roof-planes-arcs-angles-volume",
+   "expr": "roof_planes({start: [-3, 0], closed: true, segments: [{line: {to: [3, 0]}}, {arc: {through: [0, 3], to: [-3, 0]}}]}, [45, 30]).slopes[2].volume",
+   "expected": 3.993628351584337,
+   "note": "The volume under the cone of 30 degrees over its cell."
+  },
+  {
+   "id": "roof-planes-arcs-angles-tangent-refused",
+   "expr": "roof_planes({start: [0, 0], closed: true, segments: [{line: {to: [4, 0]}}, {arc: {through: [6, 2], to: [4, 4]}}, {line: {to: [0, 4]}}]}, [30, 45, 30, 30])",
+   "expected": null,
+   "note": "A round end meets the long side without a corner, so the two cannot have different slopes: null."
   }
  ]
 }
