@@ -29,13 +29,15 @@ Each file names one fixture object (`object`, a folder relative to the file) and
 | `expected.ports` | evaluated `nominal_size`, `position`, `direction` of each active port |
 | `expected.error` | `true`: the inputs are refused and the run fails (the message is not compared) |
 | `expected.steps` | FEEL expressions over the environment and the step results (`[{expr, expected}]`), for data steps such as a grid |
-| `expected.geometry` | per representation (`model.medium`, `model.high`, and `void` for openings): for each item, the number of solids and their total volume (m³). An item may set `exact: true` to compare the volume of the exact solids, not of the mesh (proposal 0012); an item of curves may give `exact_curves: {line, arc}` (counts of lines and arcs of the exact boundary); an item of regions may give `areas`, the exact area of each region in order (proposal 0013) |
+| `expected.geometry` | per representation (`model.medium`, `model.high`, and `void` for openings): for each item, the number of solids and their total volume (m³). An item may set `exact: true` to compare the volume of the exact solids, not of the mesh (proposal 0012); an item of curves may give `exact_curves: {line, arc}` (counts of lines and arcs of the exact boundary); an item of regions may give `areas`, the exact area of each region in order (proposal 0013); an item of exact solids may give `exact_faces: {planar, twisted}`, the number of faces of a loft body whose four corners are coplanar (within 1e-9 m, a cap or a face that collapses to a line or a point counts as planar) and of those that are twisted bilinear patches (proposal 0027) |
 | `expected.error` | instead of the above: the input is refused, and the message contains this text (proposals 0012 and 0013) |
 
 Tolerances:
 - derived values, checks, properties, quantities, ports: absolute 1e-9 (relative 1e-9 for values above 1);
 - solid counts: exact;
 - volumes: relative `tolerance` given per item — 1e-6 for items built only from straight edges, 0.03 for items that contain circles, arcs, cylinders, revolutions or nested objects (their volume depends on tessellation).
+
+Exact loft (proposal 0027) — `objects/loft-exact-twisted.json` (fixture `examples/loft/exact-twisted`: sections that share a vertical edge and fan out, one turn and one rise each; volume of each wedge is its plan triangle times the depth, whatever the rise, to 1e-9) and the case `exact` of `objects/loft-twisted-block.json`. Cases: one, two and three wedges; the rise does not change the volume; equal flat sections (two give an extrusion, three a loft body); and three refusals, each naming the step: a section that is not flat, sections with different numbers of points, and a `difference` with a loft body.
 
 Cases cover: the defaults, every predefined type, every option of every choice parameter, every boolean flipped, every variant in the object's layer files, every rule set (alone and with each variant), and hand-picked cases (L-shaped walls, a slab with a hole, a sloped beam with extensions, a stair under a rule set, an arched opening, a slab opening).
 

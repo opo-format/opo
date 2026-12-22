@@ -1,5 +1,5 @@
 ---
-stage: 1          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
+stage: 2          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
 issue: "opo-format/library#209"
 spec_version: "0.2"
 ---
@@ -48,6 +48,14 @@ All lengths are metres, angles degrees (decision 0005). "Exact" is as in decisio
 - The same loft with equal flat sections is an extrusion and has the volume of proposal 0003 (1.0 m³ in its test).
 - A section that is not flat, sections with different numbers of points, and a difference with a loft body each give an error naming the step.
 - In the library, stair-walkline with the settings of `library#209` builds at low, medium and high detail, and its volume equals the sum of its flights, landings and winder slabs.
+
+## Implementation notes (stage 2)
+
+- Spec text: `spec/04-anatomy.md`, *Exact loft*. Conformance: `conformance/objects/loft-exact-twisted.json`, case `exact` of `loft-twisted-block.json`, fixture `conformance/fixtures/examples/loft/exact-twisted`. The runner reads a new optional item key, `exact_faces` (see `conformance/README.md`).
+- The loft body holds its sections counter-clockwise seen along the loft; the first section is reversed if they run the other way. A section that is not flat is refused for the first and last section (the caps) only.
+- The volume formula is in the spec text. The tolerance of the conformance volumes is 1e-9 relative (open question 3).
+- `difference` with a loft body is refused only where the loft body touches the other solid; a cutter that does not touch leaves the solid as it is, as for every difference (proposal 0017). Open question 1 stays open: no, for now.
+- Not in this slice: the IFC advanced brep is written by `opo-ifc`; the check that the sides do not cut each other is left out (the spec says an implementation *may* check it).
 
 ## Open questions
 1. Should a loft body be allowed in a `difference`? Treads and walls cut by a sloping soffit would need it, but it asks every application for surface intersections. This draft says no for now.

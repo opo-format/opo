@@ -1,0 +1,190 @@
+{
+ "suite": "objects",
+ "spec": "0.2",
+ "object": "../fixtures/examples/loft/exact-twisted",
+ "label": "Proposal 0027: exact loft (loft body) through sections that fan out",
+ "cases": [
+  {
+   "id": "default",
+   "note": "Two wedges of 1.2 m at 30 degrees, 0.25 m deep: each is a triangle in plan, area 0.5 x 1.2 x 1.2 x sin 30 = 0.36 m2, so the volume is 2 x 0.36 x 0.25 = 0.18 m3, whatever the rise. Per pair of sections two faces are twisted and two planar (the outer face, and the one that collapses on the shared vertical edge); the two caps are planar.",
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "lofted",
+       "solids": 1,
+       "volume": 0.18,
+       "exact": true,
+       "tolerance": 1e-09,
+       "exact_faces": {
+        "planar": 6,
+        "twisted": 4
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "one wedge",
+   "values": {
+    "winders": 1
+   },
+   "note": "One wedge: 0.09 m3.",
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "lofted",
+       "solids": 1,
+       "volume": 0.09,
+       "exact": true,
+       "tolerance": 1e-09,
+       "exact_faces": {
+        "planar": 4,
+        "twisted": 2
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "three wedges",
+   "values": {
+    "winders": 3,
+    "turn": 40.0,
+    "length": 1.5,
+    "height": 0.3
+   },
+   "note": "3 x 0.5 x 0.3 x 1.5 x 1.5 x sin 40 = 0.650822454808 m3.",
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "lofted",
+       "solids": 1,
+       "volume": 0.6508224548076209,
+       "exact": true,
+       "tolerance": 1e-09,
+       "exact_faces": {
+        "planar": 8,
+        "twisted": 6
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "rise does not change the volume",
+   "values": {
+    "rise": 0.6
+   },
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "lofted",
+       "solids": 1,
+       "volume": 0.18,
+       "exact": true,
+       "tolerance": 1e-09,
+       "exact_faces": {
+        "planar": 6,
+        "twisted": 4
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "equal sections, two sections: an extrusion",
+   "values": {
+    "winders": 1,
+    "turn": 0.0,
+    "slant": 0.4
+   },
+   "note": "The rectangle 1.2 x 0.25 in the plane y = 0, moved by (0, 0.4, 0.2) in each step: an extrusion of volume 1.2 x 0.25 x 0.4 = 0.12 m3, with the mesh of proposal 0003 of the same volume.",
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "lofted",
+       "solids": 1,
+       "volume": 0.12,
+       "exact": true,
+       "tolerance": 1e-09,
+       "exact_faces": {
+        "planar": 6,
+        "twisted": 0
+       }
+      },
+      {
+       "geometry": "lofted",
+       "solids": 1,
+       "volume": 0.12,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "equal sections, three sections",
+   "values": {
+    "winders": 2,
+    "turn": 0.0,
+    "slant": 0.4
+   },
+   "note": "The same rectangle three times: a loft body of 0.24 m3, all faces planar.",
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "lofted",
+       "solids": 1,
+       "volume": 0.24,
+       "exact": true,
+       "tolerance": 1e-09,
+       "exact_faces": {
+        "planar": 10,
+        "twisted": 0
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "a section that is not flat",
+   "values": {
+    "tilt": 0.05
+   },
+   "note": "A corner of the last section is moved out of its plane: refused, naming the step.",
+   "expected": {
+    "error": "not flat"
+   }
+  },
+  {
+   "id": "sections with different numbers of points",
+   "values": {
+    "drop_point": true
+   },
+   "expected": {
+    "error": "same number of points"
+   }
+  },
+  {
+   "id": "a difference with a loft body",
+   "values": {
+    "with_cutter": true
+   },
+   "note": "The loft body cut by a box that touches it: refused, naming the step.",
+   "expected": {
+    "error": "loft body"
+   }
+  }
+ ]
+}
