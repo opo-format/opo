@@ -22,19 +22,17 @@ All lengths are metres (decision 0005).
 
 ### 1. What a curtain wall provides
 
-A curtain wall that declares `provides: host` (a new, optional top-level key, as `hosts` is for objects) gives, at the placement:
-
-- `thickness`: the depth of its frame members (the larger of the mullion, transom and edge depths), `face_front` and `face_back`: the offsets of the member faces from the baseline, along +y and −y, both positive, as the grid places them (the baseline lies on the glass plane the object's `glass_plane` names; the members follow it);
-- `exterior`: `front`, `back` or `none`, from an optional input of the curtain wall (default `none`);
-- `layers`: empty. `core_front` and `core_back`: the same as the faces. `base` and `height`: those of the surface.
-
-A hosted door or window reads them as `host.<name>`, exactly as in a wall. A curtain wall that does not declare `provides` is not a host, and placing an object in it is refused (§6).
+No new flag. The standard already says who hosts whom with `hosts` (a door lists `IfcWall`; proposal 0048 added `IfcSlab` and `IfcCovering`). Here a door or window lists `IfcCurtainWall`, and a curtain wall that provides the host values is a host, as a slab is. It gives, at the placement: `thickness` (the depth of its frame members, the largest of mullion, transom and edge depths), `face_front` and `face_back` (offsets of the member faces from the baseline along +y and −y, both positive), `exterior` (`front`, `back` or `none`, from an optional input, default `none`), `layers` (empty), `core_front` and `core_back` (the same as the faces), `base` and `height`. A hosted object reads them as `host.<name>`. An object placed in a curtain wall that provides no values is refused (§6).
 
 ### 2. The hole
 
 The placed object's void, projected along y onto the plane of the run, is a closed outline (u along the baseline, v up). It is added to the grid as one more entry of `holes`, with the id of the hosted object. Everything proposal 0029 says about a hole then applies, unchanged: panels the outline crosses are cut to its edge; a cell wholly inside it is empty (0028); members inside it are left out; members it crosses are shortened with square ends. Holes of the instance and holes of hosted objects are one union.
 
-So there is no special rule for "in place of a cell": a door as wide and as high as a cell leaves that cell empty, one narrower than a cell cuts the panel, and one wider covers several cells. A mullion or transom that would cross the door is shortened to the door's edge (it stops at the hole); the door's own frame is the surround. A hole does not move when the module changes, because the object's place is in metres along the baseline.
+So there is no special rule for "in place of a cell": a door as wide and as high as a cell leaves that cell empty, one narrower than a cell cuts the panel, and one wider covers several cells. A mullion or transom that would cross the door is shortened to the door's edge (it stops at the hole) with a square cut. **Default: the door's own frame carries the cut end.** No extra member is added; the door's frame is the surround and the member butts against it. The cut end is not capped, so nothing is drawn or counted twice. An application that wants a trim member adds it as its own object.
+
+**The bottom track.** The sill or base track (the edge frame's sill member) stops at the hole like any member, so the threshold is clear for the full width of the door. The door brings its own threshold if it has one.
+
+**Leaning and multi-angle walls.** The hole is a prism along y in the plane of the run, so a door is allowed only where the surface is a vertical plane per run: a run with a turn is fine if the door lies wholly in one straight run (0029 §1). A surface that leans, or a run whose `top` or `base` varies, is refused with a message ("door in a leaning curtain wall"). Doors in them are left for a later proposal. A hole does not move when the module changes, because the object's place is in metres along the baseline.
 
 ### 3. What the object seats against
 
@@ -46,7 +44,7 @@ The object is placed as in a wall of thickness `host.thickness`, centred on the 
 - **Elevation.** The hole is white; the object is drawn in it.
 - **Section.** A section through the opening cuts the object and the members on both sides of it; the glass of the cells it replaces is not there.
 - **Quantities.** The curtain wall's glazed area and member lengths lose what the hole takes (as with `holes` today); the object has its own quantities.
-- **IFC.** The object is an `IfcDoor` or `IfcWindow` aggregated into the `IfcCurtainWall` (`IfcRelAggregates`); no `IfcOpeningElement` is written, because the curtain wall has no solid to open. To verify: that IFC 4.3 allows `IfcDoor`/`IfcWindow` as parts of an `IfcCurtainWall`; if it does not, the object is related to the wall with `IfcRelContainedInSpatialStructure` in the same storey and says so in a property.
+- **IFC.** The object is an `IfcDoor` or `IfcWindow` aggregated into the `IfcCurtainWall` with `IfcRelAggregates`; no `IfcOpeningElement` is written, because the curtain wall has no solid to open. Checked in the schemas (IfcOpenShell 0.8): in IFC4 and IFC4X3 `IfcRelAggregates` relates any `IfcObjectDefinition` to a set of them, and `IfcCurtainWall` is a building element (IFC4) or built element (IFC4X3), so the door is a legal part in both. To be read back in the test with IfcOpenShell (`element.Decomposes`).
 
 ### 5. Existing files
 
@@ -56,8 +54,9 @@ None change. A curtain wall without a hosted object and the `holes` input behave
 
 Each is refused with a message that names the object and the number:
 
-- the host does not declare `provides` ("`<curtain wall>` is not a host");
-- the object lists no `IfcCurtainWall` in `hosts`;
+- the curtain wall provides no host values ("`<curtain wall>` is not a host");
+- the surface leans or varies (see §2);
+- the object does not list `IfcCurtainWall` in `hosts`;
 - the object has no void, or its void is not a prism along y;
 - the outline reaches outside the run by more than 1 mm (a door wider than the run, or past its end); the part inside the run is *not* cut silently;
 - the outline crosses a corner of the baseline (as a hole may not, 0029 §1);
@@ -87,5 +86,4 @@ A door's frame and the curtain wall's members meet without a rule for the joint:
 
 ## Open questions
 
-- Whether `provides` is a better name than a flag on the existing host agreement.
 - Whether a window in a spandrel (a cell with a back panel) should cut the back panel too: assumed yes, as any cell.
