@@ -20,7 +20,7 @@ What changes: the application names A as a cutter of B; the implementation does 
 
 ## Design
 
-1. **Naming.** An element of a scene (an entry of the list of elements, `others` in the engine) may have `cut_by`: a list of places in that list, counted from 0. The same rule as a host: by place. If elements are added or removed above, the places shift and a different roof may cut. Stable ids for elements and hosts are a separate issue (opo-rs#425); one rule for both.
+1. **Naming.** An element of a scene (an entry of the list of elements, `others` in the engine) may have `cut_by`: a list of places in that list, counted from 0. The same rule as a host: by place. If elements are added or removed above, the places shift and a different roof may cut. Stable ids for elements and hosts are a separate issue (opo-rs#429); one rule for both.
 2. **Order.** Cutters are evaluated first, whatever their place. Elements that cut each other, directly or through others, are an error that names them.
 3. **What is passed.** Each cutter's derived value `top_surface` (a list of slopes, each a flat list `x1, y1, z1, …`), raised by the difference of the elements' z where their storeys differ, is appended in order to the element's slot `cut_by`.
 4. **Names win.** If the element also has numbers in `cut_by`, they are ignored and a warning says so: the likely cause is a move to names that left the old numbers behind. (Not both: no known case needs both.)
@@ -39,4 +39,4 @@ Places shift when the list changes; the warning for a missing cutter helps, a wr
 An engine test with the library (`OPO_LIBRARY_BUILD`): a low roof named as cut by a high roof gives exactly the result of pasting the numbers; names and numbers together warn and the names win; a missing cutter warns and the roof is uncut; a cycle is an error. A conformance case with two roofs follows when a roof fixture with `cut_by` is added to the suite.
 
 ## Open questions
-Stable ids for elements and hosts (opo-rs#425).
+Stable ids for elements and hosts (opo-rs#429).
