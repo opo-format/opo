@@ -24,6 +24,7 @@ Changes to the standard move through stages 0–3 (`docs/workflow.md`, decision 
 | [0027](0027-exact-loft.md) | Exact loft: winders and other twisted solids | 2 (candidate) |
 | [0041](0041-roofs-over-curved-edges.md) | Roofs over curved edges: true cones | 2 (candidate) |
 | [0040](0040-overlap-area-of-two-polygons.md) | The area two polygons have in common | 2 (candidate) |
+| [0060](0060-closed-polyhedron.md) | A closed polyhedron: flat faces joined into an exact solid | 1 (draft) |
 | [0058](0058-added-solids-are-cut-with-their-host.md) | Added solids are cut with their host | 2 (candidate) |
 | [0057](0057-plan-of-the-floor-above.md) | The plan of the floor a stair arrives at | 2 (candidate) |
 | [0056](0056-cut-height-of-a-derived-plan.md) | A derived plan may set its own cut height | 2 (candidate) |
