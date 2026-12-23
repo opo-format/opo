@@ -212,7 +212,7 @@
   },
   {
    "id": "gable-boundary-members",
-   "note": "A mullion that meets a sloping edge ends at the inside face of the 0.05 m boundary member: trim 0.025 / cos 26.565 degrees, cut square to the edge in the plane of the surface. At the apex the two boundary members are cut by the plane x = 3.",
+   "note": "A mullion that meets a sloping edge ends at the inside face of the 0.05 m boundary member: trim 0.025 / cos 26.565 degrees, cut square to the edge in the plane of the surface. At the apex the two boundary members are cut by the plane x = 3, and the mullion under it is cut square and stops short by (0.025 + 0.025 sin 26.565) / cos 26.565 = 0.0404508 m, so that both its corners clear both members (proposal 0014 section 3).",
    "expected": {
     "steps": [
      {
@@ -245,7 +245,7 @@
       "expr": "for s in [g.segments[index_of(for s in g.segments return s.id, \"v2.0\")[1]]] return [s.trim_end, s.end_cut_normal]",
       "expected": [
        [
-        0.025,
+        0.040450849718747374,
         [
          0,
          0,
