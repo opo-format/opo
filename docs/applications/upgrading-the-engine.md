@@ -1,10 +1,12 @@
-# Upgrading the engine: from the first pins to opo-rs 0.4
+# Upgrading the engine: from the first pins to opo-rs 0.6
 
 Non-normative guidance for applications that use `opo-engine` (Curva, a Rhino plug-in). It says what stops compiling, what quietly behaves differently, and what has become possible since an application pinned an early `opo-rs` commit. It was written from Curva's pin of 21 December 2026 (a commit after 0.1.0, before 0.2.0), checked against `opo-rs` 0.3.0 and 0.4.0 (published; the changelog in `opo-rs` lists every breaking change, including ones in `opo-ifc` that this guide does not repeat).
 
 **Known fault in 0.4.0: go to 0.5.0.** In 0.4.0 `Body::exact_volume` counts the shared space twice when a body that is already a difference is cut again by a cutter that overlaps the first cutters (opo-rs#305). The volume comes out too small; geometry is not affected. 0.5.0 fixes it. Where one of the overlapping cutters is curved, `exact_volume` now returns an error instead of a number: handle that answer (for example, measure the body in pieces). 0.5.0 also adds a field `warnings` to `opo_recipe::Evaluation`: end a struct literal with `warnings: Vec::new()`. Curva and Curva Lite should pin 0.5.0 directly and not stop at 0.4.0.
 
-**Upgrade once, to 0.5.0, and skip 0.3.0 and 0.4.0.** 0.4.0 is the version that makes the types applications read `#[non_exhaustive]`, so that adding a field or a variant later no longer breaks an application's build. Moving to 0.3.0 first means two breaking upgrades instead of one.
+**Upgrade once, to 0.6.0, and skip 0.3.0, 0.4.0 and 0.5.0.** 0.6.0 is the version that closes the remaining public types and long argument lists (`#[non_exhaustive]` with `new` and `with_*` builders; `SceneInput` for the scene builders; `HostedInput` and `SvgOptions` for the drawing functions), so that later additions no longer break a build. Going from 0.5.0 to 0.6.0 needs only the changes in the table "From 0.5.0 to 0.6.0" below; the changelog in `opo-rs` has a **Do:** line for each.
+
+**Earlier text, still true:** **Upgrade once, to 0.5.0, and skip 0.3.0 and 0.4.0.** 0.4.0 is the version that makes the types applications read `#[non_exhaustive]`, so that adding a field or a variant later no longer breaks an application's build. Moving to 0.3.0 first means two breaking upgrades instead of one.
 
 Nothing here changes the standard. The behaviour is defined by the spec and the conformance suite; the engine's API is not part of the standard and can change between 0.x versions.
 
@@ -72,6 +74,34 @@ Each point below was asked for by an application. The issue is closed on GitHub;
 | Sloped slabs, balanced winders, spiral stairs, railing place and spread, space (room) template | library 145, 146, 156, 141 |
 
 Still open and tracked: curved walls on free curves (opo 70), curved slabs, beams, railings and curtain walls (opo 65), curtain walls that lean (opo 67), the full table of who cuts whom (opo 68), and an IFC writer for slabs, columns, stairs and several storeys (opo-rs 118).
+
+## From 0.5.0 to 0.6.0
+
+Results, file formats and drawings do not change; only the Rust API does. A type marked `#[non_exhaustive]` can still be read field by field, and a value you hold can still have its fields changed, but you can no longer write it out as a struct literal or match it without `..`. Build it with `Type::new(..)` and the `with_*` methods.
+
+| Before (0.5.0) | After (0.6.0) |
+|---|---|
+| `Info { name, ..Info::default() }` | `Info::new().with_name(name)` (see the `Info` builders in the changelog) |
+| `build_scene_with_elements(walls, objects, others, lod, joins, whole)` and `build_scene_with_areas(..)` | `build_scene_with(&SceneInput::new(lod).with_walls(walls).with_objects(objects).with_others(others).with_joins(joins).with_whole(whole))` |
+| `build_scene(walls, objects, lod)` | unchanged |
+| `hosted_view_svg_side(..)`, `elevation_svg_side(..)` | `hosted_view_svg(..)` and `elevation_svg(..)` with `SvgOptions::new(scale).with_side(..)` |
+| `Input { values, inputs, context }`, `Evaluation { .., warnings }`, `Part { .. }`, `JoinOverride { wall, end, kind }` as literals | `Input::new().with_values(..).with_inputs(..).with_context(..)`, `Part::new(..)`, `JoinOverride::new(wall, end, kind)`; `Evaluation` is read-only |
+
+## Curva: the exact lines to change
+
+Curva (`crates/curva-architecture`, pinned to opo-rs `8ce8f24`, and the stand-alone `experiments/opo-wall-door`) uses only two things that break on a move to 0.6.0. Curva Lite has no engine code yet. Read from the public repositories on 23 December 2026.
+
+**1. `Placement` struct literals.** Six fields were written out; all with height 0, offset 0 and width none, which are the defaults. Replace every one with the constructor.
+
+| Where | Before | After |
+|---|---|---|
+| `walls.rs:403` and test helper `walls.rs:961` | `Placement { object, wall: p.wall, at: p.insertion, height: 0.0, offset: 0.0, width: None }` | `Placement::new(object, p.wall, p.insertion)` |
+| `corner_heights.rs:221` | `Placement { object: d.object, wall: k, at: .., height: 0.0, offset: 0.0, width: None }` | `Placement::new(d.object, k, ..)` |
+| experiment `main.rs:141` and `:254` | `Placement { object: &d, wall: 0, at: 2.0 }` | `Placement::new(&d, 0, 2.0)` |
+
+**2. Exhaustive `match` on `Body`.** `Body` has more variants than the pinned version (`Loft`, `Face`, and later ones such as `Polyhedron`) and is `#[non_exhaustive]`, so every match needs arms for what your kernel can build and a last arm that reports the rest (an error or a message). Do not drop an unknown variant silently: the part would vanish from the model. Places: `convert.rs:68` (`body_with`), `doors.rs:120` (`body_points`), `doors.rs:140` (`uncut_points`), `doors.rs:511` (`in_frame`: move the points of `Loft` and `Face` with the frame, do not return them unmoved) and the experiment's `convert.rs:53`.
+
+`build_scene(walls, placements, lod)` is unchanged and needs no edit. The `Scene`, `SceneObject`, `SceneWall`, `DrawingItem` and `Part` fields Curva reads stay valid.
 
 ## A safe order to move
 
