@@ -55,7 +55,7 @@ A polyhedron is written as an `IfcFacetedBrep` (`IfcClosedShell` of `IfcFace` wi
 
 ### Drawings
 
-A polyhedron has no authored plan or section of its own. Its section at a height (a plan cut) is the cut of its faces by the plane: the polygon or polygons of the plane in the solid. In this slice the engine cuts a polyhedron for a plan or a section only where it does so for a loft body; otherwise it is left out of the cut and a note is reported.
+First slice: the engine draws no plan cut or section of a polyhedron beyond what it draws for any exact solid it holds (its volume and its faces). A later proposal may cut it by a plane.
 
 ## Drawbacks
 
