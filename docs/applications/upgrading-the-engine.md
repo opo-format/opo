@@ -39,6 +39,7 @@ Since 0.2.0 the engine gives exact solids for sweeps along lines and arcs, revol
 |---|---|---|
 | `Revolution` | A profile turned about an axis, with an optional rise | The kernel's revolve; for a rise, a helical sweep or the kernel's nearest exact form |
 | `Loft` | A solid through two or more sections | The kernel's loft; `loft_faces` lists the caps and patches if you build it face by face |
+| `Polyhedron` | A closed solid of flat faces (proposal 0060), each a counter-clockwise loop seen from outside | The kernel's solid from faces (sew the faces into a shell). It is not cut by a `difference` yet |
 | `Face` | A flat face, not a solid, kept as one part (proposal 0033) | A planar face. It has an area and a normal (`face_area`, `face_normal`), and no volume |
 
 `Body::is_face()`, `Body::face_area()` and `Body::face_normal()` tell a face from a solid, and `Part::kind()` names what a model part is. An application whose kernel cannot build a variant should say so for that part, not drop it.
