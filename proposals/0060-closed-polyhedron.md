@@ -1,5 +1,5 @@
 ---
-stage: 2          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
+stage: 1          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
 issue: "opo-format/opo-rs#369"
 spec_version: "0.2"
 ---
@@ -7,6 +7,8 @@ spec_version: "0.2"
 # 0060. A closed polyhedron: flat faces joined into an exact solid
 
 **Decided by the coordinator under the maintainer's standing delegation on 2026-12-23** (Lourenço: "your decision count as mine the owner"), not by the maintainer himself.
+
+**Status: back to draft (2026-12-23).** The coordinator asked for a different design: the engine works out the cut of flat-faced solids itself, only on request. The text below is the first version and is under rework. Nothing in the spec, schema or conformance suite uses it now.
 
 ## Summary
 
