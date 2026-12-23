@@ -34,9 +34,13 @@ So there is no special rule for "in place of a cell": a door as wide and as high
 
 **Leaning and multi-angle walls.** The hole is a prism along y in the plane of the run, so a door is allowed only where the surface is a vertical plane per run: a run with a turn is fine if the door lies wholly in one straight run (0029 §1). A surface that leans, or a run whose `top` or `base` varies, is refused with a message ("door in a leaning curtain wall"). Doors in them are left for a later proposal. A hole does not move when the module changes, because the object's place is in metres along the baseline.
 
+**Which outline.** The hole is the object's *main opening*: the outline of its clear opening, without the notches a window's void has for sill boards and reveals (a curtain wall has no wall depth for them to sit in). The notches are left out. **Sill boards and other parts that sit in a notch are left off, with a warning** that names the part; the window is not refused. **Arched, round and slanted outlines:** the hole follows them. Proposal 0029 takes holes of lines and arcs, and the panels are cut to the true curve (a circle stays a circle); a free curve is refused as in 0029. **Two hosted objects whose outlines overlap are refused**, naming both. A hosted object whose outline overlaps a hole of the instance is the same union as in 0029 and is allowed.
+
+**Curved runs.** A run along an arc is allowed only if the curtain wall builds it from flat panels (facets) and the door lies wholly within one facet; otherwise it is refused ("door across facets" or "door in a curved run").
+
 ### 3. What the object seats against
 
-The object is placed as in a wall of thickness `host.thickness`, centred on the line between `face_front` and `face_back`. Its frame depth should not exceed the members' depth: if it does, the build gives a warning naming both depths and the object sticks out of the members by the difference on the side of `host.exterior`'s opposite face (nothing is cut for it). The `y` flip of decision 0030 swaps front and back (the swing side), as in a wall. The object cuts nothing beyond the outline: its `cut_depth` is ignored (there is no solid to cut), and a void that is not a prism along y is refused.
+The object is placed as in a wall of thickness `host.thickness`, centred on the line between `face_front` and `face_back`. Its frame depth should not exceed the members' depth: if it does, the build gives a warning naming both depths and the object sticks out of the members by half the difference on each side (nothing is cut for it). The `y` flip of decision 0030 swaps front and back (the swing side), as in a wall. The object cuts nothing beyond the outline: its `cut_depth` is ignored (there is no solid to cut), and a void that is not a prism along y is refused.
 
 ### 4. Drawings, quantities, IFC
 
@@ -59,12 +63,14 @@ Each is refused with a message that names the object and the number:
 - the object does not list `IfcCurtainWall` in `hosts`;
 - the object has no void, or its void is not a prism along y;
 - the outline reaches outside the run by more than 1 mm (a door wider than the run, or past its end); the part inside the run is *not* cut silently;
+- two hosted objects whose outlines overlap (both named);
+- a run along an arc and the object not wholly within one flat facet;
 - the outline crosses a corner of the baseline (as a hole may not, 0029 §1);
 - the object's frame depth is more than twice the members' depth (a warning below that).
 
 ## Drawbacks
 
-A door's frame and the curtain wall's members meet without a rule for the joint: they touch or leave a gap of the difference of their depths, and nothing seals it. A shopfront with a transom over the door needs the door's height to match a transom line, or the transom is shortened at the door's edge; that is the application's choice.
+A door's frame and the curtain wall's members meet without a rule for the joint, and nothing seals it in this first version. By default the door is centred on the member depth. When its frame is thinner than the mullion, the architect sees the mullion's side face stay visible on each side of the door frame (a step of half the difference in depth); when it is deeper, the door frame sticks out by the same half difference and a warning is given. A shopfront with a transom over the door needs the door's height to match a transom line, or the transom is shortened at the door's edge; that is the application's choice.
 
 ## Alternatives considered
 
@@ -82,7 +88,8 @@ A door's frame and the curtain wall's members meet without a rule for the joint:
 4. The door's width changed to 1.0 m: the hole is 1.0 m wide.
 5. A door as wide as one cell, on its lines: that cell is empty, no panel is cut.
 6. A door wider than the run, past its end, crossing a corner, an object with no void: each is refused with its message.
-7. The `y` flip swaps the swing side; the hole is the same.
+7. A window with sill notches: the hole is its main opening, the sill board is left off with a warning. An arched window: the hole follows the arch. Two overlapping objects: refused. A curved run: allowed within one facet, refused across.
+8. The `y` flip swaps the swing side; the hole is the same.
 
 ## Open questions
 
