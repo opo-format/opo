@@ -124,6 +124,10 @@ The fixture objects live in `fixtures/`, at the paths their ids name (`opo-forma
 | `grid-supports-holes.json` | `fixtures/examples/grid/stick-wall` | proposals 0030 and 0029: see "Supports cut at openings" above |
 | `roof-planes.json` | `fixtures/examples/roofs/roof-planes` | proposal 0034: slopes, ridges, hips, valleys and gables of roofs over polygons; flat tops; refusals |
 | `face-flat.json` | `fixtures/examples/faces/flat-face` | proposal 0033: flat faces with no volume: area, normal, holes, arcs, moves, refusals |
+| `rotate-axis.json` | `fixtures/examples/transforms/rotate-axis` | proposal 0020: see "Rotate about any axis" above |
+| `property-sources.json` | `fixtures/examples/properties/property-sources` | proposal 0022: see "Property set values" above |
+| `solid-list-slab.json` | `fixtures/examples/solids/solid-list-slab` | proposal 0047: see "Added and subtracted solids" and "Round solids in the list" above |
+| `solid-list-wall.json` | `fixtures/examples/solids/solid-list-wall` | proposal 0047: see "Added and subtracted solids" above |
 | `grid-holes-face.json` | `fixtures/examples/grid/polygon-wall` | proposal 0032: holes on a polygon surface, in the frame of the face |
 
 The objects moved to the library repository in migration phase 4; the fixtures stay here as copies under `conformance/fixtures/`.
