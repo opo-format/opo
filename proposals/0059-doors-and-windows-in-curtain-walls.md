@@ -1,0 +1,91 @@
+---
+stage: 1          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
+issue: "opo-format/opo#202"
+spec_version: "0.2"
+---
+
+# 0059. Doors and windows hosted in a curtain wall
+
+## Summary
+
+A curtain wall (a grid with members and panels, proposals 0001, 0028, 0029) becomes a host, as a layered wall is (proposal 0004). A door or a window placed in it gives the grid a hole of its own outline: the panels are cut to the hole, the members inside it are left out and the members that cross it stop at it. The object seats against the members' depth. Nothing changes for a curtain wall without a hosted object, and the `holes` input of proposal 0029 stays as it is.
+
+## Motivation
+
+An office partition or a shopfront is a glazed run with a door in it. Today the application cuts a hole of 0.9 × 2.1 m with `holes` and places a door object at the same spot by hand, and nothing says the two are the same size: change the door's width and the hole stays. The door cannot be hosted, because only walls with layers provide a host agreement (spec §4, host agreement). Doors in curtain walls are everyday practice, so the hole and the door should know about each other.
+
+Example used below: a straight run of 4.8 m, `module` 1.2 m, `storey_height` 2.7 m, no spandrel, one row of cells, `edge_width` 0.04 m, member depth 0.05 m. A door of 0.9 × 2.1 m placed with its middle at 2.4 m along the run, standing on the floor.
+
+## Design
+
+All lengths are metres (decision 0005).
+
+### 1. What a curtain wall provides
+
+A curtain wall that declares `provides: host` (a new, optional top-level key, as `hosts` is for objects) gives, at the placement:
+
+- `thickness`: the depth of its frame members (the larger of the mullion, transom and edge depths), `face_front` and `face_back`: the offsets of the member faces from the baseline, along +y and −y, both positive, as the grid places them (the baseline lies on the glass plane the object's `glass_plane` names; the members follow it);
+- `exterior`: `front`, `back` or `none`, from an optional input of the curtain wall (default `none`);
+- `layers`: empty. `core_front` and `core_back`: the same as the faces. `base` and `height`: those of the surface.
+
+A hosted door or window reads them as `host.<name>`, exactly as in a wall. A curtain wall that does not declare `provides` is not a host, and placing an object in it is refused (§6).
+
+### 2. The hole
+
+The placed object's void, projected along y onto the plane of the run, is a closed outline (u along the baseline, v up). It is added to the grid as one more entry of `holes`, with the id of the hosted object. Everything proposal 0029 says about a hole then applies, unchanged: panels the outline crosses are cut to its edge; a cell wholly inside it is empty (0028); members inside it are left out; members it crosses are shortened with square ends. Holes of the instance and holes of hosted objects are one union.
+
+So there is no special rule for "in place of a cell": a door as wide and as high as a cell leaves that cell empty, one narrower than a cell cuts the panel, and one wider covers several cells. A mullion or transom that would cross the door is shortened to the door's edge (it stops at the hole); the door's own frame is the surround. A hole does not move when the module changes, because the object's place is in metres along the baseline.
+
+### 3. What the object seats against
+
+The object is placed as in a wall of thickness `host.thickness`, centred on the line between `face_front` and `face_back`. Its frame depth should not exceed the members' depth: if it does, the build gives a warning naming both depths and the object sticks out of the members by the difference on the side of `host.exterior`'s opposite face (nothing is cut for it). The `y` flip of decision 0030 swaps front and back (the swing side), as in a wall. The object cuts nothing beyond the outline: its `cut_depth` is ignored (there is no solid to cut), and a void that is not a prism along y is refused.
+
+### 4. Drawings, quantities, IFC
+
+- **Plan.** The object's own plan symbol is drawn on its seat, as in a wall; the frame members of the curtain wall stop at the hole.
+- **Elevation.** The hole is white; the object is drawn in it.
+- **Section.** A section through the opening cuts the object and the members on both sides of it; the glass of the cells it replaces is not there.
+- **Quantities.** The curtain wall's glazed area and member lengths lose what the hole takes (as with `holes` today); the object has its own quantities.
+- **IFC.** The object is an `IfcDoor` or `IfcWindow` aggregated into the `IfcCurtainWall` (`IfcRelAggregates`); no `IfcOpeningElement` is written, because the curtain wall has no solid to open. To verify: that IFC 4.3 allows `IfcDoor`/`IfcWindow` as parts of an `IfcCurtainWall`; if it does not, the object is related to the wall with `IfcRelContainedInSpatialStructure` in the same storey and says so in a property.
+
+### 5. Existing files
+
+None change. A curtain wall without a hosted object and the `holes` input behave exactly as before. An object that lists no curtain wall in its `hosts` is not placed in one.
+
+### 6. What is refused
+
+Each is refused with a message that names the object and the number:
+
+- the host does not declare `provides` ("`<curtain wall>` is not a host");
+- the object lists no `IfcCurtainWall` in `hosts`;
+- the object has no void, or its void is not a prism along y;
+- the outline reaches outside the run by more than 1 mm (a door wider than the run, or past its end); the part inside the run is *not* cut silently;
+- the outline crosses a corner of the baseline (as a hole may not, 0029 §1);
+- the object's frame depth is more than twice the members' depth (a warning below that).
+
+## Drawbacks
+
+A door's frame and the curtain wall's members meet without a rule for the joint: they touch or leave a gap of the difference of their depths, and nothing seals it. A shopfront with a transom over the door needs the door's height to match a transom line, or the transom is shortened at the door's edge; that is the application's choice.
+
+## Alternatives considered
+
+- **Only a hole, plus a hosted object that does not cut** (today, with a check). The hole and the door would still drift apart. Rejected.
+- **A door as a cell component** (`overrides` with `component`): works only on the grid's lines and moves with the module. A hosted object keeps its place in metres.
+- **Doors as part of the curtain wall object**: one more option set on an object that is already large, and no way to use the library's doors, their hardware and their IFC.
+
+## Conformance tests
+
+`hosted/curtain-wall-door.json` (numbers to be fixed when it is built):
+
+1. The example above, no door: the grid as before (segments and cells unchanged).
+2. With the door: one entry in `holes` with the door's outline; the panels the outline crosses are cut to it; the members inside are left out; the glazed area is the run's less the outline's area.
+3. The door moved 0.2 m along the run: the hole moves with it; no cell id changes.
+4. The door's width changed to 1.0 m: the hole is 1.0 m wide.
+5. A door as wide as one cell, on its lines: that cell is empty, no panel is cut.
+6. A door wider than the run, past its end, crossing a corner, an object with no void: each is refused with its message.
+7. The `y` flip swaps the swing side; the hole is the same.
+
+## Open questions
+
+- Whether `provides` is a better name than a flag on the existing host agreement.
+- Whether a window in a spandrel (a cell with a back panel) should cut the back panel too: assumed yes, as any cell.
