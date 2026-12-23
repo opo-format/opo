@@ -35,7 +35,6 @@
           "extrude",
           "sweep",
           "loft",
-          "polyhedron",
           "face",
           "revolve",
           "box",
@@ -497,29 +496,6 @@
               "propertyNames": {
                 "enum": [
                   "sections"
-                ]
-              }
-            }
-          }
-        }
-      },
-      {
-        "if": {
-          "properties": {
-            "op": {
-              "const": "polyhedron"
-            }
-          }
-        },
-        "then": {
-          "properties": {
-            "args": {
-              "required": [
-                "faces"
-              ],
-              "propertyNames": {
-                "enum": [
-                  "faces"
                 ]
               }
             }
