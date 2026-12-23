@@ -65,7 +65,7 @@ Cut the wall to the cone with the wedge of a cone in its `solids` list (proposal
 
 The wedge shares space with the top face's cut; the engine takes the shared space once, exactly (opo-rs#412). The wall's layers, plan, sections, quantities and IFC volume follow the wedge, and the roof keeps all of itself. The pavilion example (`crates/opo-ifc/examples/pavilion` in opo-rs) builds these entries in `generate.py`.
 
-**Not covered yet:** a wall whose body has an arched, pointed or other curved opening (not a round hole) does not take a list: the engine reports every entry and leaves it out. Such a wall under a rounded corner keeps its flat cut until that is lifted.
+A wall with arched, pointed or slanted openings takes the wedge too, where each opening passes right through the wall's two faces (opo-rs#414). An opening that meets the end of the wall or another cutter within its width is reported and the entry left out.
 
 ## What the engine does
 
