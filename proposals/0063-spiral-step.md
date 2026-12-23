@@ -16,7 +16,7 @@ A new recipe step `spiral_step(...)` whose result is one exact solid: the sector
 
 Concrete spiral and curved stairs are normally built with a smooth underside, not with a block of fixed depth under each step. Library issue stair-spiral (library#727) uses a stepped underside because the engine has no solid for the step: `difference` of an extruded sector with a helical cutter (a `revolve` with `rise`) is refused, and a `loft` between the two radial sections has straight chords where the arcs should be (1.7 cm off the arc for a 24° tread of outer radius 0.8 m; still 0.4 mm after splitting into four, and flat facets, which decision 0029 does not allow). The solid is simple, so it is given as a step of its own instead of as a general cut.
 
-Example used below: inner radius 0.05 m, outer radius 0.8 m, a turn of 24°, top at 0.34 m, underside at 0.16 m at the first edge and 0.33 m at the second.
+Example used below: inner radius 0.05 m, outer radius 0.8 m, a turn of 24°, top at 0.34 m, underside at 0.02 m at the first edge and 0.19 m at the second (one riser of 0.17 m higher), so 0.32 m is left at the first edge and 0.15 m at the thinnest place, the second edge.
 
 ## Design
 
@@ -45,7 +45,7 @@ Six faces: the flat top (a sector with true arcs); the two radial faces (flat, t
 
 ### Exact volume
 
-*V* = (`outer`² − `inner`²) / 2 · θ · (`top` − (`b0` + `b1`) / 2), with θ = |`angle`| in radians. For the example: 0.31875 · 0.41888 · 0.095 = 0.01268 m³.
+*V* = (`outer`² − `inner`²) / 2 · θ · (`top` − (`b0` + `b1`) / 2), with θ = |`angle`| in radians. For the example: 0.31875 · 0.418879 · (0.34 − 0.105) = 0.13351768 · 0.235 = 0.031377 m³.
 
 ### Moves
 
@@ -72,7 +72,7 @@ As for the other body kinds (0060): the kind is named in the data (`"kind": "spi
 
 ### In the library
 
-`stair-spiral` gets a structure value `slab` (today's `treads` and `blocks` stay as they are, and `treads` stays the default): each step is a `spiral_step` with `top` at the tread top and the underside rising one riser per tread, `waist_thickness` below the top at the walkline of the back edge; the first block and the landing are extruded sectors as above. `stair-curved` keeps its stepped blocks: its walkline is a free curve, which a spiral step does not describe (an arc of constant radius only). A curved stair whose walkline is one arc may use the step later, in its own proposal.
+`stair-spiral` gets a structure value `slab` (today's `treads` and `blocks` stay as they are, and `treads` stays the default): each step is a `spiral_step` with `top` at the tread top and the underside rising one riser per tread. `waist_thickness` is the **smallest upright thickness**, which is at the far (second) radial edge of each step: there `top − b1 = waist_thickness`, so at the front edge the step is one riser deeper. The first block and the landing are extruded sectors as above. A library test measures the thickness where two steps meet (top of the step minus the underside of the same step at its far edge, and the same on the next step at its near edge less one riser) and fails if it is below `waist_thickness`. `stair-curved` keeps its stepped blocks: its walkline is a free curve, which a spiral step does not describe (an arc of constant radius only). A curved stair whose walkline is one arc may use the step later, in its own proposal.
 
 ## Drawbacks
 
@@ -89,7 +89,7 @@ As for the other body kinds (0060): the kind is named in the data (`"kind": "spi
 
 ## Conformance tests
 
-`objects/spiral-step.json`: the example above (volume 0.01268 m³ to 1e-9), a negative angle, a rotated and a mirrored step (same volume), two steps of a stair meeting at a radial edge (no shared space), and refusals: `top` below `b1`, `inner` ≥ `outer`, a tilt. IFC: the advanced brep reads back with the same volume within 0.1 %.
+`objects/spiral-step.json`: the example above (volume 0.031377 m³ to 1e-6), a negative angle, a rotated and a mirrored step (same volume), two steps of a stair meeting at a radial edge (no shared space), and refusals: `top` below `b1`, `inner` ≥ `outer`, a tilt. IFC: the advanced brep reads back with the same volume within 0.1 %.
 
 ## Open questions
 
