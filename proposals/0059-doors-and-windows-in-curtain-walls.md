@@ -30,13 +30,13 @@ The placed object's void, projected along y onto the plane of the run, is a clos
 
 So there is no special rule for "in place of a cell": a door as wide and as high as a cell leaves that cell empty, one narrower than a cell cuts the panel, and one wider covers several cells. A mullion or transom that would cross the door is shortened to the door's edge (it stops at the hole) with a square cut. **Default: the door's own frame carries the cut end.** No extra member is added; the door's frame is the surround and the member butts against it. The cut end is not capped, so nothing is drawn or counted twice. An application that wants a trim member adds it as its own object.
 
-**Grid lines.** A hole that is not on the grid leaves an L-shaped glass panel next to the door and a mullion running into the door head. The stick gets an option, **off by default so existing walls do not change**, that puts a mullion at each jamb and a transom at the head, the lines being driven by the holes. Without it the rule above stands.
+**Grid lines.** A hole that is not on the grid leaves an L-shaped glass panel next to the door and a mullion running into the door head. The stick therefore gets an option, `lines_at_holes`, that puts a post at each jamb and a rail at the head, the lines being driven by the holes. It is on when objects are hosted and off for walls without hosted objects, so existing files do not change. Details in "Grid lines at the hole" below.
 
 **Ends of members.** Members end square at a hole with trim 0 (proposal 0029). That is right when the object's void is the full outer outline of its frame; a void smaller than the frame leaves a gap, so the void of a door or window in a curtain wall must be its outer outline, and the main opening of §2 is that outline.
 
-**Spandrels and fire stops.** A hole through a spandrel cell removes the spandrel's back panel as well as the glass, and the stick's fire stop (a band along the baseline at each floor) breaks at a hole that reaches the floor. Supports already honour holes; fire stops and back panels do not yet and are a task for the stick.
+**Spandrels and fire stops.** A hole through a spandrel cell removes the spandrel's back panel as well as the glass: the back panel is part of the cut panel. The stick's fire stop (a band along the baseline at each floor) is *not* interrupted by a hole; the stick gives a warning when a hole reaches a floor level. Interrupting the stop is later work.
 
-**Corner posts.** Corner posts are deeper than mullions. A door near a corner must clear the post, not only the end of the run: the "outside the run" test of §6 uses the run net of the corner posts.
+**Corner posts.** Corner posts are deeper than mullions. A door near a corner should clear the post, not only the end of the run. **Not built yet:** the first version tests only the end of the run (§6); the clearance to the post is later work, and until then a door that comes within the post depth of a corner should give a warning.
 
 **The bottom track.** The sill or base track (the edge frame's sill member) stops at the hole like any member, so the threshold is clear for the full width of the door. The door brings its own threshold if it has one.
 
@@ -70,7 +70,7 @@ Each is refused with a message that names the object and the number:
 - the surface leans (see §2);
 - the object does not list `IfcCurtainWall` in `hosts`;
 - the object has no void, or its void is not a prism along y;
-- the outline reaches outside the run, net of the corner posts, by more than 1 mm (a door wider than the run, past its end, or into a corner post); the part inside the run is *not* cut silently;
+- the outline reaches outside the run by more than 1 mm (a door wider than the run, past its end); the part inside the run is *not* cut silently (clearance to the corner posts is not tested yet, see "Corner posts");
 - two hosted objects whose outlines overlap (both named);
 - a run along an arc and the object not wholly within one flat facet;
 - the outline crosses a corner of the baseline (as a hole may not, 0029 §1);
@@ -79,11 +79,11 @@ Each is refused with a message that names the object and the number:
 ### Grid lines at the hole, spandrel back panel and fire stops
 
 - **Grid lines.** When objects are hosted, the curtain wall's option `lines_at_holes` is on by default (off for walls without hosted objects, so existing files do not change). The grid gets a post line at each side of the hole, set off by half the mullion width, and a rail line above the head (and below the sill if it is off the floor), set off by half the transom width. A division line within 0.1 m of a new line moves onto it, so the two become one. Border and corner lines never move. Every pane is then a rectangle. With the option off, the plain cut stays available.
-- **How far the posts and rails run.** A post line is a grid line like any other: it runs the full height of the wall, from sill to top, through the head rail if there is one. A rail line runs the full width of the run, so the head rail continues across the wall to its ends. For a partition without transoms there is no rail at the head, the posts run full height and the pane above the door is one rectangle.
+- **How far the posts and rails run.** A post line is a grid line like any other: it runs the full height of the wall. A rail line runs the full width of the run, so the head rail continues across the wall to its ends. Without a head rail (no transoms), a division line that falls inside the width of the hole is left out, so the pane above the door is one piece and no mullion stands on the door head; with a head rail it stays, standing on the rail (case H).
 - **A jamb close to an existing mullion.** A division line within 0.1 m of a new jamb line moves onto it, so the two become one post and no sliver pane is left. Example: a door 0.9 m wide, with its left jamb 5 cm from a mullion at 1.2 m, gets one post at the jamb; the mullion moves 5 cm to it (the module changes by 5 cm for that bay). Border and corner lines never move: a jamb within 0.1 m of one is skipped and the frame itself acts as the post.
 - **Spandrel back panel.** It is part of the cut panel, so a window through a spandrel row cuts the back panel too (checked: no overlap).
 - **Fire stops.** A fire stop behind the frame is not interrupted by a hole. When a hole reaches a floor level, the curtain wall gives a warning (`fire_stop_at_hole`) and the stop is closed in the detail of the door or window. Interrupting the stop is left for later.
-- **Corner post clearance** stays listed as later work.
+- **Corner post clearance** is not built yet; see "Corner posts".
 
 ## Drawbacks
 
@@ -107,7 +107,10 @@ A door's frame and the curtain wall's members meet without a rule for the joint,
 6. A door wider than the run, past its end, crossing a corner, an object with no void: each is refused with its message.
 7. A window with sill notches: the hole is its main opening, the sill board is left off with a warning. An arched window: the hole follows the arch. Two overlapping objects: refused. A curved run: allowed within one facet, refused across.
 8. The `y` flip swaps the swing side; the hole is the same.
+9. A partition without transoms, a door 0.9 m wide under a mullion: posts at both jambs, the mullion over the door is left out, the pane above is one rectangle. The same with transoms: the head rail runs across and the mullion stays on it.
+10. A door whose jamb is 5 cm from a mullion: one post, no pane narrower than 0.1 m.
+11. A hole reaching a floor level: the warning `fire_stop_at_hole` is given.
 
 ## Open questions
 
-- Whether a window in a spandrel (a cell with a back panel) should cut the back panel too: assumed yes, as any cell.
+- Answered: a window in a spandrel cuts the back panel too, as any cell.
