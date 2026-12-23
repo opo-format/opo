@@ -1,95 +1,65 @@
 ---
-stage: 1          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
+stage: 2          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
 issue: "opo-format/opo-rs#369"
 spec_version: "0.2"
 ---
 
-# 0060. A closed polyhedron: flat faces joined into an exact solid
+# 0060. Flat-faced solids handed over as one closed solid, on request
 
-**Decided by the coordinator under the maintainer's standing delegation on 2026-12-23** (Lourenço: "your decision count as mine the owner"), not by the maintainer himself.
+**Decided by the coordinator under the maintainer's standing delegation, approved 2026-12-23** (Lourenço: "your decision count as mine the owner"), not by the maintainer himself. This text replaces the first version of 0060, a recipe step `polyhedron(faces)`, which opo#213 took out of the standard. Stage 2: the spec text (§4.5, §7), the conformance cases and the engine follow it.
 
-**Status: back to draft (2026-12-23).** The coordinator asked for a different design: the engine works out the cut of flat-faced solids itself, only on request. The text below is the first version and is under rework. Nothing in the spec, schema or conformance suite uses it now.
+## What Curva Lite asked for (opo-rs#369)
+"A closed convex or convex-decomposed solid cut by flat planes, such as a sloped slab cut by a roof, cannot be described exactly unless it is a difference, and a Rhino boolean on it fails." It requested a body that carries faces. The problem behind it is that the difference fails in Rhino. This design fixes the problem, not only the carrying.
 
-## Summary
+## How it works today
+A slab cut by a roof arrives as a `difference` body: a minuend and a cutter. The application must do the boolean itself. The engine already cuts flat-faced solids exactly inside (`convex.rs`: convex pieces, clipping by planes, volumes from the faces).
 
-A new recipe step `polyhedron(faces)` whose result is one exact solid bounded by flat polygons: a **polyhedron**. `faces` is a list of faces; each face is a list of 3D points in metres, counter-clockwise seen from outside the solid. The step is refused, naming it, unless the faces are flat, closed (every edge is shared by exactly two faces, run in opposite directions) and look outwards. The exact volume is given by the divergence theorem. IFC writes it as a faceted brep. This is a **first slice**: a polyhedron may be used alone, moved, rotated, mirrored, and in a union or collection; it is not yet the body or the cutter of a `difference`.
+## What changes
+1. **An evaluation option** `flat_solids: "as_given" | "closed"`. Default `as_given`: nothing changes for any existing application or file.
+2. With `closed`, the engine looks at each `difference` or `union` body. If **every face of every operand is flat** (extrusions of straight-edged loops, boxes, and such bodies moved, rotated, mirrored) the engine works out the result itself and returns **one polyhedron body**: a closed solid of flat faces, exact.
+3. If any face is curved, or the engine cannot do the cut exactly (for example a loft whose faces are not flat), the body **stays a difference** and the evaluation says so, naming the body and the reason (an entry in `Evaluation.warnings`). Nothing is approximated and nothing is meshed (decision 0029).
+4. **No `polyhedron(faces)` recipe step.** An author cannot type faces into an object. The polyhedron body exists only as the engine's output. (If someone has a real case for typing faces, it is a separate proposal.)
 
-## Motivation
+## The polyhedron body
+`Body::Polyhedron` (`#[non_exhaustive]`, so a `match` with a catch-all still compiles). A list of faces. Each face has one **outer loop**, counter-clockwise seen from outside, and zero or more **inner loops** (holes), clockwise seen from outside, all in the face's plane and inside the outer loop. Metres.
 
-The Curva Lite plug-in (open source, Rhino 8) cannot describe a closed solid cut by flat planes, for example a sloped slab cut by a roof, unless it is a `difference`, and a Rhino boolean on it fails. It sends its own temporary wrapper kind and asks for a body kind that carries the faces (opo-rs#369). `extrude`, `revolve` and `loft` each give one family of solids; a general solid of flat faces fits none of them.
+**Holes (fixes the contradiction in the first text).** A face with an opening, such as a slab's top with a stair hole, is one face with an inner loop. There is no bridge edge. Closure is counted over all loops of all faces: each directed edge a→b must have its reverse b→a in exactly one other loop. Two loops of the *same* face may not share an edge.
 
-Example used below: a box of 1 × 1 × 1 m given as six faces has volume 1 m³.
+The result is valid by construction; the checks (flat within 1e-9 m, closed, outward, volume above 1e-12 m³) are made on the output and a failure is an engine error, not a silent repair.
 
-## Design
+**Volume:** divergence theorem, one third of the sum over faces of p·A (outer loop area vector minus the inner loops'). **IFC:** an `IfcFacetedBrepWithVoids` is not needed; a face with holes is written as `IfcFaceBound` loops on one `IfcFace` (outer bound plus inner bounds), inside an `IfcFacetedBrep`. Same orientation as the faces.
 
-All lengths are metres (decision 0005).
+## Existing files
+None change: the default is `as_given`. A file evaluated with `closed` gets the same volumes as before (tested), only a different body kind.
 
-### The step
+## Conformance (hand-computed)
+`conformance/objects/flat-solids.json`, fixture `examples/solids/flat-solids`. Every case also runs with the option off.
+With `flat_solids: closed`:
+1. Box 2×2×1 minus a box 1×1×1 at one corner: closed polyhedron, 3 m³ (L-shaped faces).
+2. Slab 4×4×0.2 m cut by a plane through a roof sloping 30 degrees: volume by hand from the wedge, exact to 1e-9.
+3. Slab with a 1×1 stair hole through it: top and bottom faces each have one inner loop; 3.0 m³ for a 4×4×0.2 slab (3.2 − 0.2).
+4. A union of two boxes sharing a face: one polyhedron, no face where they join, volume sum.
+5. A difference with a cylinder cutter: stays a difference, warning names the body.
+6. Same objects with `as_given`: unchanged bodies.
 
-`polyhedron(faces)`: `faces` is a list of faces, each a list of at least three 3D points `[x, y, z]`. A closing point equal to the first is ignored (as for `loft`). The result is one exact solid, the **polyhedron**, of those faces. In the JSON of `opo exact` it is `{"kind": "polyhedron", "faces": [[[x, y, z], …], …]}`.
+## Questions settled
+1. A union or difference of **curved** operands never becomes a polyhedron.
+2. The option is named `flat_solids`.
 
-### Validity
+## Open question
+Curva Lite should confirm that this solves its Rhino case (one question to its maintainers).
 
-The step is refused, naming it and giving the reason and the position (from 1) of the face, unless:
+## Four cases, settled (2026-12-23, approved by the coordinator)
 
-1. **Each loop has at least three distinct points** (points closer than 1e-9 m are the same point) and an area: a loop whose points are on a line is refused.
-2. **Each face is flat**: every point is within 1e-9 m of the plane of the loop (the plane through the loop's centroid with the Newell normal).
-3. **The solid is closed**: join points closer than 1e-9 m. Every directed edge *a → b* of a loop must occur once in the whole polyhedron, and so must its reverse *b → a*, in another face. An edge with no partner (an open shell), an edge used twice in the same direction (two faces that look the same way, or a doubled face) and an edge shared by three faces are refused.
-4. **The faces look outwards**: the volume by the divergence theorem is greater than 0 (1e-12 m³). A negative volume (faces counter-clockwise seen from inside) is refused, never turned inside out silently.
+1. **Coplanar pieces are merged.** The engine cuts by convex pieces. In the result, faces in one plane that touch (share an edge of positive length) become one face (with inner loops where needed), and points in the middle of a straight edge are removed: only real corners stay as vertices. So a flat top is one face, and no edge ends halfway along another edge. Closure is checked on the merged result. Case: slab cut by a roof plane leaves a top of one face, not several.
+2. **The cut splits the solid in two (or more).** The application gets one closed polyhedron per connected piece, as separate parts of the same item, with the same material and category, in a fixed order (by the lowest corner: x, then y, then z). Connected means sharing a face area of positive size. Case: a beam-shaped slab with a full-width slot: two polyhedra, volumes by hand, sum equals the volume of the difference.
+3. **Nothing is left.** The body stays the difference, as today: its exact volume is 0 and nothing is returned as a polyhedron. No warning (it is not a failure). Case: a box minus a larger box: volume 0, body kind difference.
+4. **Pieces that touch only along an edge or at a corner** (library#302). Such pieces are separate polyhedra (case 2's rule: connected needs a shared face area). Each is closed on its own, so no edge is shared by four faces inside one solid and nothing is refused. Case: a slab with two holes touching at one corner (library#302): the slab is one polyhedron whose two inner loops touch at a point; this is allowed (an inner loop may touch another inner loop or the outer loop at a single point); and two boxes that meet along one edge, united: two polyhedra, sum of volumes.
 
-Not checked in this slice: that faces do not cross each other, that the vertices are manifold, and that the solid is in one piece. A polyhedron that passes the rules but crosses itself has a volume with no meaning; the author is responsible for it.
+Volume check: with the option on, every volume equals the volume without it (to 1e-9 relative). This is tested on every library object and its options.
 
-### Exact volume
-
-By the divergence theorem, a third of the sum over the faces of the integral of *p* · *n* d*A*. A flat face contributes its outward area vector **A** (the Newell sum, half of it) dotted with one of its points: *V* = ⅓ Σ *p*₀ · **A**. The result is exact up to floating-point rounding.
-
-### Moves
-
-`move`, `rotate` and `mirror` apply as they do to other solids. A mirror reverses every loop, so that the faces keep looking outwards. A polyhedron may be used in a `union`, a `collection` and `for_each`.
-
-### What is refused in this first slice
-
-A polyhedron is not the body or the cutter of a `difference`, and not the input of `extrude` or `sweep`; such a use is refused, naming the step (decision 0029), as for a loft body. It is not an entry of the `solids` list of proposal 0047 (reported and left out, with the reason). A later proposal may allow it where the engine cuts convex pieces exactly. Nothing is ever meshed in place of an exact result.
-
-### IFC
-
-A polyhedron is written as an `IfcFacetedBrep` (`IfcClosedShell` of `IfcFace` with one `IfcFaceOuterBound` of an `IfcPolyLoop` each), as a `Brep` representation, with the same orientation as the faces. A flat solid with many faces that share a plane is written as it is given; the engine does not merge faces.
-
-### Drawings
-
-First slice: the engine draws no plan cut or section of a polyhedron beyond what it draws for any exact solid it holds (its volume and its faces). A later proposal may cut it by a plane.
-
-## Drawbacks
-
-- A new geometry kind every consumer must handle. An application whose kernel can build a solid from faces has it easily; one that cannot should say so for that part.
-- Self-crossing faces are not detected.
-- No boolean yet.
-
-## Alternatives considered
-
-- **A mesh.** Decision 0029: the engine hands over exact geometry only; a mesh has no exact volume and no honest check of closure.
-- **A loft or extrusion with more sections.** Cannot give a general solid.
-- **Turn inward faces round.** Quiet repair hides a mistake of the author; refuse.
-- **Triangles only.** Flat faces of many points are kept as the author gave them, so that the faces of the application stay the faces of the solid.
-
-## Conformance tests
-
-An object with a `mode` parameter: fixture `examples/solids/polyhedron`, cases in `conformance/objects/polyhedron.json`; volumes by hand:
-
-1. A unit cube of six faces: 1 m³ (exact).
-2. A triangular prism: triangle with legs 3 m and 4 m in plan (area 6 m²), 2 m high: 12 m³.
-3. A square pyramid: base 2 × 2 m, apex 3 m above the middle: ⅓ × 4 × 3 = 4 m³.
-4. A cube moved by [1, 2, 3], turned by 90 degrees about z, and mirrored: 1 m³ each, still valid.
-5. A cube and a pyramid in a union: 5 m³.
-   Also an L-shaped prism with concave faces (area 3 m², 1 m high): 3 m³.
-6. Refused: a cube without its top face (open shell); a cube with every face reversed (inward); a face that is not flat; a loop of two points; two faces that run the same way along an edge; a `difference` with a polyhedron.
-
-## Decisions at stage 2
-
-1. Cutting a polyhedron stays out of the first slice, as the draft says; the IFC form is `IfcFacetedBrep`.
-2. A closing point equal to the first is dropped, as for `loft`. A solid needs at least four faces.
-
-## Open questions
-
-1. Should a polyhedron be allowed as a cutter where the engine cuts exactly by convex pieces? Recommended: yes in a later slice, with a convexity test per piece.
-2. Faces with holes (a face with an inner loop)? Recommended: not in this slice; the author joins the face with a bridge edge or splits it.
+## Notes from writing the spec text (stage 2)
+Three points the text above leaves open were settled in the spec; each follows from the cases.
+1. **A union is a `union` step.** In a recipe, `union` of solids is a collection of separate solids, not a body. With `closed`, the solids of one `union` step are taken together as one union body (the space two share counts once). A collection made another way, such as `for_each`, stays a list of separate parts. A union body inside another body (from the list of added solids, proposal 0047) is taken as it is.
+2. **Closure along an edge where the solid touches itself.** Two holes of a slab that touch at a corner (case "corner-touch holes") share one vertical edge between four side faces. The rule "each directed edge a→b has its reverse b→a in exactly one other loop" cannot hold there, so closure is counted by number: for every pair of points, as many loops run a→b as b→a. Along an ordinary edge that is one each, as before; two loops of one face still may not share an edge.
+3. **Nothing left** is "as today": a recipe `difference` with nothing left already gives no solid. The case says: no solid, exact volume 0, nothing as a polyhedron, no warning.
