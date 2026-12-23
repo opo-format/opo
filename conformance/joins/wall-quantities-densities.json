@@ -1,0 +1,137 @@
+{
+  "suite": "joins",
+  "spec": "0.2",
+  "tolerance": 1e-09,
+  "wall": "../fixtures/examples/walls/quantities-wall",
+  "opening": "../fixtures/library/templates/IfcOpeningElement",
+  "values": {
+    "layers": [
+      {
+        "material": "test_dense",
+        "thickness": 0.1,
+        "function": "structure"
+      },
+      {
+        "material": "test_light",
+        "thickness": 0.1,
+        "function": "structure"
+      }
+    ],
+    "top_mode": "unconnected",
+    "unconnected_height": 3.0
+  },
+  "description": "Wall weights by layer with two densities (proposal 0021, §3 and test 7), in the form of `wall-quantities.json`: walls of the fixture `examples/walls/quantities-wall` (the `IfcWall` class template with two test materials, `test_dense` 2000 kg/m³ and `test_light` 500 kg/m³, whose densities are marked `illustrative`: round test numbers, not norm values), two layers of 0.1 m, 3 m high. `expected.walls` gives, for each wall, the six quantities in m², kg (1e-9).",
+  "cases": [
+    {
+      "id": "two-densities",
+      "note": "Test 7: two layers of 0.1 m, 2000 and 500 kg/m³: weight 5 × 3 × 0.1 × (2000 + 500) = 3750.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        }
+      ],
+      "openings": [],
+      "expected": {
+        "walls": [
+          {
+            "GrossFootprintArea": 1.0,
+            "NetFootprintArea": 1.0,
+            "GrossSideArea": 15.0,
+            "NetSideArea": 15.0,
+            "GrossWeight": 3750.0,
+            "NetWeight": 3750.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "two-densities-door",
+      "note": "A door 1 m × 2.1 m from the floor at 2.5 m: each layer loses 1 × 2.1 × 0.1 m³. Net (1.5 − 0.21) × (2000 + 500) = 3225.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        }
+      ],
+      "openings": [
+        {
+          "wall": 0,
+          "at": 2.5,
+          "width": 1.0,
+          "height": 2.1,
+          "sill": 0.0
+        }
+      ],
+      "expected": {
+        "walls": [
+          {
+            "GrossFootprintArea": 1.0,
+            "NetFootprintArea": 1.0,
+            "GrossSideArea": 15.0,
+            "NetSideArea": 12.9,
+            "GrossWeight": 3750.0,
+            "NetWeight": 3225.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "two-densities-niche",
+      "note": "A niche 1 m × 1 m from 1 m, 0.05 m deep from the front face: only the front layer (2000 kg/m³) loses 0.05 m³. Net 3750 − 0.05 × 2000 = 3650; sharing the net volume by thickness would give 3687.5.",
+      "walls": [
+        {
+          "path": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ]
+          ]
+        }
+      ],
+      "openings": [
+        {
+          "wall": 0,
+          "at": 2.5,
+          "width": 1.0,
+          "height": 1.0,
+          "sill": 1.0,
+          "recess_depth": 0.05,
+          "recess_side": "front"
+        }
+      ],
+      "expected": {
+        "walls": [
+          {
+            "GrossFootprintArea": 1.0,
+            "NetFootprintArea": 1.0,
+            "GrossSideArea": 15.0,
+            "NetSideArea": 15.0,
+            "GrossWeight": 3750.0,
+            "NetWeight": 3650.0
+          }
+        ]
+      }
+    }
+  ]
+}
