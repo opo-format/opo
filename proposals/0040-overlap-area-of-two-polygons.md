@@ -8,7 +8,7 @@ spec_version: "0.2"
 
 ## Summary
 
-Adds one formula function, `overlap_area(a, b)`: the area that two simple polygons share, as a number. Nothing existing changes. `roof-pitched` uses it to take a hole out of each slope of a roof whose slopes differ.
+Adds one formula function, `overlap_area(a, b)`, and with a third or more arguments `overlap_area(a, b, c, …)`: the area that two or more simple polygons share, as a number. Nothing existing changes. `roof-pitched` uses it to take a hole out of each slope of a roof whose slopes differ.
 
 ## Motivation
 
@@ -20,7 +20,9 @@ Existing files are not affected: the function is new, and no existing formula us
 
 ## Design
 
-`overlap_area(a, b)`: `a` and `b` are closed polygons given as lists of at least three `[x, y]` points (counter-clockwise or clockwise; the closing point is not repeated), simple (not crossing themselves), in the same plane. The result is the area of the part that lies inside both, in the unit of the points squared (m²), always 0 or more. It is 0 when they only touch or do not meet. It is `null` when an argument is not such a list. Either polygon may be concave. The result is computed by exact polygon clipping and is within 1e-9 m² of the true area for coordinates of a few hundred metres.
+`overlap_area(a, b[, c, …])`: `a`, `b` and any more are closed polygons given as lists of at least three `[x, y]` points (counter-clockwise or clockwise; the closing point is not repeated), simple (not crossing themselves), in the same plane. The result is the area of the part that lies inside all of them, in the unit of the points squared (m²), always 0 or more. It is 0 when they only touch or do not meet. It is `null` when an argument is not such a list. Either polygon may be concave. The result is computed by exact polygon clipping and is within 1e-9 m² of the true area for coordinates of a few hundred metres.
+
+With three polygons, a roof that is cut by another counts the part of a slope that lies under the other roof: the slope, the other slope and the half-plane where one is higher than the other (library#136).
 
 Use in `roof-pitched`: for every slope with plan outline *P* and every hole *H*, the part of the hole over the slope is `overlap_area(P, H)`; the net area of the slope is its plan area minus that, over the cosine of the slope; the volume takes out the same area times the thickness over the cosine.
 
@@ -36,7 +38,7 @@ Use in `roof-pitched`: for every slope with plan outline *P* and every hole *H*,
 
 ## Conformance tests
 
-`conformance/feel/cases.json`, cases `overlap-area-*`: two squares that overlap by 1 m²; a square inside another; disjoint polygons (0); polygons that share only an edge (0); a square across the inner corner of an L (3 m², in both orders); arguments that are not polygons (`null`).
+`conformance/feel/cases.json`, cases `overlap-area-*`: two squares that overlap by 1 m²; a square inside another; disjoint polygons (0); polygons that share only an edge (0); a square across the inner corner of an L (3 m², in both orders); three polygons (the part common to all); arguments that are not polygons (`null`).
 
 ## Open questions
 

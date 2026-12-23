@@ -6,6 +6,7 @@ Because an `.opo` is already IFCX, IFC5 tools read its IFC data directly. For IF
 - Representations → IFC shape representations with matching contexts (Body, Plan/Annotation, target scale).
 - Geometry exported as exact IFC solids/profiles where possible (e.g. opening = extruded arbitrary closed profile).
 - A flat face with no thickness (proposal 0033) → `IfcShellBasedSurfaceModel` (one `IfcOpenShell` of `IfcAdvancedFace` on `IfcPlane`, arcs as B-spline edges, holes as inner bounds) in a shape representation of type `SurfaceModel`.
+- A polyhedron (proposal 0060, the result of the evaluation option `flat_solids: closed`) → `IfcFacetedBrep` (`IfcClosedShell` of `IfcFace`: one `IfcFaceOuterBound` and one `IfcFaceBound` for each inner loop, each an `IfcPolyLoop`, with the orientation of the loops) in a shape representation of type `Brep`.
 - Parameters also written to a property set so other tools see the data and Curva can rebuild on re-import.
 
 ## Property sets (proposal 0022)

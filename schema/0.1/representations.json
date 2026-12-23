@@ -17,12 +17,13 @@
     "properties": {
       "id": {
         "type": "string",
-        "pattern": "^(model|plan|rcp|elevation|section|axis)(\\.(low|medium|high))?$"
+        "pattern": "^(model|plan|plan_above|rcp|elevation|section|axis)(\\.(low|medium|high))?$"
       },
       "context": {
         "enum": [
           "model",
           "plan",
+          "plan_above",
           "rcp",
           "elevation",
           "section",
@@ -203,6 +204,10 @@
               "project",
               "cut_or_project"
             ]
+          },
+          "cut_height": {
+            "type": "string",
+            "description": "FEEL expression for the height in metres at which this derived plan is cut and projected, instead of the view's cut height (proposal 0056)."
           },
           "exclude_parts": {
             "type": "array",
