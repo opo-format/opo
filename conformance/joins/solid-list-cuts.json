@@ -1,0 +1,1288 @@
+{
+ "description": "Added solids are cut with their host (proposal 0058). A solid that a wall's list adds joins the core layer of the wall before the openings and the cuts between elements: the openings of the wall cut it through its whole depth, also where it stands proud of the wall; the other elements cut it as they cut the core layer, and it cuts the layers the core layer cuts; a wall under a top line or a top face cuts it to its shape. The wall is the fixture `examples/solids/solid-list-layered-wall`: 5 m along x from 0, 3 m high from z = 0, layers of 15 mm finish, 200 mm structure (the core) and 15 mm finish, front to back, centred on its path, so the front face is at y = 0.115 and the back face at y = -0.115 (volume 5 x 3 x 0.23 = 3.45 m3). The door of the cases `door` is the fixture `examples/door/single-swing-door` at 3.5 m along the wall: an opening 0.9 m wide (x from 3.05 to 3.95) and 2.1 m high through the whole wall, 0.9 x 2.1 x 0.23 = 0.4347 m3 (0.02835, 0.378 and 0.02835 m3 of the three layers). `solids` is the input of the case; `volume` is the exact volume of the wall's solid (openings and list); `layer_volumes` is `[gross, net]` of each layer; `section` is the area of each layer of the vertical section across the wall at `section_at`, `plan` the area of each layer of the plan at the cut height 1.2 m. `warnings` lists texts the wall's notes contain; `quiet` lists texts they do not.",
+ "tolerance": 1e-09,
+ "plan_tolerance": 1e-07,
+ "wall": "../fixtures/examples/solids/solid-list-layered-wall",
+ "top_line_wall": "../fixtures/examples/solids/solid-list-top-line-wall",
+ "door": "../fixtures/examples/door/single-swing-door",
+ "door_at": 3.5,
+ "values": {
+  "top_mode": "unconnected",
+  "unconnected_height": 3.0
+ },
+ "path": [
+  [
+   0,
+   0
+  ],
+  [
+   5,
+   0
+  ]
+ ],
+ "section_away_at": 1.0,
+ "cases": [
+  {
+   "id": "pilaster over a door, on the front face",
+   "kind": "door",
+   "note": "A pilaster 0.4 x 0.1 x 3 m on the front face (x 3.3 to 3.7, y 0.115 to 0.215), over the door (x 3.05 to 3.95, up to 2.1 m). It stands wholly proud of the wall. The opening goes through its whole depth: 0.4 x 0.1 x 2.1 = 0.084 m3 is cut away, 0.4 x 0.1 x 0.9 = 0.036 m3 is left over the door. Body 3.45 - 0.4347 + 0.036 = 3.0513 m3. The core layer: net 3.0 - 0.378 + 0.036 = 2.658, gross 3.0 + 0.12 (before the opening) = 3.12; the finishes 0.225 - 0.02835 = 0.19665. A section across the door (x = 3.5): above the door 0.9 m: finishes 0.9 x 0.015 = 0.0135, core 0.9 x 0.2 + 0.9 x 0.1 = 0.27. Plan at 1.2 m: the door takes 0.9 m of each layer, and the pilaster has gone with it: 4.1 x 0.015 = 0.0615, 4.1 x 0.2 = 0.82.",
+   "solids": [
+    {
+     "op": "add",
+     "solid": {
+      "kind": "extrusion",
+      "outer": [
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.40000000000000036,
+         0.40000000000000036
+        ],
+        "points": [
+         [
+          3.3,
+          0.115,
+          0.0
+         ],
+         [
+          3.7,
+          0.115,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.09999999999999999,
+         0.09999999999999999
+        ],
+        "points": [
+         [
+          3.7,
+          0.115,
+          0.0
+         ],
+         [
+          3.7,
+          0.215,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.40000000000000036,
+         0.40000000000000036
+        ],
+        "points": [
+         [
+          3.7,
+          0.215,
+          0.0
+         ],
+         [
+          3.3,
+          0.215,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.09999999999999999,
+         0.09999999999999999
+        ],
+        "points": [
+         [
+          3.3,
+          0.215,
+          0.0
+         ],
+         [
+          3.3,
+          0.115,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       }
+      ],
+      "holes": [],
+      "direction": [
+       0.0,
+       0.0,
+       3.0
+      ]
+     }
+    }
+   ],
+   "section_at": 3.5,
+   "expected": {
+    "volume": 3.0513,
+    "layer_volumes": [
+     [
+      0.225,
+      0.19665
+     ],
+     [
+      3.12,
+      2.658
+     ],
+     [
+      0.225,
+      0.19665
+     ]
+    ],
+    "section": [
+     0.0135,
+     0.27,
+     0.0135
+    ],
+    "section_away": [
+     0.045,
+     0.6,
+     0.045
+    ],
+    "plan": [
+     0.0615,
+     0.82,
+     0.0615
+    ],
+    "warnings": [],
+    "quiet": [
+     "nothing of the solid is left"
+    ]
+   }
+  },
+  {
+   "id": "pilaster over a door, on the back face",
+   "kind": "door",
+   "note": "The same pilaster on the back face (y -0.215 to -0.115): the opening goes through its whole depth there too. The core layer gains 0.036 m3 as one part; the numbers are those of the front face.",
+   "solids": [
+    {
+     "op": "add",
+     "solid": {
+      "kind": "extrusion",
+      "outer": [
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.40000000000000036,
+         0.40000000000000036
+        ],
+        "points": [
+         [
+          3.3,
+          -0.215,
+          0.0
+         ],
+         [
+          3.7,
+          -0.215,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.09999999999999999,
+         0.09999999999999999
+        ],
+        "points": [
+         [
+          3.7,
+          -0.215,
+          0.0
+         ],
+         [
+          3.7,
+          -0.115,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.40000000000000036,
+         0.40000000000000036
+        ],
+        "points": [
+         [
+          3.7,
+          -0.115,
+          0.0
+         ],
+         [
+          3.3,
+          -0.115,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.09999999999999999,
+         0.09999999999999999
+        ],
+        "points": [
+         [
+          3.3,
+          -0.115,
+          0.0
+         ],
+         [
+          3.3,
+          -0.215,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       }
+      ],
+      "holes": [],
+      "direction": [
+       0.0,
+       0.0,
+       3.0
+      ]
+     }
+    }
+   ],
+   "section_at": 3.5,
+   "expected": {
+    "volume": 3.0513,
+    "layer_volumes": [
+     [
+      0.225,
+      0.19665
+     ],
+     [
+      3.12,
+      2.658
+     ],
+     [
+      0.225,
+      0.19665
+     ]
+    ],
+    "section": [
+     0.0135,
+     0.27,
+     0.0135
+    ],
+    "section_away": [
+     0.045,
+     0.6,
+     0.045
+    ],
+    "plan": [
+     0.0615,
+     0.82,
+     0.0615
+    ],
+    "warnings": [],
+    "quiet": [
+     "nothing of the solid is left"
+    ]
+   }
+  },
+  {
+   "id": "pilaster beside a door",
+   "kind": "door",
+   "note": "A pilaster 0.4 x 0.1 x 3 m at x 2.3 to 2.7, away from the door (x 3.05 to 3.95): the opening does not touch it, as before this proposal. Body 3.45 - 0.4347 + 0.12 = 3.1353; the core layer gains 0.12 (3.0 - 0.378 + 0.12 = 2.742). Plan at 1.2 m: 0.0615, 4.1 x 0.2 + 0.4 x 0.1 = 0.86, 0.0615.",
+   "solids": [
+    {
+     "op": "add",
+     "solid": {
+      "kind": "extrusion",
+      "outer": [
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.40000000000000036,
+         0.40000000000000036
+        ],
+        "points": [
+         [
+          2.3,
+          0.115,
+          0.0
+         ],
+         [
+          2.7,
+          0.115,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.09999999999999999,
+         0.09999999999999999
+        ],
+        "points": [
+         [
+          2.7,
+          0.115,
+          0.0
+         ],
+         [
+          2.7,
+          0.215,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.40000000000000036,
+         0.40000000000000036
+        ],
+        "points": [
+         [
+          2.7,
+          0.215,
+          0.0
+         ],
+         [
+          2.3,
+          0.215,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.09999999999999999,
+         0.09999999999999999
+        ],
+        "points": [
+         [
+          2.3,
+          0.215,
+          0.0
+         ],
+         [
+          2.3,
+          0.115,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       }
+      ],
+      "holes": [],
+      "direction": [
+       0.0,
+       0.0,
+       3.0
+      ]
+     }
+    }
+   ],
+   "section_at": 2.5,
+   "expected": {
+    "volume": 3.1353,
+    "layer_volumes": [
+     [
+      0.225,
+      0.19665
+     ],
+     [
+      3.12,
+      2.742
+     ],
+     [
+      0.225,
+      0.19665
+     ]
+    ],
+    "section": [
+     0.045,
+     0.9,
+     0.045
+    ],
+    "section_away": [
+     0.045,
+     0.6,
+     0.045
+    ],
+    "plan": [
+     0.0615,
+     0.86,
+     0.0615
+    ],
+    "warnings": [],
+    "quiet": [
+     "nothing of the solid is left"
+    ]
+   }
+  },
+  {
+   "id": "pilaster inside the opening",
+   "kind": "door",
+   "note": "A block 0.2 x 0.1 x 1.2 m on the front face (x 3.2 to 3.4, z 0.3 to 1.5), wholly inside the opening of the door: the opening takes all of it. It is not drawn, and the wall says so. Body 3.45 - 0.4347 = 3.0153; the layers are those of the wall with the door.",
+   "solids": [
+    {
+     "op": "add",
+     "solid": {
+      "kind": "extrusion",
+      "outer": [
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.19999999999999973,
+         0.19999999999999973
+        ],
+        "points": [
+         [
+          3.2,
+          0.115,
+          0.3
+         ],
+         [
+          3.4,
+          0.115,
+          0.3
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.09999999999999999,
+         0.09999999999999999
+        ],
+        "points": [
+         [
+          3.4,
+          0.115,
+          0.3
+         ],
+         [
+          3.4,
+          0.215,
+          0.3
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.19999999999999973,
+         0.19999999999999973
+        ],
+        "points": [
+         [
+          3.4,
+          0.215,
+          0.3
+         ],
+         [
+          3.2,
+          0.215,
+          0.3
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.09999999999999999,
+         0.09999999999999999
+        ],
+        "points": [
+         [
+          3.2,
+          0.215,
+          0.3
+         ],
+         [
+          3.2,
+          0.115,
+          0.3
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       }
+      ],
+      "holes": [],
+      "direction": [
+       0.0,
+       0.0,
+       1.2
+      ]
+     }
+    }
+   ],
+   "section_at": 3.5,
+   "expected": {
+    "volume": 3.0153,
+    "layer_volumes": [
+     [
+      0.225,
+      0.19665
+     ],
+     [
+      3.024,
+      2.622
+     ],
+     [
+      0.225,
+      0.19665
+     ]
+    ],
+    "section": [
+     0.0135,
+     0.18,
+     0.0135
+    ],
+    "section_away": [
+     0.045,
+     0.6,
+     0.045
+    ],
+    "plan": [
+     0.0615,
+     0.82,
+     0.0615
+    ],
+    "warnings": [
+     "entry 1 (add): nothing of the solid is left"
+    ],
+    "quiet": []
+   }
+  },
+  {
+   "id": "an added solid wholly inside the wall",
+   "kind": "plain",
+   "note": "A block 0.4 x 0.1 x 1 m inside the core (x 2.3 to 2.7, y -0.05 to 0.05): it adds nothing. The wall is as without the list, and the wall says that the block is not drawn.",
+   "solids": [
+    {
+     "op": "add",
+     "solid": {
+      "kind": "extrusion",
+      "outer": [
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.40000000000000036,
+         0.40000000000000036
+        ],
+        "points": [
+         [
+          2.3,
+          -0.05,
+          0.5
+         ],
+         [
+          2.7,
+          -0.05,
+          0.5
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.1,
+         0.1
+        ],
+        "points": [
+         [
+          2.7,
+          -0.05,
+          0.5
+         ],
+         [
+          2.7,
+          0.05,
+          0.5
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.40000000000000036,
+         0.40000000000000036
+        ],
+        "points": [
+         [
+          2.7,
+          0.05,
+          0.5
+         ],
+         [
+          2.3,
+          0.05,
+          0.5
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.1,
+         0.1
+        ],
+        "points": [
+         [
+          2.3,
+          0.05,
+          0.5
+         ],
+         [
+          2.3,
+          -0.05,
+          0.5
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       }
+      ],
+      "holes": [],
+      "direction": [
+       0.0,
+       0.0,
+       1.0
+      ]
+     }
+    }
+   ],
+   "section_at": 2.5,
+   "expected": {
+    "volume": 3.45,
+    "layer_volumes": [
+     [
+      0.225,
+      0.225
+     ],
+     [
+      3.0,
+      3.0
+     ],
+     [
+      0.225,
+      0.225
+     ]
+    ],
+    "section": [
+     0.045,
+     0.6,
+     0.045
+    ],
+    "section_away": [
+     0.045,
+     0.6,
+     0.045
+    ],
+    "plan": [
+     0.075,
+     1.0,
+     0.075
+    ],
+    "warnings": [
+     "entry 1 (add): the solid lies wholly inside the body"
+    ],
+    "quiet": []
+   }
+  },
+  {
+   "id": "pilaster under a top line",
+   "kind": "top_line",
+   "top_line": [
+    [
+     0,
+     3
+    ],
+    [
+     5,
+     4
+    ]
+   ],
+   "note": "A wall whose top rises from 3 m at x = 0 to 4 m at x = 5 (fixture `examples/solids/solid-list-top-line-wall`, its top line [[0, 3], [5, 4]]): 5 x 3.5 x 0.23 = 4.025 m3 (the mean height is 3.5 m). A pilaster 0.4 x 0.1 x 4 m on the front face at x 2.3 to 2.7 is cut to the line, as the wall is: its height is 3 + 0.2 x, the volume 0.1 x (3 x 0.4 + 0.1 x (2.7^2 - 2.3^2)) = 0.14 m3, not 0.16. Body 4.025 + 0.14 = 4.165 m3. A section at x = 2.5, where the line is at 3.5 m: finishes 3.5 x 0.015 = 0.0525, core 3.5 x 0.2 + 3.5 x 0.1 = 1.05; at x = 1: 3.2 m: 0.048 and 0.64. Plan at 1.2 m: the core gains the pilaster's 0.4 x 0.1 = 0.04.",
+   "solids": [
+    {
+     "op": "add",
+     "solid": {
+      "kind": "extrusion",
+      "outer": [
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.40000000000000036,
+         0.40000000000000036
+        ],
+        "points": [
+         [
+          2.3,
+          0.115,
+          0.0
+         ],
+         [
+          2.7,
+          0.115,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.09999999999999999,
+         0.09999999999999999
+        ],
+        "points": [
+         [
+          2.7,
+          0.115,
+          0.0
+         ],
+         [
+          2.7,
+          0.215,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.40000000000000036,
+         0.40000000000000036
+        ],
+        "points": [
+         [
+          2.7,
+          0.215,
+          0.0
+         ],
+         [
+          2.3,
+          0.215,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.09999999999999999,
+         0.09999999999999999
+        ],
+        "points": [
+         [
+          2.3,
+          0.215,
+          0.0
+         ],
+         [
+          2.3,
+          0.115,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       }
+      ],
+      "holes": [],
+      "direction": [
+       0.0,
+       0.0,
+       4.0
+      ]
+     }
+    }
+   ],
+   "section_at": 2.5,
+   "section_away_at": 1.0,
+   "expected": {
+    "volume": 4.165,
+    "section": [
+     0.0525,
+     1.05,
+     0.0525
+    ],
+    "section_away": [
+     0.048,
+     0.64,
+     0.048
+    ],
+    "plan": [
+     0.075,
+     1.04,
+     0.075
+    ],
+    "warnings": [],
+    "quiet": [
+     "nothing of the solid is left"
+    ]
+   }
+  },
+  {
+   "id": "pilaster above the top line",
+   "kind": "top_line",
+   "top_line": [
+    [
+     0,
+     3
+    ],
+    [
+     5,
+     4
+    ]
+   ],
+   "note": "A block 0.4 x 0.1 x 0.3 m on the front face, wholly above the line (x 2.3 to 2.7, z 3.8 to 4.1, the line is at 3.46 to 3.54 there): the wall's shape takes all of it. It is not drawn, and the wall says so. Body 4.025.",
+   "solids": [
+    {
+     "op": "add",
+     "solid": {
+      "kind": "extrusion",
+      "outer": [
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.40000000000000036,
+         0.40000000000000036
+        ],
+        "points": [
+         [
+          2.3,
+          0.115,
+          3.8
+         ],
+         [
+          2.7,
+          0.115,
+          3.8
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.09999999999999999,
+         0.09999999999999999
+        ],
+        "points": [
+         [
+          2.7,
+          0.115,
+          3.8
+         ],
+         [
+          2.7,
+          0.215,
+          3.8
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.40000000000000036,
+         0.40000000000000036
+        ],
+        "points": [
+         [
+          2.7,
+          0.215,
+          3.8
+         ],
+         [
+          2.3,
+          0.215,
+          3.8
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.09999999999999999,
+         0.09999999999999999
+        ],
+        "points": [
+         [
+          2.3,
+          0.215,
+          3.8
+         ],
+         [
+          2.3,
+          0.115,
+          3.8
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       }
+      ],
+      "holes": [],
+      "direction": [
+       0.0,
+       0.0,
+       0.2999999999999998
+      ]
+     }
+    }
+   ],
+   "section_at": 2.5,
+   "section_away_at": 1.0,
+   "expected": {
+    "volume": 4.025,
+    "section": [
+     0.0525,
+     0.7,
+     0.0525
+    ],
+    "section_away": [
+     0.048,
+     0.64,
+     0.048
+    ],
+    "plan": [
+     0.075,
+     1.0,
+     0.075
+    ],
+    "warnings": [
+     "entry 1 (add): nothing of the solid is left"
+    ],
+    "quiet": []
+   }
+  },
+  {
+   "id": "pilaster through a slab",
+   "kind": "slab",
+   "note": "A pilaster 0.4 x 0.1 x 3.5 m on the front face (x 2.3 to 2.7), higher than the wall (3 m), through the slab (z 3.0 to 3.2). The pilaster is a part of the core layer of the wall, and the core of a wall takes space from a slab (proposal 0011): the slab loses 0.4 x 0.1 x 0.2 = 0.008 m3, 2.0 - 0.008 = 1.992 m3, and the pilaster keeps all of its 0.14 m3 (the wall's solid is 3.45 + 0.14 = 3.59 m3). Before this proposal the pilaster and the slab shared the 0.008 m3.",
+   "solids": [
+    {
+     "op": "add",
+     "solid": {
+      "kind": "extrusion",
+      "outer": [
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.40000000000000036,
+         0.40000000000000036
+        ],
+        "points": [
+         [
+          2.3,
+          0.115,
+          0.0
+         ],
+         [
+          2.7,
+          0.115,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.09999999999999999,
+         0.09999999999999999
+        ],
+        "points": [
+         [
+          2.7,
+          0.115,
+          0.0
+         ],
+         [
+          2.7,
+          0.215,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.40000000000000036,
+         0.40000000000000036
+        ],
+        "points": [
+         [
+          2.7,
+          0.215,
+          0.0
+         ],
+         [
+          2.3,
+          0.215,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         0.09999999999999999,
+         0.09999999999999999
+        ],
+        "points": [
+         [
+          2.3,
+          0.215,
+          0.0
+         ],
+         [
+          2.3,
+          0.115,
+          0.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       }
+      ],
+      "holes": [],
+      "direction": [
+       0.0,
+       0.0,
+       3.5
+      ]
+     }
+    }
+   ],
+   "expected": {
+    "volume": 3.59,
+    "slab_layers": [
+     1.992
+    ],
+    "wall_cut": [
+     0.225,
+     3.14,
+     0.225
+    ]
+   }
+  }
+ ],
+ "slab": {
+  "note": "A slab over the wall: its top at z = 3.2, one layer of concrete 0.2 m (the core), boundary 5 x 2 m centred on the wall, so it lies from z = 3.0 to 3.2 and only touches the wall (3.0 x 5 x 2 ... 5 x 2 x 0.2 = 2.0 m3).",
+  "top": 3.2,
+  "layers": [
+   {
+    "material": "concrete",
+    "thickness": 0.2,
+    "function": "structure",
+    "core": true
+   }
+  ],
+  "boundary": [
+   [
+    0,
+    -1
+   ],
+   [
+    5,
+    -1
+   ],
+   [
+    5,
+    1
+   ],
+   [
+    0,
+    1
+   ]
+  ]
+ }
+}
