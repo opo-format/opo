@@ -29,12 +29,16 @@ What would change: the roof is a host (as a ceiling is, 0048). An architect says
 
 **2. Which face and where.** The application gives, for each hosted object:
 
-- `face`: the **edge** of the roof's boundary whose slope the object is in, counted as `edge_slopes` counts them: edge *n* runs from boundary point *n* to point *n + 1*. A roof drawn over an `outline` counts the straight edges the same way. An edge that gives two pieces in a concave roof (proposal 0034, `piece`) takes `piece` (default 1).
-- `up`: metres from the **eaves line** of that face up the slope, measured **along the slope on the top surface**, to the object's reference point.
-- `along`: metres from the start of that edge, **along the eaves** (horizontal, parallel to the edge), to the reference point.
+- `face`: which face of the roof, in one of two ways:
+  - `face: n`, the **edge** of the roof's boundary whose slope the object is in, counted as `edge_slopes` counts them: edge *n* runs from boundary point *n* to point *n + 1* (a roof drawn over an `outline` counts its straight edges the same way). An edge that gives two pieces in a concave roof (proposal 0034, `piece`) also takes `piece` (default 1).
+  - `face_at: [x, y]`, a **point in plan** that lies in the face (the roof's own coordinates). The face is the slope over that point. This is the safer way when the roof outline may change.
+- `up`: metres from the **eaves line** of that face up the slope, measured **along the slope on the top surface**, to the lower edge of a window's opening (or, for an object that goes straight down, to its middle).
+- `along`: metres **along the eaves** from the start of the edge to the middle of the opening, the same measure that `at` is for a window in a wall (the distance along the wall to the middle of the opening). Never negative; as for walls, there is no counting from the other end.
 - `angle`: the turn of the object in the plane of the face, degrees counter-clockwise seen from above the roof (default 0: the object's x runs along the eaves, y up the slope).
 
-The reference point is a point of the object's own choosing (the middle of the opening for a window, the centre of the flue for a chimney); it is the origin of the object's coordinates. A face is also named by its place if the application prefers: `at: [x, y]` in plan names the face that point is in (the object is placed there, not hosted by position: the application still names the roof).
+**When the outline changes.** `face: n` follows the edge number. If a corner is added to or removed from the boundary, the numbers after it shift and the object **moves to the slope of the new edge n**, which may be a different slope. The engine cannot tell. Two protections: (a) with `face_at` the object stays on the slope that is over its point, however the corners are numbered; if the point no longer lies in one face (it is on a ridge or outside), the object is refused with a warning, never moved; (b) an application that uses `face` should record `face_at` as well: when both are given and the edge `face` does not carry the slope over `face_at`, the object is refused with a warning that names both ("face 3 is not the slope over (4.2, 1.0)"), so a shifted number is caught, not silently followed. Naming edges in the boundary is left out for now (a point list has no names).
+
+The reference point is the origin of the object's coordinates: the middle of the lower frame edge for a window (`window-roof` is to be given that origin), the centre of the flue for a chimney.
 
 **3. What the roof provides.** The roof's `host:` gains, besides `thickness`, `top` and `bottom` (as for a slab):
 
@@ -106,7 +110,8 @@ host:
 
 ## Open questions
 
-1. Reference point: the middle of the opening, or the lower edge of the frame (architects often dimension the sill)? Proposed: the object chooses; `window-roof` uses the middle of the lower frame edge, to be confirmed.
-2. Should the roof offer `along` from either end of the eaves edge (negative = from the end)? Proposed: yes, a negative `along` counts from the end of the edge.
-3. A roof window row (several windows in one face) is several objects; a pattern object is left out.
-4. Flashing and the upstand round a chimney are the object's parts, not the roof's.
+1. A roof window row (several windows in one face) is several objects; a pattern object is left out.
+2. Flashing and the upstand round a chimney are the object's parts, not the roof's.
+3. Should an edge be nameable in the boundary (a list of names beside the points) so `face` survives a change of outline? Today `face_at` does that job.
+
+(Settled by the coordinator, 2026-12-23: reference point is the lower edge of the opening for a roof window and the middle for a vertical object; `along` as for walls, never negative.)
