@@ -1758,6 +1758,166 @@
    }
   },
   {
+   "id": "cone wedge",
+   "note": "The space above a cone is cut from the start of the wall: a revolution of a convex profile about the vertical axis through (x = -0.2, y = 0), 0.2 m before the start of the wall, a full turn, the profile (0, 2.4), (1.6, 4.0), (1.6, 5.0), (0, 5.0) in r and z. The cone surface is z = 2.4 + r, so it takes from the wall's top (z = 3) a height 0.6 - r where r (the distance from the axis, in plan) is less than 0.6. Volume taken: the integral of (0.6 - r) over the part of the disc r < 0.6 that lies on the wall (x >= 0, |y| <= 0.115); for each y the integral over x' = x + 0.2 from 0.2 to X = sqrt(0.36 - y^2) is G(X) - G(0.2) with G(x') = 0.6 x' - (x' sqrt(x'^2 + y^2) + y^2 asinh(x' / |y|)) / 2, and that is integrated over y (worked out to 30 digits). Layers: each finish (|y| from 0.1 to 0.115) loses 0.00110793437945423, the core (|y| < 0.1) 0.01564048525467154; together 0.01785635401358, so the body is 3.45 - 0.01785635401358 = 3.4321436459864202 m3, exact to 1e-9 (the true cone, no facets). The sections at x = 2.5 and x = 1 and the plan at 1.2 m do not reach the cone (it ends at r = 0.6 and starts at z = 2.4), so they are as without a list; elsewhere the drawing of a section across a cone is made of straight facets (64 to a turn).",
+   "solids": [
+    {
+     "op": "subtract",
+     "solid": {
+      "kind": "revolution",
+      "outer": [
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         2.262741699796952,
+         2.262741699796952
+        ],
+        "points": [
+         [
+          -0.2,
+          0,
+          2.4
+         ],
+         [
+          1.4,
+          0,
+          4.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         1.0,
+         1.0
+        ],
+        "points": [
+         [
+          1.4,
+          0,
+          4.0
+         ],
+         [
+          1.4,
+          0,
+          5.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         1.5999999999999999,
+         1.5999999999999999
+        ],
+        "points": [
+         [
+          1.4,
+          0,
+          5.0
+         ],
+         [
+          -0.2,
+          0,
+          5.0
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       },
+       {
+        "degree": 1,
+        "knots": [
+         0.0,
+         0.0,
+         2.6,
+         2.6
+        ],
+        "points": [
+         [
+          -0.2,
+          0,
+          5.0
+         ],
+         [
+          -0.2,
+          0,
+          2.4
+         ]
+        ],
+        "weights": [
+         1.0,
+         1.0
+        ]
+       }
+      ],
+      "holes": [],
+      "center": [
+       -0.2,
+       0.0,
+       0.0
+      ],
+      "axis": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "angle": 360.0,
+      "rise": 0.0
+     }
+    }
+   ],
+   "expected": {
+    "volume": 3.4321436459864203,
+    "layer_volumes": [
+     [
+      0.225,
+      0.22389206562054578
+     ],
+     [
+      3.0,
+      2.9843595147453286
+     ],
+     [
+      0.225,
+      0.22389206562054578
+     ]
+    ],
+    "section": [
+     0.045,
+     0.6,
+     0.045
+    ],
+    "section_away": [
+     0.045,
+     0.6,
+     0.045
+    ],
+    "plan": [
+     0.075,
+     1.0,
+     0.075
+    ],
+    "warnings": []
+   }
+  },
+  {
    "id": "niche, with a slab on top",
    "slab": true,
    "note": "The niche of the case above in a scene with the slab: the layers cut where the wall meets the slab lose the niche as the wall's layers do: -0.009 m3 from the front finish and -0.063 m3 from the core. They add up to the wall's solid. A section drawn from the cut layers at x = 2.5 changes by -0.015 and -0.105 m2.",
