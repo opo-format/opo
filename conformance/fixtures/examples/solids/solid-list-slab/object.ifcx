@@ -1,0 +1,126 @@
+{
+  "header": {
+    "id": "opo-format.org/examples/solids/solid-list-slab/object.ifcx",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "opo-format.org",
+    "timestamp": "2026-12-22"
+  },
+  "imports": [
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/ifc@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/prop@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@openusd.org/usd@v1.ifcx"
+    },
+    {
+      "uri": "https://opo-format.org/schema/0.1/opo@v0.1.ifcx"
+    }
+  ],
+  "schemas": {},
+  "data": [
+    {
+      "path": "7d3c2b1a-0047-5a00-8000-0000000000a1",
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcSlab",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSlab"
+        },
+        "bsi::ifc::prop::Name": "Slab with a list of added and subtracted solids (fixture)",
+        "bsi::ifc::prop::TypeName": "Slab with a list of added and subtracted solids (fixture)",
+        "opo::object": {
+          "id": "opo-format.org/examples/solids/solid-list-slab",
+          "name": "Slab with a list of added and subtracted solids (fixture)",
+          "version": "0.1.0",
+          "opo": "0.1",
+          "license": "CC0-1.0",
+          "author": "OPO format contributors",
+          "description": "A slab 6 x 4 m and 0.2 m thick, standing on z = 0, of two layers of 0.1 m (the lower is the core), with the slot solids, a list of added and subtracted solids (proposal 0047). Numbers are geometry, not norm values.",
+          "tags": [
+            "solids",
+            "proposal 0047"
+          ],
+          "references": [
+            {
+              "role": "conformance",
+              "name": "Proposal 0047: added and subtracted solids",
+              "used": "Fixture for the solid list cases (proposal 0047)."
+            }
+          ]
+        },
+        "opo::parameters": [],
+        "opo::slots": [
+          {
+            "name": "solids",
+            "type": "solid_list",
+            "default": [],
+            "description": "Solids added to and subtracted from the object, in order (proposal 0047)."
+          }
+        ],
+        "opo::rules": {
+          "derived": [
+            {
+              "name": "core_index",
+              "expr": "2"
+            }
+          ]
+        },
+        "opo::recipe": [
+          {
+            "id": "body",
+            "op": "box",
+            "args": {
+              "min": "[0, 0, 0]",
+              "max": "[6, 4, 0.2]"
+            }
+          },
+          {
+            "id": "layer_solids",
+            "op": "for_each",
+            "args": {
+              "items": "[{material: \"screed\", z0: 0.1, z1: 0.2}, {material: \"concrete\", z0: 0, z1: 0.1}]",
+              "as": "layer",
+              "index": "i",
+              "do": "box([0, 0, layer.z0], [6, 4, layer.z1])"
+            }
+          }
+        ],
+        "opo::representations": [
+          {
+            "id": "model.medium",
+            "context": "model",
+            "lod": "medium",
+            "scale": {
+              "min_scale": 50,
+              "max_scale": 200
+            },
+            "source": "authored",
+            "ifc": {
+              "context": "Body",
+              "targetView": "MODEL_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "body",
+                "material": "\"concrete\""
+              },
+              {
+                "geometry": "layer_solids",
+                "material": "each.material",
+                "part": "Layer",
+                "role": "layer_solid"
+              }
+            ]
+          }
+        ],
+        "opo::ifc": {
+          "class": "IfcSlab",
+          "predefinedType": "\"USERDEFINED\""
+        }
+      }
+    }
+  ]
+}

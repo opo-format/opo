@@ -1,0 +1,372 @@
+{
+ "suite": "objects",
+ "spec": "0.2",
+ "object": "../fixtures/examples/roofs/roof-planes",
+ "label": "Proposal 0034: roof planes over any boundary",
+ "cases": [
+  {
+   "id": "gable 10 by 6 at 30 degrees",
+   "note": "Test 1: the short sides are gable edges. Two slopes of 30 / cos 30 = 34.641 m2 each (69.282 in all); one ridge 10 m long at 3 tan 30 = 1.732 m; no hips; two gable walls, each with the ridge end 1.732 m high between two corners at the eaves.",
+   "values": {},
+   "expected": {
+    "steps": [
+     {
+      "expr": "count(roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], [30, 90, 30, 90]).slopes)",
+      "expected": 2
+     },
+     {
+      "expr": "roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], [30, 90, 30, 90]).slopes[1].area",
+      "expected": 34.64101615137754
+     },
+     {
+      "expr": "sum(for s in roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], [30, 90, 30, 90]).slopes return s.area)",
+      "expected": 69.28203230275508
+     },
+     {
+      "expr": "count(roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], [30, 90, 30, 90]).ridges)",
+      "expected": 1
+     },
+     {
+      "expr": "roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], [30, 90, 30, 90]).ridges[1].length",
+      "expected": 10
+     },
+     {
+      "expr": "roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], [30, 90, 30, 90]).ridges[1].start[3]",
+      "expected": 1.7320508075688772
+     },
+     {
+      "expr": "count(roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], [30, 90, 30, 90]).hips)",
+      "expected": 0
+     },
+     {
+      "expr": "count(roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], [30, 90, 30, 90]).gables)",
+      "expected": 2
+     },
+     {
+      "expr": "roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], [30, 90, 30, 90]).gables[1].hz",
+      "expected": [
+       0,
+       1.7320508075688772,
+       0
+      ]
+     },
+     {
+      "expr": "roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], [30, 90, 30, 90]).gables[1].edge",
+      "expected": 2
+     },
+     {
+      "expr": "roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], [30, 90, 30, 90]).unused_edges",
+      "expected": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "hip 10 by 6 at 30 degrees",
+   "note": "Test 2: four slopes (69.282 m2 in all, 60 / cos 30); one ridge of 10 - 6 = 4 m at 1.732 m; four hips, each rising 1.732 m over 3 m in each direction (length sqrt(18 + 3) = 4.5826 m in plan 4.2426 m and 3 tan 30 up).",
+   "values": {},
+   "expected": {
+    "steps": [
+     {
+      "expr": "count(roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], 30).slopes)",
+      "expected": 4
+     },
+     {
+      "expr": "sum(for s in roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], 30).slopes return s.area)",
+      "expected": 69.28203230275508
+     },
+     {
+      "expr": "count(roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], 30).ridges)",
+      "expected": 1
+     },
+     {
+      "expr": "roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], 30).ridges[1].length",
+      "expected": 4
+     },
+     {
+      "expr": "roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], 30).ridges[1].end[3]",
+      "expected": 1.7320508075688772
+     },
+     {
+      "expr": "count(roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], 30).hips)",
+      "expected": 4
+     },
+     {
+      "expr": "roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], 30).hips[1].length",
+      "expected": 4.58257569495584
+     },
+     {
+      "expr": "count(roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], 30).valleys)",
+      "expected": 0
+     },
+     {
+      "expr": "roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], 30).slopes[1].normal",
+      "expected": [
+       0,
+       -0.5,
+       0.8660254037844387
+      ]
+     },
+     {
+      "expr": "roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], 30).slopes[1].pts",
+      "expected": [
+       [
+        0,
+        0
+       ],
+       [
+        10,
+        0
+       ],
+       [
+        7,
+        3
+       ],
+       [
+        3,
+        3
+       ]
+      ]
+     },
+     {
+      "expr": "roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], 30).slopes[1].hz",
+      "expected": [
+       0,
+       0,
+       1.7320508075688772,
+       1.7320508075688772
+      ]
+     },
+     {
+      "expr": "roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], 30).top",
+      "expected": null
+     }
+    ]
+   }
+  },
+  {
+   "id": "hip on an L, arms 4 m wide",
+   "note": "Test 3: the L of 10 x 10 m with arms 4 m wide (plan area 64 m2): six slopes of 64 / cos 30 = 73.901 m2 in all; two ridges of 6 m; five hips; one valley from the inner corner (4, 4) to (2, 2), 2.828 m in plan and 2 tan 30 = 1.155 m up (length sqrt(8 + 4 tan2 30) = 3.0551 m).",
+   "values": {},
+   "expected": {
+    "steps": [
+     {
+      "expr": "count(roof_planes([[0, 0], [10, 0], [10, 4], [4, 4], [4, 10], [0, 10]], 30).slopes)",
+      "expected": 6
+     },
+     {
+      "expr": "sum(for s in roof_planes([[0, 0], [10, 0], [10, 4], [4, 4], [4, 10], [0, 10]], 30).slopes return s.area)",
+      "expected": 73.9008344562721
+     },
+     {
+      "expr": "count(roof_planes([[0, 0], [10, 0], [10, 4], [4, 4], [4, 10], [0, 10]], 30).valleys)",
+      "expected": 1
+     },
+     {
+      "expr": "roof_planes([[0, 0], [10, 0], [10, 4], [4, 4], [4, 10], [0, 10]], 30).valleys[1].length",
+      "expected": 3.0550504633038935
+     },
+     {
+      "expr": "roof_planes([[0, 0], [10, 0], [10, 4], [4, 4], [4, 10], [0, 10]], 30).valleys[1].start",
+      "expected": [
+       4,
+       4,
+       0
+      ]
+     },
+     {
+      "expr": "roof_planes([[0, 0], [10, 0], [10, 4], [4, 4], [4, 10], [0, 10]], 30).valleys[1].end[3]",
+      "expected": 1.1547005383792515
+     },
+     {
+      "expr": "count(roof_planes([[0, 0], [10, 0], [10, 4], [4, 4], [4, 10], [0, 10]], 30).ridges)",
+      "expected": 2
+     },
+     {
+      "expr": "sum(for r in roof_planes([[0, 0], [10, 0], [10, 4], [4, 4], [4, 10], [0, 10]], 30).ridges return r.length)",
+      "expected": 12
+     },
+     {
+      "expr": "count(roof_planes([[0, 0], [10, 0], [10, 4], [4, 4], [4, 10], [0, 10]], 30).hips)",
+      "expected": 5
+     }
+    ]
+   }
+  },
+  {
+   "id": "a slope for each edge",
+   "note": "Test 4: 10 x 6 m, 30 degrees on the long sides and 45 degrees on the short sides. The long slopes meet at 3 tan 30 = 1.732 m; a corner reaches that height 1.732 m in from the short side, so the ridge is 10 - 2 sqrt 3 = 6.536 m long. Long slopes: (10 + 6.536) / 2 x 3 / cos 30 = 28.641 m2 each; short slopes: 6 x 1.732 / 2 / cos 45 = 7.348 m2 each.",
+   "values": {},
+   "expected": {
+    "steps": [
+     {
+      "expr": "roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], [30, 45, 30, 45]).ridges[1].length",
+      "expected": 6.535898384862246
+     },
+     {
+      "expr": "roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], [30, 45, 30, 45]).ridges[1].start[3]",
+      "expected": 1.7320508075688772
+     },
+     {
+      "expr": "roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], [30, 45, 30, 45]).slopes[1].area",
+      "expected": 28.641016151377542
+     },
+     {
+      "expr": "roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], [30, 45, 30, 45]).slopes[2].area",
+      "expected": 7.348469228349534
+     },
+     {
+      "expr": "sum(for s in roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], [30, 45, 30, 45]).slopes return s.area)",
+      "expected": 71.97897075945416
+     },
+     {
+      "expr": "count(roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], [30, 45, 30, 45]).hips)",
+      "expected": 4
+     }
+    ]
+   }
+  },
+  {
+   "id": "a T-shaped boundary",
+   "note": "Test 6: a bar of 12 x 4 m with a stem of 4 x 6 m (plan area 72 m2), 30 degrees all round: eight slopes of 72 / cos 30 = 83.138 m2 in all; the ridges of the bar (8 m) and of the stem (6 m) meet at (6, 8); two valleys from the inner corners each 2.828 m in plan; six hips.",
+   "values": {},
+   "expected": {
+    "steps": [
+     {
+      "expr": "count(roof_planes([[4, 0], [8, 0], [8, 6], [12, 6], [12, 10], [0, 10], [0, 6], [4, 6]], 30).slopes)",
+      "expected": 8
+     },
+     {
+      "expr": "sum(for s in roof_planes([[4, 0], [8, 0], [8, 6], [12, 6], [12, 10], [0, 10], [0, 6], [4, 6]], 30).slopes return s.area)",
+      "expected": 83.1384387633061
+     },
+     {
+      "expr": "count(roof_planes([[4, 0], [8, 0], [8, 6], [12, 6], [12, 10], [0, 10], [0, 6], [4, 6]], 30).valleys)",
+      "expected": 2
+     },
+     {
+      "expr": "roof_planes([[4, 0], [8, 0], [8, 6], [12, 6], [12, 10], [0, 10], [0, 6], [4, 6]], 30).valleys[1].length",
+      "expected": 3.0550504633038935
+     },
+     {
+      "expr": "count(roof_planes([[4, 0], [8, 0], [8, 6], [12, 6], [12, 10], [0, 10], [0, 6], [4, 6]], 30).hips)",
+      "expected": 6
+     },
+     {
+      "expr": "sum(for r in roof_planes([[4, 0], [8, 0], [8, 6], [12, 6], [12, 10], [0, 10], [0, 6], [4, 6]], 30).ridges return r.length)",
+      "expected": 14
+     },
+     {
+      "expr": "roof_planes([[4, 0], [8, 0], [8, 6], [12, 6], [12, 10], [0, 10], [0, 6], [4, 6]], 30).unused_edges",
+      "expected": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "a hip cut off flat at 1 m",
+   "note": "Test 5: the hip of test 2 cut off at 1 m. Where the roof is higher than 1 m (further than 1 / tan 30 = 1.732 m from every edge) there is a flat top of (10 - 3.464) x (6 - 3.464) = 16.574 m2 at 1 m; the slopes are the rest: (60 - 16.574) / cos 30 = 50.144 m2; no ridge is left.",
+   "values": {},
+   "expected": {
+    "steps": [
+     {
+      "expr": "sum(for s in roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], 30, {cut_height: 1}).slopes return s.area)",
+      "expected": 50.143593539448986
+     },
+     {
+      "expr": "roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], 30, {cut_height: 1}).top.z",
+      "expected": 1
+     },
+     {
+      "expr": "count(roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], 30, {cut_height: 1}).top.pts)",
+      "expected": 4
+     },
+     {
+      "expr": "count(roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], 30, {cut_height: 1}).ridges)",
+      "expected": 0
+     },
+     {
+      "expr": "count(roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], 30, {cut_height: 1}).hips)",
+      "expected": 4
+     },
+     {
+      "expr": "roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], 30, {cut_height: 5}).top",
+      "expected": null
+     },
+     {
+      "expr": "sum(for s in roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], 30, {cut_height: 5}).slopes return s.area)",
+      "expected": 69.28203230275508
+     }
+    ]
+   }
+  },
+  {
+   "id": "edges are numbered as given, clockwise too",
+   "note": "The rectangle given clockwise: edge i runs from point i to point i + 1, so the edges are top, right, bottom, left. Gables on the right and left (edges 2 and 4) give the two slopes of edges 1 and 3.",
+   "values": {},
+   "expected": {
+    "steps": [
+     {
+      "expr": "for s in roof_planes([[0, 6], [10, 6], [10, 0], [0, 0]], [30, 90, 30, 90]).slopes return s.edge",
+      "expected": [
+       1,
+       3
+      ]
+     },
+     {
+      "expr": "roof_planes([[0, 6], [10, 6], [10, 0], [0, 0]], [30, 90, 30, 90]).ridges[1].length",
+      "expected": 10
+     },
+     {
+      "expr": "for g in roof_planes([[0, 6], [10, 6], [10, 0], [0, 0]], [30, 90, 30, 90]).gables return g.edge",
+      "expected": [
+       2,
+       4
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "no roof",
+   "note": "A boundary that crosses itself, an angle outside (0, 90], the wrong number of slopes and a gable edge ending at a corner that turns inwards give null; roof_planes_problem says why.",
+   "values": {},
+   "expected": {
+    "steps": [
+     {
+      "expr": "roof_planes([[0, 0], [4, 4], [4, 0], [0, 4]], 30)",
+      "expected": null
+     },
+     {
+      "expr": "roof_planes_problem([[0, 0], [4, 4], [4, 0], [0, 4]], 30) != null",
+      "expected": true
+     },
+     {
+      "expr": "roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], 0)",
+      "expected": null
+     },
+     {
+      "expr": "roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], 91)",
+      "expected": null
+     },
+     {
+      "expr": "roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], [30, 30, 30])",
+      "expected": null
+     },
+     {
+      "expr": "roof_planes([[0, 0], [10, 0], [10, 4], [4, 4], [4, 10], [0, 10]], [30, 30, 90, 30, 30, 30])",
+      "expected": null
+     },
+     {
+      "expr": "roof_planes_problem([[0, 0], [10, 0], [10, 6], [0, 6]], 30)",
+      "expected": null
+     },
+     {
+      "expr": "roof_planes([[0, 0], [10, 0], [10, 6], [0, 6]], 30, {cut_height: 0})",
+      "expected": null
+     }
+    ]
+   }
+  }
+ ]
+}

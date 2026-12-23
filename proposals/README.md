@@ -12,8 +12,9 @@ Changes to the standard move through stages 0–3 (`docs/workflow.md`, decision 
 | [0006](0006-wall-joins.md) | Wall joins | 2 (candidate) |
 | [0007](0007-layer-joins-core-to-core.md) | Layer joins: core to core | 2 (candidate) |
 | [0008](0008-linear-ends-and-bends.md) | Linear members: cut ends and mitred bends | 2 (candidate) |
-| [0020](0020-rotate-about-any-axis.md) | Rotate about any axis: windows that open on a level hinge | 1 (draft) |
+| [0020](0020-rotate-about-any-axis.md) | Rotate about any axis: windows that open on a level hinge | 2 (candidate) |
 | [0019](0019-the-engine-reads-the-wall-top-line.md) | The engine reads the wall top line | 2 (candidate) |
+| [0018](0018-layers-ending-above-or-below-the-wall.md) | Wall layers that end lower or higher than the wall | rejected |
 | [0028](0028-empty-cell-in-a-grid.md) | An empty cell in a grid | 1 (draft) |
 | [0029](0029-openings-of-any-size-in-a-grid.md) | Openings of any size and place in a grid | 2 (candidate) |
 | [0028](0028-empty-cell-in-a-grid.md) | An empty cell in a grid | 2 (candidate) |
@@ -21,7 +22,24 @@ Changes to the standard move through stages 0–3 (`docs/workflow.md`, decision 
 | [0025](0025-end-cuts-on-arcs-for-linear-members.md) | End cuts on arcs for linear members | 2 (candidate) |
 | [0024](0024-wall-top-line-on-bent-paths-bottom-line-and-face-cut.md) | Walls: top line on bent paths, a bottom line, and a top cut by a face | 2 (candidate) |
 | [0027](0027-exact-loft.md) | Exact loft: winders and other twisted solids | 2 (candidate) |
+| [0041](0041-roofs-over-curved-edges.md) | Roofs over curved edges: true cones | 2 (candidate) |
+| [0040](0040-overlap-area-of-two-polygons.md) | The area two polygons have in common | 2 (candidate) |
+| [0060](0060-closed-polyhedron.md) | Flat-faced solids handed over as one closed solid, on request (`flat_solids`) | 2 (candidate) |
+| [0058](0058-added-solids-are-cut-with-their-host.md) | Added solids are cut with their host | 2 (candidate) |
+| [0057](0057-plan-of-the-floor-above.md) | The plan of the floor a stair arrives at | 2 (candidate) |
+| [0056](0056-cut-height-of-a-derived-plan.md) | A derived plan may set its own cut height | 2 (candidate) |
+| [0055](0055-overhead-items-in-derived-plans.md) | Items of a derived plan drawn from above and not cut | replaced by 0056 |
+| [0050](0050-holes-may-touch.md) | Holes in a drawn area may touch each other | 2 (candidate) |
+| [0048](0048-ceiling-hosted-voids.md) | Ceiling-hosted objects cut a hole in their ceiling | 2 (candidate) |
+| [0047](0047-added-and-subtracted-solids-on-walls-slabs-and-roofs.md) | Added and subtracted solids on walls, slabs and roofs | 2 (candidate) |
+| [0046](0046-wall-join-per-end-saved-on-the-wall.md) | How a wall meets another is saved on the wall, per end | 1 (draft) |
+| [0042](0042-provenance-for-constants-and-options.md) | Provenance for constants in formulas and for options of a choice | 2 (candidate) |
+| [0034](0034-roof-planes-over-any-boundary.md) | Roof planes over any boundary: the weighted straight skeleton | 2 (candidate) |
+| [0033](0033-a-flat-face-as-a-part.md) | A flat face as a part: a surface with no volume | 2 (candidate) |
 | [0030](0030-supports-behind-the-panels.md) | Supports behind the panels | 2 (candidate) |
+| [0021](0021-wall-side-and-footprint-areas.md) | Wall quantities measured from the solid: footprint and side areas, weights by layer | 2 (candidate) |
+| [0022](0022-property-set-values-from-ifc-properties.md) | Property set values come from `opo::ifc.properties` first, then from parameters | 2 (candidate) |
+| [0023](0023-drawing-parts-that-overlap.md) | Drawing parts that overlap and stay whole | 2 (candidate) |
 | [0017](0017-exact-solid-difference.md) | Exact solid difference: holes and level edges in sloped slabs | 1 (draft) |
 | [0016](0016-curve-helpers-bounds-and-offset.md) | Curve helpers: bounds and offset | 1 (draft) |
 | [0015](0015-exact-curved-sweeps.md) | Exact curved sweeps: stairs, railings and beams along arcs | 1 (draft) |

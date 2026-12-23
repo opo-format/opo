@@ -1,0 +1,207 @@
+{
+ "suite": "provenance-paths",
+ "spec": "0.2",
+ "label": "Proposal 0042: provenance for named constants in values and for options of a choice",
+ "node": {
+  "attributes": {
+   "opo::parameters": [
+    {
+     "name": "plate_preset",
+     "type": "choice",
+     "default": "eu_86",
+     "options": [
+      "custom",
+      "eu_86",
+      "us_single_gang",
+      "22"
+     ]
+    },
+    {
+     "name": "width",
+     "type": "length",
+     "default": 0.086
+    }
+   ],
+   "opo::rules": {
+    "derived": [
+     {
+      "name": "tube_count",
+      "expr": "max(2, floor(length / tube_pitch))"
+     },
+     {
+      "name": "plate_w",
+      "expr": "if plate_preset = \"eu_86\" then eu_plate_w else (if plate_preset = \"us_single_gang\" then us_plate_w else width)"
+     },
+     {
+      "name": "flag",
+      "expr": "width > 0"
+     }
+    ],
+    "checks": [
+     {
+      "id": "recess_ok",
+      "expr": "width < recess_max",
+      "severity": "warning",
+      "message": "Too wide."
+     }
+    ]
+   },
+   "opo::recipe": [
+    {
+     "id": "plates_body",
+     "op": "for_each",
+     "args": {
+      "items": "ks",
+      "as": "k",
+      "do": "box([0, k * plate_pitch, 0], [1, k * plate_pitch + 0.015, 2])"
+     }
+    }
+   ],
+   "opo::values": {
+    "tube_pitch": 0.046,
+    "eu_plate_w": 0.086,
+    "us_plate_w": 0.0699,
+    "recess_max": 0.92,
+    "plate_pitch": 0.055
+   }
+  }
+ },
+ "cases": [
+  {
+   "id": "parameters.width.default",
+   "path": "parameters.width.default",
+   "expected": "ok",
+   "note": "The existing form: a parameter default."
+  },
+  {
+   "id": "values.tube_pitch",
+   "path": "values.tube_pitch",
+   "expected": "ok",
+   "note": "A named constant: a number used in a formula by its name."
+  },
+  {
+   "id": "values.recess_max",
+   "path": "values.recess_max",
+   "expected": "ok"
+  },
+  {
+   "id": "values.nothing",
+   "path": "values.nothing",
+   "expected": {
+    "error": "names no value"
+   },
+   "note": "No such constant."
+  },
+  {
+   "id": "rules.derived.tube_count.expr",
+   "path": "rules.derived.tube_count.expr",
+   "expected": "ok",
+   "note": "A whole formula."
+  },
+  {
+   "id": "rules.derived.nothing.expr",
+   "path": "rules.derived.nothing.expr",
+   "expected": {
+    "error": "names no value"
+   }
+  },
+  {
+   "id": "rules.checks.recess_ok.expr",
+   "path": "rules.checks.recess_ok.expr",
+   "expected": "ok"
+  },
+  {
+   "id": "recipe.plates_body.args.do",
+   "path": "recipe.plates_body.args.do",
+   "expected": "ok",
+   "note": "A recipe argument."
+  },
+  {
+   "id": "parameters.plate_preset.options.eu_86",
+   "path": "parameters.plate_preset.options.eu_86",
+   "expected": "ok",
+   "note": "An option of a choice."
+  },
+  {
+   "id": "parameters.plate_preset.options.22",
+   "path": "parameters.plate_preset.options.22",
+   "expected": "ok",
+   "note": "An option written with digits."
+  },
+  {
+   "id": "parameters.plate_preset.options.nl_90",
+   "path": "parameters.plate_preset.options.nl_90",
+   "expected": {
+    "error": "names no value"
+   },
+   "note": "Not an option."
+  },
+  {
+   "id": "parameters.width.options.eu_86",
+   "path": "parameters.width.options.eu_86",
+   "expected": {
+    "error": "names no value"
+   },
+   "note": "Not a choice."
+  },
+  {
+   "id": "rules.derived.tube_count.expr@0.046",
+   "path": "rules.derived.tube_count.expr@0.046",
+   "expected": {
+    "error": "is not attribute.key"
+   },
+   "note": "The @<number> selector of the first draft of 0042 was withdrawn: a number in a formula gets a name in values."
+  },
+  {
+   "id": "rules.derived.tube_count.expr@0.046#2",
+   "path": "rules.derived.tube_count.expr@0.046#2",
+   "expected": {
+    "error": "is not attribute.key"
+   }
+  },
+  {
+   "id": "values.tube_pitch@0.046",
+   "path": "values.tube_pitch@0.046",
+   "expected": {
+    "error": "is not attribute.key"
+   }
+  },
+  {
+   "id": "rules.derived.tube_count.expr@",
+   "path": "rules.derived.tube_count.expr@",
+   "expected": {
+    "error": "is not attribute.key"
+   }
+  },
+  {
+   "id": "@0.046",
+   "path": "@0.046",
+   "expected": {
+    "error": "is not attribute.key"
+   }
+  },
+  {
+   "id": "values",
+   "path": "values",
+   "expected": {
+    "error": "is not attribute.key"
+   },
+   "note": "A path needs a key."
+  },
+  {
+   "id": "values..tube_pitch",
+   "path": "values..tube_pitch",
+   "expected": {
+    "error": "is not attribute.key"
+   }
+  },
+  {
+   "id": "Values.tube_pitch",
+   "path": "Values.tube_pitch",
+   "expected": {
+    "error": "is not attribute.key"
+   },
+   "note": "The attribute is lower case."
+  }
+ ]
+}

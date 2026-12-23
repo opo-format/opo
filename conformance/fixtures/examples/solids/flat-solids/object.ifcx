@@ -1,0 +1,648 @@
+{
+  "header": {
+    "id": "opo-format.org/examples/solids/flat-solids/object.ifcx",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "opo-format.org",
+    "timestamp": "2026-12-23"
+  },
+  "imports": [
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/ifc@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/prop@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@openusd.org/usd@v1.ifcx"
+    },
+    {
+      "uri": "https://opo-format.org/schema/0.1/opo@v0.1.ifcx"
+    }
+  ],
+  "schemas": {},
+  "data": [
+    {
+      "path": "1196c44a-87e2-5b9d-988a-0338eb08c711",
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcBuildingElementProxy",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuildingElementProxy"
+        },
+        "bsi::ifc::prop::Name": "Flat solids (fixture)",
+        "bsi::ifc::prop::TypeName": "Flat solids (fixture)",
+        "opo::object": {
+          "id": "opo-format.org/examples/solids/flat-solids",
+          "name": "Flat solids (fixture)",
+          "version": "0.1.0",
+          "opo": "0.1",
+          "license": "CC0-1.0",
+          "author": "OPO format contributors",
+          "description": "Differences and unions of solids with flat faces, handed over as closed polyhedra when the evaluation option flat_solids is closed (proposal 0060). The parameter `mode` picks the case. Numbers are geometry, not norm values.",
+          "tags": [
+            "polyhedron",
+            "flat_solids",
+            "proposal 0060"
+          ],
+          "references": [
+            {
+              "role": "conformance",
+              "name": "Proposal 0060: flat-faced solids as one closed solid",
+              "used": "Fixture for the flat_solids conformance cases."
+            }
+          ]
+        },
+        "opo::parameters": [
+          {
+            "name": "mode",
+            "type": "choice",
+            "default": "corner",
+            "label": "Case",
+            "group": "Case",
+            "options": [
+              "corner",
+              "roof",
+              "hole",
+              "shared",
+              "round",
+              "top",
+              "slot",
+              "empty",
+              "corner_holes",
+              "edge_touch",
+              "corner_touch"
+            ]
+          },
+          {
+            "name": "slope",
+            "type": "angle",
+            "default": 30,
+            "label": "Roof slope",
+            "group": "Case"
+          }
+        ],
+        "opo::rules": {
+          "derived": [],
+          "checks": [],
+          "rulesets": []
+        },
+        "opo::recipe": [
+          {
+            "id": "corner_a",
+            "op": "box",
+            "when": "mode = \"corner\"",
+            "args": {
+              "min": "[0, 0, 0]",
+              "max": "[2, 2, 1]"
+            }
+          },
+          {
+            "id": "corner_b",
+            "op": "box",
+            "when": "mode = \"corner\"",
+            "args": {
+              "min": "[1, 1, 0]",
+              "max": "[2, 2, 1]"
+            }
+          },
+          {
+            "id": "corner",
+            "op": "difference",
+            "when": "mode = \"corner\"",
+            "args": {
+              "a": "corner_a",
+              "b": "corner_b"
+            }
+          },
+          {
+            "id": "roof_slab",
+            "op": "box",
+            "when": "mode = \"roof\"",
+            "args": {
+              "min": "[0, 0, 0]",
+              "max": "[4, 4, 0.2]"
+            }
+          },
+          {
+            "id": "roof_side",
+            "op": "polygon",
+            "plane": "xz",
+            "when": "mode = \"roof\"",
+            "args": {
+              "points": "[[-1, 0.1 - tan(slope)], [2, 0.1 + 2 * tan(slope)], [-1, 0.1 + 2 * tan(slope)]]"
+            }
+          },
+          {
+            "id": "roof_cutter",
+            "op": "extrude",
+            "plane": "xz",
+            "when": "mode = \"roof\"",
+            "args": {
+              "profile": "roof_side",
+              "from": "-1",
+              "to": "5"
+            }
+          },
+          {
+            "id": "roof",
+            "op": "difference",
+            "when": "mode = \"roof\"",
+            "args": {
+              "a": "roof_slab",
+              "b": "roof_cutter"
+            }
+          },
+          {
+            "id": "hole_slab",
+            "op": "box",
+            "when": "mode = \"hole\"",
+            "args": {
+              "min": "[0, 0, 0]",
+              "max": "[4, 4, 0.2]"
+            }
+          },
+          {
+            "id": "hole_cutter",
+            "op": "box",
+            "when": "mode = \"hole\"",
+            "args": {
+              "min": "[1.5, 1.5, -1]",
+              "max": "[2.5, 2.5, 1]"
+            }
+          },
+          {
+            "id": "hole",
+            "op": "difference",
+            "when": "mode = \"hole\"",
+            "args": {
+              "a": "hole_slab",
+              "b": "hole_cutter"
+            }
+          },
+          {
+            "id": "shared_a",
+            "op": "box",
+            "when": "mode = \"shared\"",
+            "args": {
+              "min": "[0, 0, 0]",
+              "max": "[1, 1, 1]"
+            }
+          },
+          {
+            "id": "shared_b",
+            "op": "box",
+            "when": "mode = \"shared\"",
+            "args": {
+              "min": "[1, 0, 0]",
+              "max": "[2, 1, 1]"
+            }
+          },
+          {
+            "id": "shared",
+            "op": "union",
+            "plane": "xy",
+            "when": "mode = \"shared\"",
+            "args": {
+              "items": "[shared_a, shared_b]"
+            }
+          },
+          {
+            "id": "round_slab",
+            "op": "box",
+            "when": "mode = \"round\"",
+            "args": {
+              "min": "[0, 0, 0]",
+              "max": "[4, 4, 0.2]"
+            }
+          },
+          {
+            "id": "round_disc",
+            "op": "circle",
+            "plane": "xy",
+            "when": "mode = \"round\"",
+            "args": {
+              "center": "[2, 2]",
+              "radius": "0.25",
+              "segments": 48
+            }
+          },
+          {
+            "id": "round_cutter",
+            "op": "extrude",
+            "plane": "xy",
+            "when": "mode = \"round\"",
+            "args": {
+              "profile": "round_disc",
+              "from": "-1",
+              "to": "1"
+            }
+          },
+          {
+            "id": "round",
+            "op": "difference",
+            "when": "mode = \"round\"",
+            "args": {
+              "a": "round_slab",
+              "b": "round_cutter"
+            }
+          },
+          {
+            "id": "top_a",
+            "op": "box",
+            "when": "mode = \"top\"",
+            "args": {
+              "min": "[0, 0, 0]",
+              "max": "[4, 2, 0.2]"
+            }
+          },
+          {
+            "id": "top_b",
+            "op": "box",
+            "when": "mode = \"top\"",
+            "args": {
+              "min": "[0, 2, 0]",
+              "max": "[2, 4, 0.2]"
+            }
+          },
+          {
+            "id": "top",
+            "op": "union",
+            "plane": "xy",
+            "when": "mode = \"top\"",
+            "args": {
+              "items": "[top_a, top_b]"
+            }
+          },
+          {
+            "id": "slot_beam",
+            "op": "box",
+            "when": "mode = \"slot\"",
+            "args": {
+              "min": "[0, 0, 0]",
+              "max": "[6, 1, 0.5]"
+            }
+          },
+          {
+            "id": "slot_cutter",
+            "op": "box",
+            "when": "mode = \"slot\"",
+            "args": {
+              "min": "[2, -1, -1]",
+              "max": "[3, 2, 1]"
+            }
+          },
+          {
+            "id": "slot",
+            "op": "difference",
+            "when": "mode = \"slot\"",
+            "args": {
+              "a": "slot_beam",
+              "b": "slot_cutter"
+            }
+          },
+          {
+            "id": "empty_a",
+            "op": "box",
+            "when": "mode = \"empty\"",
+            "args": {
+              "min": "[0, 0, 0]",
+              "max": "[1, 1, 1]"
+            }
+          },
+          {
+            "id": "empty_b",
+            "op": "box",
+            "when": "mode = \"empty\"",
+            "args": {
+              "min": "[-1, -1, -1]",
+              "max": "[2, 2, 2]"
+            }
+          },
+          {
+            "id": "empty",
+            "op": "difference",
+            "when": "mode = \"empty\"",
+            "args": {
+              "a": "empty_a",
+              "b": "empty_b"
+            }
+          },
+          {
+            "id": "corner_holes_slab",
+            "op": "box",
+            "when": "mode = \"corner_holes\"",
+            "args": {
+              "min": "[0, 0, 0]",
+              "max": "[4, 4, 0.2]"
+            }
+          },
+          {
+            "id": "corner_holes_a",
+            "op": "box",
+            "when": "mode = \"corner_holes\"",
+            "args": {
+              "min": "[1, 1, -1]",
+              "max": "[2, 2, 1]"
+            }
+          },
+          {
+            "id": "corner_holes_b",
+            "op": "box",
+            "when": "mode = \"corner_holes\"",
+            "args": {
+              "min": "[2, 2, -1]",
+              "max": "[3, 3, 1]"
+            }
+          },
+          {
+            "id": "corner_holes",
+            "op": "difference",
+            "when": "mode = \"corner_holes\"",
+            "args": {
+              "a": "corner_holes_slab",
+              "b": "[corner_holes_a, corner_holes_b]"
+            }
+          },
+          {
+            "id": "edge_touch_a",
+            "op": "box",
+            "when": "mode = \"edge_touch\"",
+            "args": {
+              "min": "[0, 0, 0]",
+              "max": "[1, 1, 1]"
+            }
+          },
+          {
+            "id": "edge_touch_b",
+            "op": "box",
+            "when": "mode = \"edge_touch\"",
+            "args": {
+              "min": "[1, 1, 0]",
+              "max": "[2, 2, 1]"
+            }
+          },
+          {
+            "id": "edge_touch",
+            "op": "union",
+            "plane": "xy",
+            "when": "mode = \"edge_touch\"",
+            "args": {
+              "items": "[edge_touch_a, edge_touch_b]"
+            }
+          },
+          {
+            "id": "corner_touch_a",
+            "op": "box",
+            "when": "mode = \"corner_touch\"",
+            "args": {
+              "min": "[0, 0, 0]",
+              "max": "[1, 1, 1]"
+            }
+          },
+          {
+            "id": "corner_touch_b",
+            "op": "box",
+            "when": "mode = \"corner_touch\"",
+            "args": {
+              "min": "[1, 1, 1]",
+              "max": "[2, 2, 2]"
+            }
+          },
+          {
+            "id": "corner_touch",
+            "op": "union",
+            "plane": "xy",
+            "when": "mode = \"corner_touch\"",
+            "args": {
+              "items": "[corner_touch_a, corner_touch_b]"
+            }
+          }
+        ],
+        "opo::representations": [
+          {
+            "id": "model.low",
+            "context": "model",
+            "lod": "low",
+            "source": "authored",
+            "ifc": {
+              "context": "Body",
+              "targetView": "MODEL_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "corner",
+                "material": "\"reinforced_concrete\""
+              },
+              {
+                "geometry": "roof",
+                "material": "\"reinforced_concrete\""
+              },
+              {
+                "geometry": "hole",
+                "material": "\"reinforced_concrete\""
+              },
+              {
+                "geometry": "shared",
+                "material": "\"reinforced_concrete\""
+              },
+              {
+                "geometry": "round",
+                "material": "\"reinforced_concrete\""
+              },
+              {
+                "geometry": "top",
+                "material": "\"reinforced_concrete\""
+              },
+              {
+                "geometry": "slot",
+                "material": "\"reinforced_concrete\""
+              },
+              {
+                "geometry": "empty",
+                "material": "\"reinforced_concrete\""
+              },
+              {
+                "geometry": "corner_holes",
+                "material": "\"reinforced_concrete\""
+              },
+              {
+                "geometry": "edge_touch",
+                "material": "\"reinforced_concrete\""
+              },
+              {
+                "geometry": "corner_touch",
+                "material": "\"reinforced_concrete\""
+              }
+            ]
+          },
+          {
+            "id": "model.medium",
+            "context": "model",
+            "lod": "medium",
+            "source": "authored",
+            "ifc": {
+              "context": "Body",
+              "targetView": "MODEL_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "corner",
+                "material": "\"reinforced_concrete\""
+              },
+              {
+                "geometry": "roof",
+                "material": "\"reinforced_concrete\""
+              },
+              {
+                "geometry": "hole",
+                "material": "\"reinforced_concrete\""
+              },
+              {
+                "geometry": "shared",
+                "material": "\"reinforced_concrete\""
+              },
+              {
+                "geometry": "round",
+                "material": "\"reinforced_concrete\""
+              },
+              {
+                "geometry": "top",
+                "material": "\"reinforced_concrete\""
+              },
+              {
+                "geometry": "slot",
+                "material": "\"reinforced_concrete\""
+              },
+              {
+                "geometry": "empty",
+                "material": "\"reinforced_concrete\""
+              },
+              {
+                "geometry": "corner_holes",
+                "material": "\"reinforced_concrete\""
+              },
+              {
+                "geometry": "edge_touch",
+                "material": "\"reinforced_concrete\""
+              },
+              {
+                "geometry": "corner_touch",
+                "material": "\"reinforced_concrete\""
+              }
+            ]
+          },
+          {
+            "id": "model.high",
+            "context": "model",
+            "lod": "high",
+            "source": "authored",
+            "ifc": {
+              "context": "Body",
+              "targetView": "MODEL_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "corner",
+                "material": "\"reinforced_concrete\""
+              },
+              {
+                "geometry": "roof",
+                "material": "\"reinforced_concrete\""
+              },
+              {
+                "geometry": "hole",
+                "material": "\"reinforced_concrete\""
+              },
+              {
+                "geometry": "shared",
+                "material": "\"reinforced_concrete\""
+              },
+              {
+                "geometry": "round",
+                "material": "\"reinforced_concrete\""
+              },
+              {
+                "geometry": "top",
+                "material": "\"reinforced_concrete\""
+              },
+              {
+                "geometry": "slot",
+                "material": "\"reinforced_concrete\""
+              },
+              {
+                "geometry": "empty",
+                "material": "\"reinforced_concrete\""
+              },
+              {
+                "geometry": "corner_holes",
+                "material": "\"reinforced_concrete\""
+              },
+              {
+                "geometry": "edge_touch",
+                "material": "\"reinforced_concrete\""
+              },
+              {
+                "geometry": "corner_touch",
+                "material": "\"reinforced_concrete\""
+              }
+            ]
+          }
+        ],
+        "opo::host": {
+          "is_host": false
+        },
+        "opo::materials": {
+          "reinforced_concrete": {
+            "label": "Reinforced concrete",
+            "category": "concrete",
+            "colour": "#a9a69c",
+            "cut": {
+              "hatch": "reinforced_concrete"
+            },
+            "density": 2500,
+            "ifc_name": "Reinforced concrete"
+          }
+        },
+        "opo::hatches": {
+          "reinforced_concrete": {
+            "label": "Reinforced concrete",
+            "kind": "lines",
+            "scale_mode": "paper",
+            "lines": [
+              {
+                "angle": 45,
+                "origin": [
+                  0.0,
+                  0.0
+                ],
+                "offset": [
+                  0,
+                  0.0024
+                ]
+              },
+              {
+                "angle": 0,
+                "origin": [
+                  0.0,
+                  0.0
+                ],
+                "offset": [
+                  0.0011,
+                  0.0019
+                ],
+                "dashes": [
+                  0,
+                  -0.0027
+                ]
+              }
+            ]
+          }
+        },
+        "opo::ifc": {
+          "class": "IfcBuildingElementProxy",
+          "predefinedType": "\"USERDEFINED\""
+        }
+      }
+    }
+  ]
+}

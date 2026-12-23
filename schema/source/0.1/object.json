@@ -78,6 +78,14 @@
     "host": true,
     "handles": true,
     "ports": true,
+    "values": {
+      "description": "Named constants of the object (proposal 0042): numbers, text or lists that formulas and recipe arguments read by name. Each may be written as {value, status, source, note}; the entry is then recorded under provenance path values.<name>. A name may not be a parameter, slot or derived value. Copied into opo::values of the type node.",
+      "$ref": "common.json#/$defs/values"
+    },
+    "provenance": {
+      "description": "Provenance of values that cannot carry it inline, such as an option of a choice (parameters.<name>.options.<value>) (proposal 0042). Copied into opo::provenance of the type node.",
+      "$ref": "https://opo-format.org/schema/0.1/provenance.json"
+    },
     "materials": true,
     "ifc": {
       "type": "object",

@@ -46,6 +46,29 @@ handle_height:
 - `typical` and `illustrative` values need a note on where the practice comes from.
 - Every `source` id exists in `references.yaml`.
 
+A number inside a formula has no place for an inline value. Give it a name in the top-level `values:` map of `object.yaml` and use the name in the formula (proposal 0042):
+
+```yaml
+values:
+  tube_pitch:
+    value: 0.046
+    status: illustrative
+    note: "Tube pitch along the length; typical size, no maker table."
+rules:
+  derived:
+    tube_count: "max(2, floor(length / tube_pitch))"
+```
+
+The name is a constant of the object, read like a parameter but not shown to the user. It may not share a name with a parameter, a slot or a derived value. Its provenance is recorded under `values.tube_pitch`. An option of a choice is marked in the top-level `provenance:` map of `object.yaml`:
+
+```yaml
+provenance:
+  "parameters.plate_preset.options.us_single_gang":
+    {status: to_verify, note: "Check the US single gang plate size."}
+```
+
+`opo check` refuses a path that names nothing, and counts these entries with the other `to_verify` values.
+
 ## References registry
 
 ```yaml

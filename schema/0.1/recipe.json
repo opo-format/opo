@@ -35,6 +35,7 @@
           "extrude",
           "sweep",
           "loft",
+          "face",
           "revolve",
           "box",
           "cylinder",
@@ -505,6 +506,30 @@
         "if": {
           "properties": {
             "op": {
+              "const": "face"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "args": {
+              "required": [
+                "region"
+              ],
+              "propertyNames": {
+                "enum": [
+                  "region",
+                  "holes"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "op": {
               "const": "revolve"
             }
           }
@@ -653,7 +678,8 @@
                 "enum": [
                   "geometry",
                   "center",
-                  "angle"
+                  "angle",
+                  "axis"
                 ]
               }
             }
@@ -764,7 +790,8 @@
                   "overrides",
                   "holes",
                   "widths",
-                  "supports"
+                  "supports",
+                  "hole_lines"
                 ]
               },
               "properties": {
