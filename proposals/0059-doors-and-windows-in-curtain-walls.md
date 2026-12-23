@@ -76,6 +76,13 @@ Each is refused with a message that names the object and the number:
 - the outline crosses a corner of the baseline (as a hole may not, 0029 §1);
 - the object's frame depth is more than twice the members' depth (a warning below that).
 
+### Grid lines at the hole, spandrel back panel and fire stops
+
+- **Grid lines.** When objects are hosted, the curtain wall's option `lines_at_holes` is on by default (off for walls without hosted objects, so existing files do not change). The grid gets a post line at each side of the hole, set off by half the mullion width, and a rail line above the head (and below the sill if it is off the floor), set off by half the transom width. A division line within 0.1 m of a new line moves onto it, so the two become one. Border and corner lines never move. Every pane is then a rectangle. With the option off, the plain cut stays available.
+- **Spandrel back panel.** It is part of the cut panel, so a window through a spandrel row cuts the back panel too (checked: no overlap).
+- **Fire stops.** A fire stop behind the frame is not interrupted by a hole. When a hole reaches a floor level, the curtain wall gives a warning (`fire_stop_at_hole`) and the stop is closed in the detail of the door or window. Interrupting the stop is left for later.
+- **Corner post clearance** stays listed as later work.
+
 ## Drawbacks
 
 A door's frame and the curtain wall's members meet without a rule for the joint, and nothing seals it in this first version. By default the door is centred on the member depth. When its frame is thinner than the mullion, the architect sees the mullion's side face stay visible on each side of the door frame (a step of half the difference in depth); when it is deeper, the door frame sticks out by the same half difference and a warning is given. A shopfront with a transom over the door needs the door's height to match a transom line, or the transom is shortened at the door's edge; that is the application's choice.
