@@ -1161,7 +1161,7 @@
   },
   {
    "id": "add wholly inside",
-   "note": "An add that lies wholly inside the slab changes nothing: 4.8 m3.",
+   "note": "An add that lies wholly inside the slab changes nothing: 4.8 m3. The engine says so: an added solid that adds nothing is not drawn, and nothing drawn may vanish without a word (proposal 0058).",
    "inputs": {
     "solids": [
      {
@@ -1311,7 +1311,9 @@
       }
      ]
     },
-    "warnings": []
+    "warnings": [
+     "entry 1 (add): the solid lies wholly inside the body"
+    ]
    }
   },
   {
@@ -2009,7 +2011,7 @@
   },
   {
    "id": "add then subtract it",
-   "note": "A subtract that takes the add back: 4.8 m3.",
+   "note": "A subtract that takes the add back: 4.8 m3. The engine says so: an added solid that adds nothing is not drawn, and nothing drawn may vanish without a word (proposal 0058).",
    "inputs": {
     "solids": [
      {
@@ -2273,7 +2275,9 @@
       }
      ]
     },
-    "warnings": []
+    "warnings": [
+     "entry 1 (add): the entries after it take all of it away"
+    ]
    }
   },
   {
