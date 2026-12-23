@@ -54,12 +54,14 @@ The reference point is the origin of the object's coordinates: the middle of the
 
 All come from the same `roof_planes` result the roof's own slopes come from (proposal 0034), so they cannot disagree with the drawn roof. The object reads what it needs by inputs with `from:` as in 0048 (`from: "slope_angle"`, `from: "top_at"` …).
 
-**4. Height and tilt follow.** The engine puts the object's origin at `top_at` and turns it so that:
+**4. Height and tilt follow; two ways to place a vertical object.**
 
-- **direction `normal`** (roof windows, rooflights): the object's z is `slope_normal`, y is `slope_up`, x is `slope_along` (then `angle` about z);
-- **direction `vertical`** (chimneys, pipes, vents): the object's z is straight up, and `up`/`along` give its plan position; it stands on the roof at that point.
+- **direction `normal`** (roof windows, rooflights) is always placed **on the roof**, by `face`, `up` and `along`: the object's origin is `top_at`, its z is `slope_normal`, y is `slope_up`, x is `slope_along` (then `angle` about z). Change the slope, the thickness or the boundary and the frame follows; the object keeps its `face`, `up` and `along`.
+- **direction `vertical`** (chimneys, flues, pipes, vents) has two modes, chosen by what the application gives:
+  1. **Standing on the roof** (`face`/`face_at`, `up`, `along`): a vent pipe or a short flue. Its origin is the point of the top surface at that place, its z is straight up; when the slope changes the point moves with the roof, so the object slides with it in plan and in height.
+  2. **Standing where it is** (`cuts`: the roof element it cuts, and the object's own plan position and height as for any free object): a real chimney starts at the floor or the foundation, passes through the house and only goes through the roof. The roof does **not** move it. The roof reads its void and cuts itself; change the slope and the hole follows, the chimney stays where it is and keeps its fireplace. The object declares the same `void`; the void must reach through the roof where the roof is at that place (a void that does not reach the roof cuts nothing, with a warning naming the object).
 
-Change the slope, the thickness or the boundary and `top_at` and the frame change with them; the object keeps its `face`, `up` and `along`.
+**One host.** An object cuts **one** element in this proposal (a roof here, a ceiling in 0048). A chimney that must also open two floor slabs does not do it yet: the slabs take their holes drawn by hand (`holes`), or each slab names the chimney's void by a later proposal on objects that cut several hosts. This is stated as a limit, not worked around.
 
 **5. The direction of the hole.** The object says in its `host:` section:
 
@@ -76,7 +78,7 @@ host:
 
 **6. Edges: ridge, valley, hip.**
 
-- `normal` (roof window): the opening must lie **within one face**, with 1 mm tolerance. If the footprint of the void crosses a ridge, hip, valley or the eaves, or reaches the edge of the face, the roof **refuses the object with a warning that says which edge** and cuts nothing for it. The application sees the warning in `warnings()`; the object is drawn where it is, uncut. Splayed linings that cross an edge may come later.
+- `normal` (roof window): the opening must lie **within one face**, with 1 mm tolerance. If the footprint of the void crosses a ridge, hip, valley or the eaves, or reaches the edge of the face, the roof **refuses the object with a warning that names the object and the edge** (for example: "roof window 'Velux 1' in face 3: its opening crosses the ridge; it is not cut") and cuts nothing for it. The application sees the warning in `warnings()`; the object is drawn where it is, uncut. Splayed linings that cross an edge may come later.
 - `vertical` (chimney, pipe): may cross a ridge, hip or valley. A vertical prism is cut through each slope it crosses, and the area and volume it takes are counted slope by slope (as `holes` do now, `overlap_area`, proposal 0040). A chimney through the ridge works.
 - A `vertical` void is refused if it crosses the **eaves** (it would cut the roof's edge, not a hole) with a warning.
 
@@ -87,7 +89,7 @@ host:
 - Plan: the hole is drawn through all layers at the place the roof takes it (for `normal` the outline of the oblique prism on the top surface, dashed under the roof as the roof's own hole style).
 - Section: the section across the opening cuts each layer by the void; the hatches stop at the opening.
 - 3D and quantities: the roof is one solid less the void (0031); net volume and the area of each slope lose the opening exactly.
-- IFC: an `IfcOpeningElement` in the roof (`IfcRelVoidsElement`) filled by the hosted object (`IfcRelFillsElement`), as for doors and windows in walls. A `vertical` object that does not fill the opening (a chimney passing through) voids the roof and is related by `IfcRelFillsElement` if it fills it, else only the opening is written.
+- IFC: the roof gets an `IfcOpeningElement` (`IfcRelVoidsElement`) for each void. A **roof window or rooflight** fills its opening (`IfcRelFillsElement`), as a door or window does in a wall. A **chimney or pipe that passes through** the roof only gets the opening: the chimney is its own element, not related to the roof by filling.
 
 **9. Existing files.** None change. An object without a roof as host is as today. A roof with `holes` keeps them; hosted voids are cut in addition, in list order after the holes. Library objects `window-roof` and `chimney-fireplace` get the `host:` section in their own pull requests (one object each), and only take effect when an application names a roof.
 
@@ -106,7 +108,7 @@ host:
 
 ## Conformance tests
 
-`conformance/hosted/roof-voids.json` with a fixture roof and window: (1) a window 1.80 m up and 2.40 m along on a 30° gable: tilt 30°, origin on the top surface, hole square to the slope, volumes of each layer (hand-calculated); (2) the same at 45°: the object follows; (3) a chimney straight down through the ridge: the hole crosses both slopes, areas counted slope by slope; (4) a window crossing the ridge: refused with the warning, roof unchanged; (5) a window in a cone face: refused; (6) a roof with a hand-drawn hole and a hosted window: both cut; (7) an object not named as hosted: uncut, as before; (8) IFC: opening and filling relations; (9) a window in a valley face of an L roof (the piece rule).
+`conformance/hosted/roof-voids.json` with a fixture roof and window: (1) a window 1.80 m up and 2.40 m along on a 30° gable: tilt 30°, origin on the top surface, hole square to the slope, volumes of each layer (hand-calculated); (2) the same at 45°: the object follows; (3) a chimney straight down through the ridge: the hole crosses both slopes, areas counted slope by slope; (3b) a chimney from the ground (standing where it is, `cuts`) through a 30° roof, then the same at 45°: the chimney does not move and the hole follows the roof; (3c) a vent pipe standing on the roof by `up` and `along`: it moves with the roof when the slope changes; (4) a window crossing the ridge: refused with the warning, roof unchanged; (5) a window in a cone face: refused; (6) a roof with a hand-drawn hole and a hosted window: both cut; (7) an object not named as hosted: uncut, as before; (8) IFC: opening and filling relations for a window; a chimney gets the opening only; (9) a window in a valley face of an L roof (the piece rule).
 
 ## Open questions
 
