@@ -1,5 +1,5 @@
 ---
-stage: 1          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
+stage: 2          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
 issue: "opo-format/opo-rs#369"
 spec_version: "0.2"
 ---
@@ -72,14 +72,20 @@ First slice: the engine draws no plan cut or section of a polyhedron beyond what
 
 ## Conformance tests
 
-(Stage 2.) An object with a `mode` parameter, in `conformance/objects/polyhedron.json`; volumes by hand:
+An object with a `mode` parameter: fixture `examples/solids/polyhedron`, cases in `conformance/objects/polyhedron.json`; volumes by hand:
 
 1. A unit cube of six faces: 1 m³ (exact).
 2. A triangular prism: triangle with legs 3 m and 4 m in plan (area 6 m²), 2 m high: 12 m³.
 3. A square pyramid: base 2 × 2 m, apex 3 m above the middle: ⅓ × 4 × 3 = 4 m³.
 4. A cube moved by [1, 2, 3], turned by 90 degrees about z, and mirrored: 1 m³ each, still valid.
 5. A cube and a pyramid in a union: 5 m³.
+   Also an L-shaped prism with concave faces (area 3 m², 1 m high): 3 m³.
 6. Refused: a cube without its top face (open shell); a cube with every face reversed (inward); a face that is not flat; a loop of two points; two faces that run the same way along an edge; a `difference` with a polyhedron.
+
+## Decisions at stage 2
+
+1. Cutting a polyhedron stays out of the first slice, as the draft says; the IFC form is `IfcFacetedBrep`.
+2. A closing point equal to the first is dropped, as for `loft`. A solid needs at least four faces.
 
 ## Open questions
 
