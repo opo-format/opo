@@ -790,7 +790,8 @@
                   "overrides",
                   "holes",
                   "widths",
-                  "supports"
+                  "supports",
+                  "hole_lines"
                 ]
               },
               "properties": {
