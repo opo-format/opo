@@ -77,7 +77,7 @@ Still open and tracked: curved walls on free curves (opo 70), curved slabs, beam
 
 ## From 0.5.0 to 0.6.0
 
-Results, file formats and drawings do not change; only the Rust API does. A type marked `#[non_exhaustive]` can still be read field by field, and a value you hold can still have its fields changed, but you can no longer write it out as a struct literal or match it without `..`. Build it with `Type::new(..)` and the `with_*` methods.
+The Rust API changes (below), and so do some results, because 0.6.0 also holds the engine fixes made since 0.5.0. They are listed in the next section. A type marked `#[non_exhaustive]` can still be read field by field, and a value you hold can still have its fields changed, but you can no longer write it out as a struct literal or match it without `..`. Build it with `Type::new(..)` and the `with_*` methods.
 
 | Before (0.5.0) | After (0.6.0) |
 |---|---|
@@ -86,6 +86,19 @@ Results, file formats and drawings do not change; only the Rust API does. A type
 | `build_scene(walls, objects, lod)` | unchanged |
 | `hosted_view_svg_side(..)`, `elevation_svg_side(..)` | `hosted_view_svg(..)` and `elevation_svg(..)` with `SvgOptions::new(scale).with_side(..)` |
 | `Input { values, inputs, context }`, `Evaluation { .., warnings }`, `Part { .. }`, `JoinOverride { wall, end, kind }` as literals | `Input::new().with_values(..).with_inputs(..).with_context(..)`, `Part::new(..)`, `JoinOverride::new(wall, end, kind)`; `Evaluation` is read-only |
+
+### What you will see differently (results, not the API)
+
+These are in 0.6.0 and were not in 0.5.0. A file that does not use the feature is unaffected.
+
+- Walls: the corner between a curved and a straight wall ends where the two faces cross (opo-rs#334). A wall that comes back to its start joins at its closing corner (#329). A wall near an arc wall without touching it is no longer refused (#330). A round wall joined by side walls is arcs and lines again, not thousands of short lines, in the drawing and in IFC (#367). Openings in curved walls are cut along the chord in plan (#346).
+- Doors and windows on curved walls: casings and sill boards follow the faces of the wall (#372, #385, #387).
+- Volumes: a round hole over another cut loses only what is left (#361), and a cutter that is itself a difference takes out only what it holds (#388). Volumes of such parts change to the right number.
+- Drawings: the cut face hides the edges behind it (#351); edges on the outline of a cut are not covered by it, so posts and balusters show in plans (#358); one outline where same-material parts touch in a section, and no layer lines on a jamb (#370); smooth round parts such as rails and balusters are drawn by their outline (#380).
+- Sections: `opo section` draws free objects, curved, hollow and joined parts, and says what it leaves out (#393, #396, #401).
+- IFC: round walls are written as arcs (#367); IfcSpace objects keep all their attributes (#409); void and part names for ceiling objects (#354, #359, #400).
+- Added solids in a wall are cut with their host (proposal 0058, #379).
+- Speed: a big building exports in about a second and the pavilion in 4 seconds (it took about 7 minutes with an early 0.6 build); a floor of 700 walls draws in about half the time.
 
 ## Curva: the exact lines to change
 
