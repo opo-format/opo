@@ -1,0 +1,600 @@
+{
+  "header": {
+    "id": "opo-format.org/examples/faces/flat-face/object.ifcx",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "opo-format.org",
+    "timestamp": "2026-12-20"
+  },
+  "imports": [
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/ifc@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/prop@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@openusd.org/usd@v1.ifcx"
+    },
+    {
+      "uri": "https://opo-format.org/schema/0.1/opo@v0.1.ifcx"
+    }
+  ],
+  "schemas": {},
+  "data": [
+    {
+      "path": "de13722d-5040-5f2e-b2b1-4868b928cf07",
+      "children": {
+        "Model_f_rect_1": "295d05fd-a6ab-5059-b58f-5c6695ded267"
+      },
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcBuildingElementProxy",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuildingElementProxy"
+        },
+        "bsi::ifc::prop::Name": "Flat face (fixture)",
+        "bsi::ifc::prop::TypeName": "Flat face (fixture)",
+        "opo::object": {
+          "id": "opo-format.org/examples/faces/flat-face",
+          "name": "Flat face (fixture)",
+          "version": "0.1.0",
+          "opo": "0.1",
+          "license": "CC0-1.0",
+          "author": "OPO format contributors",
+          "description": "Flat faces with no thickness (proposal 0033). The parameter `mode` picks the case. Numbers are geometry, not norm values.",
+          "tags": [
+            "face",
+            "proposal 0033"
+          ],
+          "references": [
+            {
+              "role": "conformance",
+              "name": "Proposal 0033: a flat face as a part",
+              "used": "Fixture for the face conformance cases."
+            }
+          ]
+        },
+        "opo::parameters": [
+          {
+            "name": "mode",
+            "type": "choice",
+            "default": "rect",
+            "label": "Case",
+            "group": "Case",
+            "options": [
+              "rect",
+              "hole",
+              "arch",
+              "arch_hole",
+              "xy",
+              "yz",
+              "two",
+              "moved",
+              "turned",
+              "mirrored",
+              "extrude_face",
+              "difference_face",
+              "cut_solid_by_face",
+              "no_area",
+              "profile_plane"
+            ]
+          },
+          {
+            "name": "with_solid",
+            "type": "boolean",
+            "default": false,
+            "label": "Add a solid beside the face",
+            "group": "Case"
+          }
+        ],
+        "opo::rules": {
+          "derived": [],
+          "checks": [],
+          "rulesets": []
+        },
+        "opo::recipe": [
+          {
+            "id": "rect_xz",
+            "op": "rectangle",
+            "plane": "xz",
+            "args": {
+              "min": "[0, 0]",
+              "max": "[1.5, 2.4]"
+            }
+          },
+          {
+            "id": "rect_xy",
+            "op": "rectangle",
+            "plane": "xy",
+            "args": {
+              "min": "[0, 0]",
+              "max": "[2, 3]"
+            }
+          },
+          {
+            "id": "rect_yz",
+            "op": "rectangle",
+            "plane": "yz",
+            "args": {
+              "min": "[0, 0]",
+              "max": "[2, 3]"
+            }
+          },
+          {
+            "id": "rect_far",
+            "op": "rectangle",
+            "plane": "xz",
+            "args": {
+              "min": "[2, 0]",
+              "max": "[3, 1]"
+            }
+          },
+          {
+            "id": "hole_circle",
+            "op": "circle",
+            "plane": "xz",
+            "args": {
+              "center": "[0.75, 1.2]",
+              "radius": "0.2"
+            }
+          },
+          {
+            "id": "arch_xz",
+            "op": "region",
+            "plane": "xz",
+            "args": {
+              "curve": "{start: [0, 0], segments: [{line: {to: [1, 0]}}, {line: {to: [1, 1.5]}}, {arc: {through: [0.5, 2.0], to: [0, 1.5]}}], closed: true}"
+            }
+          },
+          {
+            "id": "arch_hole_circle",
+            "op": "circle",
+            "plane": "xz",
+            "args": {
+              "center": "[0.5, 0.75]",
+              "radius": "0.25"
+            }
+          },
+          {
+            "id": "zero_region",
+            "op": "rectangle",
+            "plane": "xz",
+            "when": "mode = \"no_area\"",
+            "args": {
+              "min": "[0, 0]",
+              "max": "[0, 1]"
+            }
+          },
+          {
+            "id": "profile_region",
+            "op": "rectangle",
+            "plane": "profile",
+            "when": "mode = \"profile_plane\"",
+            "args": {
+              "min": "[0, 0]",
+              "max": "[1, 1]"
+            }
+          },
+          {
+            "id": "both_regions",
+            "op": "union",
+            "plane": "xz",
+            "when": "mode = \"two\"",
+            "args": {
+              "items": "[rect_xz, rect_far]"
+            }
+          },
+          {
+            "id": "f_rect",
+            "op": "face",
+            "when": "mode = \"rect\" or mode = \"moved\" or mode = \"turned\" or mode = \"mirrored\" or mode = \"extrude_face\" or mode = \"difference_face\" or mode = \"cut_solid_by_face\"",
+            "args": {
+              "region": "rect_xz"
+            }
+          },
+          {
+            "id": "f_hole",
+            "op": "face",
+            "when": "mode = \"hole\"",
+            "args": {
+              "region": "rect_xz",
+              "holes": "[hole_circle]"
+            }
+          },
+          {
+            "id": "f_arch",
+            "op": "face",
+            "when": "mode = \"arch\"",
+            "args": {
+              "region": "arch_xz"
+            }
+          },
+          {
+            "id": "f_arch_hole",
+            "op": "face",
+            "when": "mode = \"arch_hole\"",
+            "args": {
+              "region": "arch_xz",
+              "holes": "[arch_hole_circle]"
+            }
+          },
+          {
+            "id": "f_xy",
+            "op": "face",
+            "when": "mode = \"xy\"",
+            "args": {
+              "region": "rect_xy"
+            }
+          },
+          {
+            "id": "f_yz",
+            "op": "face",
+            "when": "mode = \"yz\"",
+            "args": {
+              "region": "rect_yz"
+            }
+          },
+          {
+            "id": "f_two",
+            "op": "face",
+            "when": "mode = \"two\"",
+            "args": {
+              "region": "both_regions"
+            }
+          },
+          {
+            "id": "f_moved",
+            "op": "move",
+            "when": "mode = \"moved\"",
+            "args": {
+              "geometry": "f_rect",
+              "by": "[1, 2, 3]"
+            }
+          },
+          {
+            "id": "f_turned",
+            "op": "rotate",
+            "when": "mode = \"turned\"",
+            "args": {
+              "geometry": "f_rect",
+              "center": "[0, 0, 0]",
+              "angle": "90"
+            }
+          },
+          {
+            "id": "f_mirrored",
+            "op": "mirror",
+            "when": "mode = \"mirrored\"",
+            "args": {
+              "geometry": "f_rect",
+              "axis": "\"y\""
+            }
+          },
+          {
+            "id": "solid",
+            "op": "box",
+            "when": "with_solid or mode = \"cut_solid_by_face\"",
+            "args": {
+              "min": "[0, 0, 0]",
+              "max": "[1, 0.5, 2]"
+            }
+          },
+          {
+            "id": "bad_extrude",
+            "op": "extrude",
+            "when": "mode = \"extrude_face\"",
+            "args": {
+              "profile": "f_rect",
+              "from": "0",
+              "to": "1"
+            }
+          },
+          {
+            "id": "bad_difference",
+            "op": "difference",
+            "when": "mode = \"difference_face\"",
+            "args": {
+              "a": "f_rect",
+              "b": "rect_far"
+            }
+          },
+          {
+            "id": "bad_cut",
+            "op": "difference",
+            "when": "mode = \"cut_solid_by_face\"",
+            "args": {
+              "a": "solid",
+              "b": "f_rect"
+            }
+          },
+          {
+            "id": "bad_area",
+            "op": "face",
+            "when": "mode = \"no_area\"",
+            "args": {
+              "region": "zero_region"
+            }
+          },
+          {
+            "id": "bad_plane",
+            "op": "face",
+            "when": "mode = \"profile_plane\"",
+            "args": {
+              "region": "profile_region"
+            }
+          }
+        ],
+        "opo::representations": [
+          {
+            "id": "model.low",
+            "context": "model",
+            "lod": "low",
+            "source": "authored",
+            "ifc": {
+              "context": "Body",
+              "targetView": "MODEL_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "f_rect",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "f_hole",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "f_arch",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "f_arch_hole",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "f_xy",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "f_yz",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "f_two",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "f_moved",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "f_turned",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "f_mirrored",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "bad_extrude",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "bad_difference",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "bad_cut",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "bad_area",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "bad_plane",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "solid",
+                "material": "\"glass\""
+              }
+            ]
+          },
+          {
+            "id": "model.medium",
+            "context": "model",
+            "lod": "medium",
+            "source": "authored",
+            "ifc": {
+              "context": "Body",
+              "targetView": "MODEL_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "f_rect",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "f_hole",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "f_arch",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "f_arch_hole",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "f_xy",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "f_yz",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "f_two",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "f_moved",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "f_turned",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "f_mirrored",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "bad_extrude",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "bad_difference",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "bad_cut",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "bad_area",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "bad_plane",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "solid",
+                "material": "\"glass\""
+              }
+            ]
+          },
+          {
+            "id": "model.high",
+            "context": "model",
+            "lod": "high",
+            "source": "authored",
+            "ifc": {
+              "context": "Body",
+              "targetView": "MODEL_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "f_rect",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "f_hole",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "f_arch",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "f_arch_hole",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "f_xy",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "f_yz",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "f_two",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "f_moved",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "f_turned",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "f_mirrored",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "bad_extrude",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "bad_difference",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "bad_cut",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "bad_area",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "bad_plane",
+                "material": "\"glass\""
+              },
+              {
+                "geometry": "solid",
+                "material": "\"glass\""
+              }
+            ]
+          }
+        ],
+        "opo::host": {
+          "is_host": false
+        },
+        "opo::materials": {
+          "glass": {
+            "label": "Glass",
+            "category": "glass",
+            "colour": "#bcd4dc",
+            "cut": {
+              "hatch": "solid_dark"
+            },
+            "ifc_name": "Glass"
+          }
+        },
+        "opo::hatches": {
+          "solid_dark": {
+            "label": "Solid, dark",
+            "kind": "solid",
+            "colour": "#3a3a3a"
+          }
+        },
+        "opo::ifc": {
+          "class": "IfcBuildingElementProxy",
+          "predefinedType": "\"USERDEFINED\""
+        }
+      }
+    },
+    {
+      "path": "295d05fd-a6ab-5059-b58f-5c6695ded267",
+      "attributes": {
+        "opo::representation": "model.medium",
+        "opo::kind": "face",
+        "usd::usdgeom::mesh": {
+          "points": [[0.0, 0.0, 0.0], [1.5, 0.0, 0.0], [1.5, 0.0, 2.4], [0.0, 0.0, 2.4]],
+          "faceVertexIndices": [2, 0, 3, 0, 2, 1]
+        },
+        "bsi::ifc::material": {
+          "code": "glass",
+          "uri": ""
+        }
+      }
+    }
+  ]
+}

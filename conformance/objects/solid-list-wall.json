@@ -1,0 +1,1038 @@
+{
+ "suite": "objects",
+ "spec": "0.1",
+ "object": "../fixtures/examples/solids/solid-list-wall",
+ "label": "Proposal 0047: added and subtracted solids on a wall",
+ "cases": [
+  {
+   "id": "no list",
+   "note": "The wall of today: 5 x 0.2 x 3 = 3 less the opening 1 x 0.2 x 2.1 = 0.42: 2.58 m3. Each layer is 1.29 m3. In plan at 1.2 m each layer is 5 x 0.1 less the opening 1 x 0.1 = 0.4 m2, the outline 0.8 m2.",
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 2.58,
+       "tolerance": 1e-09
+      },
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 2.58,
+       "exact": true,
+       "tolerance": 1e-09
+      },
+      {
+       "geometry": "layer_solids",
+       "solids": 2,
+       "volume": 2.58,
+       "tolerance": 1e-09
+      },
+      {
+       "geometry": "layer_solids",
+       "solids": 2,
+       "volume": 2.58,
+       "exact": true,
+       "tolerance": 1e-09
+      }
+     ],
+     "plan.medium": [
+      {
+       "geometry": "layer_bands",
+       "areas": [
+        0.4,
+        0.4
+       ],
+       "tolerance": 1e-07
+      },
+      {
+       "geometry": "outline",
+       "areas": [
+        0.8
+       ],
+       "tolerance": 1e-07
+      }
+     ]
+    },
+    "warnings": []
+   }
+  },
+  {
+   "id": "niche",
+   "note": "A niche 0.5 x 0.1 x 0.5 m in the face of the core layer, beside the opening: the opening's cut and the niche's cut are both in the body, 2.58 - 0.025 = 2.555 m3. The core layer loses the niche (1.265), and so does its band in plan at 1.2 m (0.4 - 0.05 = 0.35) and the outline (0.75).",
+   "inputs": {
+    "solids": [
+     {
+      "op": "subtract",
+      "solid": {
+       "kind": "extrusion",
+       "outer": [
+        {
+         "degree": 1,
+         "knots": [
+          0.0,
+          0.0,
+          0.5,
+          0.5
+         ],
+         "points": [
+          [
+           0.5,
+           -0.1,
+           1.0
+          ],
+          [
+           1.0,
+           -0.1,
+           1.0
+          ]
+         ],
+         "weights": [
+          1.0,
+          1.0
+         ]
+        },
+        {
+         "degree": 1,
+         "knots": [
+          0.0,
+          0.0,
+          0.1,
+          0.1
+         ],
+         "points": [
+          [
+           1.0,
+           -0.1,
+           1.0
+          ],
+          [
+           1.0,
+           0.0,
+           1.0
+          ]
+         ],
+         "weights": [
+          1.0,
+          1.0
+         ]
+        },
+        {
+         "degree": 1,
+         "knots": [
+          0.0,
+          0.0,
+          0.5,
+          0.5
+         ],
+         "points": [
+          [
+           1.0,
+           0.0,
+           1.0
+          ],
+          [
+           0.5,
+           0.0,
+           1.0
+          ]
+         ],
+         "weights": [
+          1.0,
+          1.0
+         ]
+        },
+        {
+         "degree": 1,
+         "knots": [
+          0.0,
+          0.0,
+          0.1,
+          0.1
+         ],
+         "points": [
+          [
+           0.5,
+           0.0,
+           1.0
+          ],
+          [
+           0.5,
+           -0.1,
+           1.0
+          ]
+         ],
+         "weights": [
+          1.0,
+          1.0
+         ]
+        }
+       ],
+       "holes": [],
+       "direction": [
+        0.0,
+        0.0,
+        0.5
+       ]
+      }
+     }
+    ]
+   },
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 2.555,
+       "tolerance": 1e-09
+      },
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 2.555,
+       "exact": true,
+       "tolerance": 1e-09
+      },
+      {
+       "geometry": "layer_solids",
+       "solids": 2,
+       "volume": 2.5549999999999997,
+       "tolerance": 1e-09
+      },
+      {
+       "geometry": "layer_solids",
+       "solids": 2,
+       "volume": 2.5549999999999997,
+       "exact": true,
+       "tolerance": 1e-09
+      }
+     ],
+     "plan.medium": [
+      {
+       "geometry": "layer_bands",
+       "areas": [
+        0.4,
+        0.35
+       ],
+       "tolerance": 1e-07
+      },
+      {
+       "geometry": "outline",
+       "areas": [
+        0.75
+       ],
+       "tolerance": 1e-07
+      }
+     ]
+    },
+    "warnings": []
+   }
+  },
+  {
+   "id": "cutter across the opening",
+   "note": "A cutter 1 m wide, 0.6 m deep and 1 m high across the edge of the opening (x 1.5 to 2.5, z 1.5 to 2.5) takes only what is left of the wall there: 0.5 x 0.2 x 1.0 (x 1.5 to 2, beside the opening) + 0.5 x 0.2 x 0.4 (x 2 to 2.5 above the opening's head, z 2.1 to 2.5) = 0.14 m3. 2.58 - 0.14 = 2.44 m3. At the plan cut (1.2 m) it does not reach: the plan is as before the list.",
+   "inputs": {
+    "solids": [
+     {
+      "op": "subtract",
+      "solid": {
+       "kind": "extrusion",
+       "outer": [
+        {
+         "degree": 1,
+         "knots": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+         ],
+         "points": [
+          [
+           1.5,
+           -0.3,
+           1.5
+          ],
+          [
+           2.5,
+           -0.3,
+           1.5
+          ]
+         ],
+         "weights": [
+          1.0,
+          1.0
+         ]
+        },
+        {
+         "degree": 1,
+         "knots": [
+          0.0,
+          0.0,
+          0.6,
+          0.6
+         ],
+         "points": [
+          [
+           2.5,
+           -0.3,
+           1.5
+          ],
+          [
+           2.5,
+           0.3,
+           1.5
+          ]
+         ],
+         "weights": [
+          1.0,
+          1.0
+         ]
+        },
+        {
+         "degree": 1,
+         "knots": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+         ],
+         "points": [
+          [
+           2.5,
+           0.3,
+           1.5
+          ],
+          [
+           1.5,
+           0.3,
+           1.5
+          ]
+         ],
+         "weights": [
+          1.0,
+          1.0
+         ]
+        },
+        {
+         "degree": 1,
+         "knots": [
+          0.0,
+          0.0,
+          0.6,
+          0.6
+         ],
+         "points": [
+          [
+           1.5,
+           0.3,
+           1.5
+          ],
+          [
+           1.5,
+           -0.3,
+           1.5
+          ]
+         ],
+         "weights": [
+          1.0,
+          1.0
+         ]
+        }
+       ],
+       "holes": [],
+       "direction": [
+        0.0,
+        0.0,
+        1.0
+       ]
+      }
+     }
+    ]
+   },
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 2.44,
+       "tolerance": 1e-09
+      },
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 2.44,
+       "exact": true,
+       "tolerance": 1e-09
+      },
+      {
+       "geometry": "layer_solids",
+       "solids": 2,
+       "volume": 2.44,
+       "tolerance": 1e-09
+      },
+      {
+       "geometry": "layer_solids",
+       "solids": 2,
+       "volume": 2.44,
+       "exact": true,
+       "tolerance": 1e-09
+      }
+     ],
+     "plan.medium": [
+      {
+       "geometry": "layer_bands",
+       "areas": [
+        0.4,
+        0.4
+       ],
+       "tolerance": 1e-07
+      },
+      {
+       "geometry": "outline",
+       "areas": [
+        0.8
+       ],
+       "tolerance": 1e-07
+      }
+     ]
+    },
+    "warnings": []
+   }
+  },
+  {
+   "id": "bracket",
+   "note": "A block 0.5 x 0.2 x 0.5 m on the face (outside the wall) is added: 2.58 + 0.05 = 2.63 m3. It is one part with the material of the core layer: the core layer (the second) has 1.29 + 0.05, the other layer is as it was, so the layers add up to the body. In plan at 1.2 m the outline and the core band gain 0.5 x 0.2 = 0.1 m2.",
+   "inputs": {
+    "solids": [
+     {
+      "op": "add",
+      "solid": {
+       "kind": "extrusion",
+       "outer": [
+        {
+         "degree": 1,
+         "knots": [
+          0.0,
+          0.0,
+          0.5,
+          0.5
+         ],
+         "points": [
+          [
+           0.5,
+           0.1,
+           1.0
+          ],
+          [
+           1.0,
+           0.1,
+           1.0
+          ]
+         ],
+         "weights": [
+          1.0,
+          1.0
+         ]
+        },
+        {
+         "degree": 1,
+         "knots": [
+          0.0,
+          0.0,
+          0.19999999999999998,
+          0.19999999999999998
+         ],
+         "points": [
+          [
+           1.0,
+           0.1,
+           1.0
+          ],
+          [
+           1.0,
+           0.3,
+           1.0
+          ]
+         ],
+         "weights": [
+          1.0,
+          1.0
+         ]
+        },
+        {
+         "degree": 1,
+         "knots": [
+          0.0,
+          0.0,
+          0.5,
+          0.5
+         ],
+         "points": [
+          [
+           1.0,
+           0.3,
+           1.0
+          ],
+          [
+           0.5,
+           0.3,
+           1.0
+          ]
+         ],
+         "weights": [
+          1.0,
+          1.0
+         ]
+        },
+        {
+         "degree": 1,
+         "knots": [
+          0.0,
+          0.0,
+          0.19999999999999998,
+          0.19999999999999998
+         ],
+         "points": [
+          [
+           0.5,
+           0.3,
+           1.0
+          ],
+          [
+           0.5,
+           0.1,
+           1.0
+          ]
+         ],
+         "weights": [
+          1.0,
+          1.0
+         ]
+        }
+       ],
+       "holes": [],
+       "direction": [
+        0.0,
+        0.0,
+        0.5
+       ]
+      }
+     }
+    ]
+   },
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 2.63,
+       "tolerance": 1e-09
+      },
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 2.63,
+       "exact": true,
+       "tolerance": 1e-09
+      },
+      {
+       "geometry": "layer_solids",
+       "solids": 2,
+       "volume": 2.63,
+       "tolerance": 1e-09
+      },
+      {
+       "geometry": "layer_solids",
+       "solids": 2,
+       "volume": 2.63,
+       "exact": true,
+       "tolerance": 1e-09
+      }
+     ],
+     "plan.medium": [
+      {
+       "geometry": "layer_bands",
+       "areas": [
+        0.4,
+        0.5
+       ],
+       "tolerance": 1e-07
+      },
+      {
+       "geometry": "outline",
+       "areas": [
+        0.9
+       ],
+       "tolerance": 1e-07
+      }
+     ]
+    },
+    "warnings": []
+   }
+  },
+  {
+   "id": "niche and bracket",
+   "note": "The niche and the bracket together: 2.58 - 0.025 + 0.05 = 2.605 m3.",
+   "inputs": {
+    "solids": [
+     {
+      "op": "subtract",
+      "solid": {
+       "kind": "extrusion",
+       "outer": [
+        {
+         "degree": 1,
+         "knots": [
+          0.0,
+          0.0,
+          0.5,
+          0.5
+         ],
+         "points": [
+          [
+           0.5,
+           -0.1,
+           1.0
+          ],
+          [
+           1.0,
+           -0.1,
+           1.0
+          ]
+         ],
+         "weights": [
+          1.0,
+          1.0
+         ]
+        },
+        {
+         "degree": 1,
+         "knots": [
+          0.0,
+          0.0,
+          0.1,
+          0.1
+         ],
+         "points": [
+          [
+           1.0,
+           -0.1,
+           1.0
+          ],
+          [
+           1.0,
+           0.0,
+           1.0
+          ]
+         ],
+         "weights": [
+          1.0,
+          1.0
+         ]
+        },
+        {
+         "degree": 1,
+         "knots": [
+          0.0,
+          0.0,
+          0.5,
+          0.5
+         ],
+         "points": [
+          [
+           1.0,
+           0.0,
+           1.0
+          ],
+          [
+           0.5,
+           0.0,
+           1.0
+          ]
+         ],
+         "weights": [
+          1.0,
+          1.0
+         ]
+        },
+        {
+         "degree": 1,
+         "knots": [
+          0.0,
+          0.0,
+          0.1,
+          0.1
+         ],
+         "points": [
+          [
+           0.5,
+           0.0,
+           1.0
+          ],
+          [
+           0.5,
+           -0.1,
+           1.0
+          ]
+         ],
+         "weights": [
+          1.0,
+          1.0
+         ]
+        }
+       ],
+       "holes": [],
+       "direction": [
+        0.0,
+        0.0,
+        0.5
+       ]
+      }
+     },
+     {
+      "op": "add",
+      "solid": {
+       "kind": "extrusion",
+       "outer": [
+        {
+         "degree": 1,
+         "knots": [
+          0.0,
+          0.0,
+          0.5,
+          0.5
+         ],
+         "points": [
+          [
+           0.5,
+           0.1,
+           1.0
+          ],
+          [
+           1.0,
+           0.1,
+           1.0
+          ]
+         ],
+         "weights": [
+          1.0,
+          1.0
+         ]
+        },
+        {
+         "degree": 1,
+         "knots": [
+          0.0,
+          0.0,
+          0.19999999999999998,
+          0.19999999999999998
+         ],
+         "points": [
+          [
+           1.0,
+           0.1,
+           1.0
+          ],
+          [
+           1.0,
+           0.3,
+           1.0
+          ]
+         ],
+         "weights": [
+          1.0,
+          1.0
+         ]
+        },
+        {
+         "degree": 1,
+         "knots": [
+          0.0,
+          0.0,
+          0.5,
+          0.5
+         ],
+         "points": [
+          [
+           1.0,
+           0.3,
+           1.0
+          ],
+          [
+           0.5,
+           0.3,
+           1.0
+          ]
+         ],
+         "weights": [
+          1.0,
+          1.0
+         ]
+        },
+        {
+         "degree": 1,
+         "knots": [
+          0.0,
+          0.0,
+          0.19999999999999998,
+          0.19999999999999998
+         ],
+         "points": [
+          [
+           0.5,
+           0.3,
+           1.0
+          ],
+          [
+           0.5,
+           0.1,
+           1.0
+          ]
+         ],
+         "weights": [
+          1.0,
+          1.0
+         ]
+        }
+       ],
+       "holes": [],
+       "direction": [
+        0.0,
+        0.0,
+        0.5
+       ]
+      }
+     }
+    ]
+   },
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 2.605,
+       "tolerance": 1e-09
+      },
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 2.605,
+       "exact": true,
+       "tolerance": 1e-09
+      },
+      {
+       "geometry": "layer_solids",
+       "solids": 2,
+       "volume": 2.6050000000000004,
+       "tolerance": 1e-09
+      },
+      {
+       "geometry": "layer_solids",
+       "solids": 2,
+       "volume": 2.6050000000000004,
+       "exact": true,
+       "tolerance": 1e-09
+      }
+     ],
+     "plan.medium": [
+      {
+       "geometry": "layer_bands",
+       "areas": [
+        0.4,
+        0.45000000000000007
+       ],
+       "tolerance": 1e-07
+      },
+      {
+       "geometry": "outline",
+       "areas": [
+        0.85
+       ],
+       "tolerance": 1e-07
+      }
+     ]
+    },
+    "warnings": []
+   }
+  },
+  {
+   "id": "open solid",
+   "note": "A niche whose outline is not closed is reported (entry 1) and left out: the wall is as without the list.",
+   "inputs": {
+    "solids": [
+     {
+      "op": "subtract",
+      "solid": {
+       "kind": "extrusion",
+       "outer": [
+        {
+         "degree": 1,
+         "knots": [
+          0.0,
+          0.0,
+          0.5,
+          0.5
+         ],
+         "points": [
+          [
+           0.5,
+           -0.1,
+           1.0
+          ],
+          [
+           1.0,
+           -0.1,
+           1.0
+          ]
+         ],
+         "weights": [
+          1.0,
+          1.0
+         ]
+        },
+        {
+         "degree": 1,
+         "knots": [
+          0.0,
+          0.0,
+          0.1,
+          0.1
+         ],
+         "points": [
+          [
+           1.0,
+           -0.1,
+           1.0
+          ],
+          [
+           1.0,
+           0.0,
+           1.0
+          ]
+         ],
+         "weights": [
+          1.0,
+          1.0
+         ]
+        },
+        {
+         "degree": 1,
+         "knots": [
+          0.0,
+          0.0,
+          0.5,
+          0.5
+         ],
+         "points": [
+          [
+           1.0,
+           0.0,
+           1.0
+          ],
+          [
+           0.5,
+           0.0,
+           1.0
+          ]
+         ],
+         "weights": [
+          1.0,
+          1.0
+         ]
+        },
+        {
+         "degree": 1,
+         "knots": [
+          0.0,
+          0.0,
+          0.1,
+          0.1
+         ],
+         "points": [
+          [
+           0.5,
+           0.0,
+           -0.0
+          ],
+          [
+           0.7,
+           0.0,
+           1.0
+          ]
+         ],
+         "weights": [
+          1.0,
+          1.0
+         ]
+        }
+       ],
+       "holes": [],
+       "direction": [
+        0.0,
+        0.0,
+        0.5
+       ]
+      }
+     }
+    ]
+   },
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 2.58,
+       "tolerance": 1e-09
+      },
+      {
+       "geometry": "body",
+       "solids": 1,
+       "volume": 2.58,
+       "exact": true,
+       "tolerance": 1e-09
+      },
+      {
+       "geometry": "layer_solids",
+       "solids": 2,
+       "volume": 2.58,
+       "tolerance": 1e-09
+      },
+      {
+       "geometry": "layer_solids",
+       "solids": 2,
+       "volume": 2.58,
+       "exact": true,
+       "tolerance": 1e-09
+      }
+     ],
+     "plan.medium": [
+      {
+       "geometry": "layer_bands",
+       "areas": [
+        0.4,
+        0.4
+       ],
+       "tolerance": 1e-07
+      },
+      {
+       "geometry": "outline",
+       "areas": [
+        0.8
+       ],
+       "tolerance": 1e-07
+      }
+     ]
+    },
+    "warnings": [
+     "entry 1 (subtract)"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+  "header": {
+    "id": "opo-format.org/examples/properties/property-sources/object.ifcx",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "opo-format.org",
+    "timestamp": "2026-12-20"
+  },
+  "imports": [
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/ifc@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/prop@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@openusd.org/usd@v1.ifcx"
+    },
+    {
+      "uri": "https://opo-format.org/schema/0.1/opo@v0.1.ifcx"
+    }
+  ],
+  "schemas": {},
+  "data": [
+    {
+      "path": "43197ac9-682e-5317-9411-5ca87d026737",
+      "children": {
+        "Model_block_1": "c96747bf-831b-5ad9-928f-cb9e70a3bede"
+      },
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcBuildingElementProxy",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuildingElementProxy"
+        },
+        "bsi::ifc::prop::Name": "Property sources (fixture)",
+        "bsi::ifc::prop::TypeName": "Property sources (fixture)",
+        "opo::object": {
+          "id": "opo-format.org/examples/properties/property-sources",
+          "name": "Property sources (fixture)",
+          "version": "0.1.0",
+          "opo": "0.1",
+          "license": "CC0-1.0",
+          "author": "OPO format contributors",
+          "description": "Where a value of a property set comes from (proposal 0022): the expression at `bsi::ifc::prop::<name>` first, then the parameter of the same name, else nothing. Numbers are test values, not norm values.",
+          "tags": [
+            "properties",
+            "proposal 0022"
+          ],
+          "references": [
+            {
+              "role": "conformance",
+              "name": "Proposal 0022: property set values come from opo::ifc.properties first",
+              "used": "Fixture for the property set conformance cases."
+            }
+          ]
+        },
+        "opo::parameters": [
+          {
+            "name": "depth",
+            "type": "length",
+            "default": 0.1,
+            "label": "Depth (parameter)",
+            "group": "Test"
+          },
+          {
+            "name": "width",
+            "type": "length",
+            "default": 0.5,
+            "label": "Width (parameter)",
+            "group": "Test"
+          },
+          {
+            "name": "fill_ratio",
+            "type": "number",
+            "default": 0.25,
+            "label": "Fill ratio (parameter only)",
+            "group": "Test"
+          },
+          {
+            "name": "has_edge",
+            "type": "boolean",
+            "default": true,
+            "label": "Has an edge",
+            "group": "Test"
+          }
+        ],
+        "opo::recipe": [
+          {
+            "id": "block",
+            "op": "box",
+            "args": {
+              "min": "[0, 0, 0]",
+              "max": "[width, depth, 1]"
+            }
+          }
+        ],
+        "opo::representations": [
+          {
+            "id": "model.medium",
+            "context": "model",
+            "lod": "medium",
+            "scale": {
+              "min_scale": 50,
+              "max_scale": 200
+            },
+            "source": "authored",
+            "ifc": {
+              "context": "Body",
+              "targetView": "MODEL_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "block",
+                "material": "\"test\""
+              }
+            ]
+          }
+        ],
+        "opo::host": {
+          "is_host": false
+        },
+        "opo::materials": {
+          "test": {
+            "label": "Test material",
+            "category": "other",
+            "colour": "#cccccc",
+            "cut": {
+              "hatch": "solid_dark"
+            },
+            "ifc_name": "Test"
+          }
+        },
+        "opo::hatches": {
+          "solid_dark": {
+            "label": "Solid, dark",
+            "kind": "solid",
+            "colour": "#3a3a3a"
+          }
+        },
+        "opo::ifc": {
+          "class": "IfcBuildingElementProxy",
+          "predefinedType": "\"USERDEFINED\"",
+          "properties": {
+            "bsi::ifc::prop::depth": "depth * 2",
+            "bsi::ifc::prop::Width": "width",
+            "bsi::ifc::prop::EdgeOffset": "if has_edge then 0.02 else null"
+          },
+          "property_sets": {
+            "Pset_Sources": [
+              "depth",
+              "Width",
+              "fill_ratio",
+              "EdgeOffset",
+              "Missing"
+            ]
+          }
+        },
+        "opo::rules": {
+          "derived": [],
+          "checks": [],
+          "rulesets": []
+        }
+      }
+    },
+    {
+      "path": "c96747bf-831b-5ad9-928f-cb9e70a3bede",
+      "attributes": {
+        "opo::representation": "model.medium",
+        "usd::usdgeom::mesh": {
+          "points": [[0.0, 0.0, 0.0], [0.5, 0.0, 0.0], [0.5, 0.1, 0.0], [0.0, 0.1, 0.0], [0.0, 0.0, 1.0], [0.5, 0.0, 1.0], [0.5, 0.1, 1.0], [0.0, 0.1, 1.0]],
+          "faceVertexIndices": [2, 0, 3, 0, 2, 1, 6, 7, 4, 4, 5, 6, 0, 1, 5, 0, 5, 4, 1, 2, 6, 1, 6, 5, 2, 3, 7, 2, 7, 6, 3, 0, 4, 3, 4, 7]
+        },
+        "bsi::ifc::material": {
+          "code": "test",
+          "uri": ""
+        }
+      }
+    }
+  ]
+}
