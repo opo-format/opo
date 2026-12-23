@@ -98,24 +98,36 @@ Drawings of cuts (proposal 0011, §4 "Joins merge by material") — `joins/cuts-
 
 ## Fixtures
 
-The fixture objects live in `fixtures/`, at the paths their ids name (`opo-format.org/<path>` resolves to `fixtures/<path>`). They are frozen copies of the prototype door and class templates; the maintained objects are in the library repository.
+The fixture objects live in `fixtures/`, at the paths their ids name (`opo-format.org/<path>` resolves to `fixtures/<path>`). The door and the class templates are frozen copies of the prototype objects, which are now maintained in the library repository; the other objects under `fixtures/examples/` were written for the cases of the proposals named below.
 
 | File | Object | Cases |
 |---|---|---|
 | `door-single-swing.json` | `fixtures/examples/door/single-swing-door` | sizes for four markets × ISO 21542 / ADA rule sets |
 | `template-*.json` | `fixtures/library/templates/<IfcClass>` | the nine class templates, frozen. `template-IfcWall.json` is the older `IfcWall`: three layers (plaster, block, plaster), no arc paths, no join inputs. It is kept as it is, so the tests that use it keep their numbers; use `wall-ifc-default.json` for today's wall |
-
 | `wall-ifc-default.json` | `fixtures/examples/walls/ifc-wall-default` | the default wall of the library `IfcWall` template as it is now (a copy made on 2026-12-22): one 0.2 m layer, arc paths, wall join inputs, top and bottom lines; the cases of the older `IfcWall` redone with these numbers (0.2 m thick, `layer_start` [0], 3.0 m³ for 5 m × 3 m). Frozen like the others: when the library template changes again, add a new fixture, do not edit this one |
 | `grid-stick-wall.json` | `fixtures/examples/grid/stick-wall` (with `mullion` and `panel`) | proposal 0001: default, joins, module, overrides, sloped face |
-| `curve-arc-stair.json` | `fixtures/examples/curves/arc-stair` | proposal 0015: treads from `sub_curve` and `band` along an arc walkline, a waist slab by `revolve` with `rise`, a helical handrail, a spiral tread; refusals (a tread beyond the walkline, a climb that overlaps itself). `curve-arc-beam.json` also checks the exact volume of sweeps along lines and arcs (`exact: true`) |
+| `curve-arc-stair.json` | `fixtures/examples/curves/arc-stair` | proposal 0015: treads from `sub_curve` and `band` along an arc walkline, a waist slab by `revolve` with `rise`, a helical handrail, a spiral tread; refusals (a tread beyond the walkline, a climb that overlaps itself) |
+| `curve-arc-beam.json` | `fixtures/examples/curves/arc-beam` | proposal 0012: a beam on a quarter circle, an arch standing in a vertical plane, a line running into an arc, a point list read as a path of lines; proposal 0015: a line, a tangent arc and a line as three exact pieces (`exact: true`) |
+| `curve-arc-railing.json` | `fixtures/examples/curves/arc-railing` | proposal 0012: a railing on a half circle with equal bays along the curve, and closer posts; proposal 0015: the rail is an exact sweep (`exact: true`) |
 | `linear-cuts.json` | `fixtures/examples/linear/cut-beam` | proposal 0008: a beam with square, sheared (plane, vertical, horizontal) ends and a mitred bend; refusals (a cut normal 85 degrees from the path, a bend sharper than 150 degrees) |
 | `linear-arc-cuts.json` | `fixtures/examples/linear/cut-arc-beam` | proposal 0025: a beam on a quarter circle with square, vertical and plane end cuts (the volume is unchanged for a plane through the radial line, to 1e-6), an arch on a level springing (`start_cut: horizontal`, 0.167548 m³), a vertical tangent; refusals (a normal 85 degrees from the tangent, a cut along the tangent, a vertical cut on a vertical tangent, a spline end) |
 | `wall-top-line.json` | `fixtures/examples/walls/top-line-wall` | proposal 0019: side area, volume and highest point for a flat, gabled, stepped and sloped top; checks for a bent path, a line that stops short, points that run backwards |
 | `flat-solids.json` | `fixtures/examples/solids/flat-solids` | proposal 0060: differences and unions of flat-faced solids as closed polyhedra with `flat_solids: closed` (faces with inner loops, merged faces, a cut that splits the solid, nothing left, touching holes, touching boxes) and unchanged with the option off; a curved cutter stays a difference with a warning |
 | `solid-difference-sloped-slab.json` | `fixtures/examples/solids/sloped-slab` | proposal 0017: a sloped slab (loft) with a hole cut straight down, plumb, square and level low edges, a round hole; exact volumes |
 | `grid-polygon-wall.json` | `fixtures/examples/grid/polygon-wall` | proposal 0014: a gable, a leaning surface, a convex face of five corners, cut ends at sloping edges, panel insets of any corner count, refused faces |
+| `grid-empty-cell.json` | `fixtures/examples/grid/stick-wall` | proposal 0028: see "Empty cell in a grid" above |
+| `loft-twisted-block.json` | `fixtures/examples/loft/twisted-block` | proposal 0003: a block lofted through three sections; proposal 0027: the same sections as a loft body of the same volume, every face planar |
+| `loft-exact-twisted.json` | `fixtures/examples/loft/exact-twisted` | proposal 0027: see "Exact loft" above |
+| `grid-holes.json` | `fixtures/examples/grid/stick-wall` | proposal 0029: see "Openings of any size and place in a grid" above |
+| `grid-subgrid.json` | `fixtures/examples/grid/stick-wall` | proposal 0031: see "A grid inside one cell" above |
+| `grid-supports.json` | `fixtures/examples/grid/stick-wall` | proposal 0030: see "Supports behind the panels" above |
+| `grid-supports-holes.json` | `fixtures/examples/grid/stick-wall` | proposals 0030 and 0029: see "Supports cut at openings" above |
 | `roof-planes.json` | `fixtures/examples/roofs/roof-planes` | proposal 0034: slopes, ridges, hips, valleys and gables of roofs over polygons; flat tops; refusals |
 | `face-flat.json` | `fixtures/examples/faces/flat-face` | proposal 0033: flat faces with no volume: area, normal, holes, arcs, moves, refusals |
+| `rotate-axis.json` | `fixtures/examples/transforms/rotate-axis` | proposal 0020: see "Rotate about any axis" above |
+| `property-sources.json` | `fixtures/examples/properties/property-sources` | proposal 0022: see "Property set values" above |
+| `solid-list-slab.json` | `fixtures/examples/solids/solid-list-slab` | proposal 0047: see "Added and subtracted solids" and "Round solids in the list" above |
+| `solid-list-wall.json` | `fixtures/examples/solids/solid-list-wall` | proposal 0047: see "Added and subtracted solids" above |
 | `grid-holes-face.json` | `fixtures/examples/grid/polygon-wall` | proposal 0032: holes on a polygon surface, in the frame of the face |
 
-When objects move to the library repository (migration phase 4), the fixtures stay here as copies under `conformance/fixtures/`.
+The objects moved to the library repository in migration phase 4; the fixtures stay here as copies under `conformance/fixtures/`.
