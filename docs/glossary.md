@@ -9,7 +9,7 @@ One meaning per word, used the same way in the spec, code, objects and conversat
 | **Object** (definition) | One parametric generator, e.g. a single swing door. |
 | **Source** | The YAML files an object is written in (`library/objects/<id>/`). Compiled into a package. |
 | **Class template** | The generated object for one IFC class, built on an archetype; the starting point for library objects. |
-| **Archetype** | One of eight geometric patterns templates are built on: point, linear, area, wall, hosted, flight, fitting, assembly. |
+| **Archetype** | One of nine geometric patterns templates are built on: point, linear, area, wall, hosted, flight, fitting, assembly, any. |
 | **Library object** | A detailed object written from its sheet, refining a class template. |
 | **Sheet** | The scope and specification part of an object (`sheet:` in `object.yaml`). |
 | **Variant / type** | A named set of parameter values, e.g. "Concrete 200" wall type or "IPE 270". |

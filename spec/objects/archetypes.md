@@ -2,7 +2,7 @@
 
 **Draft v0.1 · 24 Nov 2026**
 
-Every IFC 4.3 element class gets a **class template**: a working OPO that a user can place, edit and share, and that authors start from when they make a detailed object (like a Revit family template). Templates are built on eight **archetypes**. An archetype fixes the inputs, the base geometry, the host behaviour and the representations; the class template adds the IFC class, its predefined types, its property sets, its ports and its defaults.
+Every IFC 4.3 element class gets a **class template**: a working OPO that a user can place, edit and share, and that authors start from when they make a detailed object (like a Revit family template). Templates are built on nine **archetypes**. An archetype fixes the inputs, the base geometry, the host behaviour and the representations; the class template adds the IFC class, its predefined types, its property sets, its ports and its defaults.
 
 The archetype of each class is set in the library's per-class table (`templates/classes.yaml`); the generated coverage table lists them (`ifc-coverage.md` points there).
 
@@ -22,13 +22,13 @@ The archetype of each class is set in the library's per-class table (`templates/
 | Representations | three levels of detail per the archetype, plan symbol by class (§4) | archetype + symbol table |
 | Materials | material slots named by role (`body`, `finish`, `insulation`…), per archetype | archetype |
 
-**Generated, not hand-written.** A generator (Rust, part of the reference crate) builds every class template from: the IFC schema of the pinned IFC version, the IFC property and quantity set templates, the eight archetype definitions, and one small **per-class table** (`templates/classes.csv`): default size, archetype options, ports, plan symbol and default material. When IFC changes, the templates are regenerated. Hand edits go into the per-class table, never into the generated files.
+**Generated, not hand-written.** A generator (Rust, part of the reference crate) builds every class template from: the IFC schema of the pinned IFC version, the IFC property and quantity set templates, the nine archetype definitions, and one small **per-class table** (`templates/classes.yaml`): default size, archetype options, ports, plan symbol and default material. When IFC changes, the templates are regenerated. Hand edits go into the per-class table, never into the generated files.
 
 **Template versus library object.** A template's geometry is honest but simple (a boiler is a cased box with its connections; a sensor is a small body on its host). A library object (from a sheet) replaces the archetype geometry with real construction logic and drawing conventions, but keeps the same class, types, property sets and ports. Users see one list per IFC class: the template first, then library objects, then their own.
 
 ---
 
-## 2. The eight archetypes
+## 2. The nine archetypes
 
 ### point — placed equipment or component
 

@@ -367,7 +367,7 @@ For generators too complex for the recipe (e.g. balanced winder stairs):
 
 ## 4.16 Class templates (every IFC class)
 Every concrete IFC element class (150 in IFC 4.3) has an OPO **class template**, so any IFC element can be created parametrically and shared as a file, like a Revit family. This includes elements that other tools treat as non-shareable system types (walls, slabs, roofs, stairs, pipes, ducts).
-- A class template is built on one of eight **archetypes**: point, linear, area, wall, hosted, flight, fitting, assembly. The archetype fixes inputs, base geometry, host behaviour and representations.
+- A class template is built on one of nine **archetypes**: point, linear, area, wall, hosted, flight, fitting, assembly, any. The archetype fixes inputs, base geometry, host behaviour and representations.
 - The template adds the IFC class, every predefined type as a choice, the applicable IFC property sets as data parameters (they follow the chosen predefined type), base quantities as derived values, ports for distribution elements, and per-class defaults.
 - Templates are **generated** from the pinned IFC schema, the IFC property and quantity set templates, the archetype definitions and one hand-written per-class table. They are regenerated when IFC changes.
 - **Library objects** refine a template with real construction logic and drawing conventions, keeping the same class, types, property sets and ports. Authors (firms, manufacturers) start from a template or a library object.
