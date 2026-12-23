@@ -36,7 +36,7 @@ So there is no special rule for "in place of a cell": a door as wide and as high
 
 **Spandrels and fire stops.** A hole through a spandrel cell removes the spandrel's back panel as well as the glass: the back panel is part of the cut panel. The stick's fire stop (a band along the baseline at each floor) is *not* interrupted by a hole; the stick gives a warning when a hole reaches a floor level. Interrupting the stop is later work.
 
-**Corner posts.** Corner posts are deeper than mullions. A door near a corner should clear the post, not only the end of the run. **Not built yet:** the first version tests only the end of the run (§6); the clearance to the post is later work, and until then a door that comes within the post depth of a corner should give a warning.
+**Corner posts.** Corner posts are deeper than mullions. A door near a corner should clear the post, not only the end of the run. The first version only warns: when the opening comes closer to a corner than the mullion depth or width, the engine says so (opo-rs#420) and does not move the object. Automatic clearance is later work.
 
 **The bottom track.** The sill or base track (the edge frame's sill member) stops at the hole like any member, so the threshold is clear for the full width of the door. The door brings its own threshold if it has one.
 
@@ -83,7 +83,7 @@ Each is refused with a message that names the object and the number:
 - **A jamb close to an existing mullion.** A division line within 0.1 m of a new jamb line moves onto it, so the two become one post and no sliver pane is left. Example: a door 0.9 m wide, with its left jamb 5 cm from a mullion at 1.2 m, gets one post at the jamb; the mullion moves 5 cm to it (the module changes by 5 cm for that bay). Border and corner lines never move: a jamb within 0.1 m of one is skipped and the frame itself acts as the post.
 - **Spandrel back panel.** It is part of the cut panel, so a window through a spandrel row cuts the back panel too (checked: no overlap).
 - **Fire stops.** A fire stop behind the frame is not interrupted by a hole. When a hole reaches a floor level, the curtain wall gives a warning (`fire_stop_at_hole`) and the stop is closed in the detail of the door or window. Interrupting the stop is left for later.
-- **Corner post clearance** is not built yet; see "Corner posts".
+- **Corner post clearance:** a warning only; see "Corner posts".
 
 ## Drawbacks
 
