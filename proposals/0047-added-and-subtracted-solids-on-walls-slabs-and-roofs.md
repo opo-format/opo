@@ -87,3 +87,9 @@ Walls, slabs and roofs first (open question 1: other objects with one solid body
 ## Stage 4: the wedge of a cone (opo-rs#316)
 
 A wall that ends under a roof with rounded corners (proposal 0041, true cones) is cut by the cone surface, not by a plane: at the outer corner of the wall the roof is lower than along the wall's axis. The list takes one more kind of solid for that, the **revolution of a convex profile of straight edges** (no rise, no holes, a full turn or less), most often the space above a cone. It is kept exact in volume, IFC and quantities, and drawn as 64 steps to a full turn; a section through the axis is exact, any other section is drawn in straight steps. Without the cone the wall overlapped the roof by up to 0.18 m at such a corner (the pavilion of opo-rs#312); files that have no list, or no revolution in it, do not change. Conformance: the case `cone wedge` of `joins/solid-list-scene.json`, worked out to 30 digits by the closed form of the integral.
+
+### Stage 4, part 2: walls with arched openings (opo-rs#414)
+
+Today a wall whose body has an arched, pointed or slanted opening (an extrusion with curved edges that is not a circle) does not take a list: every entry is reported and left out. The pavilion's hall walls under the rounded roof corners have such openings, so four of six could not follow the cone.
+
+Change: such an opening is accepted where it passes right through the two parallel faces of the wall (its cross-section wholly inside the faces): it takes out its cross-section times the wall's thickness along its direction, exactly. The body may be several extrusions (the parts of a wall at a join). A wedge of a cone may share space with straight cuts of the wall (the top face, the openings): the shared space is taken once, exactly. Anything else that meets the end of a wall or another cutter within its width is reported as before. Existing files: none change; only lists that were refused work.
