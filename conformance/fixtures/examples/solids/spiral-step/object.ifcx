@@ -1,0 +1,240 @@
+{
+  "header": {
+    "id": "opo-format.org/examples/solids/spiral-step/object.ifcx",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "opo-format.org",
+    "timestamp": "2026-12-27"
+  },
+  "imports": [
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/ifc@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/prop@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@openusd.org/usd@v1.ifcx"
+    },
+    {
+      "uri": "https://opo-format.org/schema/0.1/opo@v0.1.ifcx"
+    }
+  ],
+  "schemas": {},
+  "data": [
+    {
+      "path": "76b9f999-10a5-5ff2-adac-b10930683a90",
+      "children": {
+        "Model_step_1": "0ab4d6cb-44bc-5658-ac47-26ce8f7e4361"
+      },
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcBuildingElementProxy",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuildingElementProxy"
+        },
+        "bsi::ifc::prop::Name": "Spiral step (conformance example)",
+        "bsi::ifc::prop::TypeName": "Spiral step (conformance example)",
+        "opo::object": {
+          "id": "opo-format.org/examples/solids/spiral-step",
+          "name": "Spiral step (conformance example)",
+          "version": "0.1.0",
+          "opo": "0.1",
+          "license": "CC0-1.0",
+          "author": "OPO format contributors",
+          "description": "Conformance fixture for proposal 0063: one or two spiral steps, a ring sector with a flat top and an underside that rises with the angle.",
+          "tags": [
+            "conformance"
+          ],
+          "references": []
+        },
+        "opo::parameters": [
+          {
+            "name": "angle",
+            "type": "angle",
+            "default": 24.0,
+            "label": "Angle",
+            "group": "Size",
+            "limits": {
+              "min": -400,
+              "max": 400
+            }
+          },
+          {
+            "name": "top",
+            "type": "length",
+            "default": 0.34,
+            "label": "Top",
+            "group": "Size",
+            "limits": {
+              "min": -1,
+              "max": 3
+            }
+          },
+          {
+            "name": "material",
+            "type": "material",
+            "default": "reinforced_concrete",
+            "label": "Material",
+            "group": "Materials",
+            "options": "materials"
+          },
+          {
+            "name": "two_steps",
+            "type": "boolean",
+            "default": false,
+            "label": "A second step",
+            "group": "Size"
+          },
+          {
+            "name": "tilt",
+            "type": "boolean",
+            "default": false,
+            "label": "Tilt the step",
+            "group": "Size"
+          }
+        ],
+        "opo::rules": {
+          "derived": [
+            {
+              "name": "riser",
+              "expr": "0.17"
+            }
+          ]
+        },
+        "opo::recipe": [
+          {
+            "id": "step",
+            "op": "spiral_step",
+            "when": "not(tilt)",
+            "args": {
+              "center": "[0, 0]",
+              "inner": "0.05",
+              "outer": "0.8",
+              "start": "0",
+              "angle": "angle",
+              "top": "top",
+              "bottom": "[0.02, 0.19]"
+            }
+          },
+          {
+            "id": "step_two",
+            "op": "spiral_step",
+            "when": "two_steps",
+            "args": {
+              "center": "[0, 0]",
+              "inner": "0.05",
+              "outer": "0.8",
+              "start": "angle",
+              "angle": "angle",
+              "top": "top + riser",
+              "bottom": "[0.19, 0.19 + riser]"
+            }
+          },
+          {
+            "id": "step_tilted",
+            "op": "rotate",
+            "when": "tilt",
+            "args": {
+              "geometry": "spiral_step([0, 0], 0.05, 0.8, 0, angle, top, [0.02, 0.19])",
+              "center": "[0, 0, 0]",
+              "angle": "90",
+              "axis": "[1, 0, 0]"
+            }
+          }
+        ],
+        "opo::representations": [
+          {
+            "id": "model.medium",
+            "context": "model",
+            "lod": "medium",
+            "scale": {
+              "min_scale": 50,
+              "max_scale": 200
+            },
+            "source": "authored",
+            "ifc": {
+              "context": "Body",
+              "targetView": "MODEL_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "step",
+                "material": "material",
+                "part": "Step"
+              },
+              {
+                "geometry": "step_two",
+                "material": "material",
+                "part": "Step"
+              },
+              {
+                "geometry": "step_tilted",
+                "material": "material",
+                "part": "Step"
+              }
+            ]
+          }
+        ],
+        "opo::materials": {
+          "reinforced_concrete": {
+            "label": "Reinforced concrete",
+            "category": "concrete",
+            "colour": "#a9a69c",
+            "cut": {
+              "hatch": "reinforced_concrete"
+            },
+            "density": 2500,
+            "ifc_name": "Reinforced concrete"
+          }
+        },
+        "opo::hatches": {
+          "reinforced_concrete": {
+            "label": "Reinforced concrete",
+            "kind": "lines",
+            "scale_mode": "paper",
+            "lines": [
+              {
+                "angle": 45,
+                "origin": [0.0, 0.0],
+                "offset": [0, 0.0024]
+              },
+              {
+                "angle": 0,
+                "origin": [0.0, 0.0],
+                "offset": [0.0011, 0.0019],
+                "dashes": [0, -0.0027]
+              }
+            ]
+          }
+        },
+        "opo::ifc": {
+          "class": "IfcBuildingElementProxy",
+          "predefinedType": "\"NOTDEFINED\"",
+          "quantities": {
+            "Qto_BuildingElementProxyQuantities": {
+              "values": {},
+              "from_geometry": [
+                "NetVolume"
+              ]
+            }
+          },
+          "parameter_pset": "OPO_Parameters"
+        }
+      }
+    },
+    {
+      "path": "0ab4d6cb-44bc-5658-ac47-26ce8f7e4361",
+      "attributes": {
+        "opo::representation": "model.medium",
+        "usd::usdgeom::mesh": {
+          "points": [[0.05, 0.0, 0.34], [0.8, 0.0, 0.34], [0.05, 0.0, 0.02], [0.8, 0.0, 0.02], [0.049931477, 0.002616798, 0.34], [0.798903628, 0.041868765, 0.34], [0.049931477, 0.002616798, 0.04125], [0.798903628, 0.041868765, 0.04125], [0.049726095, 0.005226423, 0.34], [0.795617516, 0.083622771, 0.34], [0.049726095, 0.005226423, 0.0625], [0.795617516, 0.083622771, 0.0625], [0.049384417, 0.007821723, 0.34], [0.790150672, 0.125147572, 0.34], [0.049384417, 0.007821723, 0.08375], [0.790150672, 0.125147572, 0.08375], [0.04890738, 0.010395585, 0.34], [0.782518081, 0.166329353, 0.34], [0.04890738, 0.010395585, 0.105], [0.782518081, 0.166329353, 0.105], [0.048296291, 0.012940952, 0.34], [0.772740661, 0.207055236, 0.34], [0.048296291, 0.012940952, 0.12625], [0.772740661, 0.207055236, 0.12625], [0.047552826, 0.01545085, 0.34], [0.760845213, 0.247213595, 0.34], [0.047552826, 0.01545085, 0.1475], [0.760845213, 0.247213595, 0.1475], [0.046679021, 0.017918397, 0.34], [0.746864341, 0.28669436, 0.34], [0.046679021, 0.017918397, 0.16875], [0.746864341, 0.28669436, 0.16875], [0.045677273, 0.020336832, 0.34], [0.730836366, 0.325389314, 0.34], [0.045677273, 0.020336832, 0.19], [0.730836366, 0.325389314, 0.19]],
+          "faceVertexIndices": [0, 1, 5, 0, 5, 4, 2, 7, 3, 2, 6, 7, 3, 7, 5, 3, 5, 1, 6, 2, 0, 6, 0, 4, 4, 5, 9, 4, 9, 8, 6, 11, 7, 6, 10, 11, 7, 11, 9, 7, 9, 5, 10, 6, 4, 10, 4, 8, 8, 9, 13, 8, 13, 12, 10, 15, 11, 10, 14, 15, 11, 15, 13, 11, 13, 9, 14, 10, 8, 14, 8, 12, 12, 13, 17, 12, 17, 16, 14, 19, 15, 14, 18, 19, 15, 19, 17, 15, 17, 13, 18, 14, 12, 18, 12, 16, 16, 17, 21, 16, 21, 20, 18, 23, 19, 18, 22, 23, 19, 23, 21, 19, 21, 17, 22, 18, 16, 22, 16, 20, 20, 21, 25, 20, 25, 24, 22, 27, 23, 22, 26, 27, 23, 27, 25, 23, 25, 21, 26, 22, 20, 26, 20, 24, 24, 25, 29, 24, 29, 28, 26, 31, 27, 26, 30, 31, 27, 31, 29, 27, 29, 25, 30, 26, 24, 30, 24, 28, 28, 29, 33, 28, 33, 32, 30, 35, 31, 30, 34, 35, 31, 35, 33, 31, 33, 29, 34, 30, 28, 34, 28, 32, 2, 3, 1, 2, 1, 0, 35, 34, 32, 35, 32, 33]
+        },
+        "bsi::ifc::material": {
+          "code": "reinforced_concrete",
+          "uri": ""
+        }
+      }
+    }
+  ]
+}
