@@ -110,3 +110,16 @@ rules:
       severity: warning
       message: "Clear width below the active accessibility rule set."
 ```
+
+## Materials: where a density or a colour comes from (proposal 0071)
+
+In `styles/materials.yaml` the `density`, `thermal_conductivity` and `colour` of a material may be a plain value or `{value, source, status, note}` (statuses as in decision 0017). The build copies the source, status and note into `opo::provenance` at `materials.<id>.density`, `materials.<id>.thermal_conductivity` and `materials.<id>.colour` and keeps the plain value in `opo::materials`. A value that is not known is left out, never guessed: with no density an element's weight is not written. The colour is for display only (IFC surface style, never a hatch).
+
+```yaml
+steel:
+  label: Steel
+  category: steel
+  cut: { hatch: steel }
+  colour: { value: "#4a4f57", status: illustrative }
+  density: { value: 7850, source: en-10027-steel-density, status: typical }
+```
