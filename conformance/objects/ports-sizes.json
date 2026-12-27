@@ -1,0 +1,158 @@
+{
+ "suite": "objects",
+ "spec": "0.1",
+ "object": "../fixtures/examples/ports/port-ends",
+ "label": "Sizes and turn of a connection point (proposal 0066)",
+ "cases": [
+  {
+   "id": "default",
+   "note": "Seven ports: round, rectangular, a tray with a given up (made square, pointing down), upright (up falls back to +x), angled (up is +z made square to the direction), a trade size 22 mm with an outside diameter of 22.2 mm (nominal_size stays the trade size), and an old port with only nominal_size (all new fields null). direction is returned as a unit vector.",
+   "expected": {
+    "ports": {
+     "round_end": {
+      "nominal_size": 0.022,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "direction": [
+       1,
+       0,
+       0
+      ],
+      "shape": "round",
+      "diameter": 0.028,
+      "width": null,
+      "height": null,
+      "up": null
+     },
+     "rect_end": {
+      "nominal_size": 0.3,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "direction": [
+       1,
+       0,
+       0
+      ],
+      "shape": "rectangular",
+      "diameter": null,
+      "width": 0.3,
+      "height": 0.2,
+      "up": [
+       0,
+       0,
+       1
+      ]
+     },
+     "tray_end": {
+      "nominal_size": 0.3,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "direction": [
+       1,
+       0,
+       0
+      ],
+      "shape": "tray",
+      "diameter": null,
+      "width": 0.3,
+      "height": 0.06,
+      "up": [
+       0,
+       0,
+       -1
+      ]
+     },
+     "upright_end": {
+      "nominal_size": 0.3,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "direction": [
+       0,
+       0,
+       1
+      ],
+      "shape": "rectangular",
+      "diameter": null,
+      "width": 0.3,
+      "height": 0.2,
+      "up": [
+       1,
+       0,
+       0
+      ]
+     },
+     "angled_end": {
+      "nominal_size": 0.3,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "direction": [
+       1,
+       0,
+       1
+      ],
+      "shape": "rectangular",
+      "diameter": null,
+      "width": 0.3,
+      "height": 0.2,
+      "up": [
+       -0.7071067811865476,
+       0,
+       0.7071067811865476
+      ]
+     },
+     "trade_size_end": {
+      "nominal_size": 0.022,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "direction": [
+       0,
+       1,
+       0
+      ],
+      "shape": "round",
+      "diameter": 0.0222,
+      "width": null,
+      "height": null,
+      "up": null
+     },
+     "old_end": {
+      "nominal_size": 0.15,
+      "position": [
+       0,
+       0,
+       0
+      ],
+      "direction": [
+       0,
+       -1,
+       0
+      ],
+      "shape": null,
+      "diameter": null,
+      "width": null,
+      "height": null,
+      "up": null
+     }
+    }
+   }
+  }
+ ]
+}

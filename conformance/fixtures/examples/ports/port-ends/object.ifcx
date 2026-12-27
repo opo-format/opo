@@ -1,0 +1,139 @@
+{
+ "header": {
+  "id": "opo-format.org/examples/ports/port-ends/object.ifcx",
+  "ifcxVersion": "ifcx_alpha",
+  "dataVersion": "0.2.0",
+  "author": "opo-format.org",
+  "timestamp": "2026-11-23"
+ },
+ "imports": [
+  {
+   "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/ifc@v5a.ifcx"
+  },
+  {
+   "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/prop@v5a.ifcx"
+  },
+  {
+   "uri": "https://ifcx.dev/@openusd.org/usd@v1.ifcx"
+  },
+  {
+   "uri": "https://opo-format.org/schema/0.1/opo@v0.1.ifcx"
+  }
+ ],
+ "schemas": {},
+ "data": [
+  {
+   "path": "2498acc0-df0f-547b-a8ac-27e7f70b36d8"
+  },
+  {
+   "path": "2498acc0-df0f-547b-a8ac-27e7f70b36d8",
+   "attributes": {
+    "bsi::ifc::class": "IfcDuctFitting",
+    "opo::object": {
+     "id": "opo-format.org/examples/ports/port-ends",
+     "name": "Port ends",
+     "version": "0.1.0",
+     "opo": "0.1",
+     "license": "CC0-1.0",
+     "author": "OPO format contributors",
+     "description": "A test object with seven connection points: round, rectangular, tray, upright, angled, a trade size that differs from the outside diameter, and an old port with only nominal_size (proposal 0066).",
+     "tags": [
+      "ports",
+      "test"
+     ],
+     "references": []
+    },
+    "opo::parameters": [],
+    "opo::slots": [],
+    "opo::rules": {
+     "derived": [],
+     "checks": []
+    },
+    "opo::recipe": [],
+    "opo::representations": [],
+    "opo::ifc": {
+     "class": "IfcDuctFitting",
+     "predefinedType": "JUNCTION"
+    },
+    "opo::ports": [
+     {
+      "system_type": "DOMESTICCOLDWATER",
+      "flow_direction": "SOURCEANDSINK",
+      "port_type": "PIPE",
+      "position": "[0, 0, 0]",
+      "name": "round_end",
+      "nominal_size": "0.022",
+      "diameter": "0.028",
+      "shape": "\"round\"",
+      "direction": "[1, 0, 0]"
+     },
+     {
+      "system_type": "VENTILATION",
+      "flow_direction": "SOURCEANDSINK",
+      "port_type": "DUCT",
+      "position": "[0, 0, 0]",
+      "name": "rect_end",
+      "nominal_size": "0.3",
+      "width": "0.3",
+      "height": "0.2",
+      "direction": "[1, 0, 0]"
+     },
+     {
+      "system_type": "ELECTRICAL",
+      "flow_direction": "SOURCEANDSINK",
+      "port_type": "CABLECARRIER",
+      "position": "[0, 0, 0]",
+      "name": "tray_end",
+      "nominal_size": "0.3",
+      "shape": "\"tray\"",
+      "width": "0.3",
+      "height": "0.06",
+      "direction": "[1, 0, 0]",
+      "up": "[1, 0, -1]"
+     },
+     {
+      "system_type": "VENTILATION",
+      "flow_direction": "SOURCEANDSINK",
+      "port_type": "DUCT",
+      "position": "[0, 0, 0]",
+      "name": "upright_end",
+      "nominal_size": "0.3",
+      "width": "0.3",
+      "height": "0.2",
+      "direction": "[0, 0, 1]"
+     },
+     {
+      "system_type": "VENTILATION",
+      "flow_direction": "SOURCEANDSINK",
+      "port_type": "DUCT",
+      "position": "[0, 0, 0]",
+      "name": "angled_end",
+      "nominal_size": "0.3",
+      "width": "0.3",
+      "height": "0.2",
+      "direction": "[1, 0, 1]"
+     },
+     {
+      "system_type": "DOMESTICCOLDWATER",
+      "flow_direction": "SOURCEANDSINK",
+      "port_type": "PIPE",
+      "position": "[0, 0, 0]",
+      "name": "trade_size_end",
+      "nominal_size": "0.022",
+      "diameter": "0.0222",
+      "direction": "[0, 1, 0]"
+     },
+     {
+      "system_type": "VENTILATION",
+      "flow_direction": "SOURCEANDSINK",
+      "port_type": "DUCT",
+      "position": "[0, 0, 0]",
+      "name": "old_end",
+      "nominal_size": "0.15",
+      "direction": "[0, -1, 0]"
+     }
+    ]
+   }
+  }
+ ]
+}
