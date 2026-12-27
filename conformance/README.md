@@ -119,3 +119,5 @@ The fixture objects live in `fixtures/`, at the paths their ids name (`opo-forma
 | `grid-holes-face.json` | `fixtures/examples/grid/polygon-wall` | proposal 0032: holes on a polygon surface, in the frame of the face |
 
 When objects move to the library repository (migration phase 4), the fixtures stay here as copies under `conformance/fixtures/`.
+
+Sizes and turn of a connection point (proposal 0066) — `objects/ports-sizes.json` (fixture `examples/ports/port-ends`): seven ports (round, rectangular, a tray with a given `up`, upright, angled, a trade size that differs from the outside diameter, and an old port with only `nominal_size`) with `shape`, `diameter`, `width`, `height` and `up`. The runner of `expected.ports` above compares `nominal_size`, `position` and `direction`; the new fields are compared by the engine (`direction` is the raw expression here, a unit vector in the engine's `Evaluated::ports`).
