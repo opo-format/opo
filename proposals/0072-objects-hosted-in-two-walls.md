@@ -6,7 +6,13 @@ spec_version: "0.2"
 
 # 0072. Objects in two walls at a corner (corner windows)
 
-Draft for the owner's own yes. Not approved. Number 0072 was free on opo main on 27 Dec 2026.
+Approved by the maintainer on 27 Dec 2026 ("Agreed to everything"). Built in opo-rs (engine and IFC) and in the library (`window-corner`).
+
+## Changed after approval (27 Dec 2026)
+Wording and gaps only; the coordinator decided the third point under the maintainer's delegation, to be listed for him on 5 January 2027.
+- `corner.angle` is the angle on the side the object does not face (90 for a square outside corner, 270 for a square inside corner). The approved text said "on the object's side" with "below 180 is an outside corner", which did not fit; the ranges (30 to 150, 210 to 330) and the behaviour are as approved.
+- Wall order: the approved text did not say. The object faces the left of the first wall; the wrong order is refused with a message to swap `wall` and `wall2`, never swapped by the engine.
+- `corner.to_host2` is dropped. The object reads `corner.origin`, `corner.x` and `corner.x2` and writes both voids in its own frame; the engine places them. It can be added later without breaking any file.
 
 ## Summary
 A hosted object may be placed in **two walls that meet at a corner**. It cuts an opening in each wall and is one object with one set of values. The first use is a **corner window**: glass that runs round the outside corner of a building, with or without a post at the corner.
@@ -26,19 +32,21 @@ A scene object may name **two walls**: `wall` (as now) and `wall2`. Their paths 
 
 **Depth of the frame.** Each wall has its own thickness and layers. The object sets its frame depth and its seat in each wall from that wall's values: `host.*` for wall 1 and `host2.*` for wall 2, with `seat` (§4.6) read in each. A frame that is deeper than a wall is thick is refused with a warning, as for one host.
 
-**Outside and inside corner.** Both work. Which one it is follows from `corner.angle`, the angle between the walls on the object's side: below 180 degrees the corner points towards the object (an outside corner, the usual corner window), above 180 it points away (an inside corner, a glazed re-entrant corner). The object reads `corner.angle` and builds its post, mitre and glass from it. Only the origin changes (outer faces for an outside corner, inner faces for an inside corner).
+**Outside and inside corner.** Both work. Which one it is follows from `corner.angle`: **the angle between the two walls on the side the object does not face**, the side the walls enclose seen from the object. A square outside corner (the usual corner window, the object looks out of the room) has 90 degrees; below 180 degrees the corner points towards the object (an outside corner); above 180 it points away (an inside corner, a glazed re-entrant corner; a square one has 270). The object reads `corner.angle` and builds its mitre and glass from it. Only the origin changes (outer faces for an outside corner, inner faces for an inside corner).
+
+**Order of the walls.** The object faces the left of the first wall seen from the corner. If the second wall lies on the other side, the walls are named the wrong way round and the object is refused with a message that says to swap `wall` and `wall2`; the engine does not swap them itself.
 
 **When the corner changes.** If a wall is moved or turned so that the walls no longer meet at that corner, the angle leaves 30 to 150 (or 210 to 330 for an inside corner), a third wall joins there, or a wall becomes curved, the object is **refused with the message below**. It never falls back to one wall and never stays quietly in the other.
 
 ### What the object sees
 The object is evaluated in the frame of wall 1 (x along it, y through it, z up), as now. It also gets:
 - `host2.*`: the same values the second wall gives (`thickness`, `face_front`, `face_back`, `layers`, `base`, `height`), read as `host.*` is.
-- `corner.angle`: the inside angle between the two walls, in degrees, measured on the side the object faces. 90 is a square corner.
-- `corner.to_host2`: how the second wall's frame sits in the object's frame (a turn about the corner point by `180 - corner.angle` degrees and a shift), so a recipe may write geometry in either frame.
+- `corner.angle`: the angle between the two walls, in degrees, on the side the object does not face (see above). 90 is a square outside corner.
+- `corner.origin`, `corner.x` and `corner.x2`: the zero point in plan and the directions of the two walls away from the corner, in world coordinates, for an object that needs them. Both `void` and `void2` are written in the object's own frame (x along wall 1 away from the corner, y towards the side it faces); the engine does the turning.
 An object that does not declare `hosts2` (a list of host classes, as `hosts`) cannot be given `wall2`: refused, naming the object.
 
 ### The voids
-The object gives its `void` for wall 1 (as now) and, if it has `wall2`, a second geometry `void2` for wall 2, written in the object's own frame. The engine moves `void2` into the second wall's frame with `corner.to_host2` and applies it to wall 2 as it applies a void to any wall, after the joins and the cuts between elements (0009, 0011). Each wall loses what its void shares with it, layer by layer, and its plan, sections, elevations and quantities agree, as for one host. The corner mass of the walls inside both voids goes with them (a glass corner with no post); the object's own post, if it has one, is part of the object.
+The object gives its `void` for wall 1 (as now) and, if it has `wall2`, a second geometry `void2` for wall 2, written in the object's own frame. The engine places `void2` in the world with the same placement as the object and applies it to wall 2 as it applies a void to any wall, after the joins and the cuts between elements (0009, 0011). Each wall loses what its void shares with it, layer by layer, and its plan, sections, elevations and quantities agree, as for one host. The corner mass of the walls inside both voids goes with them (a glass corner with no post); the object's own post, if it has one, is part of the object.
 
 ### Drawings
 The object draws itself (plan, elevation, section, 3D) in its frame, as now; the engine shows it in both walls. Wall 2's own elevation and sections show the part of the object in it.
