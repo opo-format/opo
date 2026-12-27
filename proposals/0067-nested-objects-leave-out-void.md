@@ -6,7 +6,7 @@ spec_version: "0.2"
 
 # 0067. A nested object leaves out its void
 
-**Agreed by the coordinator, not yet by the maintainer.** Leave unmerged until the maintainer says yes (5 January 2027 at the latest).
+**Approved by the maintainer on 27 December 2026 ("Yes to all").**
 
 ## Summary
 `instance` places the geometry of a nested object. Today it also places every item the nested object marks `role: void` (the hole it would cut in a wall or roof) as if it were a body. This proposal says an instance leaves those items out. It lets an ordinary window (`window-casement`) stand inside another object, for example in the front wall of a dormer (library#776).
