@@ -1,0 +1,554 @@
+{
+ "suite": "objects",
+ "spec": "0.2",
+ "object": "../fixtures/examples/roofs/falls-solid",
+ "label": "Proposal 0064: a roof that falls to drain points and lines, as exact flat faces (falls_solid)",
+ "cases": [
+  {
+   "id": "one drain in the middle",
+   "values": {
+    "case": "centre"
+   },
+   "note": "10 x 10 m, drain at the centre, fall 0.02. Wedge 0.02 x 8 x 5^3 / 3 = 6.666667 m3. Roof 0.255 x 100 + 6.666667; membrane 0.005 x 100 = 0.5 (constant thickness); insulation 0.05 x 100 + 6.666667 = 11.666667; deck 0.2 x 100 = 20. The layers add up to the roof: 0.5 + 11.666667 + 20 = 32.166667.",
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "roof",
+       "solids": 1,
+       "volume": 32.166666667,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "membrane",
+       "solids": 1,
+       "volume": 0.5,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "insulation",
+       "solids": 1,
+       "volume": 11.666666667,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "deck",
+       "solids": 1,
+       "volume": 20.0,
+       "exact": true,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "drain in a corner",
+   "values": {
+    "case": "corner"
+   },
+   "note": "Drain at (5, 5): rise 0.02 max(5 - x, 5 - y), wedge 0.02 x 2 x 10^3 / 3 = 13.333333 m3; the planes of the two edges at the drain are degenerate and drop out.",
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "roof",
+       "solids": 1,
+       "volume": 38.833333333,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "membrane",
+       "solids": 1,
+       "volume": 0.5,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "insulation",
+       "solids": 1,
+       "volume": 18.333333333,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "deck",
+       "solids": 1,
+       "volume": 20.0,
+       "exact": true,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "two drains",
+   "values": {
+    "case": "two"
+   },
+   "note": "Drains at (-2.5, 0) and (2.5, 0): the ridge is the line x = 0 for |y| <= 2.5 and the funnels give one plane beyond it. Wedge 0.04 x 4 x (31.25 + 2.5^3 / 6) = 5.416667 m3; insulation 5 + 5.416667 = 10.416667.",
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "roof",
+       "solids": 1,
+       "volume": 30.916666667,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "membrane",
+       "solids": 1,
+       "volume": 0.5,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "insulation",
+       "solids": 1,
+       "volume": 10.416666667,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "deck",
+       "solids": 1,
+       "volume": 20.0,
+       "exact": true,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "slanted line",
+   "values": {
+    "case": "slant"
+   },
+   "note": "Gutter line from (-2, -2) to (2, 2) in the 10 x 10 m roof, with the two planes square to the line: the rise is 0 on the line and never negative, and it is 0.02 x sqrt 2 at (1, -1). Wedge by clipping each plane's cell and the centroid rule (an independent calculation): 5.223162 m3.",
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "roof",
+       "solids": 1,
+       "volume": 30.72316209,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "membrane",
+       "solids": 1,
+       "volume": 0.5,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "insulation",
+       "solids": 1,
+       "volume": 10.22316209,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "deck",
+       "solids": 1,
+       "volume": 20.0,
+       "exact": true,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "slanted line, no parallel edge",
+   "values": {
+    "case": "quad"
+   },
+   "note": "The same line in a quadrilateral of 86.5 m2 with no two edges parallel: wedge 4.089358 m3 (the same independent calculation).",
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "roof",
+       "solids": 1,
+       "volume": 26.146857837,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "membrane",
+       "solids": 1,
+       "volume": 0.4325,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "insulation",
+       "solids": 1,
+       "volume": 8.414357837,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "deck",
+       "solids": 1,
+       "volume": 17.3,
+       "exact": true,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "valley line edge to edge",
+   "values": {
+    "case": "valley"
+   },
+   "note": "A line from the left edge to the right edge at y = 0: two falls meeting in a valley, the end faces outside the outline. Wedge 2 x 0.02 x 10 x 5^2 / 2 = 5 m3, twice the wedge of a 10 x 5 m roof with a gutter line on one edge (2.5 m3 each).",
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "roof",
+       "solids": 1,
+       "volume": 30.5,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "membrane",
+       "solids": 1,
+       "volume": 0.5,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "insulation",
+       "solids": 1,
+       "volume": 10.0,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "deck",
+       "solids": 1,
+       "volume": 20.0,
+       "exact": true,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "gutter line on one edge",
+   "values": {
+    "case": "gutter"
+   },
+   "note": "A line along the bottom edge: one plane, rise 0.02 (y + 5), which is today's single fall. Wedge 0.02 x 10 x 50 = 10 m3, the loft of roof-flat with a fall of 0.02 over 10 m.",
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "roof",
+       "solids": 1,
+       "volume": 35.5,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "membrane",
+       "solids": 1,
+       "volume": 0.5,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "insulation",
+       "solids": 1,
+       "volume": 15.0,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "deck",
+       "solids": 1,
+       "volume": 20.0,
+       "exact": true,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "drain off centre, fall",
+   "values": {
+    "case": "off-centre-fall"
+   },
+   "note": "10 x 10 m roof from (0, 0), drain at (2, 5), fall 0.02: the edge x = 10 is level at 0.16 m, the edge x = 0 is 0.04 m between y = 3 and y = 7 and 0.10 m at the corners. Wedge 8.286667 m3.",
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "roof",
+       "solids": 1,
+       "volume": 33.786666667,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "membrane",
+       "solids": 1,
+       "volume": 0.5,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "insulation",
+       "solids": 1,
+       "volume": 13.286666667,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "deck",
+       "solids": 1,
+       "volume": 20.0,
+       "exact": true,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "drain off centre, rise",
+   "values": {
+    "case": "off-centre-rise"
+   },
+   "note": "The same drain with rise 0.10 m: every outline edge is level at 0.10 m; the faces fall 5 % (edge x = 0, 0.10 / 2 m), 1.25 % (x = 10, 0.10 / 8 m) and 2 % (the faces to y = 0 and y = 10, 0.10 / 5 m). Wedge 6.666667 m3.",
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "roof",
+       "solids": 1,
+       "volume": 32.166666667,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "membrane",
+       "solids": 1,
+       "volume": 0.5,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "insulation",
+       "solids": 1,
+       "volume": 11.666666667,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "deck",
+       "solids": 1,
+       "volume": 20.0,
+       "exact": true,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "L with a drain in each leg",
+   "values": {
+    "case": "l"
+   },
+   "note": "L of 10 x 4 m and 4 x 6 m (64 m2), drains at (7, 2) and (2, 7), fall 0.02: wedge 3.04 m3 (two rectangles, an independent calculation).",
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "roof",
+       "solids": 1,
+       "volume": 19.36,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "membrane",
+       "solids": 1,
+       "volume": 0.32,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "insulation",
+       "solids": 1,
+       "volume": 6.24,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "deck",
+       "solids": 1,
+       "volume": 12.8,
+       "exact": true,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "hole across a ridge",
+   "values": {
+    "case": "hole"
+   },
+   "note": "The two-drain roof with a 1 x 1 m hole from y = 1 to 2 across the ridge x = 0, cut straight down through every layer: area 99 m2, wedge 5.416667 - 0.045 = 5.371667 m3.",
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "roof",
+       "solids": 1,
+       "volume": 30.616666667,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "membrane",
+       "solids": 1,
+       "volume": 0.495,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "insulation",
+       "solids": 1,
+       "volume": 10.321666667,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "deck",
+       "solids": 1,
+       "volume": 19.8,
+       "exact": true,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "drain inside a hole",
+   "values": {
+    "case": "hole-in-low"
+   },
+   "note": "A low place inside a hole is a warning: the water has nowhere to go. The roof is built.",
+   "expected": {
+    "warnings": [
+     "inside a hole"
+    ],
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "roof",
+       "solids": 1,
+       "volume": 30.655,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "membrane",
+       "solids": 1,
+       "volume": 0.495,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "insulation",
+       "solids": 1,
+       "volume": 10.36,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "deck",
+       "solids": 1,
+       "volume": 19.8,
+       "exact": true,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "L with a drain in one leg",
+   "values": {
+    "case": "l-one"
+   },
+   "note": "The far end of the other leg cannot see the drain: refused, naming the place.",
+   "expected": {
+    "error": "has no drain it can fall to"
+   }
+  },
+  {
+   "id": "low place outside",
+   "values": {
+    "case": "outside"
+   },
+   "note": "A drain at (6, 0) is outside the 10 x 10 m outline.",
+   "expected": {
+    "error": "outside the outline"
+   }
+  },
+  {
+   "id": "two low places 0.5 mm apart",
+   "values": {
+    "case": "close"
+   },
+   "note": "Two low places closer than 1 mm: merge them.",
+   "expected": {
+    "error": "closer than 1 mm"
+   }
+  },
+  {
+   "id": "fall and rise",
+   "values": {
+    "case": "both"
+   },
+   "note": "Giving both is an error.",
+   "expected": {
+    "error": "not both"
+   }
+  },
+  {
+   "id": "a face steeper than 20 %",
+   "values": {
+    "case": "centre",
+    "fall_ratio": 0.25
+   },
+   "note": "A fall of 0.25 is a pitched roof.",
+   "expected": {
+    "error": "20 %"
+   }
+  }
+ ]
+}

@@ -96,6 +96,12 @@ A new recipe step to implement and conform to. Water running round a corner is l
 7. Accepted: an L with a drain in each leg (volumes by hand, ridge named); `rise` mode with an off-centre drain (edges level, face slopes 5 %, 1.25 %, 2 %, 2 %). Refused: an L with a drain in one leg (the far end named), low place outside, low place inside a hole (warning), two lows closer than 1 mm, `fall` and `rise` both given, a face steeper than 20 %.
 8. Default unchanged: the 492 library renders stay identical.
 
+## Notes from stage 2 (what the spec text fixes that this text left open)
+- **Arguments.** `falls_solid(outline, lows, top, [bottom], [fall], [rise], [holes], [layer], [draw])`. The layer variant is `layer: {kind, above, thickness}` with `kind` `"follow"`, `"taper"` or `"level"`; `min_thickness` is the `thickness` of the taper layer. `draw` (`"arrows"`, `"creases"`, `"lows"`) gives the plan marks as lines, from the same faces.
+- **The fall of each face is reported** by the fall arrows of the plan, which stand on the sloping faces the solid really has; the step has no other output.
+- **Faces need not be convex.** Where one funnel's face is cut by another funnel (a drain whose cone lies inside the face of another), a face can have a notch. The engine does not assume convex faces: it cuts exactly and merges the pieces, so such a face is one flat face with its true outline. The "every face is a convex polygon" of the text above holds for one low place and for the usual layouts.
+- **A low place that is a line** sees as a drain if the face can see any point of the line.
+
 ## Open questions
 1. Settled by the coordinator: the step is called `falls_solid`, one step; the layer variant is an argument of it.
 2. L-shaped roofs where some part cannot see a drain: water would have to run round a corner. Left for a later stage (straight-skeleton falls?).
