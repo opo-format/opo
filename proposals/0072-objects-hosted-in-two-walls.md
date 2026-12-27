@@ -8,6 +8,12 @@ spec_version: "0.2"
 
 Approved by the maintainer on 27 Dec 2026 ("Agreed to everything"). Built in opo-rs (engine and IFC) and in the library (`window-corner`).
 
+## Changed after approval (27 Dec 2026)
+Wording and gaps only; the coordinator decided the third point under the maintainer's delegation, to be listed for him on 5 January 2027.
+- `corner.angle` is the angle on the side the object does not face (90 for a square outside corner, 270 for a square inside corner). The approved text said "on the object's side" with "below 180 is an outside corner", which did not fit; the ranges (30 to 150, 210 to 330) and the behaviour are as approved.
+- Wall order: the approved text did not say. The object faces the left of the first wall; the wrong order is refused with a message to swap `wall` and `wall2`, never swapped by the engine.
+- `corner.to_host2` is dropped. The object reads `corner.origin`, `corner.x` and `corner.x2` and writes both voids in its own frame; the engine places them. It can be added later without breaking any file.
+
 ## Summary
 A hosted object may be placed in **two walls that meet at a corner**. It cuts an opening in each wall and is one object with one set of values. The first use is a **corner window**: glass that runs round the outside corner of a building, with or without a post at the corner.
 
