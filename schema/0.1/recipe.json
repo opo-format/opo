@@ -36,6 +36,7 @@
           "sweep",
           "loft",
           "spiral_step",
+          "falls_solid",
           "face",
           "revolve",
           "box",
@@ -497,6 +498,39 @@
               "propertyNames": {
                 "enum": [
                   "sections"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "op": {
+              "const": "falls_solid"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "args": {
+              "required": [
+                "outline",
+                "lows",
+                "top"
+              ],
+              "propertyNames": {
+                "enum": [
+                  "outline",
+                  "lows",
+                  "top",
+                  "bottom",
+                  "fall",
+                  "rise",
+                  "holes",
+                  "layer",
+                  "draw"
                 ]
               }
             }
