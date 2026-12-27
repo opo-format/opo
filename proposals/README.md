@@ -24,6 +24,8 @@ Changes to the standard move through stages 0–3 (`docs/workflow.md`, decision 
 | [0027](0027-exact-loft.md) | Exact loft: winders and other twisted solids | 2 (candidate) |
 | [0041](0041-roofs-over-curved-edges.md) | Roofs over curved edges: true cones | 2 (candidate) |
 | [0040](0040-overlap-area-of-two-polygons.md) | The area two polygons have in common | 2 (candidate) |
+| [0070](0070-instance-ifc-properties.md) | A project gives an element its own IFC properties, with their source | 2 (candidate) |
+| [0071](0071-material-density-and-colour-sources.md) | Source and status for a material's density and colour; colour written to IFC | 2 (candidate) |
 | [0068](0068-slab-opening-of-a-stair.md) | A stair gives the outline of the opening it needs in the floor above | 1 (draft) |
 | [0064](0064-flat-roof-falls-to-drains.md) | Falls to drain points and lines, as exact flat faces | 2 (candidate) |
 | [0060](0060-closed-polyhedron.md) | Flat-faced solids handed over as one closed solid, on request (`flat_solids`) | 2 (candidate) |
