@@ -74,9 +74,9 @@ No object changes in this proposal. After it, a new object `window-corner` (two 
 - The same at 120 degrees.
 - Width and `width2` set how far the opening reaches into each wall; the glass meets at the corner for any widths.
 - Walls of different thickness: the frame seats in each by that wall's own values.
-- Inside corner (angle above 180): the object builds and cuts both walls; the origin is at the inner faces.
+- Inside corner (angle 270 degrees): the object builds and cuts both walls; the origin is at the inner faces.
 - Moving one wall so that the corner opens: the object is refused, not fitted to one wall.
-- Refused cases: T-join, angle 20 degrees, curved wall, void too long, same wall twice, object without `hosts2`.
+- Refused cases: T-join, angle 20 degrees, angles 160, 200 and 340 degrees (between or beyond the two allowed ranges), curved wall, void too long, same wall twice, object without `hosts2`.
 - The corner stays closed above and below a window that does not reach the floor or the ceiling (layers and hatches run round it), and is open only between sill and head.
 - IFC: one window; two openings and one window; both walls cut in IfcOpenShell and in a second kernel.
 
