@@ -22,6 +22,29 @@ Because an `.opo` is already IFCX, IFC5 tools read its IFC data directly. For IF
 - The writer types a value by the IFC property template of the set where it knows it (a length in `Pset_DoorLiningProperties` is an `IfcPositiveLengthMeasure`, `PanelWidth` an `IfcNormalisedRatioMeasure`, `PanelOperation` an `IfcLabel` from an enumeration). Otherwise it types the value by the parameter's kind, and failing that by the JSON type of the value.
 - `opo check` warns when a listed name has both a key and a parameter and their values differ (the key's value is used).
 
+## Properties of an instance (proposal 0070)
+
+An instance of the project (a placed object, a wall, a slab, a roof, a covering, a curtain wall: any element of a project file) may carry its own IFC properties in the optional list `ifc_properties`, beside `values` and `inputs` (schema `ifc-properties.json`). They belong to the project, not to the library object: the same wall type has a fire rating in one building and none in the next. OPO never makes one up.
+
+**Entry.** `{set, name, value, source?, status?, note?}`, or `{set, name, remove: true}`. `set` and `name` are the property set and property names. `value` is text, a number, a boolean or a list of these. `source` is a reference id or free text; `status` is a word of decision 0017 or `project` (a decision of the project team). Values are SI (decision 0005): metres, square metres, kilograms, degrees, W/(m²K).
+
+**Names and types are checked.**
+- A *standard set* (name starts with `Pset_` or `Qto_`) must be defined by IFC 4.3 for the element's class, and the property must be in it; otherwise the entry is an error naming the element, the set and the property, and the near name when there is one. A `Qto_` set is refused: quantities are measured, never typed. The value is checked against the template (text, measure, boolean, enumeration word, list); a wrong type is an error, never converted.
+- A *custom set* (any other name) takes any property name; the type is the JSON type (text `IfcLabel`, number `IfcReal`, boolean `IfcBoolean`) or the entry's `type`. It may not be named `OPO_Parameters`.
+- Two entries with the same set and name on one instance are an error.
+
+**What wins.** For the same set and name the instance's entry replaces the object's property; the other properties of the set stay. `remove: true` leaves the object's property out. An entry may not be `null`.
+
+**How it is written.** Each entry is an `IfcPropertySingleValue` (or `IfcPropertyEnumeratedValue`, `IfcPropertyListValue`, by the template) in the element's property set, with the typed value and, in `Description`, `source: <source>; status: <status>` when either is given. In IFC 4 an entry whose set or property does not exist there with the same type is left out and named in a warning, never silently. An implementation that has the IFC 4 property templates does this; one that has only the IFC 4.3 templates writes the entry and says in a warning that it was checked against IFC 4.3 only. A set a class does not allow is an error. A custom set is valid in both versions.
+
+**Never filled in by OPO.** `FireRating`, `AcousticRating`, `ThermalTransmittance`, `SecurityRating`, `Status`, `Reference`, `SmokeStop`, `FireExit`, `CombustionBehaviour`, `SurfaceSpreadOfFlame`, `Compartmentation`, `HandicapAccessible`, `WaterproofingRating` and `ThermalResistance` are written only from what a person typed: an instance entry, or a text parameter of the object that is empty by default (empty means not stated; nothing is written). A library object that gives one of them a default value in `opo::ifc.properties`, or in a parameter that feeds it, is refused by `opo check`. If an instance entry and a typed-in object value differ, the instance wins and `opo check` warns, naming both. `opo check --sources` lists every entry whose status is `to_verify` and every entry without a source.
+
+**Units.** The unit assignment of the file names every unit the file uses: metre, square metre, cubic metre, radian and kilogram, and, for an entry of a transmittance, the derived unit W/(m²K). A reader never has to guess.
+
+**Pieces.** If an element is written as several IFC elements, each piece carries every entry.
+
+**What does not change.** A project without `ifc_properties` gives the IFC it gave before; objects, parameters, geometry, drawings and quantities are untouched.
+
 ## Wall quantities measured from the solid (proposal 0021)
 
 A wall's `opo::ifc.quantities` may list `GrossFootprintArea`, `NetFootprintArea`, `GrossSideArea`, `NetSideArea`, `GrossWeight` and `NetWeight` under `from_geometry`. Lengths are metres, areas square metres, weights kilograms. The **gross solid** is the wall after joins and before openings, niches and other cuts by its hosted objects; the **net solid** is the wall after them.
