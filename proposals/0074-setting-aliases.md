@@ -1,12 +1,12 @@
 ---
-stage: 1          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
+stage: 2          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
 issue: "#NN"
 spec_version: "0.2"
 ---
 
 # 0074. Old names of a setting keep working (aliases)
 
-Draft. It changes the standard, so it waits for the maintainer's own yes. No setting is renamed before that, and the pull request must not be merged before then.
+Approved by the maintainer on 2026-12-27 (his message "Agreed to everything", in reply to the coordinator's summary of this proposal). The engine part may now be built. Limit still in force: no library object lists a former name until Curva and Curva Lite have updated their engine to a version that reads `aliases`, so no setting is renamed yet (an older engine refuses an unknown field).
 
 ## Summary
 A parameter (a "setting") may list `aliases`: its former names. Wherever a value arrives from outside the object by name, the engine reads a value stored under a former name as the value of the current setting. Saved files, variants and nesting objects keep working after a setting is renamed, and the engine tells the application which names it translated so the application can rewrite them at the next save.
