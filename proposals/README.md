@@ -24,6 +24,7 @@ Changes to the standard move through stages 0–3 (`docs/workflow.md`, decision 
 | [0027](0027-exact-loft.md) | Exact loft: winders and other twisted solids | 2 (candidate) |
 | [0041](0041-roofs-over-curved-edges.md) | Roofs over curved edges: true cones | 2 (candidate) |
 | [0040](0040-overlap-area-of-two-polygons.md) | The area two polygons have in common | 2 (candidate) |
+| [0064](0064-flat-roof-falls-to-drains.md) | Falls to drain points and lines, as exact flat faces | 2 (candidate) |
 | [0060](0060-closed-polyhedron.md) | Flat-faced solids handed over as one closed solid, on request (`flat_solids`) | 2 (candidate) |
 | [0063](0063-spiral-step.md) | A spiral step: a sector with a flat top and an underside that rises with the angle | 2 (candidate) |
 | [0058](0058-added-solids-are-cut-with-their-host.md) | Added solids are cut with their host | 2 (candidate) |
