@@ -51,6 +51,10 @@ The reference point is the origin of the object's coordinates: the middle of the
 | `top_at` | the point of the top surface at the reference point (x, y, z) |
 | `thickness` | total thickness square to the slope |
 | `curved` | `true` for a face over an arc (a cone) |
+| `run_up` | distance along the slope from the reference point to the upper edge of the face (ridge, hip or valley) |
+| `run_down` | distance along the slope from the reference point to the lower edge of the face (eaves) |
+
+`run_up` and `run_down` were added after the first version (amendment, 2026-12-27) so that a dormer can refuse to stand where its own roof would pass the ridge. They are measured on the line up the slope through the reference point.
 
 All come from the same `roof_planes` result the roof's own slopes come from (proposal 0034), so they cannot disagree with the drawn roof. The object reads what it needs by inputs with `from:` as in 0048 (`from: "slope_angle"`, `from: "top_at"` …).
 

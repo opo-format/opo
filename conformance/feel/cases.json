@@ -1263,10 +1263,82 @@
    "note": "One ridge, from x = 3 to x = 7 at 3 tan 30."
   },
   {
-   "id": "roof-planes-arcs-concave-refused",
+   "id": "roof-planes-arcs-concave-cusp-refused",
    "expr": "roof_planes({start: [0, 0], closed: true, segments: [{line: {to: [4, 0]}}, {arc: {through: [3, 1], to: [4, 2]}}, {line: {to: [0, 2]}}]}, 30)",
    "expected": null,
-   "note": "A boundary that is not convex gives null for now."
+   "note": "An arc that doubles back on its neighbour (a turn of 180 degrees at the corner) gives null."
+  },
+  {
+   "id": "roof-planes-arcs-concave-bite-plan",
+   "expr": "sum(for s in roof_planes({start: [0, 0], closed: true, segments: [{line: {to: [4.5, 0]}}, {arc: {through: [6, 1.5], to: [7.5, 0]}}, {line: {to: [12, 0]}}, {line: {to: [12, 6]}}, {line: {to: [0, 6]}}]}, 30).slopes return s.plan_area)",
+   "expected": 68.46570826471148,
+   "note": "A 12 x 6 rectangle with a semicircular bite of radius 1.5 in its bottom edge (a concave arc, both corners turn left): 72 less half the disc."
+  },
+  {
+   "id": "roof-planes-arcs-concave-bite-surface",
+   "expr": "roof_planes({start: [0, 0], closed: true, segments: [{line: {to: [4.5, 0]}}, {arc: {through: [6, 1.5], to: [7.5, 0]}}, {line: {to: [12, 0]}}, {line: {to: [12, 6]}}, {line: {to: [0, 6]}}]}, 30).slopes[2].surface",
+   "expected": "cone",
+   "note": "The slope over a concave arc is a cone."
+  },
+  {
+   "id": "roof-planes-arcs-concave-bite-concave",
+   "expr": "roof_planes({start: [0, 0], closed: true, segments: [{line: {to: [4.5, 0]}}, {arc: {through: [6, 1.5], to: [7.5, 0]}}, {line: {to: [12, 0]}}, {line: {to: [12, 6]}}, {line: {to: [0, 6]}}]}, 30).slopes[2].concave",
+   "expected": true,
+   "note": "A cone over a concave arc rises away from its centre: concave is true."
+  },
+  {
+   "id": "roof-planes-arcs-concave-bite-apex",
+   "expr": "roof_planes({start: [0, 0], closed: true, segments: [{line: {to: [4.5, 0]}}, {arc: {through: [6, 1.5], to: [7.5, 0]}}, {line: {to: [12, 0]}}, {line: {to: [12, 6]}}, {line: {to: [0, 6]}}]}, 30).slopes[2].apex_height",
+   "expected": -0.8660254037844386,
+   "note": "The apex of a concave cone is below the eaves: -1.5 tan 30."
+  },
+  {
+   "id": "roof-planes-arcs-concave-bite-volume",
+   "expr": "sum(for s in roof_planes({start: [0, 0], closed: true, segments: [{line: {to: [4.5, 0]}}, {arc: {through: [6, 1.5], to: [7.5, 0]}}, {line: {to: [12, 0]}}, {line: {to: [12, 6]}}, {line: {to: [0, 6]}}]}, 30).slopes return s.volume)",
+   "expected": 43.73595436356478,
+   "note": "Volume under the roof above the eaves (checked against the sum of tan 30 times the distance to the boundary over a grid, to 1 %)."
+  },
+  {
+   "id": "roof-planes-arcs-concave-end-plan",
+   "expr": "sum(for s in roof_planes({start: [0, 0], closed: true, segments: [{line: {to: [10, 0]}}, {arc: {through: [9, 3], to: [10, 6]}}, {line: {to: [0, 6]}}]}, 30).slopes return s.plan_area)",
+   "expected": 55.91247228016792,
+   "note": "A 10 x 6 rectangle whose right end is a concave arc of radius 5 (it bulges 1 m into the building): 60 less the circle segment."
+  },
+  {
+   "id": "roof-planes-arcs-concave-end-apex",
+   "expr": "roof_planes({start: [0, 0], closed: true, segments: [{line: {to: [10, 0]}}, {arc: {through: [9, 3], to: [10, 6]}}, {line: {to: [0, 6]}}]}, 30).slopes[2].apex_height",
+   "expected": -2.8867513459481287,
+   "note": "-5 tan 30."
+  },
+  {
+   "id": "roof-planes-arcs-concave-end-volume",
+   "expr": "sum(for s in roof_planes({start: [0, 0], closed: true, segments: [{line: {to: [10, 0]}}, {arc: {through: [9, 3], to: [10, 6]}}, {line: {to: [0, 6]}}]}, 30).slopes return s.volume)",
+   "expected": 37.09879084572371,
+   "note": "Volume under the roof above the eaves."
+  },
+  {
+   "id": "roof-planes-arcs-concave-fillet-plan",
+   "expr": "sum(for s in roof_planes({start: [0, 0], closed: true, segments: [{line: {to: [8, 0]}}, {line: {to: [8, 4]}}, {line: {to: [5, 4]}}, {arc: {through: [4.292893218813452, 4.292893218813452], to: [4, 5]}}, {line: {to: [4, 8]}}, {line: {to: [0, 8]}}]}, 30).slopes return s.plan_area)",
+   "expected": 48.21460183660254,
+   "note": "An L whose inner corner is rounded by a concave arc of radius 1 that meets both sides without a corner: 48 + 1 - pi/4."
+  },
+  {
+   "id": "roof-planes-arcs-concave-fillet-volume",
+   "expr": "sum(for s in roof_planes({start: [0, 0], closed: true, segments: [{line: {to: [8, 0]}}, {line: {to: [8, 4]}}, {line: {to: [5, 4]}}, {arc: {through: [4.292893218813452, 4.292893218813452], to: [4, 5]}}, {line: {to: [4, 8]}}, {line: {to: [0, 8]}}]}, 30).slopes return s.volume)",
+   "expected": 25.88297672182033,
+   "note": "Volume under the roof above the eaves."
+  },
+  {
+   "id": "roof-planes-arcs-concave-clash-refused",
+   "expr": "roof_planes({start: [0, 0], closed: true, segments: [{line: {to: [2.5, 0]}}, {arc: {through: [6, 3.5], to: [9.5, 0]}}, {line: {to: [12, 0]}}, {line: {to: [12, 3]}}, {line: {to: [0, 3]}}]}, 30)",
+   "expected": null,
+   "note": "The circle of a concave arc that reaches another edge (a bite of radius 3.5 in a 3 m deep building) gives null."
+  },
+  {
+   "id": "roof-planes-arcs-concave-reflex-refused",
+   "expr": "roof_planes({start: [0, 0], closed: true, segments: [{line: {to: [8, 0]}}, {arc: {through: [10, 2], to: [8, 4]}}, {line: {to: [4, 4]}}, {line: {to: [4, 8]}}, {line: {to: [0, 8]}}]}, 30)",
+   "expected": null,
+   "note": "A corner that turns the other way beside an arc (a notch) gives null; only arcs may curve that way in this version."
   },
   {
    "id": "roof-planes-arcs-angles-plan",
@@ -1291,6 +1363,18 @@
    "expr": "roof_planes({start: [0, 0], closed: true, segments: [{line: {to: [4, 0]}}, {arc: {through: [6, 2], to: [4, 4]}}, {line: {to: [0, 4]}}]}, [30, 45, 30, 30])",
    "expected": null,
    "note": "A round end meets the long side without a corner, so the two cannot have different slopes: null."
+  },
+  {
+   "id": "roof-planes-arcs-outline-area",
+   "expr": "max(for s in roof_planes({start: [0, 0], closed: true, segments: [{line: {to: [4.5, 0]}}, {arc: {through: [6, 1.5], to: [7.5, 0]}}, {line: {to: [12, 0]}}, {line: {to: [12, 6]}}, {line: {to: [0, 6]}}]}, 30).slopes return abs(area(s.outline) - s.plan_area)) < 0.000001",
+   "expected": true,
+   "note": "The outline of every slope (the eaves edge and its ridges, conic ridges as splines) encloses exactly the plan area of the slope (stage 3d)."
+  },
+  {
+   "id": "overlap-area-closed-curve",
+   "expr": "abs(overlap_area({start: [0, 0], closed: true, segments: [{line: {to: [4, 0]}}, {arc: {through: [2, 2], to: [0, 0]}}]}, [[-1, -1], [5, -1], [5, 3], [-1, 3]]) - 2 * 3.141592653589793) < 0.000001",
+   "expected": true,
+   "note": "A closed curve is a polygon of chords: a half disc of radius 2 lies wholly in the square, so the overlap is its area."
   }
  ]
 }
