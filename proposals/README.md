@@ -24,6 +24,8 @@ Changes to the standard move through stages 0–3 (`docs/workflow.md`, decision 
 | [0027](0027-exact-loft.md) | Exact loft: winders and other twisted solids | 2 (candidate) |
 | [0041](0041-roofs-over-curved-edges.md) | Roofs over curved edges: true cones | 2 (candidate) |
 | [0040](0040-overlap-area-of-two-polygons.md) | The area two polygons have in common | 2 (candidate) |
+| [0070](0070-instance-ifc-properties.md) | A project gives an element its own IFC properties, with their source | 2 (candidate) |
+| [0071](0071-material-density-and-colour-sources.md) | Source and status for a material's density and colour; colour written to IFC | 2 (candidate) |
 | [0068](0068-slab-opening-of-a-stair.md) | A stair gives the outline of the opening it needs in the floor above | 1 (draft) |
 | [0064](0064-flat-roof-falls-to-drains.md) | Falls to drain points and lines, as exact flat faces | 2 (candidate) |
 | [0060](0060-closed-polyhedron.md) | Flat-faced solids handed over as one closed solid, on request (`flat_solids`) | 2 (candidate) |
@@ -56,5 +58,6 @@ Changes to the standard move through stages 0–3 (`docs/workflow.md`, decision 
 | [0011](0011-cuts-between-elements.md) | Cuts between elements: who keeps the space | 2 (candidate) |
 | [0010](0010-layers-wrap-openings-and-ends.md) | Wall layers wrap round openings and wall ends | 2 (candidate) |
 | [0009](0009-choose-how-walls-meet.md) | Choose how walls meet: not joined, mitre or butt | 2 (candidate) |
+| [0074](0074-setting-aliases.md) | Old names of a setting keep working (aliases) | 2 (candidate) |
 | [0072](0072-objects-hosted-in-two-walls.md) | Objects in two walls at a corner (corner windows) | 1 (draft) |
 | [0073](0073-host-curvature.md) | The host says whether the wall is curved | 1 (draft) |
