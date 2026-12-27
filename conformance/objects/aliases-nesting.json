@@ -1,0 +1,78 @@
+{
+  "suite": "objects",
+  "spec": "0.1",
+  "object": "../fixtures/examples/aliases/nesting",
+  "label": "A nesting object passes a value and an option under the nested object's former names (proposal 0074 item 3)",
+  "cases": [
+    {
+      "id": "nested-t-0.4",
+      "values": {
+        "t": 0.4
+      },
+      "expected": {
+        "derived": {
+          "t_twice": 0.8
+        },
+        "renamed": [
+          {
+            "alias": "wall_thickness",
+            "name": "sheet_thickness",
+            "object": "opo-format.org/examples/aliases/sheet"
+          },
+          {
+            "option_alias": "shiny",
+            "option": "gloss",
+            "name": "finish",
+            "object": "opo-format.org/examples/aliases/sheet"
+          }
+        ],
+        "warnings": [],
+        "geometry": {
+          "model.medium": [
+            {
+              "geometry": "inner",
+              "solids": 1,
+              "volume": 0.4,
+              "tolerance": 1e-06
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "nested-t-0.6",
+      "values": {
+        "t": 0.6
+      },
+      "expected": {
+        "derived": {
+          "t_twice": 1.2
+        },
+        "renamed": [
+          {
+            "alias": "wall_thickness",
+            "name": "sheet_thickness",
+            "object": "opo-format.org/examples/aliases/sheet"
+          },
+          {
+            "option_alias": "shiny",
+            "option": "gloss",
+            "name": "finish",
+            "object": "opo-format.org/examples/aliases/sheet"
+          }
+        ],
+        "warnings": [],
+        "geometry": {
+          "model.medium": [
+            {
+              "geometry": "inner",
+              "solids": 1,
+              "volume": 0.6,
+              "tolerance": 1e-06
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

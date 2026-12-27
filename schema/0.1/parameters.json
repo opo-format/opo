@@ -192,6 +192,29 @@
           "additionalProperties": {
             "type": "string"
           }
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "$ref": "https://opo-format.org/schema/0.1/common.json#/$defs/name"
+          },
+          "uniqueItems": true,
+          "description": "Former names of this setting, most recent first (proposal 0074). A value that arrives from outside the object under one of them is read as the value of this setting. Formulas and provenance use the current name only. An alias is not the name of a parameter, slot, derived value or named value of the object, and is listed under one setting only (checked by `opo check`, not by this schema)."
+        },
+        "option_aliases": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "A choice parameter only (proposal 0074): a map from a former option value to a current option. A value that is not an option but is a key here is read as that option. A key is not a current option; its value is one (checked by `opo check`)."
+        },
+        "retired_names": {
+          "type": "array",
+          "items": {
+            "$ref": "https://opo-format.org/schema/0.1/common.json#/$defs/name"
+          },
+          "uniqueItems": true,
+          "description": "Names that were dropped because the meaning of the setting changed (proposal 0074). No parameter, slot, derived value, named value or alias of the object takes one (checked by `opo check`), and a value given under one is ignored with a warning."
         }
       },
       "allOf": [

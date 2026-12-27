@@ -1,0 +1,308 @@
+{
+  "suite": "objects",
+  "spec": "0.1",
+  "object": "../fixtures/examples/aliases/sheet",
+  "label": "Old names of a setting keep working (proposal 0074)",
+  "cases": [
+    {
+      "id": "default",
+      "note": "No alias is used: nothing is renamed and nothing is said.",
+      "values": {},
+      "expected": {
+        "derived": {
+          "double": 0.004,
+          "glossy": false
+        },
+        "renamed": [],
+        "warnings": [],
+        "geometry": {
+          "model.medium": [
+            {
+              "geometry": "body",
+              "solids": 1,
+              "volume": 0.002,
+              "tolerance": 1e-06
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "former-name",
+      "note": "A value under a former name is the value of the setting (proposal 0074 item 3).",
+      "values": {
+        "wall_thickness": 0.003
+      },
+      "expected": {
+        "derived": {
+          "double": 0.006,
+          "glossy": false
+        },
+        "renamed": [
+          {
+            "alias": "wall_thickness",
+            "name": "sheet_thickness"
+          }
+        ],
+        "warnings": [],
+        "geometry": {
+          "model.medium": [
+            {
+              "geometry": "body",
+              "solids": 1,
+              "volume": 0.003,
+              "tolerance": 1e-06
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "older-former-name",
+      "values": {
+        "wall_t": 0.005
+      },
+      "expected": {
+        "derived": {
+          "double": 0.01,
+          "glossy": false
+        },
+        "renamed": [
+          {
+            "alias": "wall_t",
+            "name": "sheet_thickness"
+          }
+        ],
+        "warnings": [],
+        "geometry": {
+          "model.medium": [
+            {
+              "geometry": "body",
+              "solids": 1,
+              "volume": 0.005,
+              "tolerance": 1e-06
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "current-name-wins",
+      "note": "Both names, different values: the current name wins and one warning says so (item 5).",
+      "values": {
+        "sheet_thickness": 0.004,
+        "wall_thickness": 0.009
+      },
+      "expected": {
+        "derived": {
+          "double": 0.008,
+          "glossy": false
+        },
+        "renamed": [],
+        "warnings": [
+          "alias_ignored"
+        ],
+        "geometry": {
+          "model.medium": [
+            {
+              "geometry": "body",
+              "solids": 1,
+              "volume": 0.004,
+              "tolerance": 1e-06
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "both-names-same-value",
+      "note": "Both names, the same value: nothing is reported.",
+      "values": {
+        "sheet_thickness": 0.004,
+        "wall_thickness": 0.004
+      },
+      "expected": {
+        "derived": {
+          "double": 0.008,
+          "glossy": false
+        },
+        "renamed": [],
+        "warnings": [],
+        "geometry": {
+          "model.medium": [
+            {
+              "geometry": "body",
+              "solids": 1,
+              "volume": 0.004,
+              "tolerance": 1e-06
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "two-aliases-first-listed-wins",
+      "note": "Two aliases, no current name: the one listed first wins (item 6).",
+      "values": {
+        "wall_t": 0.005,
+        "wall_thickness": 0.003
+      },
+      "expected": {
+        "derived": {
+          "double": 0.006,
+          "glossy": false
+        },
+        "renamed": [
+          {
+            "alias": "wall_thickness",
+            "name": "sheet_thickness"
+          }
+        ],
+        "warnings": [
+          "alias_ignored"
+        ],
+        "geometry": {
+          "model.medium": [
+            {
+              "geometry": "body",
+              "solids": 1,
+              "volume": 0.003,
+              "tolerance": 1e-06
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "two-aliases-same-value",
+      "values": {
+        "wall_t": 0.003,
+        "wall_thickness": 0.003
+      },
+      "expected": {
+        "derived": {
+          "double": 0.006,
+          "glossy": false
+        },
+        "renamed": [
+          {
+            "alias": "wall_thickness",
+            "name": "sheet_thickness"
+          }
+        ],
+        "warnings": [],
+        "geometry": {
+          "model.medium": [
+            {
+              "geometry": "body",
+              "solids": 1,
+              "volume": 0.003,
+              "tolerance": 1e-06
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "former-option",
+      "note": "A value that is not an option but an option alias is read as that option (item 8).",
+      "values": {
+        "finish": "shiny"
+      },
+      "expected": {
+        "derived": {
+          "double": 0.004,
+          "glossy": true
+        },
+        "renamed": [
+          {
+            "option_alias": "shiny",
+            "option": "gloss",
+            "name": "finish"
+          }
+        ],
+        "warnings": [],
+        "geometry": {
+          "model.medium": [
+            {
+              "geometry": "body",
+              "solids": 1,
+              "volume": 0.002,
+              "tolerance": 1e-06
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "current-option",
+      "values": {
+        "finish": "gloss"
+      },
+      "expected": {
+        "derived": {
+          "double": 0.004,
+          "glossy": true
+        },
+        "renamed": [],
+        "warnings": [],
+        "geometry": {
+          "model.medium": [
+            {
+              "geometry": "body",
+              "solids": 1,
+              "volume": 0.002,
+              "tolerance": 1e-06
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "saved-by-an-application-saved-by-an-application-old-names",
+      "note": "The variant of the layer `saved-by-an-application` (the id of a variant case is the layer and the type name): what a variant or preset saved by an application holds (item 9).",
+      "values": {
+        "wall_thickness": 0.003,
+        "finish": "shiny"
+      },
+      "expected": {
+        "derived": {
+          "double": 0.006,
+          "glossy": true
+        },
+        "renamed": [
+          {
+            "alias": "wall_thickness",
+            "name": "sheet_thickness"
+          },
+          {
+            "option_alias": "shiny",
+            "option": "gloss",
+            "name": "finish"
+          }
+        ],
+        "warnings": [],
+        "geometry": {
+          "model.medium": [
+            {
+              "geometry": "body",
+              "solids": 1,
+              "volume": 0.003,
+              "tolerance": 1e-06
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "option-that-is-neither",
+      "values": {
+        "finish": "satin"
+      },
+      "expected": {
+        "error": true
+      },
+      "note": "Not an option and not an option alias: refused as before."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "suite": "objects",
+  "spec": "0.1",
+  "object": "../fixtures/examples/aliases/retired",
+  "label": "A retired name is ignored (proposal 0074 item 10a)",
+  "cases": [
+    {
+      "id": "value-under-a-retired-name",
+      "values": {
+        "span": 0.5
+      },
+      "expected": {
+        "derived": {
+          "double": 0.004
+        },
+        "renamed": [],
+        "warnings": [
+          "span"
+        ],
+        "geometry": {
+          "model.medium": [
+            {
+              "geometry": "body",
+              "solids": 1,
+              "volume": 0.002,
+              "tolerance": 1e-06
+            }
+          ]
+        }
+      },
+      "note": "The value is ignored; the warning names `span` and says the name is retired."
+    },
+    {
+      "id": "no-retired-name-given",
+      "values": {},
+      "expected": {
+        "derived": {
+          "double": 0.004
+        },
+        "renamed": [],
+        "warnings": [],
+        "geometry": {
+          "model.medium": [
+            {
+              "geometry": "body",
+              "solids": 1,
+              "volume": 0.002,
+              "tolerance": 1e-06
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

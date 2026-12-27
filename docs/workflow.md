@@ -69,6 +69,8 @@ A proposal can be withdrawn or rejected at any stage; the file stays, with the r
 
 Changing a stable object's parameters in a breaking way bumps its major version.
 
+**Renaming a setting** (proposal 0074, spec §4.2). A rename in the library is its own pull request ("Mechanical changes go in their own pull request"): it states the old and the new name and adds the old name to the setting's `aliases` in the same pull request. It says why the meaning, the reference point and the unit are unchanged; `opo check` cannot see that, so review decides. A setting whose meaning, reference point or unit changed gets a new name and no alias, and its old name goes into `retired_names`. For a stable object, a rename with an alias is not a breaking change and needs no major version; removing an alias, or changing what a setting means, is breaking. An alias stays for the whole life of the major version in which the rename was made and is removed only in a major version, with a line in the changelog. No alias is added before the applications named in the release notes use an engine that reads `aliases`: an older engine refuses an object that has the field, so the library's `opo-version` pin moves first.
+
 ## Commands
 
 Each repository has a `justfile`, so humans and agents run the same commands:

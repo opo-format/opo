@@ -1,0 +1,118 @@
+{
+  "suite": "aliases-check",
+  "spec": "0.1",
+  "label": "What `opo check` says about aliases, option aliases and retired names (proposal 0074)",
+  "valid": [
+    "../fixtures/examples/aliases/sheet",
+    "../fixtures/examples/aliases/retired",
+    "../fixtures/examples/aliases/panel"
+  ],
+  "invalid": [
+    {
+      "id": "alias-is-a-setting",
+      "object": "invalid/alias-is-a-setting",
+      "names": [
+        "width",
+        "sheet_thickness"
+      ]
+    },
+    {
+      "id": "alias-is-a-slot",
+      "object": "invalid/alias-is-a-slot",
+      "names": [
+        "span",
+        "sheet_thickness"
+      ]
+    },
+    {
+      "id": "alias-is-a-derived-value",
+      "object": "invalid/alias-is-a-derived-value",
+      "names": [
+        "span",
+        "sheet_thickness"
+      ]
+    },
+    {
+      "id": "alias-is-a-named-value",
+      "object": "invalid/alias-is-a-named-value",
+      "names": [
+        "span",
+        "sheet_thickness"
+      ]
+    },
+    {
+      "id": "alias-under-two-settings",
+      "object": "invalid/alias-under-two-settings",
+      "names": [
+        "wall_t",
+        "sheet_thickness",
+        "width"
+      ]
+    },
+    {
+      "id": "option-alias-is-an-option",
+      "object": "invalid/option-alias-is-an-option",
+      "names": [
+        "matt",
+        "finish"
+      ]
+    },
+    {
+      "id": "option-alias-points-nowhere",
+      "object": "invalid/option-alias-points-nowhere",
+      "names": [
+        "shiny",
+        "satin",
+        "finish"
+      ]
+    },
+    {
+      "id": "retired-name-taken-by-a-setting",
+      "object": "invalid/retired-name-taken-by-a-setting",
+      "names": [
+        "finish",
+        "width"
+      ]
+    },
+    {
+      "id": "retired-name-taken-by-a-slot",
+      "object": "invalid/retired-name-taken-by-a-slot",
+      "names": [
+        "span",
+        "width"
+      ]
+    },
+    {
+      "id": "retired-name-taken-by-a-derived-value",
+      "object": "invalid/retired-name-taken-by-a-derived-value",
+      "names": [
+        "double",
+        "width"
+      ]
+    },
+    {
+      "id": "retired-name-taken-by-a-named-value",
+      "object": "invalid/retired-name-taken-by-a-named-value",
+      "names": [
+        "span",
+        "width"
+      ]
+    },
+    {
+      "id": "retired-name-taken-by-an-alias",
+      "object": "invalid/retired-name-taken-by-an-alias",
+      "names": [
+        "wall_t",
+        "sheet_thickness",
+        "width"
+      ]
+    },
+    {
+      "id": "formula-uses-an-alias",
+      "object": "invalid/formula-uses-an-alias",
+      "names": [
+        "wall_thickness"
+      ]
+    }
+  ]
+}
