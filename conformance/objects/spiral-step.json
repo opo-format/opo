@@ -1,0 +1,102 @@
+{
+ "suite": "objects",
+ "spec": "0.2",
+ "object": "../fixtures/examples/solids/spiral-step",
+ "label": "Proposal 0063: a spiral step, a ring sector with a flat top and an underside that rises with the angle",
+ "cases": [
+  {
+   "id": "default",
+   "note": "Inner radius 0.05 m, outer 0.8 m, 24 degrees, top 0.34 m, underside 0.02 m at the first edge and 0.19 m at the second: (0.8^2 - 0.05^2) / 2 x 24 degrees in radians x (0.34 - 0.105) = 0.31875 x 0.418879 x 0.235 = 0.03137666 m3.",
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "step",
+       "solids": 1,
+       "volume": 0.03137666,
+       "exact": true,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "clockwise",
+   "values": {
+    "angle": -24
+   },
+   "note": "The same step turned the other way has the same volume.",
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "step",
+       "solids": 1,
+       "volume": 0.03137666,
+       "exact": true,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "two steps",
+   "values": {
+    "two_steps": true
+   },
+   "note": "A second step of the same shape, one riser (0.17 m) higher, starting where the first ends: 0.031377 m3 more, the two meeting along a radial edge with no shared space.",
+   "expected": {
+    "geometry": {
+     "model.medium": [
+      {
+       "geometry": "step",
+       "solids": 1,
+       "volume": 0.03137666,
+       "exact": true,
+       "tolerance": 1e-06
+      },
+      {
+       "geometry": "step_two",
+       "solids": 1,
+       "volume": 0.03137666,
+       "exact": true,
+       "tolerance": 1e-06
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "no sweep",
+   "values": {
+    "angle": 0
+   },
+   "note": "A step with no angle is refused, naming the step.",
+   "expected": {
+    "error": "spiral_step"
+   }
+  },
+  {
+   "id": "top below the underside",
+   "values": {
+    "top": 0.1
+   },
+   "note": "A top below the underside at its far edge is refused, naming the step.",
+   "expected": {
+    "error": "spiral_step"
+   }
+  },
+  {
+   "id": "tilted",
+   "values": {
+    "tilt": true
+   },
+   "note": "A turn about a horizontal axis would tilt the step: refused, naming the step (decision 0029); a spiral step is only moved, turned about a vertical axis or mirrored in a vertical plane.",
+   "expected": {
+    "error": "spiral step"
+   }
+  }
+ ]
+}

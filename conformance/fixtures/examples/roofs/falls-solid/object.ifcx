@@ -1,0 +1,622 @@
+{
+  "header": {
+    "id": "opo-format.org/examples/roofs/falls-solid/object.ifcx",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "opo-format.org",
+    "timestamp": "2026-12-27"
+  },
+  "imports": [
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/ifc@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/prop@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@openusd.org/usd@v1.ifcx"
+    },
+    {
+      "uri": "https://opo-format.org/schema/0.1/opo@v0.1.ifcx"
+    }
+  ],
+  "schemas": {},
+  "data": [
+    {
+      "path": "76b9f999-10a5-5ff2-adac-b10930683a90",
+      "children": {
+        "Model_roof_1": "23f12ef4-c29a-5f85-af8a-90525ca382ba",
+        "Plan_edges_1": "c9787fc7-7747-5ba3-8b5f-55584fd7e1d6",
+        "Plan_creases_1": "0fea7f7c-bdda-5cf8-aff4-486865bf2687",
+        "Plan_creases_2": "8b84ef88-30ee-538f-849e-d2572cfdb293",
+        "Plan_creases_3": "5bfa8413-9860-586d-babd-d50c9b2a33b2",
+        "Plan_creases_4": "677ea5b3-f979-591e-9dae-9d857a374c6c",
+        "Plan_arrows_1": "bd39e25d-e389-5fbe-91a0-5f2d0c75f3eb",
+        "Plan_arrows_2": "02b23bbd-d659-5963-bfd5-248a360ccd50",
+        "Plan_arrows_3": "76e0c56c-d9f6-53e7-be31-7c4ca6055b4a",
+        "Plan_arrows_4": "6e7b4675-86f8-5c86-9f71-6c592f3de8e4",
+        "Plan_arrows_5": "60037317-57bd-5123-9ba5-722b1c7082f4",
+        "Plan_arrows_6": "d76a40c1-4ab5-5d66-8eaf-a5cbe5944752",
+        "Plan_arrows_7": "38869438-6a3a-5592-b1c9-be5e2c36b307",
+        "Plan_arrows_8": "9924a161-447b-5e64-8e28-11ad727ca6ce",
+        "Plan_drains_1": "d8f2e986-e239-5b56-a124-d22d02e798a7",
+        "Plan_drains_2": "6e3f9db1-5fda-5edf-ab21-7a82787242ea",
+        "Plan_drains_3": "dca0a99f-3b8f-5cdf-9a87-9b732850fe71"
+      },
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcRoof",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcRoof"
+        },
+        "bsi::ifc::prop::Name": "Falls to drains (conformance example)",
+        "bsi::ifc::prop::TypeName": "Falls to drains (conformance example)",
+        "opo::object": {
+          "id": "opo-format.org/examples/roofs/falls-solid",
+          "name": "Falls to drains (conformance example)",
+          "version": "0.1.0",
+          "opo": "0.1",
+          "license": "CC0-1.0",
+          "author": "OPO format contributors",
+          "description": "Conformance fixture for proposal 0064: a flat roof whose top falls to drain points and lines, as exact flat faces. The parameter case picks the outline, the low places and the fall.",
+          "tags": [
+            "conformance"
+          ],
+          "references": []
+        },
+        "opo::parameters": [
+          {
+            "name": "case",
+            "type": "text",
+            "default": "centre",
+            "label": "Case",
+            "group": "Size"
+          },
+          {
+            "name": "fall_ratio",
+            "type": "number",
+            "default": 0.02,
+            "label": "Fall",
+            "group": "Size",
+            "limits": {
+              "min": 0,
+              "max": 1
+            }
+          }
+        ],
+        "opo::rules": {
+          "derived": [
+            {
+              "name": "top_z",
+              "expr": "0.255"
+            },
+            {
+              "name": "bottom_z",
+              "expr": "0"
+            },
+            {
+              "name": "outline",
+              "expr": "if case = \"l\" or case = \"l-one\" then [[0, 0], [10, 0], [10, 4], [4, 4], [4, 10], [0, 10]] else if case = \"off-centre-rise\" or case = \"off-centre-fall\" then [[0, 0], [10, 0], [10, 10], [0, 10]] else if case = \"quad\" then [[-5, -5], [5, -4], [4, 5], [-6, 3]] else [[-5, -5], [5, -5], [5, 5], [-5, 5]]"
+            },
+            {
+              "name": "lows",
+              "expr": "if case = \"corner\" then [[5, 5]] else if case = \"two\" or case = \"hole\" or case = \"hole-in-low\" then [[-2.5, 0], [2.5, 0]] else if case = \"slant\" or case = \"quad\" then [[[-2, -2], [2, 2]]] else if case = \"valley\" then [[[-5, 0], [5, 0]]] else if case = \"gutter\" then [[[-5, -5], [5, -5]]] else if case = \"l\" then [[7, 2], [2, 7]] else if case = \"l-one\" then [[7, 2]] else if case = \"off-centre-rise\" or case = \"off-centre-fall\" then [[2, 5]] else if case = \"outside\" then [[6, 0]] else if case = \"close\" then [[0, 0], [0.0005, 0]] else [[0, 0]]"
+            },
+            {
+              "name": "holes",
+              "expr": "if case = \"hole\" then [[[-0.5, 1], [0.5, 1], [0.5, 2], [-0.5, 2]]] else if case = \"hole-in-low\" then [[[-3, -0.5], [-2, -0.5], [-2, 0.5], [-3, 0.5]]] else []"
+            },
+            {
+              "name": "fall_given",
+              "expr": "if case = \"off-centre-rise\" then null else fall_ratio"
+            },
+            {
+              "name": "rise_given",
+              "expr": "if case = \"off-centre-rise\" or case = \"both\" then 0.1 else null"
+            }
+          ]
+        },
+        "opo::recipe": [
+          {
+            "id": "roof",
+            "op": "falls_solid",
+            "args": {
+              "outline": "outline",
+              "lows": "lows",
+              "top": "top_z",
+              "fall": "fall_given",
+              "rise": "rise_given",
+              "holes": "holes",
+              "bottom": "bottom_z"
+            }
+          },
+          {
+            "id": "membrane",
+            "op": "falls_solid",
+            "args": {
+              "outline": "outline",
+              "lows": "lows",
+              "top": "top_z",
+              "fall": "fall_given",
+              "rise": "rise_given",
+              "holes": "holes",
+              "layer": "{kind: \"follow\", above: 0, thickness: 0.005}"
+            }
+          },
+          {
+            "id": "insulation",
+            "op": "falls_solid",
+            "args": {
+              "outline": "outline",
+              "lows": "lows",
+              "top": "top_z",
+              "fall": "fall_given",
+              "rise": "rise_given",
+              "holes": "holes",
+              "layer": "{kind: \"taper\", above: 0.005, thickness: 0.05}"
+            }
+          },
+          {
+            "id": "deck",
+            "op": "falls_solid",
+            "args": {
+              "outline": "outline",
+              "lows": "lows",
+              "top": "top_z",
+              "fall": "fall_given",
+              "rise": "rise_given",
+              "holes": "holes",
+              "layer": "{kind: \"level\", above: 0.055, thickness: 0.2}"
+            }
+          },
+          {
+            "id": "edges",
+            "op": "boundary_curves",
+            "plane": "xy",
+            "args": {
+              "region": "difference(polygon(outline), region(holes))"
+            }
+          },
+          {
+            "id": "arrows",
+            "op": "falls_solid",
+            "plane": "xy",
+            "args": {
+              "outline": "outline",
+              "lows": "lows",
+              "top": "top_z",
+              "fall": "fall_given",
+              "rise": "rise_given",
+              "holes": "holes",
+              "draw": "\"arrows\""
+            }
+          },
+          {
+            "id": "creases",
+            "op": "falls_solid",
+            "plane": "xy",
+            "args": {
+              "outline": "outline",
+              "lows": "lows",
+              "top": "top_z",
+              "fall": "fall_given",
+              "rise": "rise_given",
+              "holes": "holes",
+              "draw": "\"creases\""
+            }
+          },
+          {
+            "id": "drains",
+            "op": "falls_solid",
+            "plane": "xy",
+            "args": {
+              "outline": "outline",
+              "lows": "lows",
+              "top": "top_z",
+              "fall": "fall_given",
+              "rise": "rise_given",
+              "holes": "holes",
+              "draw": "\"lows\""
+            }
+          }
+        ],
+        "opo::representations": [
+          {
+            "id": "model.medium",
+            "context": "model",
+            "lod": "medium",
+            "scale": {
+              "min_scale": 50
+            },
+            "source": "authored",
+            "ifc": {
+              "context": "Body",
+              "targetView": "MODEL_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "roof",
+                "material": "\"concrete\"",
+                "part": "Roof"
+              },
+              {
+                "geometry": "membrane",
+                "material": "\"membrane\"",
+                "part": "Layer",
+                "role": "layer_solid"
+              },
+              {
+                "geometry": "insulation",
+                "material": "\"insulation\"",
+                "part": "Layer",
+                "role": "layer_solid"
+              },
+              {
+                "geometry": "deck",
+                "material": "\"concrete\"",
+                "part": "Layer",
+                "role": "layer_solid"
+              }
+            ]
+          },
+          {
+            "id": "model.high",
+            "context": "model",
+            "lod": "high",
+            "scale": {
+              "max_scale": 50
+            },
+            "source": "authored",
+            "ifc": {
+              "context": "Body",
+              "targetView": "MODEL_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "roof",
+                "material": "\"concrete\"",
+                "part": "Roof"
+              },
+              {
+                "geometry": "membrane",
+                "material": "\"membrane\"",
+                "part": "Layer",
+                "role": "layer_solid"
+              },
+              {
+                "geometry": "insulation",
+                "material": "\"insulation\"",
+                "part": "Layer",
+                "role": "layer_solid"
+              },
+              {
+                "geometry": "deck",
+                "material": "\"concrete\"",
+                "part": "Layer",
+                "role": "layer_solid"
+              }
+            ]
+          },
+          {
+            "id": "plan.medium",
+            "context": "plan",
+            "lod": "medium",
+            "scale": {
+              "min_scale": 50,
+              "max_scale": 200
+            },
+            "source": "authored",
+            "ifc": {
+              "context": "Plan",
+              "targetView": "PLAN_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "edges",
+                "class": "projected"
+              },
+              {
+                "geometry": "creases",
+                "class": "projected"
+              },
+              {
+                "geometry": "arrows",
+                "class": "annotation"
+              },
+              {
+                "geometry": "drains",
+                "class": "annotation"
+              }
+            ]
+          },
+          {
+            "id": "section",
+            "context": "section",
+            "lod": "all",
+            "source": "derived",
+            "ifc": {
+              "context": "Profile",
+              "targetView": "SECTION_VIEW"
+            },
+            "derive": {
+              "from": "model.{lod}",
+              "method": "cut"
+            }
+          }
+        ],
+        "opo::materials": {
+          "concrete": {
+            "label": "Reinforced concrete",
+            "category": "concrete",
+            "colour": "#a9a69c",
+            "cut": {
+              "hatch": "concrete"
+            },
+            "density": 2500,
+            "ifc_name": "Reinforced concrete"
+          },
+          "insulation": {
+            "label": "Rigid insulation",
+            "category": "insulation",
+            "colour": "#e8d9a0",
+            "cut": {
+              "hatch": "insulation"
+            },
+            "density": 30,
+            "ifc_name": "Rigid insulation"
+          },
+          "membrane": {
+            "label": "Bituminous membrane",
+            "category": "membrane",
+            "colour": "#333333",
+            "cut": {
+              "hatch": "membrane"
+            },
+            "density": 1100,
+            "ifc_name": "Bituminous membrane"
+          }
+        },
+        "opo::hatches": {
+          "concrete": {
+            "label": "Reinforced concrete",
+            "kind": "lines",
+            "scale_mode": "paper",
+            "lines": [
+              {
+                "angle": 45,
+                "origin": [0.0, 0.0],
+                "offset": [0, 0.0024]
+              }
+            ]
+          },
+          "insulation": {
+            "label": "Rigid insulation",
+            "kind": "lines",
+            "scale_mode": "paper",
+            "lines": [
+              {
+                "angle": 135,
+                "origin": [0.0, 0.0],
+                "offset": [0, 0.003]
+              }
+            ]
+          },
+          "membrane": {
+            "label": "Membrane",
+            "kind": "lines",
+            "scale_mode": "paper",
+            "lines": [
+              {
+                "angle": 0,
+                "origin": [0.0, 0.0],
+                "offset": [0, 0.0015]
+              }
+            ]
+          }
+        },
+        "opo::ifc": {
+          "class": "IfcRoof",
+          "predefinedType": "\"FLAT_ROOF\"",
+          "quantities": {
+            "Qto_RoofBaseQuantities": {
+              "values": {},
+              "from_geometry": [
+                "NetVolume"
+              ]
+            }
+          },
+          "parameter_pset": "OPO_Parameters"
+        }
+      }
+    },
+    {
+      "path": "23f12ef4-c29a-5f85-af8a-90525ca382ba",
+      "attributes": {
+        "opo::representation": "model.medium",
+        "usd::usdgeom::mesh": {
+          "points": [[-5.0, -5.0, 0.0], [5.0, -5.0, 0.0], [5.0, -5.0, 0.355], [-5.0, -5.0, 0.355], [-5.0, -5.0, 0.355], [5.0, -5.0, 0.355], [0.0, 0.0, 0.255], [-5.0, 5.0, 0.0], [5.0, 5.0, 0.0], [5.0, -5.0, 0.0], [-5.0, -5.0, 0.0], [5.0, -5.0, 0.0], [5.0, 5.0, 0.0], [5.0, 5.0, 0.355], [5.0, -5.0, 0.355], [5.0, -5.0, 0.355], [5.0, 5.0, 0.355], [0.0, 0.0, 0.255], [-5.0, 5.0, 0.355], [5.0, 5.0, 0.355], [5.0, 5.0, 0.0], [-5.0, 5.0, 0.0], [-5.0, 5.0, 0.355], [0.0, 0.0, 0.255], [5.0, 5.0, 0.355], [-5.0, -5.0, 0.355], [-5.0, 5.0, 0.355], [-5.0, 5.0, 0.0], [-5.0, -5.0, 0.0], [-5.0, -5.0, 0.355], [0.0, 0.0, 0.255], [-5.0, 5.0, 0.355]],
+          "faceVertexIndices": [2, 3, 0, 0, 1, 2, 5, 6, 4, 9, 10, 7, 7, 8, 9, 13, 14, 11, 11, 12, 13, 16, 17, 15, 20, 21, 18, 18, 19, 20, 23, 24, 22, 27, 28, 25, 25, 26, 27, 30, 31, 29]
+        },
+        "bsi::ifc::material": {
+          "code": "concrete",
+          "uri": ""
+        }
+      }
+    },
+    {
+      "path": "c9787fc7-7747-5ba3-8b5f-55584fd7e1d6",
+      "attributes": {
+        "opo::representation": "plan.medium",
+        "usd::usdgeom::basiscurves": {
+          "points": [[-5.0, -5.0, 0.0], [5.0, -5.0, 0.0], [5.0, 5.0, 0.0], [-5.0, 5.0, 0.0], [-5.0, -5.0, 0.0]],
+          "curveVertexCounts": [5]
+        },
+        "opo::line_class": "projected"
+      }
+    },
+    {
+      "path": "0fea7f7c-bdda-5cf8-aff4-486865bf2687",
+      "attributes": {
+        "opo::representation": "plan.medium",
+        "usd::usdgeom::basiscurves": {
+          "points": [[0.0, 0.0, 0.0], [-5.0, -5.0, 0.0]],
+          "curveVertexCounts": [2]
+        },
+        "opo::line_class": "projected"
+      }
+    },
+    {
+      "path": "8b84ef88-30ee-538f-849e-d2572cfdb293",
+      "attributes": {
+        "opo::representation": "plan.medium",
+        "usd::usdgeom::basiscurves": {
+          "points": [[-5.0, 5.0, 0.0], [0.0, 0.0, 0.0]],
+          "curveVertexCounts": [2]
+        },
+        "opo::line_class": "projected"
+      }
+    },
+    {
+      "path": "5bfa8413-9860-586d-babd-d50c9b2a33b2",
+      "attributes": {
+        "opo::representation": "plan.medium",
+        "usd::usdgeom::basiscurves": {
+          "points": [[5.0, -5.0, 0.0], [0.0, 0.0, 0.0]],
+          "curveVertexCounts": [2]
+        },
+        "opo::line_class": "projected"
+      }
+    },
+    {
+      "path": "677ea5b3-f979-591e-9dae-9d857a374c6c",
+      "attributes": {
+        "opo::representation": "plan.medium",
+        "usd::usdgeom::basiscurves": {
+          "points": [[5.0, 5.0, 0.0], [0.0, 0.0, 0.0]],
+          "curveVertexCounts": [2]
+        },
+        "opo::line_class": "projected"
+      }
+    },
+    {
+      "path": "bd39e25d-e389-5fbe-91a0-5f2d0c75f3eb",
+      "attributes": {
+        "opo::representation": "plan.medium",
+        "usd::usdgeom::basiscurves": {
+          "points": [[0.0, -3.933333333, 0.0], [0.0, -2.733333333, 0.0]],
+          "curveVertexCounts": [2]
+        },
+        "opo::line_class": "annotation"
+      }
+    },
+    {
+      "path": "02b23bbd-d659-5963-bfd5-248a360ccd50",
+      "attributes": {
+        "opo::representation": "plan.medium",
+        "usd::usdgeom::basiscurves": {
+          "points": [[-0.144, -3.033333333, 0.0], [0.0, -2.733333333, 0.0], [0.144, -3.033333333, 0.0]],
+          "curveVertexCounts": [3]
+        },
+        "opo::line_class": "annotation"
+      }
+    },
+    {
+      "path": "76e0c56c-d9f6-53e7-be31-7c4ca6055b4a",
+      "attributes": {
+        "opo::representation": "plan.medium",
+        "usd::usdgeom::basiscurves": {
+          "points": [[3.933333333, 0.0, 0.0], [2.733333333, 0.0, 0.0]],
+          "curveVertexCounts": [2]
+        },
+        "opo::line_class": "annotation"
+      }
+    },
+    {
+      "path": "6e7b4675-86f8-5c86-9f71-6c592f3de8e4",
+      "attributes": {
+        "opo::representation": "plan.medium",
+        "usd::usdgeom::basiscurves": {
+          "points": [[3.033333333, -0.144, 0.0], [2.733333333, 0.0, 0.0], [3.033333333, 0.144, 0.0]],
+          "curveVertexCounts": [3]
+        },
+        "opo::line_class": "annotation"
+      }
+    },
+    {
+      "path": "60037317-57bd-5123-9ba5-722b1c7082f4",
+      "attributes": {
+        "opo::representation": "plan.medium",
+        "usd::usdgeom::basiscurves": {
+          "points": [[0.0, 3.933333333, 0.0], [0.0, 2.733333333, 0.0]],
+          "curveVertexCounts": [2]
+        },
+        "opo::line_class": "annotation"
+      }
+    },
+    {
+      "path": "d76a40c1-4ab5-5d66-8eaf-a5cbe5944752",
+      "attributes": {
+        "opo::representation": "plan.medium",
+        "usd::usdgeom::basiscurves": {
+          "points": [[0.144, 3.033333333, 0.0], [0.0, 2.733333333, 0.0], [-0.144, 3.033333333, 0.0]],
+          "curveVertexCounts": [3]
+        },
+        "opo::line_class": "annotation"
+      }
+    },
+    {
+      "path": "38869438-6a3a-5592-b1c9-be5e2c36b307",
+      "attributes": {
+        "opo::representation": "plan.medium",
+        "usd::usdgeom::basiscurves": {
+          "points": [[-3.933333333, 0.0, 0.0], [-2.733333333, 0.0, 0.0]],
+          "curveVertexCounts": [2]
+        },
+        "opo::line_class": "annotation"
+      }
+    },
+    {
+      "path": "9924a161-447b-5e64-8e28-11ad727ca6ce",
+      "attributes": {
+        "opo::representation": "plan.medium",
+        "usd::usdgeom::basiscurves": {
+          "points": [[-3.033333333, 0.144, 0.0], [-2.733333333, 0.0, 0.0], [-3.033333333, -0.144, 0.0]],
+          "curveVertexCounts": [3]
+        },
+        "opo::line_class": "annotation"
+      }
+    },
+    {
+      "path": "d8f2e986-e239-5b56-a124-d22d02e798a7",
+      "attributes": {
+        "opo::representation": "plan.medium",
+        "usd::usdgeom::basiscurves": {
+          "points": [[0.12, 0.0, 0.0], [0.110865544, 0.045922012, 0.0], [0.084852814, 0.084852814, 0.0], [0.045922012, 0.110865544, 0.0], [0.0, 0.12, 0.0], [-0.045922012, 0.110865544, 0.0], [-0.084852814, 0.084852814, 0.0], [-0.110865544, 0.045922012, 0.0], [-0.12, 0.0, 0.0], [-0.110865544, -0.045922012, 0.0], [-0.084852814, -0.084852814, 0.0], [-0.045922012, -0.110865544, 0.0], [0.0, -0.12, 0.0], [0.045922012, -0.110865544, 0.0], [0.084852814, -0.084852814, 0.0], [0.110865544, -0.045922012, 0.0], [0.12, 0.0, 0.0]],
+          "curveVertexCounts": [17]
+        },
+        "opo::line_class": "annotation"
+      }
+    },
+    {
+      "path": "6e3f9db1-5fda-5edf-ab21-7a82787242ea",
+      "attributes": {
+        "opo::representation": "plan.medium",
+        "usd::usdgeom::basiscurves": {
+          "points": [[-0.12, 0.0, 0.0], [0.12, 0.0, 0.0]],
+          "curveVertexCounts": [2]
+        },
+        "opo::line_class": "annotation"
+      }
+    },
+    {
+      "path": "dca0a99f-3b8f-5cdf-9a87-9b732850fe71",
+      "attributes": {
+        "opo::representation": "plan.medium",
+        "usd::usdgeom::basiscurves": {
+          "points": [[0.0, -0.12, 0.0], [0.0, 0.12, 0.0]],
+          "curveVertexCounts": [2]
+        },
+        "opo::line_class": "annotation"
+      }
+    }
+  ]
+}
