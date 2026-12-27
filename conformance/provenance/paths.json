@@ -63,6 +63,24 @@
     "us_plate_w": 0.0699,
     "recess_max": 0.92,
     "plate_pitch": 0.055
+   },
+   "opo::materials": {
+    "steel": {
+     "label": "Steel",
+     "category": "steel",
+     "cut": {
+      "hatch": "steel"
+     },
+     "colour": "#4a4f57",
+     "density": 7850.0
+    },
+    "gypsum": {
+     "label": "Gypsum board",
+     "category": "finish",
+     "cut": {
+      "hatch": "gypsum"
+     }
+    }
    }
   }
  },
@@ -202,6 +220,42 @@
     "error": "is not attribute.key"
    },
    "note": "The attribute is lower case."
+  },
+  {
+   "id": "materials.steel.density",
+   "path": "materials.steel.density",
+   "expected": "ok",
+   "note": "Proposal 0071: the density of a material."
+  },
+  {
+   "id": "materials.steel.colour",
+   "path": "materials.steel.colour",
+   "expected": "ok",
+   "note": "Proposal 0071: the colour of a material."
+  },
+  {
+   "id": "materials.gypsum.density-missing",
+   "path": "materials.gypsum.density",
+   "expected": {
+    "error": "names no value"
+   },
+   "note": "A material without a density has nothing to give a source for."
+  },
+  {
+   "id": "materials.nope.density",
+   "path": "materials.nope.density",
+   "expected": {
+    "error": "names no value"
+   },
+   "note": "A material that does not exist."
+  },
+  {
+   "id": "materials.steel.label",
+   "path": "materials.steel.label",
+   "expected": {
+    "error": "names no value"
+   },
+   "note": "Only density, thermal conductivity and colour take a source."
   }
  ]
 }

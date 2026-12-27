@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://opo-format.org/schema/0.1/materials.json",
   "title": "opo::materials",
-  "description": "Embedded material definitions, keyed by material id (spec §4.6, decision 0011).",
+  "description": "Embedded material definitions, keyed by material id (spec §4.6, decision 0011). Plain values only: the source and status of a density, thermal conductivity or colour are in opo::provenance at materials.<id>.density, .thermal_conductivity and .colour (proposal 0071).",
   "type": "object",
   "propertyNames": {
     "pattern": "^[a-z][a-z0-9_]*$"
