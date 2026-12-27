@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://opo-format.org/schema/0.1/slab-cut.json",
+  "title": "slab_cut",
+  "description": "What the user decided about the cut a placed object makes in the floor it arrives at (`upper`) and in the floor under its base (`lower`), proposal 0068. Stored on the object's placement (the entry of a placed free object, next to `at`, `angle` and `elevation`). No `slab_cut`, or no entry for a level, means mode `none`.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "upper": { "$ref": "#/$defs/cut" },
+    "lower": { "$ref": "#/$defs/cut" }
+  },
+  "$defs": {
+    "vertex": {
+      "description": "A vertex [x, y] in metres, or [x, y, bulge]: bulge is tan(sweep / 4) of the arc from this vertex to the next one (positive turns counter-clockwise; 0 or missing is a straight edge), so arcs stay arcs.",
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 2,
+      "maxItems": 3
+    },
+    "outline": {
+      "description": "One closed outline: at least three vertices; the last joins the first.",
+      "type": "array",
+      "minItems": 3,
+      "items": { "$ref": "#/$defs/vertex" }
+    },
+    "region": {
+      "description": "One or more outlines that do not touch, no holes, in the object's own coordinates (the ones of its geometry: they move, turn and flip with the object).",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/outline" }
+    },
+    "cut": {
+      "type": "object",
+      "required": ["mode"],
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": ["auto", "edited", "none"],
+          "description": "auto: the object's own outline, following the object. edited: `outline`, exactly as stored. none: the slab is not cut for this object (a stored outline is kept)."
+        },
+        "outline": { "$ref": "#/$defs/region" },
+        "auto_outline": {
+          "$ref": "#/$defs/region",
+          "description": "The automatic outline at the moment of the edit, in the object's own coordinates: used to tell that the object has changed since."
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "mode": { "const": "edited" } } },
+          "then": { "required": ["outline", "auto_outline"] }
+        },
+        {
+          "if": { "properties": { "mode": { "const": "auto" } } },
+          "then": { "not": { "anyOf": [ { "required": ["outline"] }, { "required": ["auto_outline"] } ] } }
+        }
+      ]
+    }
+  }
+}
