@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://opo-format.org/schema/0.1/ports.json",
   "title": "opo::ports",
-  "description": "Connection points of distribution elements (spec §4.9a).",
+  "description": "Connection points of distribution elements (spec \u00a74.9a).",
   "type": "array",
   "items": {
     "type": "object",
@@ -55,6 +55,26 @@
       },
       "when": {
         "$ref": "https://opo-format.org/schema/0.1/common.json#/$defs/expr"
+      },
+      "shape": {
+        "$ref": "https://opo-format.org/schema/0.1/common.json#/$defs/expr",
+        "description": "Proposal 0066: \"round\", \"rectangular\" or \"tray\" (FEEL). Without it the shape follows the fields given."
+      },
+      "diameter": {
+        "$ref": "https://opo-format.org/schema/0.1/common.json#/$defs/expr",
+        "description": "Proposal 0066: outside diameter of a round end, in metres."
+      },
+      "width": {
+        "$ref": "https://opo-format.org/schema/0.1/common.json#/$defs/expr",
+        "description": "Proposal 0066: outside width of a rectangular end or a tray, in metres."
+      },
+      "height": {
+        "$ref": "https://opo-format.org/schema/0.1/common.json#/$defs/expr",
+        "description": "Proposal 0066: outside height of a rectangular end or a tray, along up, in metres."
+      },
+      "up": {
+        "$ref": "https://opo-format.org/schema/0.1/common.json#/$defs/expr",
+        "description": "Proposal 0066: the direction the height is measured along; for a tray, from the floor of the channel to its open side."
       }
     }
   }
