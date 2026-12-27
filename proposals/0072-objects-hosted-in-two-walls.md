@@ -20,7 +20,15 @@ A scene object names one wall by its place in the list (`wall`) and a distance `
 ## Design
 
 ### Placement
-A scene object may name **two walls**: `wall` (as now) and `wall2`. Both must meet at a corner: their paths end or start at the same point and they are joined (mitre or butt, 0009). The object is placed by two distances measured from that corner point along each path: `at` (in wall 1) and `at2` (in wall 2), both positive away from the corner. Without `wall2` nothing changes.
+A scene object may name **two walls**: `wall` (as now) and `wall2`. Their paths meet at one point and they are joined (mitre or butt, 0009). The object **always sits at the corner**: it has no `at` of its own. How far it reaches into each wall is its own width setting (a corner window has `width` and `width2`). So the glass always meets at the corner. Without `wall2` nothing changes.
+
+**Zero point.** The object's origin is the **outside corner**: the point where the two **outer finished faces** meet (the faces on the side the object faces; `exterior` of each wall says which). On an inside corner (the walls bend away from the object's side) it is the point where the **inner finished faces** meet. Its height is the base of wall 1 (`host.base`), as for any object; `sill_height` is measured from there. x runs along wall 1 away from the corner, y through wall 1 towards the object's front, z up.
+
+**Depth of the frame.** Each wall has its own thickness and layers. The object sets its frame depth and its seat in each wall from that wall's values: `host.*` for wall 1 and `host2.*` for wall 2, with `seat` (§4.6) read in each. A frame that is deeper than a wall is thick is refused with a warning, as for one host.
+
+**Outside and inside corner.** Both work. Which one it is follows from `corner.angle`, the angle between the walls on the object's side: below 180 degrees the corner points towards the object (an outside corner, the usual corner window), above 180 it points away (an inside corner, a glazed re-entrant corner). The object reads `corner.angle` and builds its post, mitre and glass from it. Only the origin changes (outer faces for an outside corner, inner faces for an inside corner).
+
+**When the corner changes.** If a wall is moved or turned so that the walls no longer meet at that corner, the angle leaves 30 to 150 (or 210 to 330 for an inside corner), a third wall joins there, or a wall becomes curved, the object is **refused with the message below**. It never falls back to one wall and never stays quietly in the other.
 
 ### What the object sees
 The object is evaluated in the frame of wall 1 (x along it, y through it, z up), as now. It also gets:
@@ -37,7 +45,7 @@ The object draws itself (plan, elevation, section, 3D) in its frame, as now; the
 
 ### Refused, with a message that names the place
 - The walls do not meet at a corner, or meet in a T or with a third wall at that point.
-- `corner.angle` below 30 or above 150 degrees.
+- `corner.angle` outside 30 to 150 degrees (outside corner) or 210 to 330 degrees (inside corner).
 - Either wall is curved (a path with arcs): chord openings (0013) are not combined with corners.
 - A void that leaves the length of its wall, or reaches past a wall's other end.
 - `wall2` the same wall as `wall`.
@@ -64,12 +72,14 @@ No object changes in this proposal. After it, a new object `window-corner` (two 
 ## Conformance tests
 - Two walls at 90 degrees, a test object with `void` and `void2` as boxes: each wall's net volume equals its gross volume less its void.
 - The same at 120 degrees.
-- Placement by `at` and `at2`: moving `at` moves the opening in wall 1 only.
+- Width and `width2` set how far the opening reaches into each wall; the glass meets at the corner for any widths.
+- Walls of different thickness: the frame seats in each by that wall's own values.
+- Inside corner (angle above 180): the object builds and cuts both walls; the origin is at the inner faces.
+- Moving one wall so that the corner opens: the object is refused, not fitted to one wall.
 - Refused cases: T-join, angle 20 degrees, curved wall, void too long, same wall twice, object without `hosts2`.
 - The corner stays closed above and below a window that does not reach the floor or the ceiling (layers and hatches run round it), and is open only between sill and head.
-- IFC: one window; two openings, one with the filling and one without; both walls cut in IfcOpenShell and in a second kernel; the window counted once.
+- IFC: one window; two openings and one window; both walls cut in IfcOpenShell and in a second kernel.
 
 ## Open questions
-- Should `at` and `at2` be separate, or should one setting move the object's corner point along both walls? (A square corner window needs two lengths anyway.)
-- A corner of more than two walls (a bay of three walls, a turret): later, if there is a case.
-- Whether a window in two storeys' walls (a stair glazing) belongs here.
+- Corners of more than two walls (a three-wall bay, a turret): later, if there is a case.
+- A window over two storeys.
