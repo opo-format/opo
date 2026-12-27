@@ -57,7 +57,7 @@ The underside meets other solids flat where the author makes it so, with the ste
 
 ### IFC
 
-A step is written as an `IfcAdvancedBrep`, as the screw-shaped parts of proposal 0054: the helix edges and the helicoid are B-spline faces within a stated distance of the true shape, which is written in the file's header; the top and radial faces are planes, and the arc of the top is an exact (rational) arc. The distance is kept under 0.01 mm. Never flat facets in place of a curved face.
+A step is written as an `IfcBooleanResult` (`DIFFERENCE`) of the screw-shaped solid of proposal 0054 (an `IfcAdvancedBrep` whose helix edges and faces are B-splines within a stated distance of the true helix, written in the file's header) and an `IfcHalfSpaceSolid` above the flat top, so the top is exact and flat, and the curved faces and edges are the fitted ones. The distance is kept under 0.01 mm. Never flat facets in place of a curved face.
 
 ### Drawings and checks
 
