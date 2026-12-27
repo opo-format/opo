@@ -861,7 +861,8 @@
                   "holes",
                   "widths",
                   "supports",
-                  "hole_lines"
+                  "hole_lines",
+                  "inset"
                 ]
               },
               "properties": {
