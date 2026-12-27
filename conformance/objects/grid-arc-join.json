@@ -1,0 +1,208 @@
+{
+  "suite": "objects",
+  "spec": "0.2",
+  "object": "../fixtures/examples/grid/arc-wall",
+  "label": "A slight bend at a join with an arc (proposal 0069): a 3 m line, then a 45 degree arc of radius 6 m in 4 bays of 11.25 degrees",
+  "cases": [
+    {
+      "id": "tangent-join",
+      "note": "The tangents agree: smooth with no limit given.",
+      "values": {
+        "module": 1.2,
+        "smooth_angle": 0
+      },
+      "inputs": {
+        "surface": {
+          "baseline": {
+            "start": [
+              0,
+              0
+            ],
+            "segments": [
+              {
+                "line": {
+                  "to": [
+                    3,
+                    0
+                  ]
+                }
+              },
+              {
+                "arc": {
+                  "through": [
+                    5.296100594191,
+                    0.456722804932
+                  ],
+                  "to": [
+                    7.242640687119,
+                    1.757359312881
+                  ]
+                }
+              }
+            ]
+          },
+          "base": 0,
+          "top": 3
+        }
+      },
+      "expected": {
+        "steps": [
+          {
+            "expr": "sum(for s in g.segments return if s.id = \"v3.0\" and s.cls = \"corner\" then 1 else 0)",
+            "expected": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "bend-without-limit",
+      "note": "3 degrees off tangent and no limit given: a corner post.",
+      "values": {
+        "module": 1.2,
+        "smooth_angle": 0
+      },
+      "inputs": {
+        "surface": {
+          "baseline": {
+            "start": [
+              0,
+              0
+            ],
+            "segments": [
+              {
+                "line": {
+                  "to": [
+                    3,
+                    0
+                  ]
+                }
+              },
+              {
+                "arc": {
+                  "through": [
+                    5.269050843392,
+                    0.576265502428
+                  ],
+                  "to": [
+                    7.144853215407,
+                    1.976993570374
+                  ]
+                }
+              }
+            ]
+          },
+          "base": 0,
+          "top": 3
+        }
+      },
+      "expected": {
+        "steps": [
+          {
+            "expr": "sum(for s in g.segments return if s.id = \"v3.0\" and s.cls = \"corner\" then 1 else 0)",
+            "expected": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "just-under-the-limit",
+      "note": "The last pane of the line and the first pane of the arc differ by 8 + 5.625 = 13.6 degrees, under the limit of 15: an ordinary post.",
+      "values": {
+        "module": 1.2,
+        "smooth_angle": 15
+      },
+      "inputs": {
+        "surface": {
+          "baseline": {
+            "start": [
+              0,
+              0
+            ],
+            "segments": [
+              {
+                "line": {
+                  "to": [
+                    3,
+                    0
+                  ]
+                }
+              },
+              {
+                "arc": {
+                  "through": [
+                    5.210191572004,
+                    0.7718334498
+                  ],
+                  "to": [
+                    6.956774454523,
+                    2.330718273537
+                  ]
+                }
+              }
+            ]
+          },
+          "base": 0,
+          "top": 3
+        }
+      },
+      "expected": {
+        "steps": [
+          {
+            "expr": "sum(for s in g.segments return if s.id = \"v3.0\" and s.cls = \"corner\" then 1 else 0)",
+            "expected": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "just-over-the-limit",
+      "note": "10 + 5.625 = 15.6 degrees, over the limit of 15: a corner post.",
+      "values": {
+        "module": 1.2,
+        "smooth_angle": 15
+      },
+      "inputs": {
+        "surface": {
+          "baseline": {
+            "start": [
+              0,
+              0
+            ],
+            "segments": [
+              {
+                "line": {
+                  "to": [
+                    3,
+                    0
+                  ]
+                }
+              },
+              {
+                "arc": {
+                  "through": [
+                    5.181908584079,
+                    0.848497843196
+                  ],
+                  "to": [
+                    6.873023199732,
+                    2.467387899967
+                  ]
+                }
+              }
+            ]
+          },
+          "base": 0,
+          "top": 3
+        }
+      },
+      "expected": {
+        "steps": [
+          {
+            "expr": "sum(for s in g.segments return if s.id = \"v3.0\" and s.cls = \"corner\" then 1 else 0)",
+            "expected": 1.0
+          }
+        ]
+      }
+    }
+  ]
+}
