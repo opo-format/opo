@@ -1,0 +1,70 @@
+---
+stage: 1          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
+issue: ""
+spec_version: "0.2"
+---
+
+# 0068. A stair gives the outline of the opening it needs in the floor above
+
+## Summary
+
+An object that arrives at a floor above (a stair, a ramp, an escalator) names two geometries in `host.slab_opening`: `upper`, the outline of the opening it needs in the floor it arrives at, and `lower`, the outline in the floor under its base (a pit). Each is a closed region in plan, in the object's own coordinates. The engine gives it back, placed, with an optional clearance added. A stair makes it from its own geometry and a headroom, for every kind of stair, with the last riser made by the floor or not.
+
+## Motivation
+
+How it works today: `host.slab_opening` is a free object with a `note`. For stairs the note says "the application cuts the upper slab over the run plus headroom". Only the escalator and the moving walkway name drawn geometries (`plan_open_upper`, `plan_open_lower`) and only in the note, in prose.
+
+The problem: in a three-storey test (two stacked concrete U stairs, a lift, slabs, guards) the opening of each slab had to be drawn by hand from the stair's footprint. The footprint is safe but too big: it also opens the floor above the start of flight 1, where the floor is wanted (the upper flight starts there). The right length depends on the stair: a steeper stair needs a shorter opening, a shallower one a longer one (worked numbers in the design). The application cannot know. Every application (Curva) would write the same geometry and get it wrong in the same places.
+
+What would change: the object says where the opening is. The application takes it, places it and cuts it.
+
+## Design
+
+1. **Names.** `host.slab_opening` may have `upper` and `lower`: each is the id of a geometry of the object. Schema `host.json`: the object keeps `type: object`; `upper` and `lower` are strings that must name a geometry of the object; `note` stays. An object without them is as today.
+2. **The geometry** is a closed region in the object's plan plane (z is ignored): one outline, or several outlines that do not touch (when a clearance makes them touch they become one), with no holes. It is the shape to cut through the whole thickness of the slab. It is part of the object's geometry list; it is not drawn in any representation unless the object says so.
+3. **The engine** (`Evaluated::slab_opening(Level::Upper | Level::Lower, clearance)`) returns the outlines at the object's placement, in the scene's coordinates, each grown outwards by `clearance` metres (default 0; mitred corners; never smaller than 0). Outlines that touch or overlap after the clearance are one outline. `opo scene` uses it for slabs that name the object as an opening host.
+4. **What a stair gives for `upper`.** The part of the stair's plan where a person on it would not have the headroom under the floor, up to the edge of the arrival:
+   - the floor's underside is the total rise (the height of the floor's top) minus `floor_thickness`. The opening starts where the nosing line is `headroom` below that underside, so for a stair with a constant slope, **on a flight, its length along the walking line, counted back from the arrival edge, is (`headroom` + `floor_thickness`) / slope**, with slope = riser / going (a flat landing in between is inside the opening as a whole, so a turning stair is longer in plan than this figure). A steeper stair has a shorter opening and a shallower stair a longer one. Worked: headroom 2.0 m, thickness 0.2 m: at 0.17 / 0.28 (slope 0.607) the opening is 2.2 / 0.607 = 3.62 m long; at 0.19 / 0.25 (slope 0.76) it is 2.2 / 0.76 = 2.89 m;
+   - `headroom` is a new length parameter, **default 2.0 m, status to_verify** (illustrative; not taken from a norm or a maker here). When the active stairs rule set gives a headroom value, that value is the default instead. `floor_thickness` is a new length parameter, default 0.2 m, illustrative;
+   - **the arrival edge** is where the stair ends at the floor. With `floor_makes_last_riser` on, it is the face of the last riser (the floor's edge, the nosing of the step below). With it off, the last tread is level with the floor and belongs to the stair: the opening ends at the far edge of that tread, not at its nosing, so tread and slab never share space. The edge therefore moves by one going between the two settings;
+   - **the well and the middle belong to the opening.** The outline is one outline that includes the well between flights, the column of a spiral stair and the middle of a winder. It never leaves a strip of slab between two parts of the stair that is narrower than 0.3 m (a value to verify; e.g. the 0.2 m well of a U stair);
+   - for a stair that turns, it is that outline for every flight and landing that passes the test; for a curved or spiral stair, the plan over the angle where the stair passes it;
+   - a stair that does not reach the headroom line (a low stair) gives no `upper` (an empty list).
+   - **Stacked stairs.** The part of the stair before the opening is not opened. Worked on the real U stair (3.0 m rise, 17 risers of 0.176 m, going 0.28 m, landing after riser 9, floor makes the last riser): the line is at 3.0 - 0.2 - 2.0 = 0.8 m, which the nosing passes at step 5 (0.88 m; step 4 is at 0.71 m). The opening is steps 5 to 8 of flight 1 (4 treads, 1.12 m), the landing and flight 2 to the floor. Steps 1 to 4 of flight 1 stay under slab. The first step of the stair on the floor above stands at the start of flight 1, which is over those four steps: on slab, not over the opening. A test checks this for every stair kind: the first tread of a stair stacked on itself is outside the opening of the stair below. A drawing of the opening of each kind is in [figures/0068-openings.png](figures/0068-openings.png) (illustration: each step with a nosing above the line is shaded; computed from the plan of each stair, not by the engine).
+   - **The slab may be thicker than the stair was told.** `opo scene` and the engine call warn, naming the object and the slab, when a slab that names the object as its opening host is thicker than the object's `floor_thickness`: the opening would be too short for the headroom.
+5. **Other objects.** A ramp gives `upper` the same way (its surface instead of its nosing line). The escalator and the moving walkway name their existing `plan_open_upper` and `plan_open_lower`; their drawings do not change.
+6. **Not in this proposal:** the opening for a lift shaft (the shaft gives its own outline in a later step), and cutting through several slabs.
+
+## Drawbacks
+
+Two new parameters on every stair. The outline depends on a slab thickness the stair does not own, so the application must pass the same value on both sides.
+
+## Alternatives considered
+
+- The application takes the stair's footprint: safe, but it opens floor that is needed and cannot follow headroom.
+- The application computes the opening from the stair's solid and a headroom: every application writes the same code; the object knows its own shape best.
+- A slab thickness given by the host (`host.floor_thickness`): it is what the application knows, but a host-driven value changes the object per scene; a parameter does not and is how all other sizes are given.
+
+## Existing files
+
+None change. `slab_opening` stays an object with a `note`; objects that do not name `upper` or `lower` are as they are. Stairs gain `headroom` and `floor_thickness` parameters with defaults, so no existing file needs them. Drawings, 3D and quantities of every library object stay the same: the opening geometry is not drawn.
+
+## Conformance tests
+
+- An object with `host.slab_opening.upper` returns its outline placed, with `clearance` 0 and with 0.05 (the second is the first grown by 0.05 m).
+- Straight stair, headroom 2.0 m, thickness 0.2 m: at riser 0.17 / going 0.28 the rectangle is 3.62 m long (counted back from the arrival edge); at 0.19 / 0.25 it is 2.89 m. A steeper stair is shorter.
+- U and L stairs: the union of the parts that pass the test; a flight that stays under the headroom line is left out.
+- `floor_makes_last_riser` on and off: the arrival edge moves by one going; off, the opening ends at the far edge of the last tread and does not share space with it.
+- U stair: the well between flights is inside the outline (no 0.2 m strip); spiral: the column is inside; winder: the pivot is inside.
+- Two stairs stacked on each other: the first tread of the upper stair is outside the opening of the lower one.
+- A slab thicker than `floor_thickness` gives a warning that names the object and the slab.
+- `headroom` default: 2.0 m with no rule set; the rule set's value when one is active.
+- A stair too low to reach the headroom line returns no outline.
+- An object without `slab_opening.upper` returns an error that names the object (as `plan_above` does in 0057).
+
+## Open questions
+
+- The value of the stairs rule set's headroom (it replaces the 2.0 m default when active) and the same for ramps.
+- 0.3 m for the narrowest strip of slab left between parts: to verify.
+- The lift shaft outline (a later proposal).
+- Whether `upper` of a stair should include a margin to the guard posts: not here, the application's clearance does it.
