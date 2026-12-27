@@ -8,7 +8,7 @@ spec_version: "0.2"
 
 ## Summary
 
-An object that arrives at a floor above (a stair, a ramp, an escalator) names two geometries in `host.slab_opening`: `upper`, the outline of the opening it needs in the floor it arrives at, and `lower`, the outline in the floor under its base (a pit). Each is a closed region in plan, in the object's own coordinates. The engine gives it back, placed, with an optional clearance added. A stair makes it from its own geometry and a headroom, for every kind of stair, with the last riser made by the floor or not.
+An object that arrives at a floor above (a stair, a ramp, an escalator) names two geometries in `host.slab_opening`: `upper`, the outline of the opening it needs in the floor it arrives at, and `lower`, the outline in the floor under its base (a pit). Each is a closed region in plan, in the object's own coordinates. The engine gives it back, placed, with an optional clearance added. A stair makes it from its own geometry and a headroom, for every kind of stair, with the last riser made by the floor or not. The user decides, per stair and per level, whether the cut is automatic, edited by hand, or off.
 
 ## Motivation
 
@@ -32,8 +32,16 @@ What would change: the object says where the opening is. The application takes i
    - a stair that does not reach the headroom line (a low stair) gives no `upper` (an empty list).
    - **Stacked stairs.** The part of the stair before the opening is not opened. Worked on the real U stair (3.0 m rise, 17 risers of 0.176 m, going 0.28 m, landing after riser 9, floor makes the last riser): the line is at 3.0 - 0.2 - 2.0 = 0.8 m, which the nosing passes at step 5 (0.88 m; step 4 is at 0.71 m). The opening is steps 5 to 8 of flight 1 (4 treads, 1.12 m), the landing and flight 2 to the floor. Steps 1 to 4 of flight 1 stay under slab. The first step of the stair on the floor above stands at the start of flight 1, which is over those four steps: on slab, not over the opening. A test checks this for every stair kind: the first tread of a stair stacked on itself is outside the opening of the stair below. A drawing of the opening of each kind is in [figures/0068-openings.png](figures/0068-openings.png) (illustration: each step with a nosing above the line is shaded; computed from the plan of each stair, not by the engine).
    - **The slab may be thicker than the stair was told.** `opo scene` and the engine call warn, naming the object and the slab, when a slab that names the object as its opening host is thicker than the object's `floor_thickness`: the opening would be too short for the headroom.
-5. **Other objects.** A ramp gives `upper` the same way (its surface instead of its nosing line). The escalator and the moving walkway name their existing `plan_open_upper` and `plan_open_lower`; their drawings do not change.
-6. **Not in this proposal:** the opening for a lift shaft (the shaft gives its own outline in a later step), and cutting through several slabs.
+5. **The user decides: automatic, edited, or none.** Each placed object that has a slab opening carries, in the file, one setting per level, `slab_cut.upper` and `slab_cut.lower` (on the object's placement, next to `at` and `angle`, so that every application reads the same place and each stair is decided on its own):
+   - `mode: "auto"`: the opening is the object's own outline (items 3 and 4). It follows the stair when the stair changes (new height, new going, a flip).
+   - `mode: "edited"`: the user has changed where the cut happens. The file stores `outline`, a closed region in plan (one or more outlines, no holes), in the file's coordinates, and `auto_outline`, the automatic outline at the moment of the edit. The engine returns the stored `outline` exactly as stored (no clearance is added: the user's outline is final) and never rewrites it. An application that lets the user drag an edge starts from the automatic outline and writes these two fields.
+   - `mode: "none"`: the slab is not cut for this object. The application and `opo scene` leave the slab whole.
+   - **Default: no `slab_cut` means `none`.** A file that says nothing gets no cut, as today, so no existing file changes. An application that places a new stair writes `auto` (or asks the user).
+   - **An edited outline is never overwritten silently.** Changing the stair changes nothing in an `edited` outline. Instead the engine gives a warning when (a) the current automatic outline differs from `auto_outline` ("the stair changed since the cut was edited"), or (b) the edited outline does not cover all of the current automatic outline's part where headroom is missing (it names the uncovered area in m²), or (c) the edited outline does not contain the first tread that the stair needs to be inside it, so that tread would stand over the slab. A warning never blocks; the user decides.
+   - **The way back.** Setting `mode` to `auto` drops `outline` and `auto_outline` and the cut follows the stair again. The engine call `Evaluated::resolve_slab_opening(level, slab_cut, clearance)` takes the setting, returns the outlines to cut (empty for `none`) and the warnings, so every application gets the same answer; `slab_opening` of item 3 stays as the automatic outline.
+   - `opo scene` uses the setting for slabs that name the object as an opening host.
+6. **Other objects.** A ramp gives `upper` the same way (its surface instead of its nosing line). The escalator and the moving walkway name their existing `plan_open_upper` and `plan_open_lower`; their drawings do not change.
+7. **Not in this proposal:** the opening for a lift shaft (the shaft gives its own outline in a later step), and cutting through several slabs.
 
 ## Drawbacks
 
@@ -47,7 +55,7 @@ Two new parameters on every stair. The outline depends on a slab thickness the s
 
 ## Existing files
 
-None change. `slab_opening` stays an object with a `note`; objects that do not name `upper` or `lower` are as they are. Stairs gain `headroom` and `floor_thickness` parameters with defaults, so no existing file needs them. Drawings, 3D and quantities of every library object stay the same: the opening geometry is not drawn.
+None change. A file without `slab_cut` gets no cut, as before. `slab_opening` stays an object with a `note`; objects that do not name `upper` or `lower` are as they are. Stairs gain `headroom` and `floor_thickness` parameters with defaults, so no existing file needs them. Drawings, 3D and quantities of every library object stay the same: the opening geometry is not drawn.
 
 ## Conformance tests
 
@@ -62,7 +70,15 @@ None change. `slab_opening` stays an object with a `note`; objects that do not n
 - A stair too low to reach the headroom line returns no outline.
 - An object without `slab_opening.upper` returns an error that names the object (as `plan_above` does in 0057).
 
+- `slab_cut` auto: the opening is computed from the stair as in item 4 (as before).
+- `slab_cut` none or missing: the slab is whole; auto: cut; edited: the stored outline is cut exactly, with no clearance added.
+- Edited outline: a changed stair gives the warning (a); an outline that leaves headroom uncovered gives (b); one that leaves the first tread outside gives (c); none of them changes the outline.
+- Back to `auto`: the stored outline and `auto_outline` are dropped and the cut equals the automatic outline again.
+- A file with no `slab_cut` builds the same as before this proposal (volume and plan of the slab unchanged).
+
 ## Open questions
+
+- Where `slab_cut` sits in the file schema (on the placement, as written here) is for the file-format chapter; the engine takes it as given.
 
 - The value of the stairs rule set's headroom (it replaces the 2.0 m default when active) and the same for ramps.
 - 0.3 m for the narrowest strip of slab left between parts: to verify.
