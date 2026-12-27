@@ -1,0 +1,102 @@
+{
+ "suite": "objects",
+ "spec": "0.2",
+ "object": "../fixtures/examples/grid/stick-wall",
+ "label": "Curtain wall on an arc (proposal 0069): a quarter circle of radius 6 m",
+ "cases": [
+  {
+   "id": "quarter-arc",
+   "inputs": {
+    "surface": {
+     "baseline": {
+      "start": [
+       6,
+       0
+      ],
+      "segments": [
+       {
+        "arc": {
+         "through": [
+          4.242640687119285,
+          4.242640687119285
+         ],
+         "to": [
+          0,
+          6
+         ]
+        }
+       }
+      ]
+     },
+     "base": 0,
+     "top": 3
+    }
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "count(g.cells)",
+      "expected": 12.0
+     },
+     {
+      "expr": "max(for c in g.cells return abs(c.bay_angle - 15)) = 0",
+      "expected": true,
+      "note": "6 bays of 15 degrees on the quarter circle"
+     },
+     {
+      "expr": "max(for c in g.cells return abs(c.chord - 12 * sin(7.5))) = 0",
+      "expected": true,
+      "note": "chord 2 R sin(theta/2)"
+     },
+     {
+      "expr": "max(for c in g.cells return abs(c.sagitta - 6 * (1 - cos(7.5)))) = 0",
+      "expected": true,
+      "note": "sagitta R (1 - cos(theta/2))"
+     },
+     {
+      "expr": "max(for c in g.cells return abs(c.arc_length - 6 * 3.141592653589793 / 12)) = 0",
+      "expected": true,
+      "note": "the grid runs along the arc length"
+     },
+     {
+      "expr": "max(for s in g.segments return if s.id = \"v1.0\" then abs(s.normal[1] - cos(15)) + abs(s.normal[2] - sin(15)) else 0) = 0",
+      "expected": true,
+      "note": "the post between two chords stands radially"
+     }
+    ]
+   }
+  },
+  {
+   "id": "arc-over-180",
+   "inputs": {
+    "surface": {
+     "baseline": {
+      "start": [
+       6,
+       0
+      ],
+      "segments": [
+       {
+        "arc": {
+         "through": [
+          -6,
+          0
+         ],
+         "to": [
+          0,
+          -6
+         ]
+        }
+       }
+      ]
+     },
+     "base": 0,
+     "top": 3
+    }
+   },
+   "expected": {
+    "error": "180 degrees"
+   }
+  }
+ ]
+}
