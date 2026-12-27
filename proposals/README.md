@@ -25,6 +25,7 @@ Changes to the standard move through stages 0–3 (`docs/workflow.md`, decision 
 | [0041](0041-roofs-over-curved-edges.md) | Roofs over curved edges: true cones | 2 (candidate) |
 | [0040](0040-overlap-area-of-two-polygons.md) | The area two polygons have in common | 2 (candidate) |
 | [0060](0060-closed-polyhedron.md) | Flat-faced solids handed over as one closed solid, on request (`flat_solids`) | 2 (candidate) |
+| [0065](0065-frame-inside-the-outline.md) | A grid whose frame sits inside the outline (`inset`) | 2 (candidate) |
 | [0063](0063-spiral-step.md) | A spiral step: a sector with a flat top and an underside that rises with the angle | 1 (draft) |
 | [0058](0058-added-solids-are-cut-with-their-host.md) | Added solids are cut with their host | 2 (candidate) |
 | [0057](0057-plan-of-the-floor-above.md) | The plan of the floor a stair arrives at | 2 (candidate) |
