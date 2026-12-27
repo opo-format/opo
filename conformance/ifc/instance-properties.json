@@ -1,0 +1,285 @@
+{
+ "suite": "instance-ifc-properties",
+ "spec": "0.2",
+ "label": "Proposal 0070: IFC properties of one instance, with their source",
+ "element": {
+  "template": "library/templates/IfcWall",
+  "values": {
+   "layers": [
+    {
+     "material": "reinforced_concrete",
+     "thickness": 0.2
+    }
+   ]
+  },
+  "inputs": {
+   "path": [
+    [
+     0,
+     0
+    ],
+    [
+     4,
+     0
+    ]
+   ]
+  }
+ },
+ "cases": [
+  {
+   "id": "entries-are-written",
+   "ifc_properties": [
+    {
+     "set": "Pset_WallCommon",
+     "name": "FireRating",
+     "value": "EI 60",
+     "source": "project-fire-strategy-rev-c",
+     "status": "project"
+    },
+    {
+     "set": "Pset_WallCommon",
+     "name": "Reference",
+     "value": "W-01"
+    },
+    {
+     "set": "Pset_WallCommon",
+     "name": "ThermalTransmittance",
+     "value": 0.21,
+     "source": "project-calc-12",
+     "status": "to_verify",
+     "note": "hand calculation, check"
+    }
+   ],
+   "expected": {
+    "properties": {
+     "Pset_WallCommon.FireRating": "EI 60",
+     "Pset_WallCommon.Reference": "W-01",
+     "Pset_WallCommon.ThermalTransmittance": 0.21,
+     "Pset_WallCommon.IsExternal": false,
+     "Pset_WallCommon.LoadBearing": false
+    },
+    "descriptions": {
+     "Pset_WallCommon.FireRating": "source: project-fire-strategy-rev-c; status: project",
+     "Pset_WallCommon.ThermalTransmittance": "source: project-calc-12; status: to_verify",
+     "Pset_WallCommon.Reference": null
+    },
+    "types": {
+     "Pset_WallCommon.FireRating": "IfcLabel",
+     "Pset_WallCommon.Reference": "IfcIdentifier",
+     "Pset_WallCommon.ThermalTransmittance": "IfcThermalTransmittanceMeasure"
+    }
+   }
+  },
+  {
+   "id": "the-instance-wins",
+   "ifc_properties": [
+    {
+     "set": "Pset_WallCommon",
+     "name": "IsExternal",
+     "value": true
+    }
+   ],
+   "expected": {
+    "properties": {
+     "Pset_WallCommon.IsExternal": true,
+     "Pset_WallCommon.LoadBearing": false
+    }
+   }
+  },
+  {
+   "id": "remove-leaves-a-property-out",
+   "ifc_properties": [
+    {
+     "set": "Pset_WallCommon",
+     "name": "LoadBearing",
+     "remove": true
+    }
+   ],
+   "expected": {
+    "properties": {
+     "Pset_WallCommon.IsExternal": false
+    },
+    "absent": [
+     "Pset_WallCommon.LoadBearing"
+    ]
+   }
+  },
+  {
+   "id": "a-custom-set-is-typed-by-its-json-type",
+   "ifc_properties": [
+    {
+     "set": "Project_Office",
+     "name": "Zone",
+     "value": "A1"
+    },
+    {
+     "set": "Project_Office",
+     "name": "Priority",
+     "value": 2.5
+    },
+    {
+     "set": "Project_Office",
+     "name": "Reviewed",
+     "value": true
+    },
+    {
+     "set": "Project_Office",
+     "name": "Reach",
+     "value": 1.2,
+     "type": "IfcLengthMeasure"
+    }
+   ],
+   "expected": {
+    "properties": {
+     "Project_Office.Zone": "A1",
+     "Project_Office.Priority": 2.5,
+     "Project_Office.Reviewed": true,
+     "Project_Office.Reach": 1.2
+    },
+    "types": {
+     "Project_Office.Zone": "IfcLabel",
+     "Project_Office.Priority": "IfcReal",
+     "Project_Office.Reviewed": "IfcBoolean",
+     "Project_Office.Reach": "IfcLengthMeasure"
+    }
+   }
+  },
+  {
+   "id": "an-enumeration-word-is-written",
+   "ifc_properties": [
+    {
+     "set": "Pset_WallCommon",
+     "name": "Status",
+     "value": "NEW"
+    }
+   ],
+   "expected": {
+    "properties": {
+     "Pset_WallCommon.Status": "NEW"
+    }
+   }
+  },
+  {
+   "id": "no-entries-no-change",
+   "ifc_properties": [],
+   "expected": {
+    "properties": {
+     "Pset_WallCommon.IsExternal": false,
+     "Pset_WallCommon.LoadBearing": false
+    },
+    "absent": [
+     "Pset_WallCommon.FireRating"
+    ]
+   }
+  },
+  {
+   "id": "error-unknown-property",
+   "ifc_properties": [
+    {
+     "set": "Pset_WallCommon",
+     "name": "FireRatng",
+     "value": "EI 60"
+    }
+   ],
+   "expected": {
+    "error": "did you mean \"FireRating\""
+   }
+  },
+  {
+   "id": "error-unknown-set-for-the-class",
+   "ifc_properties": [
+    {
+     "set": "Pset_DoorCommon",
+     "name": "FireRating",
+     "value": "EI 30"
+    }
+   ],
+   "expected": {
+    "error": "Pset_DoorCommon"
+   }
+  },
+  {
+   "id": "error-wrong-type",
+   "ifc_properties": [
+    {
+     "set": "Pset_WallCommon",
+     "name": "ThermalTransmittance",
+     "value": "0,21"
+    }
+   ],
+   "expected": {
+    "error": "is a number"
+   }
+  },
+  {
+   "id": "error-word-not-in-the-enumeration",
+   "ifc_properties": [
+    {
+     "set": "Pset_WallCommon",
+     "name": "Status",
+     "value": "BROKEN"
+    }
+   ],
+   "expected": {
+    "error": "NEW"
+   }
+  },
+  {
+   "id": "error-duplicate-entry",
+   "ifc_properties": [
+    {
+     "set": "Pset_WallCommon",
+     "name": "FireRating",
+     "value": "EI 60"
+    },
+    {
+     "set": "Pset_WallCommon",
+     "name": "FireRating",
+     "value": "EI 90"
+    }
+   ],
+   "expected": {
+    "error": "twice"
+   }
+  },
+  {
+   "id": "error-the-parameter-set",
+   "ifc_properties": [
+    {
+     "set": "OPO_Parameters",
+     "name": "is_external",
+     "value": true
+    }
+   ],
+   "expected": {
+    "error": "OPO_Parameters"
+   }
+  },
+  {
+   "id": "error-a-quantity-set",
+   "ifc_properties": [
+    {
+     "set": "Qto_WallBaseQuantities",
+     "name": "Length",
+     "value": 4.0
+    }
+   ],
+   "expected": {
+    "error": "Qto_"
+   }
+  },
+  {
+   "id": "error-null-value",
+   "ifc_properties": [
+    {
+     "set": "Pset_WallCommon",
+     "name": "FireRating",
+     "value": null
+    }
+   ],
+   "expected": {
+    "error": "null"
+   }
+  }
+ ]
+}
