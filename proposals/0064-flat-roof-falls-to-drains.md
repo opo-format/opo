@@ -1,12 +1,12 @@
 ---
-stage: 1          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
+stage: 2          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
 issue: "to be opened (opo)"
 spec_version: "0.2"
 ---
 
 # 0064. Falls to drain points and lines, as exact flat faces
 
-Draft. Stage 1: the text is for the coordinator to read before anything merges.
+Approved by the coordinator on 2026-12-27, under the owner's message of 2026-12-22 11:14 UTC ("your decision count as mine the owner"), with the corrections now in this text. The maintainer has not read it himself. Number 0064 was free on opo main on 27 Dec 2026.
 
 ## Summary
 A new recipe step `falls_solid` builds the body of a flat roof (or any level-underside slab) whose top falls towards one or more **low places**: drain points, or drain lines (a gutter line, a valley). The top is made of flat faces that meet in exact lines. The insulation takes up the slope, the layers above follow it at constant thickness, the underside is level. With it, the library object `roof-flat` gets a second way of falling, `drains`, beside today's fall to one edge, which stays the default.
@@ -30,7 +30,7 @@ Let `S` be one low place (a point or a segment) and `E` the straight edges of th
 
     rise_S(p) = fall · max over e in E of ( n_e · p − max over q in S of n_e · q )
 
-Each term is a plane through the low place that rises square to one outline edge: a flat face. The maximum of planes is a funnel with a low point (or low line) and creases (valleys) running from the low place towards the outline's corners. With several low places the top is the lowest funnel: `rise(p) = min over S of rise_S(p)`. Where two funnels are equal there is a **ridge**. Every face is a convex polygon, every edge a straight line, and every corner is where three or more planes meet exactly. The top is `top_z + rise(p)`. Nothing is approximated; no mesh.
+Each term is a plane through the low place that rises square to one outline edge: a flat face. **For a segment, two more terms are added**, the planes rising square to the segment itself: with `m` the unit normal of the segment (both signs) and `q0` a point of it, `m · (p − q0)` and `−m · (p − q0)`. Reason: without them a slanted line breaks the formula. Square roof from (−5, −5) to (5, 5), line from (−2, −2) to (2, 2): at (1, −1) every edge term is −1, so the roof would drop below its own gutter and hold water. With the two extra terms the maximum is 0 on the line (the edge terms are ≤ 0 there, the extra ones are 0) and positive everywhere else (one of `±m · (p − q0)` is positive off the line), so the rise is never negative and the segment is the lowest place. A line parallel to an outline edge gets the same plane from the edge term and from the segment term, so those roofs come out as before. The maximum of planes is a funnel with a low point (or low line) and creases (valleys) running from the low place towards the outline's corners. With several low places the top is the lowest funnel: `rise(p) = min over S of rise_S(p)`. Where two funnels are equal there is a **ridge**. Every face is a convex polygon, every edge a straight line, and every corner is where three or more planes meet exactly. The top is `top_z + rise(p)`. Nothing is approximated; no mesh.
 
 Special cases fall out of the same formula:
 - A **point** in the middle of a rectangle: four triangular faces, valleys to the corners (a hip roof turned inside out).
@@ -39,8 +39,8 @@ Special cases fall out of the same formula:
 - A drain near an edge: allowed. The face nearest the edge is then very short; no rule refuses it.
 
 ### Two ways to give the fall
-- **`fall`: one slope everywhere.** Every face rises at the same ratio. The outline edges then end at **different heights** when a drain is off centre. Example: roof 10 × 10 m, one drain at (2, 5), fall 2 %: the edge x = 0 rises 0.04 m (2 m away), the edge x = 10 rises 0.16 m (8 m away), the edges y = 0 and y = 10 rise 0.10 m at their middle. A parapet or an upstand that follows the top is then not level; use it when the slope is the thing that matters (a maker's minimum fall).
-- **`rise`: level edges, slopes differ.** Each face's plane is scaled so that it reaches `rise` exactly on its outline edge: `rise_S(p) = rise · max over e of ( (n_e · p − max_q n_e · q) / (c_e − max_q n_e · q) )`, left out for an edge the low place touches (its denominator is 0). For a convex outline every term is at most `rise` on every outline edge and exactly `rise` on its own, so **every outline edge is level at `rise`**, whatever the drains. Same roof, drain at (2, 5), rise 0.10 m: the edge x = 0 is level at 0.10 m and its face falls 5 % (0.10 / 2 m), the edge x = 10 is level at 0.10 m and its face falls 1.25 % (0.10 / 8 m), the faces to y = 0 and y = 10 fall 2 % (0.10 / 5 m). Use it when the edges must be level (a parapet of one height, a roof meeting a wall at one level). The fall of each face is reported.
+- **`fall`: one slope everywhere.** Every face rises at the same ratio. The outline edges then end at **different heights** when a drain is off centre. Example: roof 10 × 10 m, one drain at (2, 5), fall 2 %, so the rise is `0.02 · max(|x − 2|, |y − 5|)`. Only the edge x = 10 is level, at 0.16 m. The edge x = 0 is 0.04 m only between y = 3 and y = 7 and climbs to 0.10 m at the corners. The edges y = 0 and y = 10 are 0.10 m up to x = 7, then climb to 0.16 m at the corner. This decides the height of a parapet or an edge trim that follows the top: it is not level; use it when the slope is the thing that matters (a maker's minimum fall).
+- **`rise`: level edges, slopes differ.** Each face's plane is scaled so that it reaches `rise` exactly on its outline edge: `rise_S(p) = rise · max over e of ( (n_e · p − max_q n_e · q) / (c_e − max_q n_e · q) )`, left out for an edge the low place touches (its denominator is 0). For a segment the two planes square to it are scaled to reach `rise` at the outline point farthest from the line on their side (a side with no outline point is left out), so no outline point goes above `rise`. For a convex outline every term is at most `rise` on every outline edge and exactly `rise` on its own, so **every outline edge is level at `rise`**, whatever the drains. Same roof, drain at (2, 5), rise 0.10 m: the edge x = 0 is level at 0.10 m and its face falls 5 % (0.10 / 2 m), the edge x = 10 is level at 0.10 m and its face falls 1.25 % (0.10 / 8 m), the faces to y = 0 and y = 10 fall 2 % (0.10 / 5 m). Use it when the edges must be level (a parapet of one height, a roof meeting a wall at one level). The fall of each face is reported.
 - When the drain is in the middle of a rectangle the two ways agree if `rise = fall · half-width`. With a concave outline `rise` is accepted only if every outline edge comes out level (checked by the engine, within 1e-9 m); otherwise refused with the edge named and "give a fall instead".
 
 ### Which outlines
@@ -71,7 +71,7 @@ The roof stays **one solid** in 3D and IFC, layers are hatches (decisions 0028, 
 ### IFC and volume
 - IFC: one `IfcRoof` with a faceted solid (a closed polyhedron, proposal 0060), exact; layers by their material layer set, unchanged. Quantities by layer are exact: volume of each layer solid is the integral of its thickness over the plan.
 - **Volume by hand, test case**: a roof 10 × 10 m, outline centred on the origin, one drain at `[0, 0]`, fall 0.02, `min_thickness` 0.05 m, underside at 0, tapered layer only (no layers above, so the top is the top of the insulation). The rise is `0.02 · max(|x|, |y|)`, so the rise at the edge midpoints and at the corners is 0.1 m and the highest points are the four corners of the outline. Volume of the wedge above the low level: `0.02 · ∫ max(|x|, |y|) dA = 0.02 · (8 · 5³ / 3) = 0.02 · 333.333 = 6.6667 m³`. Insulation volume `= 0.05 · 100 + 6.6667 = 11.6667 m³`. Four faces, each a triangle in plan of area 25 m² (drain at the apex, an outline edge as base), true area `25 · sqrt(1 + 0.02²) = 25.0050 m²`.
-- **Two drains** at `[−2.5, 0]` and `[2.5, 0]`, same roof: the ridge is the line `x = 0`; volume by hand in the conformance case.
+- **Two drains** at `[−2.5, 0]` and `[2.5, 0]`, same roof (x and y from −5 to 5), fall 0.02, min thickness 0.05 m: the rise is `0.02 · min over i of max(|x − x_i|, |y|)`. For x ≥ 0 the nearer drain is (2.5, 0), so the wedge is `2 · 0.02 · ∫∫ max(|u|, |y|) dy du` over `|u| ≤ 2.5`, `|y| ≤ 5` (u = x − 2.5), which is `4 · ∫ from 0 to 2.5 of (12.5 + u²/2) du = 4 · (31.25 + 2.6042) = 135.417`; wedge `= 0.04 · 135.417 = 5.4167 m³`. Insulation volume `= 0.05 · 100 + 5.4167 = 10.4167 m³`. The ridge is the part of the line `x = 0` where `|y| ≤ 2.5`; beyond that the two funnels give the same plane, so there is no crease. The highest points are 0.10 m, at the corners and at (0, ±5); the rise at (0, 0) is 0.05 m.
 
 ### Existing files
 None change. The step is new. `roof-flat` keeps its fall to an edge as the default; the new option (`fall_mode: drains`) is added in the library after the engine step exists, with before/after renders of every existing option showing zero differences.
@@ -88,7 +88,8 @@ A new recipe step to implement and conform to. Water running round a corner is l
 `objects/falls-solid.json`, fixtures under `examples/solids/`. All numbers by hand, exact to 1e-9:
 1. 10 × 10 m, one drain in the middle, as above (11.6667 m³, four faces, volumes by layer for a three-layer build-up).
 2. Same roof, drain moved to a corner: planes degenerate, faces and volume by hand.
-3. Two drains: ridge on `x = 0`, volume by hand.
+3. Two drains: ridge on `x = 0` for `|y| ≤ 2.5`, wedge 5.4167 m³, insulation 10.4167 m³.
+3b. A slanted line from (−2, −2) to (2, 2) in a 10 × 10 m roof: the rise is 0 on the line and never negative anywhere (tested on a grid and at every face corner), the point (1, −1) is above the line's level; volume by hand. Also a slanted line with no parallel edge on one side.
 4. A valley line edge to edge (two falls): volume by hand; same result as a gutter line on each edge reached by symmetry.
 5. A gutter line on one edge: equals today's `roof-flat` single fall, volume and body (regression with the library's roof-flat).
 6. Hole (rooflight) cut straight down through a face and across a ridge.
@@ -96,7 +97,7 @@ A new recipe step to implement and conform to. Water running round a corner is l
 8. Default unchanged: the 492 library renders stay identical.
 
 ## Open questions
-1. A name for the step (`falls_solid`) and for the layer variant. It could also be one step with `layer: {top_offset, bottom: level | follow}`; the engine team may prefer it.
+1. Settled by the coordinator: the step is called `falls_solid`, one step; the layer variant is an argument of it.
 2. L-shaped roofs where some part cannot see a drain: water would have to run round a corner. Left for a later stage (straight-skeleton falls?).
 3. Drains at different levels (a roof stepping down). Not in this stage.
 4. Reuse: the cutting of flat-faced solids in opo-rs#433 (proposal 0060) should be used for the faces and for the holes; "Clear the open opo issue backlog" has been asked who owns the engine side.
