@@ -1,0 +1,71 @@
+---
+stage: 1          # 0 idea | 1 draft | 2 candidate | 3 final | withdrawn | rejected
+issue: "to be opened (opo)"
+spec_version: "0.2"
+---
+
+# 0072. Objects in two walls at a corner (corner windows)
+
+Draft for the owner's own yes. Not approved. Number 0072 was free on opo main on 27 Dec 2026.
+
+## Summary
+A hosted object may be placed in **two walls that meet at a corner**. It cuts an opening in each wall and is one object with one set of values. The first use is a **corner window**: glass that runs round the outside corner of a building, with or without a post at the corner.
+
+## Motivation
+An architect draws a corner window as one window: one frame, one height, one sill, glass that turns the corner. Today a hosted object has exactly one host. The library can only offer two separate windows, one in each wall, with a solid corner post of the wall between them. That is a different building: the post is the wall's masonry, not glass, and each window has its own frame.
+
+## How it works today
+A scene object names one wall by its place in the list (`wall`) and a distance `at` along its path. The wall gives the object `host.*` (thickness, faces, layers, base, height) and receives its `void`, which it cuts from itself and its layers (§4.3, §4.6). Walls that meet are joined by proposal 0009 and cut each other by 0011. An opening that passes the end of its wall is reported and refused.
+
+## Design
+
+### Placement
+A scene object may name **two walls**: `wall` (as now) and `wall2`. Both must meet at a corner: their paths end or start at the same point and they are joined (mitre or butt, 0009). The object is placed by two distances measured from that corner point along each path: `at` (in wall 1) and `at2` (in wall 2), both positive away from the corner. Without `wall2` nothing changes.
+
+### What the object sees
+The object is evaluated in the frame of wall 1 (x along it, y through it, z up), as now. It also gets:
+- `host2.*`: the same values the second wall gives (`thickness`, `face_front`, `face_back`, `layers`, `base`, `height`), read as `host.*` is.
+- `corner.angle`: the inside angle between the two walls, in degrees, measured on the side the object faces. 90 is a square corner.
+- `corner.to_host2`: how the second wall's frame sits in the object's frame (a turn about the corner point by `180 - corner.angle` degrees and a shift), so a recipe may write geometry in either frame.
+An object that does not declare `hosts2` (a list of host classes, as `hosts`) cannot be given `wall2`: refused, naming the object.
+
+### The voids
+The object gives its `void` for wall 1 (as now) and, if it has `wall2`, a second geometry `void2` for wall 2, written in the object's own frame. The engine moves `void2` into the second wall's frame with `corner.to_host2` and applies it to wall 2 as it applies a void to any wall, after the joins and the cuts between elements (0009, 0011). Each wall loses what its void shares with it, layer by layer, and its plan, sections, elevations and quantities agree, as for one host. The corner mass of the walls inside both voids goes with them (a glass corner with no post); the object's own post, if it has one, is part of the object.
+
+### Drawings
+The object draws itself (plan, elevation, section, 3D) in its frame, as now; the engine shows it in both walls. Wall 2's own elevation and sections show the part of the object in it.
+
+### Refused, with a message that names the place
+- The walls do not meet at a corner, or meet in a T or with a third wall at that point.
+- `corner.angle` below 30 or above 150 degrees.
+- Either wall is curved (a path with arcs): chord openings (0013) are not combined with corners.
+- A void that leaves the length of its wall, or reaches past a wall's other end.
+- `wall2` the same wall as `wall`.
+
+### IFC
+IFC fills one opening with one window. The engine writes **two IfcWindow elements**, one in each wall's opening, with the shape of each part and one shared property set `OPO_CornerGroup` (the object's id and which part is which). Quantities are per part; the object's total area is the sum. This is stated in the file and in `opo check`'s notes. A viewer sees two windows that meet at the corner.
+
+### Library
+No object changes in this proposal. After it, a new object `window-corner` (two fixed or casement units that meet at a square corner, a corner post or none) may be added. Until then, two windows and a post work as today.
+
+## Drawbacks
+- A scene object now has two hosts: each tool that edits or moves walls must know the second one.
+- IFC gets two windows for one object.
+- The corner mass inside both voids is a special case of the cuts between elements.
+
+## Alternatives considered
+- **Two ordinary windows** with a post between them: works today, but is not a corner window (the post is masonry).
+- **One object in one wall with a long void** reaching round the corner: a void cannot leave its wall; the second wall would stay uncut.
+- **A new host kind "corner"** (the corner as an element of its own, joining two walls): cleaner for later, but needs corners as elements in the scene, a much bigger change.
+
+## Conformance tests
+- Two walls at 90 degrees, a test object with `void` and `void2` as boxes: each wall's net volume equals its gross volume less its void.
+- The same at 120 degrees.
+- Placement by `at` and `at2`: moving `at` moves the opening in wall 1 only.
+- Refused cases: T-join, angle 20 degrees, curved wall, void too long, same wall twice, object without `hosts2`.
+- IFC: two openings and two windows with the same `OPO_CornerGroup` id.
+
+## Open questions
+- Should `at` and `at2` be separate, or should one setting move the object's corner point along both walls? (A square corner window needs two lengths anyway.)
+- A corner of more than two walls (a bay of three walls, a turret): later, if there is a case.
+- Whether a window in two storeys' walls (a stair glazing) belongs here.
