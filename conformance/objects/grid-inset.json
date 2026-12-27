@@ -1,0 +1,370 @@
+{
+ "suite": "objects",
+ "spec": "0.2",
+ "object": "../fixtures/examples/grid/inset-wall",
+ "label": "Grid inset, the frame inside the outline (proposal 0065)",
+ "cases": [
+  {
+   "id": "level-wall-no-inset",
+   "note": "6 m by 3 m, columns 2 m, one row: the border lines are on the outline.",
+   "values": {
+    "module": 2.0
+   },
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3
+    },
+    "holes": []
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "min(for n in g.nodes return n.point[3])",
+      "expected": 0.0
+     },
+     {
+      "expr": "max(for n in g.nodes return n.point[3])",
+      "expected": 3.0
+     },
+     {
+      "expr": "min(for n in g.nodes return n.point[1])",
+      "expected": 0.0
+     },
+     {
+      "expr": "max(for n in g.nodes return n.point[1])",
+      "expected": 6.0
+     },
+     {
+      "expr": "count(g.cells)",
+      "expected": 3.0
+     },
+     {
+      "expr": "g.inset_clashes",
+      "expected": []
+     }
+    ]
+   }
+  },
+  {
+   "id": "level-wall-base-and-top",
+   "note": "25 mm at the base and at the top: the lowest and highest nodes move in; the lines between the columns stay at 2 and 4.",
+   "values": {
+    "module": 2.0,
+    "inset_base": 0.025,
+    "inset_top": 0.025
+   },
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3
+    },
+    "holes": []
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "min(for n in g.nodes return n.point[3])",
+      "expected": 0.025
+     },
+     {
+      "expr": "max(for n in g.nodes return n.point[3])",
+      "expected": 2.975
+     },
+     {
+      "expr": "min(for n in g.nodes return n.point[1])",
+      "expected": 0.0
+     },
+     {
+      "expr": "max(for n in g.nodes return n.point[1])",
+      "expected": 6.0
+     },
+     {
+      "expr": "count(g.cells)",
+      "expected": 3.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "level-wall-ends",
+   "note": "30 mm at both ends (start and end): the first and last nodes lie at 0.03 and 5.97; the lines between the columns stay.",
+   "values": {
+    "module": 2.0,
+    "inset_start": 0.03,
+    "inset_end": 0.03
+   },
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3
+    },
+    "holes": []
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "min(for n in g.nodes return n.point[1])",
+      "expected": 0.03
+     },
+     {
+      "expr": "max(for n in g.nodes return n.point[1])",
+      "expected": 5.97
+     },
+     {
+      "expr": "min(for n in g.nodes return n.point[3])",
+      "expected": 0.0
+     },
+     {
+      "expr": "max(for n in g.nodes return n.point[3])",
+      "expected": 3.0
+     },
+     {
+      "expr": "count(g.cells)",
+      "expected": 3.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "gable-top",
+   "note": "A gable (6 m wide, eaves at 3 m, ridge at 4.5 m), inset 0.05 at the top: the sloping edges move in square to themselves, so the ridge lies lower by 0.05 times sqrt(1.25) = 0.0559; the base and the ends stay.",
+   "values": {
+    "module": 2.0,
+    "inset_top": 0.05
+   },
+   "inputs": {
+    "surface": {
+     "face": [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       6,
+       0,
+       0
+      ],
+      [
+       6,
+       0,
+       3
+      ],
+      [
+       3,
+       0,
+       4.5
+      ],
+      [
+       0,
+       0,
+       3
+      ]
+     ]
+    },
+    "holes": []
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "min(for n in g.nodes return n.point[3])",
+      "expected": 0.0
+     },
+     {
+      "expr": "max(for n in g.nodes return n.point[3])",
+      "expected": 4.444098300562505
+     },
+     {
+      "expr": "count(g.cells)",
+      "expected": 3.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "door-from-the-floor",
+   "note": "A door 0.9 by 2.1 m from the floor, with the base inset 25 mm: the hole is not moved (it is measured from the true outline) and is used.",
+   "values": {
+    "module": 2.0,
+    "inset_base": 0.025
+   },
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3
+    },
+    "holes": [
+     {
+      "id": "d",
+      "outline": [
+       [
+        2.55,
+        0
+       ],
+       [
+        3.45,
+        0
+       ],
+       [
+        3.45,
+        2.1
+       ],
+       [
+        2.55,
+        2.1
+       ]
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "g.unused_holes",
+      "expected": []
+     },
+     {
+      "expr": "sum(for c in g.cells return c.open_area) > 1.8",
+      "expected": true
+     },
+     {
+      "expr": "min(for n in g.nodes return n.point[3])",
+      "expected": 0.025
+     }
+    ]
+   }
+  },
+  {
+   "id": "line-crowded-by-the-frame",
+   "note": "Columns 0.12 m wide with a frame 0.1 m wide at the start (inset 0.05) and members 0.03 m wide: the line at 0.12 m leaves 0.12 - 0.1 - 0.015 = 0.005 m beside the frame, less than a member width, so the grid reports it in inset_clashes.",
+   "values": {
+    "module": 0.12,
+    "inset_start": 0.05,
+    "inset_member": 0.03
+   },
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3
+    },
+    "holes": []
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "count(g.inset_clashes) > 0",
+      "expected": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "inset-leaves-no-wall",
+   "note": "Insets that together are as large as the wall: refused.",
+   "values": {
+    "module": 2.0,
+    "inset_base": 1.5,
+    "inset_top": 1.5
+   },
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3
+    },
+    "holes": []
+   },
+   "expected": {
+    "error": "no wall"
+   }
+  },
+  {
+   "id": "negative-inset",
+   "note": "A negative inset is refused.",
+   "values": {
+    "module": 2.0,
+    "inset_base": -0.01
+   },
+   "inputs": {
+    "surface": {
+     "baseline": [
+      [
+       0,
+       0
+      ],
+      [
+       6,
+       0
+      ]
+     ],
+     "base": 0,
+     "top": 3
+    },
+    "holes": []
+   },
+   "expected": {
+    "error": "not negative"
+   }
+  }
+ ]
+}

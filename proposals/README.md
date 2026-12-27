@@ -27,6 +27,7 @@ Changes to the standard move through stages 0–3 (`docs/workflow.md`, decision 
 | [0068](0068-slab-opening-of-a-stair.md) | A stair gives the outline of the opening it needs in the floor above | 1 (draft) |
 | [0064](0064-flat-roof-falls-to-drains.md) | Falls to drain points and lines, as exact flat faces | 2 (candidate) |
 | [0060](0060-closed-polyhedron.md) | Flat-faced solids handed over as one closed solid, on request (`flat_solids`) | 2 (candidate) |
+| [0065](0065-frame-inside-the-outline.md) | A grid whose frame sits inside the outline (`inset`) | 2 (candidate) |
 | [0063](0063-spiral-step.md) | A spiral step: a sector with a flat top and an underside that rises with the angle | 2 (candidate) |
 | [0066](0066-sizes-and-turn-of-a-connection-point.md) | Sizes and turn of a connection point (shape, diameter, width, height, up) | 1 (draft) |
 | [0058](0058-added-solids-are-cut-with-their-host.md) | Added solids are cut with their host | 2 (candidate) |
