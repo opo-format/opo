@@ -35,6 +35,7 @@
           "extrude",
           "sweep",
           "loft",
+          "spiral_step",
           "face",
           "revolve",
           "box",
@@ -496,6 +497,41 @@
               "propertyNames": {
                 "enum": [
                   "sections"
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "properties": {
+            "op": {
+              "const": "spiral_step"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "args": {
+              "required": [
+                "center",
+                "inner",
+                "outer",
+                "start",
+                "angle",
+                "top",
+                "bottom"
+              ],
+              "propertyNames": {
+                "enum": [
+                  "center",
+                  "inner",
+                  "outer",
+                  "start",
+                  "angle",
+                  "top",
+                  "bottom"
                 ]
               }
             }
