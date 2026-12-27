@@ -1,0 +1,89 @@
+{
+  "suite": "objects",
+  "spec": "0.1",
+  "object": "../fixtures/examples/aliases/grid-wall",
+  "label": "The values of a grid override under a former name (proposal 0074 item 3). The wall is the stick wall of the grid suite; its panel has `panel_thickness`, formerly `panel_depth`. The panel of cell c1.0 is 1.45 x 0.85 m (1.2325 m2), so 0.09 m thick instead of 0.03 m it adds 1.2325 x 0.06 = 0.07395 m3 to the 0.696 m3 of the default wall.",
+  "cases": [
+    {
+      "id": "default",
+      "inputs": {
+        "overrides": []
+      },
+      "expected": {
+        "renamed": [],
+        "warnings": [],
+        "geometry": {
+          "model.medium": [
+            {
+              "geometry": "panels",
+              "solids": 10,
+              "volume": 0.696,
+              "tolerance": 1e-06
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "current-name",
+      "inputs": {
+        "overrides": [
+          {
+            "cell": "c1.0",
+            "values": {
+              "panel_thickness": 0.09
+            }
+          }
+        ]
+      },
+      "expected": {
+        "renamed": [],
+        "warnings": [],
+        "geometry": {
+          "model.medium": [
+            {
+              "geometry": "panels",
+              "solids": 10,
+              "volume": 0.76995,
+              "tolerance": 1e-06
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "former-name",
+      "note": "The override stores the value under the setting's former name; the panel reads it as `panel_thickness`.",
+      "inputs": {
+        "overrides": [
+          {
+            "cell": "c1.0",
+            "values": {
+              "panel_depth": 0.09
+            }
+          }
+        ]
+      },
+      "expected": {
+        "renamed": [
+          {
+            "alias": "panel_depth",
+            "name": "panel_thickness",
+            "object": "opo-format.org/examples/aliases/panel"
+          }
+        ],
+        "warnings": [],
+        "geometry": {
+          "model.medium": [
+            {
+              "geometry": "panels",
+              "solids": 10,
+              "volume": 0.76995,
+              "tolerance": 1e-06
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

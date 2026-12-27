@@ -11,6 +11,28 @@ Each has: unit, default, limits (min/max/step or allowed list), UI label and gro
 
 **Units.** Values are always *stored* in IFCX's default units: lengths in **metres**, angles in degrees (IFCX alpha still lists radians vs degrees as undecided; OPO follows whatever IFCX settles on). Applications *display* and accept any unit (mm, m, ft-in…). Stored numbers are full double precision and never rounded on save (1/16" = 0.0015875 m must round-trip exactly). Limits and steps may be given per unit system (e.g. step 10 mm metric, ½" imperial), so sliders and snapping feel native in both.
 
+**Former names of a setting** (proposal 0074). A setting is known by its `name`, and a stored value finds its setting by that name. When a library maintainer renames a setting, the old name goes into the parameter's `aliases` so that files saved before keep working. Two optional fields of a parameter (and of its key in `object.yaml`) and one of the object carry this; an object without them is read exactly as before.
+
+- `aliases`: a list of strings, the former names of the setting, **most recent first**. Absent means empty. Each is a valid setting name (snake_case).
+- `option_aliases` (a `choice` only): a map from a former option value to a current option.
+- `retired_names` (on the object, `opo::object.retired_names`, and in `object.yaml`): a list of names that were dropped because the meaning of a setting changed (see below). It sits on the object and not on a parameter, because a setting that is removed altogether leaves nothing for the name to sit on.
+
+*Names stay unique.* An alias must not be the name of any parameter, input slot, input of the interface, derived value or named value (`opo::values` of the type node) of the same object, nor `flip`; it must not be listed under two settings, and not twice. An option alias must not be a current option of its choice, and must point to one. A retired name must not be taken by a parameter, slot, input of the interface, derived value, named value or alias of the object, and is listed once. `opo check` reports each of these as an error that names the alias or retired name and the settings.
+
+*Where an alias is read.* Wherever values are supplied **by name from outside the object**: the stored values of an instance, the values of a variant (type), the values a nesting object passes to a nested object (§4.9), the `values` of an `overrides` entry of a grid (proposal 0001 §5; they store values by the setting names of the component), and the values an application, or `opo render --values`, gives the engine. If a given name is not a parameter but is an alias of one, the value is the value of that parameter. A value of a `choice` setting that is not one of its options but is a key of `option_aliases` is read as the option it maps to. The values a recipe puts together *inside* the object before it calls `instance` are the object's own, and use current names.
+
+*Where an alias is not read.* Formulas, recipe arguments and layouts inside the object use the current name only: an alias there is an unknown name, as any other name that is not declared. Provenance paths (`parameters.<name>.default`) use the current name only. The object's own source never has two names for one setting.
+
+*More than one name given.* If both the current name and an alias are given, the current name wins and the alias value is ignored. If the two values differ, the engine reports **one warning** `alias_ignored`, which names both; if they are equal, nothing is reported. If several aliases of one setting are given and the current name is not, the alias listed first in `aliases` wins; for each other alias whose value differs, the engine reports `alias_ignored`.
+
+*What the engine returns.* The result of an evaluation lists `renamed`: for every alias that was read in place of a current name, a pair `{alias, name}`, and for every option alias that was read as an option, `{option_alias, option, name}` (`name` being the current name of the choice). A pair that comes from a nested object also has `object`, the id of the object that declares the setting, so that an application can rewrite the values it saved for that object (for example in a grid override). Each pair is listed once. An alias that was given together with the current name is not translated and is not listed. An application **may** rewrite its saved values with the current names at the next save, but only when the saved file also refers to an object version that declares those names (the version that added the alias, or a later one). If the file still refers to an older version of the object, the old names stay, because the older object would not know the new ones. An application must keep reading old names for as long as it opens old files.
+
+*Only for the same thing.* An alias is for a setting whose meaning and unit are the same as before. A setting whose meaning, reference point or unit changed (a `fall` that was a ratio and is now in degrees; a `mount_height` that was to the centre and is now to the underside) gets a new name and **no alias**. The old name is not listed as an alias, so a stored value is not read wrongly: the setting falls back to its default, and the engine names the unknown value in a warning (the warning for a value the object does not declare). To make sure the old name is never given a different meaning later, the maintainer lists it in `retired_names`. A value given under a retired name is **ignored**, and the warning says that the name is retired. An implementation cannot see a change of meaning in one file; reviewers decide it (library rule: `docs/workflow.md`).
+
+*Saved types, variants and presets.* A variant or a saved preset inside the object is part of the object and uses current names: whoever renames a setting updates it in the same change. A variant, preset or type saved by an application, or stored in another object, may carry old names and old option values; it is read through the rules above.
+
+*Older readers.* An implementation that does not know these fields refuses an object that has them (a closed parameter record gives "unknown field `aliases`"). The fields are therefore an addition to the format (the format version stays as it is, as for earlier additions of optional fields; the engine version is the gate), and a library must not use them before the applications that read its objects have moved to an engine that does (`docs/workflow.md`; how to upgrade: `docs/applications/upgrading-the-engine.md`). In plain words: an older engine does not ignore these fields, it refuses the object, so an object that uses former names cannot be opened by it at all. Conformance: `objects/aliases-sheet.json`, `objects/aliases-formula.json`, `objects/aliases-retired.json`, `objects/aliases-nesting.json`, `objects/aliases-grid-wall.json` and `aliases/cases.json` (what `opo check` reports).
+
 ## 4.3 Input slots
 Drawn geometry the object is built from. Examples:
 - Window/door: `outline` (closed flat profile in the object's plane), default = rectangle from width × height
@@ -341,7 +363,7 @@ Aligns with IFC geometric representation sub-contexts (target view + target scal
 Viewport handles mapped to parameters or input points (drag width, swing arc, sill height).
 
 ## 4.9 Nested OPOs
-An OPO may place other OPOs (stair → railing → balusters; kitchen run → cabinets). Parameters can be passed down.
+An OPO may place other OPOs (stair → railing → balusters; kitchen run → cabinets). Parameters can be passed down. A value passed down is read by the nested object's current setting names, or by their aliases (§4.2, *Former names of a setting*): a nesting object does not break when a nested object renames a setting that has an alias.
 
 ## 4.9a Ports (distribution elements)
 `opo::ports` lists the connection points of distribution elements: `name`, `system_type` (IFC `IfcDistributionSystemEnum`), `flow_direction` (SOURCE / SINK / SOURCEANDSINK), `port_type` (PIPE / DUCT / CABLE…), and FEEL expressions for `nominal_size`, `position`, `direction` and an optional `when`. They export as `IfcDistributionPort` nested in the element. OPO does not route or size systems.
@@ -355,7 +377,7 @@ An OPO may place other OPOs (stair → railing → balusters; kitchen run → ca
 - Material slots mapped to parts
 
 ## 4.11 Variants
-Named parameter sets, optionally with saved input geometry. Basis for "types" in schedules.
+Named parameter sets, optionally with saved input geometry. Basis for "types" in schedules. A variant inside the object uses the current setting names. A variant saved by an application may carry old names and old option values; they are read as described in §4.2 (*Former names of a setting*).
 
 ## 4.12 Product binding (optional)
 Manufacturer, product code, link, the sizes actually sold (constrains parameters), product data, and optionally the manufacturer's detailed geometry (e.g. from their IFC file) wrapped inside the generic object's representations.

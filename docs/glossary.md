@@ -16,6 +16,7 @@ One meaning per word, used the same way in the spec, code, objects and conversat
 | **Size catalogue** | A layer of variants for one market or norm. |
 | **System node** | The node in a size catalogue carrying that market's construction values; variants inherit it. |
 | **Instance** | One placed object in a project file; not part of a package. |
+| **Alias** | A former name of a setting, listed in the parameter's `aliases` so that saved values under it keep working (proposal 0074; spec §4.2). An option alias is the same for an option of a choice; a retired name is a dropped name that no setting may take again. |
 | **Parameter** | A typed input value (length, choice, layers, property set…). |
 | **Slot** | A drawn input (path, outline, boundary). |
 | **Derived value** | A FEEL formula over parameters, slots and context. |
