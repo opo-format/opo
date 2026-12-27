@@ -42,15 +42,18 @@ The object draws itself (plan, elevation, section, 3D) in its frame, as now; the
 - A void that leaves the length of its wall, or reaches past a wall's other end.
 - `wall2` the same wall as `wall`.
 
+### The corner itself
+The two walls are joined (mitre or butt, 0009) and the corner stays a closed corner: **above and below the window, and beside it where the object leaves wall, the corner mass stays**, and the layers and finishes of both walls run round it as in any joined corner. Only where the object's two voids meet is the corner mass removed, and only between the object's sill and head. A window that does not reach the floor or the ceiling therefore leaves the corner standing under it and over it, hatches and layers unbroken.
+
 ### IFC
-IFC fills one opening with one window. The engine writes **two IfcWindow elements**, one in each wall's opening, with the shape of each part and one shared property set `OPO_CornerGroup` (the object's id and which part is which). Quantities are per part; the object's total area is the sum. This is stated in the file and in `opo check`'s notes. A viewer sees two windows that meet at the corner.
+One window, counted once in a schedule. The engine writes **one IfcWindow** with all the geometry of the object. It fills the opening in wall 1; wall 2 gets an opening element with no filling (an IfcOpeningElement voiding wall 2, with no IfcRelFillsElement), which IFC allows. Quantities are those of the whole object. The conformance test checks that the window appears once and that both walls are cut.
 
 ### Library
 No object changes in this proposal. After it, a new object `window-corner` (two fixed or casement units that meet at a square corner, a corner post or none) may be added. Until then, two windows and a post work as today.
 
 ## Drawbacks
 - A scene object now has two hosts: each tool that edits or moves walls must know the second one.
-- IFC gets two windows for one object.
+- In IFC the second wall's opening has no filling; a viewer shows the window in one wall's opening only.
 - The corner mass inside both voids is a special case of the cuts between elements.
 
 ## Alternatives considered
@@ -63,7 +66,8 @@ No object changes in this proposal. After it, a new object `window-corner` (two 
 - The same at 120 degrees.
 - Placement by `at` and `at2`: moving `at` moves the opening in wall 1 only.
 - Refused cases: T-join, angle 20 degrees, curved wall, void too long, same wall twice, object without `hosts2`.
-- IFC: two openings and two windows with the same `OPO_CornerGroup` id.
+- The corner stays closed above and below a window that does not reach the floor or the ceiling (layers and hatches run round it), and is open only between sill and head.
+- IFC: one window; two openings, one with the filling and one without; both walls cut in IfcOpenShell and in a second kernel; the window counted once.
 
 ## Open questions
 - Should `at` and `at2` be separate, or should one setting move the object's corner point along both walls? (A square corner window needs two lengths anyway.)
