@@ -1,0 +1,213 @@
+{
+  "header": {
+    "id": "opo-format.org/examples/hosted/roof-kerb/object.ifcx",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "opo-format.org",
+    "timestamp": "2026-12-28"
+  },
+  "imports": [
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/ifc@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/prop@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@openusd.org/usd@v1.ifcx"
+    },
+    {
+      "uri": "https://opo-format.org/schema/0.1/opo@v0.1.ifcx"
+    }
+  ],
+  "schemas": {},
+  "data": [
+    {
+      "path": "706c39c1-8990-59ca-89a0-44e27144b6fc",
+      "children": {
+        "Model_kerb_1": "740c02cb-137a-50e4-b48c-257c0b8f4c16",
+        "Model_void_1": "7033d506-79db-5ba5-a2bb-f74e93a4bfbd"
+      },
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcWindow",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcWindow"
+        },
+        "bsi::ifc::prop::Name": "Kerb on a roof (fixture)",
+        "bsi::ifc::prop::TypeName": "Kerb on a roof (fixture)",
+        "opo::object": {
+          "id": "opo-format.org/examples/hosted/roof-kerb",
+          "name": "Kerb on a roof (fixture)",
+          "version": "0.1.0",
+          "opo": "0.1",
+          "license": "CC0-1.0",
+          "author": "OPO format contributors",
+          "description": "A fixture for proposal 0075: a kerb 0.1 m deep below the roof's highest surface under it and `kerb_height` above it, `length` by `width`, and the void it cuts. The roof gives host.top_max and host.top_min under the kerb's outline (the outline of the void); the kerb reads top_max. With no roof, they are null and the kerb stands on z = 0. With `grow` the length depends on top_max - top_min, which the footprint may not do: refused.",
+          "tags": [
+            "proposal 0048"
+          ],
+          "references": []
+        },
+        "opo::parameters": [
+          {
+            "name": "length",
+            "type": "length",
+            "default": 1.2,
+            "label": "Length",
+            "group": "Size",
+            "limits": {
+              "min": 0.1,
+              "max": 20
+            }
+          },
+          {
+            "name": "width",
+            "type": "length",
+            "default": 0.9,
+            "label": "Width",
+            "group": "Size",
+            "limits": {
+              "min": 0.1,
+              "max": 20
+            }
+          },
+          {
+            "name": "kerb_height",
+            "type": "length",
+            "default": 0.15,
+            "label": "Kerb height above the highest surface",
+            "group": "Size",
+            "limits": {
+              "min": 0.01,
+              "max": 1
+            }
+          },
+          {
+            "name": "grow",
+            "type": "boolean",
+            "default": false,
+            "label": "Length depends on the fall (to be refused)",
+            "group": "Size"
+          }
+        ],
+        "opo::rules": {
+          "derived": [
+            {
+              "name": "surface_max",
+              "expr": "if host.top_max = null then 0 else host.top_max",
+              "note": "The highest surface under the kerb; 0 with no roof."
+            },
+            {
+              "name": "surface_min",
+              "expr": "if host.top_min = null then 0 else host.top_min",
+              "note": "The lowest surface under the kerb; 0 with no roof."
+            },
+            {
+              "name": "kerb_top",
+              "expr": "surface_max + kerb_height"
+            },
+            {
+              "name": "kerb_foot",
+              "expr": "surface_max - 0.1"
+            },
+            {
+              "name": "long",
+              "expr": "length + (if grow then 10 * (surface_max - surface_min) else 0)",
+              "note": "Only `grow` makes the outline depend on the heights."
+            }
+          ]
+        },
+        "opo::recipe": [
+          {
+            "id": "kerb",
+            "op": "box",
+            "args": {
+              "min": "[-long / 2, -width / 2, kerb_foot]",
+              "max": "[long / 2, width / 2, kerb_top]"
+            }
+          },
+          {
+            "id": "void",
+            "op": "box",
+            "args": {
+              "min": "[-long / 2, -width / 2, kerb_foot]",
+              "max": "[long / 2, width / 2, kerb_top]"
+            }
+          }
+        ],
+        "opo::representations": [
+          {
+            "id": "model.medium",
+            "context": "model",
+            "lod": "medium",
+            "scale": {
+              "min_scale": 50,
+              "max_scale": 200
+            },
+            "source": "authored",
+            "ifc": {
+              "context": "Body",
+              "targetView": "MODEL_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "kerb"
+              },
+              {
+                "geometry": "void",
+                "role": "void"
+              }
+            ]
+          }
+        ],
+        "opo::host": {
+          "is_host": false,
+          "hosts": [
+            "IfcRoof"
+          ],
+          "inputs": {
+            "top_max": {
+              "type": "length",
+              "from": "top_max",
+              "default": null
+            },
+            "top_min": {
+              "type": "length",
+              "from": "top_min",
+              "default": null
+            }
+          },
+          "void": {
+            "geometry": "void",
+            "ifc": "this element (IfcRelVoidsElement to the roof)"
+          }
+        },
+        "opo::ifc": {
+          "class": "IfcWindow",
+          "predefinedType": "\"SKYLIGHT\"",
+          "parameter_pset": "OPO_Parameters"
+        }
+      }
+    },
+    {
+      "path": "740c02cb-137a-50e4-b48c-257c0b8f4c16",
+      "attributes": {
+        "opo::representation": "model.medium",
+        "usd::usdgeom::mesh": {
+          "points": [[-0.6, -0.45, -0.1], [0.6, -0.45, -0.1], [0.6, 0.45, -0.1], [-0.6, 0.45, -0.1], [-0.6, -0.45, 0.15], [0.6, -0.45, 0.15], [0.6, 0.45, 0.15], [-0.6, 0.45, 0.15]],
+          "faceVertexIndices": [2, 0, 3, 0, 2, 1, 6, 7, 4, 4, 5, 6, 0, 1, 5, 0, 5, 4, 1, 2, 6, 1, 6, 5, 2, 3, 7, 2, 7, 6, 3, 0, 4, 3, 4, 7]
+        }
+      }
+    },
+    {
+      "path": "7033d506-79db-5ba5-a2bb-f74e93a4bfbd",
+      "attributes": {
+        "opo::representation": "model.medium",
+        "usd::usdgeom::mesh": {
+          "points": [[-0.6, -0.45, -0.1], [0.6, -0.45, -0.1], [0.6, 0.45, -0.1], [-0.6, 0.45, -0.1], [-0.6, -0.45, 0.15], [0.6, -0.45, 0.15], [0.6, 0.45, 0.15], [-0.6, 0.45, 0.15]],
+          "faceVertexIndices": [2, 0, 3, 0, 2, 1, 6, 7, 4, 4, 5, 6, 0, 1, 5, 0, 5, 4, 1, 2, 6, 1, 6, 5, 2, 3, 7, 2, 7, 6, 3, 0, 4, 3, 4, 7]
+        }
+      }
+    }
+  ]
+}

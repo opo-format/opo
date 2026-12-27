@@ -1,0 +1,230 @@
+{
+ "suite": "hosted",
+ "spec": "0.2",
+ "description": "Proposal 0075: a host gives host.top_max and host.top_min, the highest and the lowest height of its top surface under the footprint of the object placed in it. The host is the fixture `../fixtures/examples/hosted/falls-roof`: a flat roof 10 x 10 m (x, y from -5 to 5) that falls 0.02 from a ridge along y = 0 to a gutter line on each long edge (falls_solid, proposal 0064). The finished top at the gutters, host.top, is 0.3 m, so the top is 0.3 + 0.02 (5 - |y|) m: 0.4 m on the ridge, 0.3 m on the long edges. The object is the fixture `../fixtures/examples/hosted/roof-kerb`: a kerb `length` x `width` (1.2 x 0.9 m), the outline of its void, with its top `kerb_height` (0.15 m) above top_max. `at` is the origin of the object in plan, `angle` its turn in degrees; the footprint is the outline of the void, in the world. Expected, for each case: `top_max` and `top_min` as the object reads them (its derived values `surface_max`, `surface_min`) and `kerb_top` (top_max + 0.15), all to 1e-9; `error: true`: the object is refused. By hand, in each case: the height of the surface at y is 0.4 - 0.02 |y| (0.3 + 0.02 (5 - |y|)); a footprint is cut at the ridge y = 0, and the highest and lowest height are read at its edges in y, so a kerb across the ridge reads 0.4 (the ridge) and not the height of its corners.",
+ "tolerance": 1e-09,
+ "host": "../fixtures/examples/hosted/falls-roof",
+ "object": "../fixtures/examples/hosted/roof-kerb",
+ "provides": {
+  "top": 0.3,
+  "bottom": 0.045,
+  "thickness": 0.255
+ },
+ "cases": [
+  {
+   "id": "across the ridge",
+   "note": "Centre (1, 0.2), 1.2 x 0.9 m: x from 0.4 to 1.6, y from -0.25 to 0.65. The ridge y = 0 is inside: top_max = 0.4. The lowest is at the far edge, y = 0.65: 0.4 - 0.013 = 0.387 (y = -0.25 gives 0.395). The corners alone would give 0.395 and 0.387: the ridge is not at a corner. The kerb of today, from host.top, would stand at 0.3 + 0.15 = 0.45; from top_max its top is 0.4 + 0.15 = 0.55.",
+   "host_values": {},
+   "object": {
+    "values": {},
+    "at": [
+     1,
+     0.2
+    ]
+   },
+   "expected": {
+    "top_max": 0.4,
+    "top_min": 0.387,
+    "kerb_top": 0.55
+   }
+  },
+  {
+   "id": "on one face",
+   "note": "Centre (1, 2.5): y from 2.05 to 2.95, one face. top_max = 0.4 - 0.02 x 2.05 = 0.359, top_min = 0.4 - 0.02 x 2.95 = 0.341.",
+   "host_values": {},
+   "object": {
+    "values": {},
+    "at": [
+     1,
+     2.5
+    ]
+   },
+   "expected": {
+    "top_max": 0.359,
+    "top_min": 0.341,
+    "kerb_top": 0.509
+   }
+  },
+  {
+   "id": "on the other face",
+   "note": "Centre (-3, -2.5): y from -2.95 to -2.05, the face on the other side of the ridge: the same 0.359 and 0.341.",
+   "host_values": {},
+   "object": {
+    "values": {},
+    "at": [
+     -3,
+     -2.5
+    ]
+   },
+   "expected": {
+    "top_max": 0.359,
+    "top_min": 0.341,
+    "kerb_top": 0.509
+   }
+  },
+  {
+   "id": "turned by 90 degrees",
+   "note": "Centre (1, 0.2) turned by 90 degrees: the length is along y, y from 0.2 - 0.6 = -0.4 to 0.8, x from 0.55 to 1.45. The ridge is inside (0.4); the lowest is at y = 0.8: 0.4 - 0.016 = 0.384 (y = -0.4 gives 0.392).",
+   "host_values": {},
+   "object": {
+    "values": {},
+    "at": [
+     1,
+     0.2
+    ],
+    "angle": 90
+   },
+   "expected": {
+    "top_max": 0.4,
+    "top_min": 0.384,
+    "kerb_top": 0.55
+   }
+  },
+  {
+   "id": "over the edge of the roof",
+   "note": "Centre (4.8, 4.7): x from 4.2 to 5.4, y from 4.25 to 5.15. The roof ends at x = 5 and y = 5; the part over the roof is y from 4.25 to 5: top_max = 0.4 - 0.02 x 4.25 = 0.315, top_min = 0.4 - 0.02 x 5 = 0.3 (the gutter). What hangs over is left out, so top_min is not 0.4 - 0.02 x 5.15 = 0.297.",
+   "host_values": {},
+   "object": {
+    "values": {},
+    "at": [
+     4.8,
+     4.7
+    ]
+   },
+   "expected": {
+    "top_max": 0.315,
+    "top_min": 0.3,
+    "kerb_top": 0.465
+   }
+  },
+  {
+   "id": "over an opening",
+   "note": "The roof has a hole x from 0 to 2, y from -1 to 0.5, through every layer. Centre (1, 0.2): x from 0.4 to 1.6, y from -0.25 to 0.65: the hole covers the ridge and everything of the footprint up to y = 0.5, so only y from 0.5 to 0.65 is over the surface: top_max = 0.4 - 0.02 x 0.5 = 0.39, top_min = 0.4 - 0.02 x 0.65 = 0.387.",
+   "host_values": {
+    "case": "hole"
+   },
+   "object": {
+    "values": {},
+    "at": [
+     1,
+     0.2
+    ]
+   },
+   "expected": {
+    "top_max": 0.39,
+    "top_min": 0.387,
+    "kerb_top": 0.54
+   }
+  },
+  {
+   "id": "wholly over an opening",
+   "note": "The same hole, centre (1, -0.2): x from 0.4 to 1.6, y from -0.65 to 0.25, wholly inside the hole (y from -1 to 0.5): no part is over the surface, so both are host.top = 0.3.",
+   "host_values": {
+    "case": "hole"
+   },
+   "object": {
+    "values": {},
+    "at": [
+     1,
+     -0.2
+    ]
+   },
+   "expected": {
+    "top_max": 0.3,
+    "top_min": 0.3,
+    "kerb_top": 0.45
+   }
+  },
+  {
+   "id": "wholly off the roof",
+   "note": "Centre (8, 0): wholly outside the roof: both are host.top = 0.3.",
+   "host_values": {},
+   "object": {
+    "values": {},
+    "at": [
+     8,
+     0
+    ]
+   },
+   "expected": {
+    "top_max": 0.3,
+    "top_min": 0.3,
+    "kerb_top": 0.45
+   }
+  },
+  {
+   "id": "a roof without falls",
+   "note": "The fall is 0 (the roof gives a warning: water would stand on it). The surface is level at 0.3 = host.top everywhere: both values are 0.3 wherever the kerb stands, across the old ridge too.",
+   "host_values": {
+    "case": "level"
+   },
+   "object": {
+    "values": {},
+    "at": [
+     1,
+     0.2
+    ]
+   },
+   "expected": {
+    "top_max": 0.3,
+    "top_min": 0.3,
+    "kerb_top": 0.45
+   }
+  },
+  {
+   "id": "a bigger kerb",
+   "note": "Centre (0, 0), length 4 and width 3: x from -2 to 2, y from -1.5 to 1.5: the ridge across the middle, top_max = 0.4; top_min = 0.4 - 0.02 x 1.5 = 0.37. With kerb_height 0.2 the top is 0.6.",
+   "host_values": {},
+   "object": {
+    "values": {
+     "length": 4,
+     "width": 3,
+     "kerb_height": 0.2
+    },
+    "at": [
+     0,
+     0
+    ]
+   },
+   "expected": {
+    "top_max": 0.4,
+    "top_min": 0.37,
+    "kerb_top": 0.6
+   }
+  },
+  {
+   "id": "no roof",
+   "note": "The object is not placed in a host: it reads null for both and uses 0.",
+   "no_host": true,
+   "object": {
+    "values": {},
+    "at": [
+     1,
+     0.2
+    ]
+   },
+   "expected": {
+    "top_max": 0,
+    "top_min": 0,
+    "kerb_top": 0.15
+   }
+  },
+  {
+   "id": "outline that depends on the values",
+   "note": "With `grow` the length of the kerb is 1.2 + 10 (top_max - top_min): the outline of the void depends on the two values, which it may not. Refused.",
+   "host_values": {},
+   "object": {
+    "values": {
+     "grow": true
+    },
+    "at": [
+     1,
+     0.2
+    ]
+   },
+   "expected": {
+    "error": true
+   }
+  }
+ ]
+}

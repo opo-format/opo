@@ -61,3 +61,4 @@ Changes to the standard move through stages 0–3 (`docs/workflow.md`, decision 
 | [0074](0074-setting-aliases.md) | Old names of a setting keep working (aliases) | 2 (candidate) |
 | [0072](0072-objects-hosted-in-two-walls.md) | Objects in two walls at a corner (corner windows) | 1 (draft) |
 | [0073](0073-host-curvature.md) | The host says whether the wall is curved | 1 (draft) |
+| [0075](0075-host-top-max-and-min.md) | The highest and the lowest surface under an object (`host.top_max`, `host.top_min`) | 2 (candidate) |
