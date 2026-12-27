@@ -70,32 +70,28 @@
       "id": "retired-name-taken-by-a-setting",
       "object": "invalid/retired-name-taken-by-a-setting",
       "names": [
-        "finish",
-        "width"
+        "finish"
       ]
     },
     {
       "id": "retired-name-taken-by-a-slot",
       "object": "invalid/retired-name-taken-by-a-slot",
       "names": [
-        "span",
-        "width"
+        "span"
       ]
     },
     {
       "id": "retired-name-taken-by-a-derived-value",
       "object": "invalid/retired-name-taken-by-a-derived-value",
       "names": [
-        "double",
-        "width"
+        "double"
       ]
     },
     {
       "id": "retired-name-taken-by-a-named-value",
       "object": "invalid/retired-name-taken-by-a-named-value",
       "names": [
-        "span",
-        "width"
+        "span"
       ]
     },
     {
@@ -103,8 +99,7 @@
       "object": "invalid/retired-name-taken-by-an-alias",
       "names": [
         "wall_t",
-        "sheet_thickness",
-        "width"
+        "sheet_thickness"
       ]
     },
     {

@@ -105,6 +105,17 @@ These are in 0.6.0 and were not in 0.5.0. A file that does not use the feature i
 - Added solids in a wall are cut with their host (proposal 0058, #379).
 - Speed: a big building exports in about a second and the pavilion in 4 seconds (it took about 7 minutes with an early 0.6 build); a floor of 700 walls draws in about half the time.
 
+## Former names of a setting (proposal 0074, not yet in a release)
+
+A library object may list `aliases` (former names of a setting), `option_aliases` (former options of a choice) and, on the object, `retired_names`. An engine that does not know these fields **refuses** the object: loading stops with `unknown field `aliases``, `opo build` stops with an error, and a built object file fails the same way. It does not ignore the field and carry on. So an application must move to the engine that reads them **before** the library uses one, and the library's `opo-version` pin moves first. Library maintainers add no alias before the applications named in the release notes have upgraded.
+
+What to do in the application:
+
+1. Move the engine pin. Nothing needs to change if you do not use the new calls: an object without these fields behaves exactly as before.
+2. Keep passing saved values as they are, by the names in the file. The engine reads a value stored under a former name as the value of the current setting, in an instance, a variant, a nesting object, the `values` of a grid override and `opo render --values`.
+3. Read `Evaluated::renamed()` (or call `Object::read_values(values)` without evaluating). It lists `{alias, name}` and `{option_alias, option, name}` for what was translated. Rewrite the saved values with the current names at the next save, **only** when the saved file also refers to an object version that declares those names. If the file refers to an older version, leave the old names. Keep reading old names for as long as you open old files.
+4. Show the warnings. `alias_ignored` means two values were given for one setting (the old and the current name) and the current name won; a warning that says a name is retired means the value was dropped because the setting changed its meaning.
+
 ## Curva: the exact lines to change
 
 Curva (`crates/curva-architecture`, pinned to opo-rs `8ce8f24`, and the stand-alone `experiments/opo-wall-door`) uses only two things that break on a move to 0.6.0. Curva Lite has no engine code yet. Read from the public repositories on 23 December 2026.

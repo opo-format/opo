@@ -49,6 +49,9 @@
               "name": "Proposal 0074: old names of a setting keep working",
               "used": "Fixture for the alias conformance cases."
             }
+          ],
+          "retired_names": [
+            "wall_t"
           ]
         },
         "opo::parameters": [
@@ -82,10 +85,7 @@
             "type": "length",
             "default": 1.0,
             "label": "Width",
-            "group": "Size",
-            "retired_names": [
-              "wall_t"
-            ]
+            "group": "Size"
           }
         ],
         "opo::rules": {
