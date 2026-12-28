@@ -1,0 +1,154 @@
+{
+ "suite": "objects",
+ "spec": "0.2",
+ "object": "../fixtures/examples/grid/arc-curved-wall",
+ "label": "Curved panes on an arc (proposal 0069, stage 2): a quarter circle of radius 6 m",
+ "cases": [
+  {
+   "id": "curved",
+   "values": {
+    "arc_panels": "curved"
+   },
+   "inputs": {
+    "surface": {
+     "baseline": {
+      "start": [
+       6,
+       0
+      ],
+      "segments": [
+       {
+        "arc": {
+         "through": [
+          4.242640687119285,
+          4.242640687119285
+         ],
+         "to": [
+          0,
+          6
+         ]
+        }
+       }
+      ]
+     },
+     "base": 0,
+     "top": 3
+    }
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "count(g.cells)",
+      "expected": 12.0
+     },
+     {
+      "expr": "g.cells[1].curved",
+      "expected": true
+     },
+     {
+      "expr": "g.cells[1].arc",
+      "expected": {
+       "centre": [
+        0.0,
+        0.0
+       ],
+       "radius": 6.0,
+       "start_angle": 0.0,
+       "sweep": 15.0
+      }
+     },
+     {
+      "expr": "g.cells[1].width",
+      "expected": 1.5707963267948966
+     },
+     {
+      "expr": "g.cells[1].normal",
+      "expected": [
+       0.9914448613738104,
+       0.13052619222005157,
+       0.0
+      ]
+     },
+     {
+      "expr": "g.cells[1].chord",
+      "expected": 1.5663143066406189
+     },
+     {
+      "expr": "max(for c in g.cells return if c.curved then 0 else 1)",
+      "expected": 0.0
+     },
+     {
+      "expr": "g.segments[2].curved",
+      "expected": true
+     },
+     {
+      "expr": "g.segments[2].length",
+      "expected": 1.5707963267948966
+     },
+     {
+      "expr": "g.segments[2].arc.start_angle",
+      "expected": 15.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "flat",
+   "values": {},
+   "inputs": {
+    "surface": {
+     "baseline": {
+      "start": [
+       6,
+       0
+      ],
+      "segments": [
+       {
+        "arc": {
+         "through": [
+          4.242640687119285,
+          4.242640687119285
+         ],
+         "to": [
+          0,
+          6
+         ]
+        }
+       }
+      ]
+     },
+     "base": 0,
+     "top": 3
+    }
+   },
+   "expected": {
+    "steps": [
+     {
+      "expr": "count(g.cells)",
+      "expected": 12.0
+     },
+     {
+      "expr": "g.cells[1].curved",
+      "expected": null
+     },
+     {
+      "expr": "g.cells[1].arc",
+      "expected": null
+     },
+     {
+      "expr": "g.cells[1].width",
+      "expected": 1.5663143066406189
+     },
+     {
+      "expr": "g.segments[2].curved",
+      "expected": null
+     },
+     {
+      "expr": "g.segments[2].length",
+      "expected": 1.5663143066406189
+     }
+    ]
+   }
+  }
+ ]
+}

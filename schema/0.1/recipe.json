@@ -862,7 +862,8 @@
                   "widths",
                   "supports",
                   "hole_lines",
-                  "inset"
+                  "inset",
+                  "arc_panels"
                 ]
               },
               "properties": {
