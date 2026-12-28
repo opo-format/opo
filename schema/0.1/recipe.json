@@ -863,7 +863,8 @@
                   "supports",
                   "hole_lines",
                   "inset",
-                  "arc_panels"
+                  "arc_panels",
+                  "smooth_angle"
                 ]
               },
               "properties": {
