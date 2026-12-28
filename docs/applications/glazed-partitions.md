@@ -29,6 +29,8 @@ Cut the opening with `holes`: a door of 0.9 × 2.1 m at 1.95 m from the start is
 
 The panels it crosses are cut to its edge and the members that cross it stop there (proposal 0029). The hole stays where it is when the module changes. Today the door itself is placed by the application at the same spot, and nothing checks that the two match; a draft proposal (0059) would make the curtain wall a host so that the door gives the hole.
 
+An application that hosts a door or window in a curtain wall itself must pass the host's `kind` (`curtain_wall`) with the other host values (`thickness`, `face_front`, ...). Doors and windows read it to leave out the casing, which a curtain wall does not have; a host that gives no `kind` is a wall as before.
+
 ## Corners and ends
 
 A baseline with a turn gives a corner post at the turn (`corner_out_width`, `corner_in_width`) and the run continues. The jamb of the edge frame is the connection to a wall at each end; the head track meets a suspended ceiling or a slab at `top`.
