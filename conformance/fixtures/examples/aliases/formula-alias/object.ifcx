@@ -1,0 +1,131 @@
+{
+  "header": {
+    "id": "opo-format.org/examples/aliases/formula-alias/object.ifcx",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "opo-format.org",
+    "timestamp": "2026-12-27"
+  },
+  "imports": [
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/ifc@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/prop@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@openusd.org/usd@v1.ifcx"
+    },
+    {
+      "uri": "https://opo-format.org/schema/0.1/opo@v0.1.ifcx"
+    }
+  ],
+  "schemas": {},
+  "data": [
+    {
+      "path": "3f0c6a52-0000-5000-8000-0000000a0074",
+      "attributes": {
+        "bsi::ifc::class": {
+          "code": "IfcBuildingElementProxy",
+          "uri": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuildingElementProxy"
+        },
+        "bsi::ifc::prop::Name": "Formula that uses an alias (fixture)",
+        "bsi::ifc::prop::TypeName": "Formula that uses an alias (fixture)",
+        "opo::object": {
+          "id": "opo-format.org/examples/aliases/formula-alias",
+          "name": "Formula that uses an alias (fixture)",
+          "version": "0.1.0",
+          "opo": "0.1",
+          "license": "CC0-1.0",
+          "author": "OPO format contributors",
+          "description": "A formula reads `wall_thickness`, a former name: it stays an unknown name.",
+          "tags": [
+            "aliases",
+            "proposal 0074"
+          ],
+          "references": [
+            {
+              "role": "conformance",
+              "name": "Proposal 0074: old names of a setting keep working",
+              "used": "Fixture for the alias conformance cases."
+            }
+          ]
+        },
+        "opo::parameters": [
+          {
+            "name": "sheet_thickness",
+            "type": "length",
+            "default": 0.002,
+            "label": "Sheet thickness",
+            "group": "Size",
+            "aliases": [
+              "wall_thickness",
+              "wall_t"
+            ]
+          },
+          {
+            "name": "finish",
+            "type": "choice",
+            "default": "matt",
+            "label": "Finish",
+            "group": "Size",
+            "options": [
+              "matt",
+              "gloss"
+            ],
+            "option_aliases": {
+              "shiny": "gloss"
+            }
+          },
+          {
+            "name": "width",
+            "type": "length",
+            "default": 1.0,
+            "label": "Width",
+            "group": "Size"
+          }
+        ],
+        "opo::rules": {
+          "derived": [
+            {
+              "name": "through_alias",
+              "expr": "wall_thickness * 2"
+            }
+          ]
+        },
+        "opo::recipe": [
+          {
+            "id": "body",
+            "op": "box",
+            "args": {
+              "min": "[0, 0, 0]",
+              "max": "[width, 1, sheet_thickness]"
+            }
+          }
+        ],
+        "opo::representations": [
+          {
+            "id": "model.medium",
+            "context": "model",
+            "lod": "medium",
+            "source": "authored",
+            "ifc": {
+              "context": "Body",
+              "targetView": "MODEL_VIEW"
+            },
+            "items": [
+              {
+                "geometry": "body",
+                "material": "\"oak\""
+              }
+            ]
+          }
+        ],
+        "opo::ifc": {
+          "class": "IfcBuildingElementProxy",
+          "predefinedType": "\"USERDEFINED\""
+        }
+      }
+    }
+  ]
+}

@@ -96,6 +96,14 @@
           }
         }
       }
+    },
+    "retired_names": {
+      "type": "array",
+      "items": {
+        "$ref": "https://opo-format.org/schema/0.1/common.json#/$defs/name"
+      },
+      "uniqueItems": true,
+      "description": "Names of settings that were dropped because their meaning changed (proposal 0074, item 10a). They belong to the object, not to a parameter, because a setting that is removed altogether leaves nothing for the name to sit on. No parameter, slot, derived value, named value or alias of the object takes one (checked by `opo check`, not by this schema), and a value given under one is ignored with a warning that says the name is retired."
     }
   }
 }

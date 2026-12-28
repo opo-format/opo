@@ -1,0 +1,42 @@
+{
+  "header": {
+    "id": "opo-format.org/examples/aliases/sheet/layers/saved-by-an-application.ifcx",
+    "ifcxVersion": "ifcx_alpha",
+    "dataVersion": "0.1.0",
+    "author": "opo-format.org",
+    "timestamp": "2026-12-27"
+  },
+  "imports": [
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/ifc@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@standards.buildingsmart.org/ifc/core/prop@v5a.ifcx"
+    },
+    {
+      "uri": "https://ifcx.dev/@openusd.org/usd@v1.ifcx"
+    },
+    {
+      "uri": "https://opo-format.org/schema/0.1/opo@v0.1.ifcx"
+    }
+  ],
+  "schemas": {},
+  "data": [
+    {
+      "path": "7d1e0b34-0000-5000-8000-0000000a0075",
+      "inherits": {
+        "type": "3f0c6a52-0000-5000-8000-0000000a0074"
+      }
+    },
+    {
+      "path": "7d1e0b34-0000-5000-8000-0000000a0075",
+      "attributes": {
+        "bsi::ifc::prop::TypeName": "Saved by an application (old names)",
+        "opo::values": {
+          "wall_thickness": 0.003,
+          "finish": "shiny"
+        }
+      }
+    }
+  ]
+}

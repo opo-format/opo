@@ -1,0 +1,571 @@
+{
+ "suite": "hosted",
+ "spec": "0.2",
+ "description": "Objects hosted in two walls at a corner (proposal 0072). Two walls of the fixture `../fixtures/examples/walls/ifc-wall-default` (0.2 m thick: 0.05 plaster, 0.1 core, 0.05 plaster, 3 m high) are joined at the corner point [0, 0]; the object is the fixture `../fixtures/examples/hosted/corner-window` (`wall` 0 and `wall2` 1 unless the case says otherwise), evaluated with the values the corner gives it (`host`, `host2`, `corner`). `values` are its settings: `width` along the first wall and `width2` along the second, the opening 1.4 m high from 0.9 m. Expected: `angle` is `corner.angle` in degrees, `wall_loss` the volume each wall loses to the object's two voids (relative `tolerance`), or `refused`: a text that the refusal's message must contain. For a square outside corner the loss is `(reach - 0.1) * 0.2 * 1.4` for each wall: the faces meet at the zero point, which lies 0.1 m outside the paths. In general, for the angle `a` between the walls, `(reach - 0.1 / tan(a / 2)) * 0.2 * 1.4`; for an inside corner the origin is at the inner faces and the loss is `(reach + 0.1) * 0.2 * 1.4` (at 270 degrees). `wider-reach` moves the reach between the walls; the corner stays closed above and below the opening (the voids are 1.4 m high in a 3 m wall). The refusals are the ones of the proposal: the facing side on the wrong wall, angles outside 30 to 150 and 210 to 330, a T-join, a curved wall, an opening that reaches past the far end of a wall, the same wall twice and an object that does not declare `hosts2` (the door `plain_object`).",
+ "tolerance": 1e-05,
+ "wall": "../fixtures/examples/walls/ifc-wall-default",
+ "object": "../fixtures/examples/hosted/corner-window",
+ "plain_object": "../fixtures/examples/door/single-swing-door",
+ "wall_values": {
+  "layers": [
+   {
+    "material": "plaster",
+    "thickness": 0.05,
+    "function": "finish"
+   },
+   {
+    "material": "concrete",
+    "thickness": 0.1,
+    "function": "structure",
+    "core": true
+   },
+   {
+    "material": "plaster",
+    "thickness": 0.05,
+    "function": "finish"
+   }
+  ]
+ },
+ "cases": [
+  {
+   "id": "outside-90",
+   "walls": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      -4
+     ]
+    ]
+   ],
+   "values": {
+    "width": 1.5,
+    "width2": 1.2,
+    "height": 1.4,
+    "sill_height": 0.9
+   },
+   "expected": {
+    "angle": 90,
+    "wall_loss": [
+     0.392,
+     0.308
+    ]
+   }
+  },
+  {
+   "id": "outside-120",
+   "walls": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      -1.9999999999999991,
+      -3.464101615137755
+     ]
+    ]
+   ],
+   "values": {
+    "width": 1.5,
+    "width2": 1.2,
+    "height": 1.4,
+    "sill_height": 0.9
+   },
+   "expected": {
+    "angle": 120,
+    "wall_loss": [
+     0.403834,
+     0.319834
+    ]
+   }
+  },
+  {
+   "id": "outside-60",
+   "walls": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      2.0000000000000004,
+      -3.4641016151377544
+     ]
+    ]
+   ],
+   "values": {
+    "width": 1.5,
+    "width2": 1.2,
+    "height": 1.4,
+    "sill_height": 0.9
+   },
+   "expected": {
+    "angle": 60,
+    "wall_loss": [
+     0.371503,
+     0.287503
+    ]
+   }
+  },
+  {
+   "id": "inside-270",
+   "walls": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      -7.347880794884119e-16,
+      4.0
+     ]
+    ]
+   ],
+   "values": {
+    "width": 1.5,
+    "width2": 1.2,
+    "height": 1.4,
+    "sill_height": 0.9
+   },
+   "expected": {
+    "angle": 270,
+    "wall_loss": [
+     0.448,
+     0.364
+    ]
+   }
+  },
+  {
+   "id": "wider-reach",
+   "walls": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      -4
+     ]
+    ]
+   ],
+   "values": {
+    "width": 2.0,
+    "width2": 0.8,
+    "height": 1.4,
+    "sill_height": 0.9
+   },
+   "expected": {
+    "angle": 90,
+    "wall_loss": [
+     0.532,
+     0.196
+    ]
+   }
+  },
+  {
+   "id": "walls-the-wrong-way-round",
+   "walls": [
+    [
+     [
+      0,
+      -4
+     ],
+     [
+      0,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ]
+   ],
+   "values": {
+    "width": 1.5,
+    "width2": 1.2,
+    "height": 1.4,
+    "sill_height": 0.9
+   },
+   "expected": {
+    "refused": "the other way round"
+   }
+  },
+  {
+   "id": "angle-20",
+   "walls": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      3.7587704831436337,
+      -1.3680805733026749
+     ]
+    ]
+   ],
+   "values": {
+    "width": 1.5,
+    "width2": 1.2,
+    "height": 1.4,
+    "sill_height": 0.9
+   },
+   "expected": {
+    "refused": "needs 30 to 150"
+   }
+  },
+  {
+   "id": "angle-160",
+   "walls": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      -3.7587704831436333,
+      -1.3680805733026755
+     ]
+    ]
+   ],
+   "values": {
+    "width": 1.5,
+    "width2": 1.2,
+    "height": 1.4,
+    "sill_height": 0.9
+   },
+   "expected": {
+    "refused": "needs 30 to 150"
+   }
+  },
+  {
+   "id": "angle-200",
+   "walls": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      -3.7587704831436337,
+      1.3680805733026746
+     ]
+    ]
+   ],
+   "values": {
+    "width": 1.5,
+    "width2": 1.2,
+    "height": 1.4,
+    "sill_height": 0.9
+   },
+   "expected": {
+    "refused": "needs 30 to 150"
+   }
+  },
+  {
+   "id": "angle-340",
+   "walls": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      3.7587704831436337,
+      1.3680805733026744
+     ]
+    ]
+   ],
+   "values": {
+    "width": 1.5,
+    "width2": 1.2,
+    "height": 1.4,
+    "sill_height": 0.9
+   },
+   "expected": {
+    "refused": "needs 30 to 150"
+   }
+  },
+  {
+   "id": "t-join",
+   "walls": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ],
+    [
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      -4
+     ]
+    ]
+   ],
+   "values": {
+    "width": 1.5,
+    "width2": 1.2,
+    "height": 1.4,
+    "sill_height": 0.9
+   },
+   "expected": {
+    "refused": "corner"
+   }
+  },
+  {
+   "id": "curved-wall",
+   "walls": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ],
+    {
+     "type": "path",
+     "segments": [
+      {
+       "arc": {
+        "start": [
+         0,
+         0
+        ],
+        "end": [
+         -2,
+         -2
+        ],
+        "center": [
+         -2,
+         0
+        ],
+        "ccw": false
+       }
+      }
+     ]
+    }
+   ],
+   "values": {
+    "width": 1.5,
+    "width2": 1.2,
+    "height": 1.4,
+    "sill_height": 0.9
+   },
+   "expected": {
+    "refused": "arc"
+   }
+  },
+  {
+   "id": "reach-past-the-end",
+   "walls": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      -4
+     ]
+    ]
+   ],
+   "values": {
+    "width": 6.0,
+    "width2": 1.2,
+    "height": 1.4,
+    "sill_height": 0.9
+   },
+   "expected": {
+    "refused": "past the far end"
+   }
+  },
+  {
+   "id": "same-wall-twice",
+   "walls": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      -4
+     ]
+    ]
+   ],
+   "values": {
+    "width": 1.5,
+    "width2": 1.2,
+    "height": 1.4,
+    "sill_height": 0.9
+   },
+   "expected": {
+    "refused": "same"
+   },
+   "wall": 0,
+   "wall2": 0
+  },
+  {
+   "id": "no-hosts2",
+   "walls": [
+    [
+     [
+      0,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ],
+    [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      -4
+     ]
+    ]
+   ],
+   "values": {},
+   "expected": {
+    "refused": "hosts2"
+   },
+   "object": "plain"
+  }
+ ]
+}

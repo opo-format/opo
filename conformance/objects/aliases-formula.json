@@ -1,0 +1,18 @@
+{
+  "suite": "objects",
+  "spec": "0.1",
+  "object": "../fixtures/examples/aliases/formula-alias",
+  "label": "A formula that uses an alias is still an unknown name (proposal 0074 item 4)",
+  "cases": [
+    {
+      "id": "alias-in-a-formula",
+      "note": "The value is read for the setting, but the formula `wall_thickness * 2` has no such name: the run is refused, as it was before aliases.",
+      "values": {
+        "wall_thickness": 0.003
+      },
+      "expected": {
+        "error": true
+      }
+    }
+  ]
+}
