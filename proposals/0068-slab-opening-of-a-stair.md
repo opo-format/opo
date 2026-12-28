@@ -81,6 +81,7 @@ None change. A file without `slab_cut` gets no cut, as before; `schema/0.1/slab-
 ## Changes after approval
 
 - 2026-12-27: the formula is the rule. The worked U-stair example started the opening at the first step edge above the line, which leaves 1.918 m at the slab's edge instead of 2.0 m; it now starts where the line of step edges meets the headroom line (item 4). A flush last tread (or the solid behind it) ends the opening at the far end of the stair (item 4, arrival edge), where the straight stair stopped 0.22 m short. The six library stairs were corrected and a scene test per stair checks that stair and slab share no space and that the stair, lifted by the headroom, still does not touch the slab. Nothing existing changes: the cut is off unless switched on.
+- 2026-12-28: a ramp gives `upper` too, by the same rule with its surface in place of the line of step edges: the opening starts where the ramp surface is exactly `headroom` below the underside of the floor above, measured straight up from the surface, and runs over the rest of the ramp (every flight, landing and turning landing that passes the test) to the top; the ramp has `headroom` and `floor_thickness` parameters like the stairs (library ramp 0.3.1). A kerb or wheel guard along the edge does not count as headroom.
 
 ## Open questions
 
